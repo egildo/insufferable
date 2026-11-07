@@ -2,12 +2,13 @@
 
 How to use insufferable in an app, and how to make it look like the app's own. The reasons it is built this way are in [specs.md](./specs.md); this is the practice. Every element has a demo page in `dev/`: serve the folder and open `dev/index.html`.
 
-insufferable is not published yet. Until it is, install it from a checkout or a tarball:
+Install it from npm, Node 24 or later:
 
 ```sh
-pnpm add /path/to/insufferable          # a checkout
-pnpm add ./insufferable-0.1.0.tgz       # or `pnpm pack` in the checkout
+npm install insufferable
 ```
+
+The method behind the practice, and how to write an element of your own in the same manner, is [manual.md](./manual.md).
 
 ## Use it as it is
 
@@ -124,4 +125,4 @@ What you should keep: a role with its companions (the accent with its strong, de
 
 ## Not yet
 
-A density mode; a FigCraft library built from an app's own tokens; an app's own stylesheets passed through the build; publication.
+A density mode; a FigCraft library built from an app's own tokens; an app's own stylesheets passed through the build.

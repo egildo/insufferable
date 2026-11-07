@@ -1,6 +1,6 @@
 # insufferable — Specifications
 
-> **Audience:** developers and AI coding agents changing the design system. The history, the rulings and the open questions are in [decisions.md](./decisions.md).
+> **Audience:** developers and AI coding agents changing the design system. The method, for an app and its own elements, is [manual.md](./manual.md); the config, key by key, is [guide.md](./guide.md); the history, the rulings and the open questions are in [decisions.md](./decisions.md).
 
 ---
 
@@ -73,14 +73,27 @@ insufferable/
 │   ├── commands.ts                  the command vocabulary
 │   ├── keys.ts                      the keyboard rules, as pure functions
 │   ├── icons.ts                     the shipped icons, by Tabler's names
+│   ├── elements.ts                  the elements, by name, and the rename under an app's prefix
+│   ├── dates.ts                     the calendar's arithmetic, as pure functions
+│   ├── color.ts                     OKLCH to hex, contrast, and the pairs of roles the theme owes a ratio
 │   ├── base.css                     the page's text, in the house fonts
-│   └── components/                  one stylesheet per element, and a module where it needs script
-├── scripts/build.mjs                writes dist/insufferable.css and dist/fonts/
+│   └── components/                  one stylesheet per element, a component file for FigCraft, and a module where it needs script
+├── scripts/
+│   ├── build.mjs                    the system's build: dist/insufferable.css, dist/fonts/, and an app's layout
+│   ├── icons.mjs                    the icon font, cut from SVG with unstroke and opentype.js
+│   ├── config.mjs                   reads insufferable.config.json and composes an app's resolver
+│   ├── theme.mjs                    generates an app's palette and roles under the contrast gate
+│   ├── check.mjs                    refuses a token path under ins the system does not define
+│   ├── init.mjs                     the starter: a config, an icons folder, a page
+│   ├── cli.mjs                      insufferable build, insufferable init
+│   └── figcraft.mjs                 syncs tokens and component files into figcraft/insufferable.figcraft
+├── contracts/config.schema.json     the config's shape, as JSON Schema
+├── examples/app/                    an app built from a config: prefix, theme, own icon, own tokens
 ├── dev/                             one demo page per element
 └── test/
 ```
 
-The shape follows `@toghen/ui`, written in TypeScript. `tsc` writes the modules and their types into `dist/`; the build script writes the stylesheet beside them.
+The shape follows `@toghen/ui`, written in TypeScript. `tsc` writes the modules and their types into `dist/`; the build script writes the stylesheet beside them, and, for an app, the whole layout beside its config.
 
 ## Tokens
 
@@ -212,7 +225,7 @@ The brand is a hue, and optionally a colour pinned to the `600` step, as the sys
 
 The palette is gosfuig's: the system's own families with the neutral changed and a `brand` family in place of the blue. The roles are not a second table. They are the system's own theme files with every reference to the blue pointed at the brand, so a change to the system's roles reaches every generated theme. Three roles are written values tied to the neutral, and are computed from it in OKLCH: the paper and the raised surface in light, and the desk in dark.
 
-**The gate.** The generator measures every pair of roles the elements use, in both themes: text on surface, raised and fill; the edge of a control, 3:1; the accent on surface, fill and its tint; the text on the accent; danger, ok and warn. The pairs and the ratios they owe are in `scripts/color.ts`. A brand role that falls short moves along the ramp, darker in light and lighter in dark, a step at a time, and the generator says how far; a theme that cannot hold is refused, with every pair named, nothing is written, and the build stops. The stock system passes unmoved.
+**The gate.** The generator measures every pair of roles the elements use, in both themes: text on surface, raised and fill; the edge of a control, 3:1; the accent on surface, fill and its tint; the text on the accent; danger, ok and warn. The pairs and the ratios they owe are in `src/color.ts`. A brand role that falls short moves along the ramp, darker in light and lighter in dark, a step at a time, and the generator says how far; a theme that cannot hold is refused, with every pair named, nothing is written, and the build stops. The stock system passes unmoved.
 
 ### Typography
 
