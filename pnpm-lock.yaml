@@ -24,11 +24,11 @@ importers:
         specifier: ^3.49.0
         version: 3.49.0
       '@toghen/lib':
-        specifier: ^0.1.1
-        version: 0.1.1
+        specifier: ^0.2.2
+        version: 0.2.2
       '@toghen/postcss':
-        specifier: ^0.1.1
-        version: 0.1.1(@toghen/lib@0.1.1)(postcss@8.5.32)
+        specifier: ^0.2.0
+        version: 0.2.0(@toghen/lib@0.2.2)(postcss@8.5.32)
       gosfuig:
         specifier: ^0.2.0
         version: 0.2.0
@@ -285,11 +285,15 @@ packages:
     resolution: {integrity: sha512-hlmAYMQ+edsT+J6bhU4i1AfbvV9vE3+17JswqZo5t2tNdboKKXZcFRIihUeA1EqWOLBNqxHZBcmG1XHwwroKBA==}
     engines: {node: '>=24'}
 
-  '@toghen/postcss@0.1.1':
-    resolution: {integrity: sha512-tga1svQ1FijkVpPxkrZvRF+wp1yDfebjpB8eiu704pMjIfzgjp93cykoXxz1yW+Krhjy9oLau6FldpuYvVClNw==}
+  '@toghen/lib@0.2.2':
+    resolution: {integrity: sha512-yFnM44VjAcvrTdswphNxEf3J+uuqAzhzuZ6I5PX6XKqUQnMKWJmDHZLrSyJnMJlBEvJNvta81GdEBw8z5OgzWg==}
+    engines: {node: '>=24'}
+
+  '@toghen/postcss@0.2.0':
+    resolution: {integrity: sha512-9LwgK8zOe2upEJ8sMo1SnMHcO41bHWhSKDGl91YFt/ZI8EvD/262m83ipTjJ+v1xExgBMn6uVQwkGCd2yCE/lg==}
     engines: {node: '>=24'}
     peerDependencies:
-      '@toghen/lib': ^0.1.1
+      '@toghen/lib': ^0.2.0
       postcss: ^8.0.0
 
   '@typescript/typescript-aix-ppc64@7.0.2':
@@ -1034,9 +1038,13 @@ snapshots:
     dependencies:
       culori: 4.0.2
 
-  '@toghen/postcss@0.1.1(@toghen/lib@0.1.1)(postcss@8.5.32)':
+  '@toghen/lib@0.2.2':
     dependencies:
-      '@toghen/lib': 0.1.1
+      culori: 4.0.2
+
+  '@toghen/postcss@0.2.0(@toghen/lib@0.2.2)(postcss@8.5.32)':
+    dependencies:
+      '@toghen/lib': 0.2.2
       mdn-data: 2.37.2
       postcss: 8.5.32
 

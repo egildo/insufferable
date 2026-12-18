@@ -44,24 +44,28 @@ function paletteConfig(config) {
   return { ...base, families };
 }
 
-/** A role's colour as a hex, through the palette; a value written in the file is its own hex. */
+/**
+ * A role's colour as a hex: through the palette, or through the role it reads, as the sunk ground reads the desk in
+ * dark; a value written in the file is its own hex.
+ */
 function resolveRoles(file, palette) {
-  const hexOf = (reference) => {
-    const [, family, step] = /^\{palette\.([a-z]+)\.(\d+)\}$/.exec(reference) ?? [];
-    return palette[family]?.[step]?.$value.hex;
-  };
-  const roles = {};
+  const raw = {};
   const walk = (node, path) => {
     for (const [key, value] of Object.entries(node)) {
       if (key.startsWith('$')) continue;
-      if ('$value' in value) {
-        const raw = value.$value;
-        roles[[...path, key].join('.')] = typeof raw === 'string' ? hexOf(raw) : raw.hex;
-      } else walk(value, [...path, key]);
+      if ('$value' in value) raw[[...path, key].join('.')] = value.$value;
+      else walk(value, [...path, key]);
     }
   };
   walk(file.ins.color, []);
-  return roles;
+  const hexOf = (value) => {
+    if (typeof value !== 'string') return value?.hex;
+    const [, family, step] = /^\{palette\.([a-z]+)\.(\d+)\}$/.exec(value) ?? [];
+    if (family) return palette[family]?.[step]?.$value.hex;
+    const [, role] = /^\{ins\.color\.([\w.]+)\}$/.exec(value) ?? [];
+    return role ? hexOf(raw[role]) : undefined;
+  };
+  return Object.fromEntries(Object.entries(raw).map(([role, value]) => [role, hexOf(value)]));
 }
 
 /** Writes the theme into `out`. The config is the theme object itself, or the path of a file holding it. */

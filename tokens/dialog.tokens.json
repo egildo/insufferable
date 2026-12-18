@@ -32,7 +32,7 @@
       },
       "inlineSize": {
         "$type": "dimension",
-        "$value": "{ins.size.measure}"
+        "$value": "{ins.size.measure.3}"
       },
       "backdrop": {
         "backgroundColor": {

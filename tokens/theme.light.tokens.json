@@ -11,6 +11,10 @@
         },
         "3": {
           "$value": "{palette.gray.400}"
+        },
+        "disabled": {
+          "$value": "{palette.gray.400}",
+          "$description": "Disabled text. It owes no contrast: WCAG exempts an inactive control"
         }
       },
       "surface": {
@@ -44,6 +48,18 @@
       "fill": {
         "$value": "{palette.gray.25}",
         "$description": "A neutral tint: a control under the pointer, a disabled field"
+      },
+      "fillDeep": {
+        "$value": "{palette.gray.100}",
+        "$description": "A neutral control's ground while it is pressed: the fill, a step deeper, as accentDeep is to the accent"
+      },
+      "sunk": {
+        "$value": "{palette.gray.50}",
+        "$description": "A ground below the surface it sits in: a track, a well. Text 1 keeps 4.5:1 on it; the quieter text does not, and is not used there"
+      },
+      "pasteboard": {
+        "$value": "{palette.gray.100}",
+        "$description": "The desk around paper, as the layout tools call it: what shows beside a page being made. A step below the desk; text 1 keeps 4.5:1 on it"
       },
       "line": {
         "$value": "{palette.gray.100}"
@@ -90,6 +106,10 @@
       "warnTint": {
         "$value": "{palette.amber.25}",
         "$description": "A ground tinted with the warning: a callout that tells of a conflict. Every text and link on it keeps 4.5:1"
+      },
+      "okTint": {
+        "$value": "{palette.green.25}",
+        "$description": "A ground tinted with the ok, beside the danger's and the warning's: a callout that tells of a thing done. Every text and link on it keeps 4.5:1"
       },
       "ok": {
         "$value": "{palette.green.500}",

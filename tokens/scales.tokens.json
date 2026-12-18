@@ -183,6 +183,13 @@
       }
     },
     "border": {
+      "0": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$description": "No edge: a side that has none"
+      },
       "1": {
         "$value": {
           "value": 1,
@@ -219,6 +226,13 @@
       }
     },
     "radius": {
+      "0": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$description": "A square corner"
+      },
       "1": {
         "$value": "{ins.quanta.fi.8}"
       },
@@ -252,8 +266,27 @@
         "$description": "The height of a button or a field"
       },
       "measure": {
-        "$value": "{ins.quanta.lu.521}",
-        "$description": "A readable line: the width of a dialog"
+        "$description": "How long a line may run, which typography calls the measure: the width of what holds text, in four steps",
+        "1": {
+          "$value": "{ins.quanta.lu.199}",
+          "$description": "A hint: a tooltip"
+        },
+        "2": {
+          "$value": "{ins.quanta.lu.322}",
+          "$description": "A note or a narrow column: a toast, a list of options, a small dialog, a side pane at rest"
+        },
+        "3": {
+          "$value": "{ins.quanta.lu.521}",
+          "$description": "A readable line: a dialog, a popover, a side pane at its largest"
+        },
+        "4": {
+          "$value": "{ins.quanta.fi.610}",
+          "$description": "A wide dialog: a table, a form in two columns"
+        }
+      },
+      "icon": {
+        "$value": "{ins.quanta.fi.21}",
+        "$description": "The box an icon sits in: the icon's own size, for a control that holds nothing else"
       },
       "dot": {
         "$value": "{ins.quanta.fi.8}",
@@ -261,7 +294,7 @@
       },
       "dock": {
         "$value": "{ins.quanta.fi.55}",
-        "$description": "A dock button, square"
+        "$description": "A dock button, square. The shell's own measure, read by the shell alone, so it keeps the shell's word"
       },
       "side": {
         "$value": "{ins.quanta.lu.322}",
@@ -269,7 +302,7 @@
       },
       "sideMin": {
         "$value": "{ins.quanta.fi.233}",
-        "$description": "A side pane at its smallest: where the splitter's value is 0"
+        "$description": "A side pane at its smallest: where the splitter's value is 0. Not a step of the measures: the shell's own"
       },
       "sideMax": {
         "$value": "{ins.quanta.lu.521}",
@@ -277,11 +310,11 @@
       },
       "shellNarrow": {
         "$value": "{ins.quanta.fi.987}",
-        "$description": "Below this width a shell's side panes open over the main pane, as popovers"
+        "$description": "Below this width a shell's side panes open over the main pane, as popovers. The shell's script reads it by name"
       },
       "shellPhone": {
         "$value": "{ins.quanta.fi.610}",
-        "$description": "Below this width a shell's side pane opens as a sheet from the bottom"
+        "$description": "Below this width a shell's side pane opens as a sheet from the bottom. The shell's script reads it by name"
       },
       "hint": {
         "$type": "dimension",
@@ -340,19 +373,55 @@
     },
     "motion": {
       "$description": "Durations, on the same ladder as the dimensions: Fibonacci numbers, in milliseconds.",
+      "fast": {
+        "$type": "duration",
+        "$value": {
+          "value": 144,
+          "unit": "ms"
+        },
+        "$description": "What should feel immediate: a hint leaving"
+      },
+      "medium": {
+        "$type": "duration",
+        "$value": {
+          "value": 233,
+          "unit": "ms"
+        },
+        "$description": "A small thing arriving: a toast"
+      },
+      "slow": {
+        "$type": "duration",
+        "$value": {
+          "value": 377,
+          "unit": "ms"
+        },
+        "$description": "A large thing arriving, or a wait before a hint shows: a drawer, a tooltip's delay"
+      },
+      "ease": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.25,
+          0.1,
+          0.25,
+          1
+        ],
+        "$description": "The curve the elements share: the browser's own ease, as a token so that an app may change it"
+      },
       "spin": {
         "$type": "duration",
         "$value": {
           "value": 987,
           "unit": "ms"
-        }
+        },
+        "$description": "One turn of a spinner. It names a motion, not a speed, and nothing else reads it"
       },
       "sweep": {
         "$type": "duration",
         "$value": {
           "value": 1597,
           "unit": "ms"
-        }
+        },
+        "$description": "One pass of a busy bar. It names a motion, not a speed, and nothing else reads it"
       },
       "hintShow": {
         "$type": "duration",
@@ -381,6 +450,35 @@
           "value": 377,
           "unit": "ms"
         }
+      }
+    },
+    "ring": {
+      "$description": "The focus ring: the outline every focusable element draws, written once so that an app changes it in one place.",
+      "color": {
+        "$type": "color",
+        "$value": "{ins.color.accent}",
+        "$description": "The ring's colour while the element has focus; at rest the outline is clear"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{ins.border.2}",
+        "$description": "The ring's thickness"
+      },
+      "inset": {
+        "$type": "dimension",
+        "$value": {
+          "value": -2,
+          "unit": "px"
+        },
+        "$description": "The ring drawn inside its element: a row, a tab, an option, where a ring outside would be clipped or cover a neighbour"
+      },
+      "outset": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "The ring drawn outside its element, clear of its edge"
       }
     }
   }

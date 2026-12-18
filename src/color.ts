@@ -46,8 +46,8 @@ export function contrast(a: string, b: string): number {
 
 /**
  * The pairs of roles the elements actually use, with the ratio each owes: 4.5 for text and for a status mark that
- * is read as text, 3 for the edge of a control (WCAG 1.4.11). Disabled text and the quieter text on the desk are
- * not here: the first is exempt, and the second is not used.
+ * is read as text, 3 for the edge of a control (WCAG 1.4.11). Disabled text and the quieter text on the desk, on
+ * the sunk ground and on the pasteboard are not here: the first is exempt, and the second is not used there.
  */
 export const pairs: { role: string; on: string; owes: number }[] = [
   { role: 'text.1', on: 'surface', owes: 4.5 },
@@ -56,6 +56,9 @@ export const pairs: { role: string; on: string; owes: number }[] = [
   { role: 'text.2', on: 'raised', owes: 4.5 },
   { role: 'text.1', on: 'fill', owes: 4.5 },
   { role: 'text.2', on: 'fill', owes: 4.5 },
+  { role: 'text.1', on: 'fillDeep', owes: 4.5 },
+  { role: 'text.1', on: 'sunk', owes: 4.5 },
+  { role: 'text.1', on: 'pasteboard', owes: 4.5 },
   { role: 'lineStrong', on: 'surface', owes: 3 },
   { role: 'accent', on: 'surface', owes: 4.5 },
   { role: 'accent', on: 'fill', owes: 4.5 },
@@ -67,6 +70,8 @@ export const pairs: { role: string; on: string; owes: number }[] = [
   { role: 'danger', on: 'surface', owes: 4.5 },
   { role: 'danger', on: 'raised', owes: 4.5 },
   { role: 'text.1', on: 'dangerTint', owes: 4.5 },
+  { role: 'text.1', on: 'okTint', owes: 4.5 },
+  { role: 'accent', on: 'okTint', owes: 4.5 },
   { role: 'ok', on: 'surface', owes: 4.5 },
   { role: 'warn', on: 'surface', owes: 4.5 },
 ];
@@ -74,6 +79,8 @@ export const pairs: { role: string; on: string; owes: number }[] = [
 /** The pairs of a theme, `role -> hex`, that fall under their ratio: a line of words for each. */
 export function failures(theme: Record<string, string>): string[] {
   return pairs.flatMap(({ role, on, owes }) => {
+    const missing = [role, on].filter((name) => !theme[name]);
+    if (missing.length) return [`${role} on ${on}: the theme has no colour for ${missing.join(' or ')}`];
     const ratio = contrast(theme[role], theme[on]);
     return ratio < owes ? [`${role} ${theme[role]} on ${on} ${theme[on]}: ${ratio.toFixed(2)}, owes ${owes}`] : [];
   });

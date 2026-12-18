@@ -36,7 +36,7 @@
       },
       "maxInlineSize": {
         "$type": "dimension",
-        "$value": "{ins.size.measure}"
+        "$value": "{ins.size.measure.3}"
       },
       "boxShadow": {
         "$type": "shadow",

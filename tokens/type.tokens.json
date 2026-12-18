@@ -204,6 +204,36 @@
           "lineHeight": "{ins.font.lineHeight.snug}"
         },
         "$description": "A word under an icon: a dock button's label"
+      },
+      "caps": {
+        "$value": {
+          "fontFamily": "{ins.font.family.sans}",
+          "fontSize": "{ins.font.size.xs}",
+          "fontWeight": "{ins.font.weight.semibold}",
+          "letterSpacing": "{ins.font.letterSpacing.wide}",
+          "lineHeight": "{ins.font.lineHeight.normal}"
+        },
+        "$description": "Small spaced capitals: a tag, the heading of a group"
+      },
+      "caption": {
+        "$value": {
+          "fontFamily": "{ins.font.family.sans}",
+          "fontSize": "{ins.font.size.xs}",
+          "fontWeight": "{ins.font.weight.medium}",
+          "letterSpacing": "{ins.font.letterSpacing.normal}",
+          "lineHeight": "{ins.font.lineHeight.snug}"
+        },
+        "$description": "A word under an icon or beside a figure, at the smallest size"
+      },
+      "code": {
+        "$value": {
+          "fontFamily": "{ins.font.family.mono}",
+          "fontSize": "{ins.font.size.sm}",
+          "fontWeight": "{ins.font.weight.regular}",
+          "letterSpacing": "{ins.font.letterSpacing.normal}",
+          "lineHeight": "{ins.font.lineHeight.normal}"
+        },
+        "$description": "Text in the monospace face, at the small size: a path, a value, a time"
       }
     }
   }
