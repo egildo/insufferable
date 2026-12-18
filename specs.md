@@ -21,7 +21,7 @@ Every element it ships is described under [Elements](#elements).
 5. **A native element is styled by its element name,** in the components layer: `details`, not a class on it. The page's HTML stays bare, and an app's own unlayered rules win over the layer. A custom element is styled by its own name, as `insufferable-tabs`.
 6. **A variant is a class.** HTML asks a class to say what the content is, and keeps `data-*` for data no other attribute fits; a kind of button is what `class` is for, and CSS has its own syntax for it. A variant has no ARIA meaning, so it does not borrow one. The stylesheet pairs each class with its element, as `button.solid`, so an app's class of the same name elsewhere is left alone, and `data-*` stays the app's.
 7. **ARIA is written as attributes.** ARIA set through `ElementInternals` creates no attribute, so no selector could read it.
-8. **Light DOM.** An Invoker command's `commandfor` finds its target by id in the same tree, so a control inside a shadow root could not name an element of the app. The cascade reaches every element for the same reason.
+8. **Light DOM, of the tree the app lives in.** The elements attach no shadow root. They live in the app's tree: the document, or one shadow root the app gives itself, with the stylesheet adopted there once. `commandfor`, `aria-controls` and `interestfor` find their target by id in that tree, so a control and what it names share it, and the cascade reaches every element in it. An element finds its tree with `getRootNode()`, never `document`.
 9. **The elements are written in TypeScript,** with no framework.
 10. **The FigCraft datasheets are built with the design system,** from the same tokens and components, as `sibardoc-prototype` builds its library: a library of the tokens and the elements first, then a datasheet per element in the library's own look, its prose the element's section here. Each element has a component file beside it (`*.component.kdl`, Toghen's format), and `pnpm figcraft` syncs them with the tokens into `figcraft/insufferable.figcraft` through `@toghen/figma`, with no app open. The datasheets are not built yet: see [the ruling](./decisions.md#the-figcraft-datasheets).
 11. **The references are the specifications, MDN and the APG.** An element's markup, roles and keyboard follow the WHATWG and W3C specifications (HTML, CSS, WAI-ARIA, the design token format), [MDN](https://developer.mozilla.org/) for how the platform behaves today, and the [WAI-ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/) for a widget's pattern. A design system's own habit is prior art, never the reference.
@@ -38,7 +38,7 @@ Every element follows it.
 - **Controlled.** An app that owns the state cancels the event and writes the attributes itself.
 - **The one exception: a value.** A command carries only its name and its source, so it cannot say how much. The splitter, whose state is a number, speaks as the platform's own range control does: `input` while its value moves, `change` once it settles, the value in `.value`. An app that owns the value writes `aria-valuenow`, and the element follows.
 
-The `command` event does not bubble, but it passes through the capture phase. One listener at the root hears every command before the element does:
+The `command` event does not bubble, but it passes through the capture phase. One listener at the root of the app's tree, the document or the shadow root the app lives in, hears every command before the element does:
 
 ```js
 document.addEventListener('command', (event) => {
@@ -79,7 +79,7 @@ insufferable/
 │   ├── base.css                     the page's text, in the house fonts
 │   └── components/                  one stylesheet per element, a component file for FigCraft, and a module where it needs script
 ├── scripts/
-│   ├── build.mjs                    the system's build: dist/insufferable.css, dist/fonts/, and an app's layout
+│   ├── build.mjs                    the system's build: dist/insufferable.css, dist/fonts.css, dist/fonts/, and an app's layout
 │   ├── icons.mjs                    the icon font, cut from SVG with unstroke and opentype.js
 │   ├── config.mjs                   reads insufferable.config.json and composes an app's resolver
 │   ├── theme.mjs                    generates an app's palette and roles under the contrast gate
@@ -164,7 +164,7 @@ The scheme is the element's `color-scheme`. The theme modifier is written with `
 
 ### Theming an app
 
-An app themes insufferable with its own CSS after the stylesheet. The stylesheet's rules are in the layers `ins.tokens`, `ins.base` and `ins.components`, and an unlayered rule beats every layered one, so an app's `:root` rule wins with no `!important` and no knowledge of the order. It sets a role, and everything that reads the role follows, since every element's token refers to a role and never a literal.
+An app themes insufferable with its own CSS after the stylesheet. The stylesheet's rules are in the layers `ins.tokens`, `ins.base` and `ins.components`, and an unlayered rule beats every layered one, so an app's `:root` rule wins with no `!important` and no knowledge of the order; an app that lives in a shadow root writes the same rule on `:host`, in a stylesheet adopted after this one. It sets a role, and everything that reads the role follows, since every element's token refers to a role and never a literal.
 
 ```css
 :root {
@@ -205,7 +205,7 @@ The document keeps the name `insufferable`. The stylesheet refers to every token
 
 **The checks.** A mistake stops the build, and the message names it. A typo in an override would otherwise become a custom property nothing reads, and a page that looks wrong without a word. The config is read first, and a mistake in it stops the build before anything is written: an unknown key, with the keys accepted; a value of the wrong type; a prefix that cannot start a custom element name or an icon name that cannot be a ligature, with the rule; a file that is not there, by its resolved path; an icon that is neither Tabler's nor the app's, by its name; a `resolver` beside any key but `out`; an `out` that is the system's own `dist`. The theme's gate comes next, below. Once the tokens are read, and before the stylesheet is written, every path an app's file defines under `ins` must also be defined by a system file, or the build stops naming the path and the file. The group is the system's to name: a path outside `ins` is the app's own, and comes out as a custom property.
 
-**The layout.** Every app gets one layout, beside the config or in `out`: `insufferable.resolver.json`, `insufferable.css`, `fonts/`, every element's script and types under `components/`, the helpers' scripts and types, and `icons.js` holding the icons the app ships. A page once imported from the package until it chose a prefix or its own icons, and from beside the stylesheet afterwards; one place, always, is what makes the wiring plain. `theme/` stays beside the config, wherever `out` points. Only the system's own build writes `dist/`.
+**The layout.** Every app gets one layout, beside the config or in `out`: `insufferable.resolver.json`, `insufferable.css`, `fonts.css` (the faces alone, for an app that lives in a shadow root and declares them in its document), `fonts/`, every element's script and types under `components/`, the helpers' scripts and types, and `icons.js` holding the icons the app ships. A page once imported from the package until it chose a prefix or its own icons, and from beside the stylesheet afterwards; one place, always, is what makes the wiring plain. `theme/` stays beside the config, wherever `out` points. Only the system's own build writes `dist/`.
 
 **The prefix.** An app chooses the prefix of the elements with `prefix`. The build then writes `quince-tabs` for `insufferable-tabs`, in the stylesheet and in the element scripts. The rename is made from the list in `src/elements.ts`, and touches only a whole element name: not `--ins-icon-button`, nor the ids the elements generate. A prefix is lower case letters and digits starting with a letter, so that `prefix-name` is a valid custom element name. Custom properties, the token group, commands and classes keep their names; the prefix is for elements.
 
@@ -233,7 +233,7 @@ A text style is a W3C `typography` token: font family, size, weight, letter spac
 
 | Style | Family | Size | Weight | Line height | Read by |
 |---|---|---|---|---|---|
-| `ins.typography.body` | Archivo | 1rem | 400 | 1.375 | the page (`html`) |
+| `ins.typography.body` | Archivo | 1rem | 400 | 1.375 | the page (the root: `html`, or a shadow root's host) |
 | `ins.typography.label` | Archivo | 13 | 500 | 1.17 | a tab, a summary, a button, a field's label |
 | `ins.typography.small` | Archivo | 13 | 400 | 1.375 | small print and a caption (`small`, `figcaption`) |
 | `ins.typography.tag` | Archivo | 11 | 600 | 1.375 | a tag and a group's heading, in capitals, tracked 0.5px |

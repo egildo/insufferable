@@ -98,7 +98,7 @@ export class InsTree extends HTMLElement {
 
     // The tab stop: the focused node if it is still reachable, else the selected one, else the first.
     const visible = this.#visible;
-    const focused = visible.find((node) => node === document.activeElement);
+    const focused = visible.find((node) => node === (this.getRootNode() as Document | ShadowRoot).activeElement);
     const selected = visible.find((node) => node.getAttribute('aria-selected') === 'true');
     const stop = focused ?? selected ?? visible[0];
     for (const node of nodes) set(node, 'tabindex', node === stop ? '0' : '-1');

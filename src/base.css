@@ -6,10 +6,11 @@
  * size of the text around it. Everything else inherits, and keeps the
  * browser's own margins. The page takes either colour scheme, as the theme
  * does, so the platform draws its own controls and scrollbars in the one the
- * system prefers.
+ * system prefers. The page is the root of the tree the app lives in: the
+ * document's, or the host of the one shadow root an app gives itself.
  */
 
-html {
+:root, :host {
   color-scheme: light dark;
   @apply --ins-page;
 }

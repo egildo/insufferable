@@ -52,7 +52,7 @@ export class InsShell extends HTMLElement {
   }
 
   #buttonsOf(pane: HTMLElement) {
-    return [...document.querySelectorAll<HTMLButtonElement>(`button[aria-controls="${pane.id}"][aria-expanded]`)];
+    return [...(this.getRootNode() as Document | ShadowRoot).querySelectorAll<HTMLButtonElement>(`button[aria-controls="${pane.id}"][aria-expanded]`)];
   }
 
   #fit() {

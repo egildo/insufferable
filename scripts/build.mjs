@@ -85,11 +85,9 @@ function iconFont(system, names, dirs, family) {
   const characters = iconCharacters(names, dirs);
   const weight = system.collections.get('insufferable').tokens.ins.border.icon.get('light').$value.value;
   const font = buildIconFont(characters.map(({ name, code }) => ({ name, code: Number.parseInt(code, 16) })), weight, dirs, family);
-  const css = [
-    `@font-face {\n  font-family: "${family}";\n  font-style: normal;\n  font-weight: 400;\n  font-display: block;\n  src: url("./fonts/${family}.woff2") format("woff2");\n}`,
-    ...characters.map(({ name, code }) => `${SYSTEM_PREFIX}-icon[name='${name}']::before { content: "\\${code}"; }`),
-  ].join('\n');
-  return { css, font };
+  const face = `@font-face {\n  font-family: "${family}";\n  font-style: normal;\n  font-weight: 400;\n  font-display: block;\n  src: url("./fonts/${family}.woff2") format("woff2");\n}`;
+  const css = [face, ...characters.map(({ name, code }) => `${SYSTEM_PREFIX}-icon[name='${name}']::before { content: "\\${code}"; }`)].join('\n');
+  return { css, face, font };
 }
 
 /**
@@ -142,18 +140,20 @@ export async function buildCss(resolver) {
   if (name !== 'insufferable') throw new Error(`The resolver is named "${name}": an app's resolver keeps the name "insufferable", which the stylesheet refers to its tokens by.`);
   const family = iconFamily(system, prefix);
   const icon = iconFont(system, names, names ? [join(dir, 'icons')] : [], family);
+  const house = houseFonts().css;
   const input = inlineImports(at('src/index.css'))
-    .replace('/*HOUSE_FONTS*/', () => houseFonts().css)
+    .replace('/*HOUSE_FONTS*/', () => house)
     .replace('/*ICONS*/', () => icon.css);
   const { css } = await postcss([
-    toghenPostcss({ system, onUnresolved: 'throw', references: 'var', typography: 'font' }),
+    // The tokens are declared on the root of whichever tree the stylesheet is in: a document's, or a shadow root's host.
+    toghenPostcss({ system, onUnresolved: 'throw', references: 'var', typography: 'font', rootSelector: ':root, :host' }),
     postcssMixins(),
     { postcssPlugin: 'strip-comments', Once: (root) => root.walkComments((comment) => comment.remove()) },
   ]).process(input, { from: at('src/index.css') });
   // An `@apply` of a mixin that does not exist is left in place without a word: fail on it instead.
   const left = css.match(/@(apply|toghen)\b[^;]*;/);
   if (left) throw new Error(`The stylesheet still holds ${left[0]}`);
-  return { css: withPrefix(css, prefix, SYSTEM_PREFIX), iconFont: icon.font, prefix, icons: names, family };
+  return { css: withPrefix(css, prefix, SYSTEM_PREFIX), fonts: `${house}\n${icon.face}\n`, iconFont: icon.font, prefix, icons: names, family };
 }
 
 /**
@@ -179,16 +179,19 @@ function writeScripts(out, prefix, names) {
 }
 
 /**
- * Writes the stylesheet and, beside it, the fonts it names as `./fonts/…`. The system's own build, with no resolver,
+ * Writes the stylesheet and, beside it, the fonts it names as `./fonts/…`, and `fonts.css`, which holds the faces
+ * alone: a face declared in a shadow root loads nothing, so an app that lives in one links `fonts.css` in its
+ * document and adopts the stylesheet in its root. The system's own build, with no resolver,
  * writes these into `dist/`, where `tsc` has put the scripts. An app's build writes the scripts and their types as
  * well, whatever its resolver chooses, so that every app has the one layout of files and imports from itself.
  */
 export async function writeCss(resolver, out = at('dist')) {
   if (resolver && resolve(out) === at('dist')) throw new Error(`An app's files are written beside its config, not into the system's own ${resolve(out)}.`);
-  const { css, iconFont: font, prefix, icons: names, family } = await buildCss(resolver);
+  const { css, fonts, iconFont: font, prefix, icons: names, family } = await buildCss(resolver);
   mkdirSync(resolve(out, 'fonts'), { recursive: true });
   if (resolver) writeScripts(out, prefix, names);
   writeFileSync(resolve(out, 'insufferable.css'), css, 'utf8');
+  writeFileSync(resolve(out, 'fonts.css'), fonts, 'utf8');
   writeFileSync(resolve(out, `fonts/${family}.woff2`), font.woff2);
   writeFileSync(resolve(out, `fonts/${family}.ttf`), font.ttf);
   for (const file of houseFonts().files) copyFileSync(file, resolve(out, 'fonts', basename(file)));

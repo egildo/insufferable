@@ -4,8 +4,8 @@
  * A command is named after the ARIA state it sets, as a verb: `--select` sets
  * `aria-selected`, `--press` sets `aria-pressed`. It starts with `--`, as the
  * platform requires of a custom command. An app hears them all with one
- * `command` listener at the root, in the capture phase, and cancels one to own
- * the state itself.
+ * `command` listener at the root of its tree, the document or the shadow root
+ * it lives in, in the capture phase, and cancels one to own the state itself.
  *
  * A command that sets no state is named after what it asks for, and has no
  * default: `--remove` asks the app to remove a value it owns.

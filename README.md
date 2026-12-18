@@ -37,7 +37,7 @@ Most of the system is native markup: a `button`, a `details`, a `dialog`, a `sel
 
 Three steps up, each enough on its own.
 
-1. **Set a role in your own CSS**, after the stylesheet. Your rules are unlayered and win over every layer of ours, with no `!important`: `:root { --ins-color-accent: light-dark(#9a3d12, #f0a070); }`.
+1. **Set a role in your own CSS**, after the stylesheet. Your rules are unlayered and win over every layer of ours, with no `!important`: `:root { --ins-color-accent: light-dark(#9a3d12, #f0a070); }`, or the same on `:host` when your app lives in a shadow root.
 2. **Write a config and build.** `npx insufferable init` writes a starter; `npx insufferable build` composes your tokens over ours, generates a palette from your brand's hue under a contrast gate, cuts your icon font, and writes one stylesheet, the fonts and every element's script under your prefix.
 3. **Name your own resolver**, when the config cannot say what you need.
 

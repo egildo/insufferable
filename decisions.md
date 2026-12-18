@@ -1141,3 +1141,37 @@ By the integration pass, the same evening. `pnpm build`, `pnpm typecheck` and `p
 ### Not checked
 
 Figma itself; the TTF installed and typed in FigCraft for an app's font (the system's own was checked earlier in the day); the publish, which is the author's; the `@toghen/figma` link's removal, which waits on 0.1.16; the light scheme of the starter page; Firefox and Safari.
+
+## Light DOM is the tree the app lives in
+
+> **Ruled 18 December 2026:** "one shadow boundary, light DOM inside it", for the BelType studio, which hosts a typeset document and must keep its own chrome out of it. The wording of principle 8 and of the manual was approved the same day, after the proof passed.
+
+- **The question.** An app puts itself whole in one shadow root, to keep its chrome out of a document it hosts and that document's CSS out of its chrome. Does the kit go with it?
+- **Considered and rejected.**
+  - Elements that attach their own shadow roots: principle 8 stands for them, unchanged.
+  - A config switch that writes other selectors for an app in a shadow root: `:root, :host` serves both with one stylesheet, since `:host` matches nothing in a document and `:root` nothing in a shadow root.
+  - A script module that exports a constructed stylesheet: a CSS module script, `import sheet from '…' with { type: 'css' }`, is the platform's way, and a bundler has its own.
+  - `@scope` with no root named, for the button rules: in a linked stylesheet its root is the parent of the `link`, which is `head`.
+  - A selector in place of the button's scope, `button:where(:not(:is(…) *))`, prepared in case Chromium refused the host as a scope's root: it accepts it, so the selector was not written.
+- **The ruling.**
+  - "Light DOM" is the light DOM of the tree the app lives in: the document, or one shadow root the app gives itself.
+  - An element never attaches a shadow root, and finds its tree with `getRootNode()`, never `document`.
+  - The stylesheet writes its root rules on `:root, :host`.
+  - The faces are declared in the document, from `fonts.css`: a face declared in a shadow root loads nothing.
+  - The app hears commands at its shadow root, and not at the document.
+  - An app that slots foreign content into its root cuts the inheritance itself, on the host and on every ancestor of the slot.
+- **What changed.** The build passes `:root, :host` to Toghen as the root selector, so the tokens are declared on either root, and it writes `fonts.css` beside the stylesheet, the house faces and the icon face alone, for the system and for every app; the package exports it. The base's page rule and the button's scope are on `:root, :host`. The shell finds its dock buttons, and the tree the focused node, in their own tree; the table and the calendar look for a `lang` above the host when nothing in the root names one. Principle 8, the manual's first and last sections, the theming examples and the comment in `commands.ts` say it.
+- **Checked** with `dev/shadow.html`, which mounts the index whole in one shadow root, adopts the stylesheet as a CSS module, links only `fonts.css` in the document, and compares itself with the same index loaded as a document. In the BelType studio's Electron 45.6.1 (Chromium 156), in a focused window, its 17 checks pass:
+  - all 511 elements of the index have the same look in the root as in a document, on 19 properties each; a tab is not drawn as a button, so the scope's limit holds;
+  - the host takes either scheme, and the surface follows `color-scheme` set on it;
+  - the icon face is loaded from the document and drawn in the root; without `fonts.css`, the root's sheet holds 13 face rules and the document knows no face;
+  - a capture listener on the shadow root heard `--select`, `--expand`, `toggle-popover` and `show-modal`, and one on the document heard nothing;
+  - by id inside the root: the tabs' panels, the toolbar's disclosure, the splitter's pane, the combobox's datalist, the menu from its opener with Down and Up and its closing when focus leaves, the tooltip by the platform (`interestForElement` is the hint) and by the element's fallback, with `interestForElement` deleted before the scripts load;
+  - the tree keeps its tab stop on the focused node through a sync, and the shell, narrowed, writes `aria-expanded="false"` on its dock button and `true` again when widened;
+  - a calendar with no `lang` nearer than the host's `it` says novembre;
+  - the menu, the popover and the dialog open in the top layer with their surface, beside their opener, and the dialog's backdrop is the one a document gives it;
+  - a button of the document outside the host stays the browser's own, and no token is declared in the document;
+  - with the cut written, a slotted paragraph has the document's font, colour and scheme, and the app's elements look as they did.
+  Against the kit as it was before the change, ten of the seventeen fail. `pnpm build`, `pnpm typecheck` and `pnpm test` pass, 78 tests, two of them new: the root rules are on `:root, :host` and nothing is left that only a document's root matches; `fonts.css` holds every face the stylesheet declares and nothing else.
+- **Found by the proof, for an app to know.** A popover in the root that is given an element outside it as its `source` sits under that element: the implicit anchor crosses the trees. What is slotted inherits from the slot's ancestors as well as from the host, `color-scheme` included, so the cut is written on each of them.
+- **Not checked.** A real pointer and a screen reader; Firefox and Safari; an app's own build mounted in a root (the tests check that an app gets `fonts.css`; the page was run on the system's build). In the built-in browser, whose page has no keyboard focus and is laid out lazily, the menu's closing when focus leaves is noted by the page as not checked, and the shell's going narrow failed in some runs and passed in others. The same note appears in Electron whenever another app takes the focus during the run.

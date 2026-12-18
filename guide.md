@@ -23,6 +23,19 @@ Most of the system is native markup with a class: `<button class="solid">`, `<di
 
 The page follows the system's colour scheme, light or dark, with no script. To choose the scheme in your app, set `color-scheme` on the page or on any container: `html { color-scheme: dark; }`, or `light`, or `light dark` for the system's. Every role follows it, a subtree included, so `<aside style="color-scheme: dark">` is a dark panel on a light page. A switch is your state: it sets that one property, however you keep the choice.
 
+**An app in a shadow root.** An app that hosts someone else's document may live whole in one shadow root, to keep its chrome and the document apart, and the kit goes with it. Adopt the stylesheet in the root, once, and link `fonts.css` in the document, since a face declared in a shadow root loads nothing:
+
+```html
+<link rel="stylesheet" href="node_modules/insufferable/dist/fonts.css">
+```
+
+```js
+import sheet from './node_modules/insufferable/dist/insufferable.css' with { type: 'css' };
+root.adoptedStyleSheets = [sheet];
+```
+
+Your own rules go in a stylesheet adopted after ours, on `:host` where a page would say `:root` or `html`. Commands are heard at the shadow root, and not at the document. What you slot into the root inherits from the host and from every ancestor of its slot, until you cut it there. [`dev/shadow.html`](./dev/shadow.html) is the kit whole in one shadow root, and shows the cut.
+
 ## Make it yours, in three steps up
 
 **1. Override a few values.** An app's own CSS after the stylesheet wins over every layer of ours, with no `!important`. Set a role:
@@ -75,6 +88,7 @@ The theme is measured. The build checks every pair of colours the elements use, 
 insufferable.resolver.json    generated: do not edit
 theme/                        generated, when the config has a theme
 insufferable.css
+fonts.css                     the faces alone, for the document of an app in a shadow root
 fonts/
   quince-icons.woff2          the icon font, for the browser
   quince-icons.ttf            the icon font, to install

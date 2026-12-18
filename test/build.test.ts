@@ -58,6 +58,7 @@ before(async () => {
 test('an app gets every path of the layout', () => {
   const expected = [
     'insufferable.css',
+    'fonts.css',
     'fonts/quince-icons.woff2',
     'fonts/quince-icons.ttf',
     'fonts/archivo-latin-standard-normal.woff2',
@@ -120,6 +121,26 @@ test('the system\'s own build names its font insufferable-icons', () => {
   assert.match(system, /--ins-font-family-icon: insufferable-icons/);
   assert.doesNotMatch(system, /tabler-icons/);
   for (const file of ['insufferable-icons.woff2', 'insufferable-icons.ttf']) assert.ok(existsSync(join('dist/fonts', file)), `${file} was not written`);
+});
+
+test('the stylesheet lives in a shadow root as well as in a document', () => {
+  const system = readFileSync('dist/insufferable.css', 'utf8');
+  // The tokens and the page's text are on the root of either tree, and nothing is left that only a document's root matches.
+  assert.match(system, /@layer defaults \{\s*:root, :host \{\s*--ins-/);
+  assert.match(system, /@layer ins\.base \{\s*:root, :host \{\s*color-scheme/);
+  assert.match(system, /@scope \(:root, :host\) to/);
+  assert.doesNotMatch(system.replaceAll(':root, :host', ''), /:root|(^|[\s,}])html\b/);
+});
+
+test('fonts.css holds every face the stylesheet declares, and nothing else', () => {
+  const faces = (text: string) => text.match(/@font-face \{[^}]+\}/g)?.map((face) => face.replace(/\s+/g, ' ')) ?? [];
+  for (const dir of ['dist', quince]) {
+    const fonts = readFileSync(join(dir, 'fonts.css'), 'utf8');
+    const declared = faces(readFileSync(join(dir, 'insufferable.css'), 'utf8'));
+    assert.ok(declared.length > 1, `${dir} declares its faces`);
+    assert.deepEqual(faces(fonts), declared, dir);
+    assert.equal(fonts.replace(/@font-face \{[^}]+\}|\/\*.*?\*\//g, '').trim(), '', `${dir}/fonts.css holds only faces, and Fontsource's comments naming them`);
+  }
 });
 
 test('the system loads with @toghen/lib\'s own result beside its fields', async () => {

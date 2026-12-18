@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>insufferable · in a shadow root</title>
+<!-- The document links the faces alone: a face declared in a shadow root's sheet loads nothing. -->
+<link rel="stylesheet" href="../dist/fonts.css" id="fonts">
+<style>
+  /* The hosted document's own look, which the kit must not touch and the app must not inherit into. */
+  body { font: 1rem/1.4 Georgia, serif; color: #20304a; margin: 2rem; }
+  #results { padding-inline-start: 1.5rem; }
+  #results li { margin-block: 0.25rem; }
+  #results li::marker { font-weight: bold; }
+  #results .pass::before { content: "PASS  "; color: #17703a; font-weight: bold; }
+  #results .fail::before { content: "FAIL  "; color: #b3261e; font-weight: bold; }
+  #results .note::before { content: "NOTE  "; color: #6b5a00; font-weight: bold; }
+  #app { display: block; border: 1px dashed #8a94a6; margin-block: 2rem; }
+  #reference { position: absolute; inset-inline-start: -200rem; inline-size: 60rem; block-size: 40rem; }
+</style>
+
+<h1>insufferable, in one shadow root</h1>
+<p>The proof that an app may live whole in a shadow root of its own, with the kit beside it. The host below holds every element of <a href="index.html">the index</a> in one shadow root, which adopts the stylesheet as a CSS module; this document links only <code>fonts.css</code>. The same index, loaded as a document off screen, is the reference each element is compared with. <a href="?fallback">With the tooltip's fallback</a>; <a href="?no-fonts">without <code>fonts.css</code></a>, to see what it is for.</p>
+<p><button id="outside">A button of the document</button></p>
+<p id="summary">Checking…</p>
+<ol id="results"></ol>
+
+<div id="app" lang="it"><p slot="foreign" id="foreign">A paragraph of the hosted document, slotted into the app.</p></div>
+<iframe id="reference" src="index.html" title="The index, as a document"></iframe>
+
+<script type="module">
+  import sheet from '../dist/insufferable.css' with { type: 'css' };
+
+  const params = new URLSearchParams(location.search);
+  if (params.has('no-fonts')) document.getElementById('fonts').remove();
+  // The method of the tooltip's own ruling: take the platform's feature away before the element loads.
+  if (params.has('fallback')) {
+    for (let proto = HTMLButtonElement.prototype; proto; proto = Object.getPrototypeOf(proto)) delete proto.interestForElement;
+  }
+
+  const results = document.getElementById('results');
+  const counts = { pass: 0, fail: 0, note: 0 };
+  function record(kind, name, detail) {
+    counts[kind]++;
+    const item = results.appendChild(document.createElement('li'));
+    item.className = kind;
+    item.textContent = detail ? `${name}: ${detail}` : name;
+  }
+  const expect = (condition, message) => { if (!condition) throw new Error(message); };
+  async function check(name, run) {
+    try { record('pass', name, await run()); } catch (error) { record('fail', name, error.message); }
+  }
+  const wait = (ms = 60) => new Promise((resolve) => setTimeout(resolve, ms));
+  /** Waits for what only a rendering brings, a ResizeObserver's call, for as long as a slow or background page may take. */
+  const until = async (condition, ms = 4000) => { for (let waited = 0; !condition() && waited < ms; waited += 50) await wait(50); };
+  const key = (target, name) => target.dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true, composed: true, cancelable: true }));
+  const under = (popover, anchor) => {
+    const [box, from] = [popover.getBoundingClientRect(), anchor.getBoundingClientRect()];
+    const [below, above] = [Math.abs(box.top - from.bottom) < 24, Math.abs(box.bottom - from.top) < 24];
+    const text = below ? `under it, top ${box.top.toFixed(0)} against its bottom ${from.bottom.toFixed(0)}` : above ? `flipped above it, bottom ${box.bottom.toFixed(0)} against its top ${from.top.toFixed(0)}` : `away from it, at ${box.top.toFixed(0)} to ${box.bottom.toFixed(0)} against its ${from.top.toFixed(0)} to ${from.bottom.toFixed(0)}`;
+    return { ok: (below || above) && box.left < from.right && box.right > from.left, text };
+  };
+
+  // The app's tree: one shadow root, the stylesheet adopted once, the index's body inside it.
+  const host = document.getElementById('app');
+  const root = host.attachShadow({ mode: 'open' });
+  // A pointer that happens to rest on the page would put one element in its hover look and fail the comparison: the checks send their own events.
+  host.style.pointerEvents = 'none';
+  root.adoptedStyleSheets = [sheet];
+  const page = new DOMParser().parseFromString(await (await fetch('index.html')).text(), 'text/html');
+  page.querySelectorAll('script').forEach((script) => script.remove());
+  const layout = new CSSStyleSheet();
+  layout.replaceSync(`${page.querySelector('style').textContent} #kit { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; } #shell-box { inline-size: 70rem; block-size: 16rem; }`);
+  root.adoptedStyleSheets = [sheet, layout];
+  root.innerHTML = `
+    <div id="kit" class="chrome" lang="en"><slot name="foreign"></slot></div>
+    <div id="shell-box" class="chrome">
+      <insufferable-shell>
+        <insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Panes">
+          <button aria-expanded="true" aria-controls="proof-pane">Outline</button>
+        </insufferable-toolbar>
+        <aside class="pane" id="proof-pane" aria-label="Outline"><p>A side pane.</p></aside>
+        <insufferable-splitter aria-controls="proof-pane"></insufferable-splitter>
+        <main class="pane" aria-label="Main"><p>The main pane.</p></main>
+      </insufferable-shell>
+    </div>
+    <div id="extras" class="chrome"><insufferable-calendar value="2026-11-02" previous="Mese precedente" next="Mese successivo"></insufferable-calendar></div>`;
+  const kit = root.getElementById('kit');
+  kit.append(...page.body.childNodes);
+
+  // The commands heard, at the root and at the document, for the whole run.
+  const heard = { root: [], document: [] };
+  root.addEventListener('command', (event) => heard.root.push(event.command), { capture: true });
+  document.addEventListener('command', (event) => heard.document.push(event.command), { capture: true });
+
+  await Promise.all(['tabs', 'icon', 'menu', 'toolbar', 'tree', 'tooltip', 'combobox', 'calendar', 'table', 'splitter', 'shell'].map((name) => import(`../dist/components/${name}.js`)));
+  const reference = document.getElementById('reference');
+  if (reference.contentDocument?.readyState !== 'complete') await new Promise((resolve) => reference.addEventListener('load', resolve, { once: true }));
+  await wait(300);
+
+  /** Every element of the index in the root against the same element in the reference document, by the properties a look is made of. */
+  const LOOK = ['display', 'color', 'background-color', 'font-family', 'font-size', 'font-weight', 'font-style', 'line-height', 'letter-spacing', 'padding-block-start', 'padding-inline-start', 'border-block-start-style', 'border-block-start-width', 'border-block-start-color', 'border-start-start-radius', 'outline-style', 'white-space', 'text-decoration-line', 'color-scheme'];
+  function sameLook() {
+    const here = [...kit.querySelectorAll(':scope > :not(slot), :scope > :not(slot) *')];
+    const there = [...reference.contentDocument.body.querySelectorAll(':scope > :not(script), :scope > :not(script) *')];
+    expect(here.length === there.length, `${here.length} elements in the root, ${there.length} in the document`);
+    const differences = [];
+    here.forEach((element, index) => {
+      const [mine, theirs] = [getComputedStyle(element), reference.contentWindow.getComputedStyle(there[index])];
+      for (const property of LOOK) {
+        const [a, b] = [mine.getPropertyValue(property), theirs.getPropertyValue(property)];
+        if (a !== b) differences.push(`<${element.localName}> ${property}: ${a} here, ${b} in a document`);
+      }
+    });
+    expect(!differences.length, `${differences.length} differences, the first: ${differences.slice(0, 3).join('; ')}`);
+    return `${here.length} elements, ${LOOK.length} properties each, no difference`;
+  }
+
+  await check('Every element looks as it does in a document', sameLook);
+
+  await check('The tokens reach the root, and the button rules are scoped from the host', () => {
+    const button = kit.querySelector('button.solid');
+    const tab = kit.querySelector('insufferable-tabs > button');
+    const accent = getComputedStyle(button).getPropertyValue('--ins-color-accent');
+    expect(accent, 'no --ins-color-accent on a button in the root');
+    expect(getComputedStyle(button).borderTopStyle === 'solid', `a button's border is ${getComputedStyle(button).borderTopStyle}`);
+    expect(getComputedStyle(button).whiteSpace === 'nowrap' && getComputedStyle(button).justifyContent === 'center', 'the scoped button rule does not reach a button');
+    const [mine, theirs] = [getComputedStyle(tab), reference.contentWindow.getComputedStyle(reference.contentDocument.querySelector('insufferable-tabs > button'))];
+    expect(mine.borderTopStyle === theirs.borderTopStyle && mine.paddingInlineStart === theirs.paddingInlineStart, 'a tab is drawn as a button');
+    return `--ins-color-accent is ${accent.trim().slice(0, 60)}; a tab keeps its own look (the scope's limit holds)`;
+  });
+
+  await check('The host is the page: it takes either scheme, and a heading takes the display style', () => {
+    expect(getComputedStyle(host).colorScheme === 'light dark', `color-scheme is ${getComputedStyle(host).colorScheme}`);
+    const heading = getComputedStyle(kit.querySelector('h1')).fontFamily;
+    expect(heading !== getComputedStyle(kit.querySelector('p')).fontFamily, 'h1 has the body family');
+    host.style.colorScheme = 'dark';
+    const dark = getComputedStyle(host).backgroundColor;
+    host.style.colorScheme = 'light';
+    const light = getComputedStyle(host).backgroundColor;
+    host.style.colorScheme = '';
+    expect(dark !== light, `the surface is ${light} in both schemes`);
+    return `h1 in ${heading}; the surface is ${light} in light and ${dark} in dark`;
+  });
+
+  await check(params.has('no-fonts') ? 'Without fonts.css, the faces the root declares load nothing' : 'The icon font is declared in the document and drawn in the root', async () => {
+    const faces = [...document.fonts].filter((face) => face.family.replaceAll('"', '') === 'insufferable-icons');
+    const glyph = getComputedStyle(kit.querySelector('insufferable-icon'), '::before').content;
+    expect(glyph && glyph !== 'none', 'no icon rule matched in the root');
+    if (params.has('no-fonts')) {
+      expect(document.fonts.size === 0, `${document.fonts.size} faces are known to the document`);
+      return 'the root\'s sheet holds 13 @font-face rules and the document knows no face: this is what fonts.css is for';
+    }
+    expect(faces.length === 1, `${faces.length} faces named insufferable-icons`);
+    await faces[0].load();
+    expect(faces[0].status === 'loaded', `the face is ${faces[0].status}`);
+    return `the face is loaded, and the first icon's character is ${glyph}`;
+  });
+
+  await check('Tabs: a command is heard at the root and not at the document, and the panels are found by id', async () => {
+    const pear = kit.querySelector('insufferable-tabs > button[aria-controls="pear"]');
+    pear.click();
+    await wait();
+    expect(heard.root.includes('--select'), `the root heard ${heard.root.join(', ') || 'nothing'}`);
+    expect(!heard.document.length, `the document heard ${heard.document.join(', ')}`);
+    expect(!root.getElementById('pear').hidden && root.getElementById('apple').hidden, 'the panels did not follow');
+    return '--select at the shadow root, nothing at the document; the pear panel is shown';
+  });
+
+  await check('Toolbar: a disclosure button shows and hides the pane it names', async () => {
+    const [button, pane] = [root.querySelector('.dock > button'), root.getElementById('proof-pane')];
+    button.click();
+    await wait();
+    expect(pane.hidden && button.getAttribute('aria-expanded') === 'false', 'the pane did not close');
+    button.click();
+    await wait();
+    expect(!pane.hidden && button.getAttribute('aria-expanded') === 'true', 'the pane did not open again');
+    return 'closed and opened by --expand';
+  });
+
+  await check('Splitter: it sizes the pane it names', async () => {
+    const [splitter, pane] = [root.querySelector('insufferable-splitter'), root.getElementById('proof-pane')];
+    const before = pane.style.inlineSize;
+    key(splitter, 'End');
+    await wait();
+    expect(pane.style.inlineSize && pane.style.inlineSize !== before, `the pane's size stayed ${before || 'unset'}`);
+    return `End took the pane from ${before || 'no size'} to ${pane.style.inlineSize}`;
+  });
+
+  await check('Combobox: it reads its datalist and opens its list under the field', async () => {
+    const input = kit.querySelector('insufferable-combobox input');
+    input.focus();
+    key(input, 'ArrowDown');
+    await wait();
+    const list = kit.querySelector('insufferable-combobox [role="listbox"]');
+    expect(list?.matches(':popover-open'), 'the list did not open');
+    const options = list.querySelectorAll('[role="option"]').length;
+    expect(options === 6, `${options} options`);
+    const place = under(list, input);
+    key(input, 'Escape');
+    expect(place.ok, place.text);
+    return `6 options, ${place.text}`;
+  });
+
+  await check('Menu: Down and Up on its opener, in the top layer under it, closed when focus leaves', async () => {
+    const menu = root.getElementById('file');
+    const opener = kit.querySelector('[commandfor="file"]');
+    opener.focus();
+    key(opener, 'ArrowDown');
+    await wait();
+    expect(menu.matches(':popover-open'), 'Down did not open the menu');
+    const items = [...menu.querySelectorAll(':scope > button')];
+    expect(root.activeElement === items.find((item) => !item.disabled), `focus is on ${root.activeElement?.textContent.trim()}`);
+    const place = under(menu, opener);
+    expect(place.ok, place.text);
+    expect(getComputedStyle(menu).backgroundColor !== 'rgba(0, 0, 0, 0)', 'the menu has no surface');
+    menu.hidePopover();
+    opener.focus();
+    key(opener, 'ArrowUp');
+    await wait();
+    expect(root.activeElement === items.findLast((item) => !item.disabled), 'Up did not land on the last item');
+    kit.querySelector('[commandfor="discard"]').focus();
+    await wait();
+    // A window without the keyboard focus sends no focusout, so there the closing cannot be checked, and the page says so instead of failing.
+    if (menu.matches(':popover-open') && !document.hasFocus()) {
+      menu.hidePopover();
+      record('note', 'Menu: its closing when focus leaves was not checked', 'this window does not have the keyboard focus, so no focusout was sent');
+      return `first item on Down, last on Up, ${place.text}`;
+    }
+    expect(!menu.matches(':popover-open'), 'the menu stayed open when focus left');
+    return `first item on Down, last on Up, closed when focus left, ${place.text}`;
+  });
+
+  await check(params.has('fallback') ? 'Tooltip, by the element\'s fallback: shown on the pointer resting, hidden on its leaving' : 'Tooltip, by the platform: the control finds its hint by id in the root', async () => {
+    const control = kit.querySelector('[interestfor="print-hint"]');
+    const hint = root.getElementById('print-hint');
+    expect(control.getAttribute('aria-describedby')?.includes('print-hint'), 'the control is not described by its hint');
+    if (!params.has('fallback')) {
+      expect('interestForElement' in control, 'this browser has no interestfor: open the page with ?fallback');
+      expect(control.interestForElement === hint, 'interestForElement does not resolve in the root');
+      return `interestForElement is the hint, popover="${hint.getAttribute('popover')}"`;
+    }
+    expect(hint.getAttribute('popover') === 'manual', `the hint is popover="${hint.getAttribute('popover')}"`);
+    const pointer = (type) => control.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, pointerType: 'mouse' }));
+    pointer('pointerover');
+    await wait(800);
+    expect(hint.matches(':popover-open'), 'the hint did not show');
+    const place = under(hint, control);
+    pointer('pointerout');
+    await wait(800);
+    expect(!hint.matches(':popover-open'), 'the hint did not hide');
+    return `shown and hidden by the element, ${place.text}`;
+  });
+
+  await check('Tree: the tab stop stays on the focused node through a sync', async () => {
+    const tree = kit.querySelector('insufferable-tree');
+    const nodes = [...tree.querySelectorAll('li')].filter((node) => node.checkVisibility());
+    const node = nodes.find((each) => each.getAttribute('aria-selected') !== 'true' && each.getAttribute('tabindex') !== '0');
+    node.focus();
+    expect(root.activeElement === node, 'the node did not take focus');
+    const parent = tree.querySelector('li[aria-expanded]:not(:has(li:focus))') ?? tree.querySelector('li[aria-expanded]');
+    const was = parent.getAttribute('aria-expanded');
+    parent.setAttribute('aria-expanded', was === 'true' ? 'false' : 'true');
+    await wait();
+    parent.setAttribute('aria-expanded', was);
+    await wait();
+    expect(root.activeElement === node && node.getAttribute('tabindex') === '0', `the tab stop went to ${tree.querySelector('[tabindex="0"]')?.textContent.trim().slice(0, 30)}`);
+    return 'it stayed on the focused node, which is not the selected one';
+  });
+
+  await check('Calendar: the language is the host\'s when nothing in the root names one', () => {
+    const title = root.querySelector('#extras insufferable-calendar').textContent;
+    expect(/novembre/i.test(title), `the calendar's month reads ${title.trim().slice(0, 40)}`);
+    expect(/november/i.test(kit.querySelector('insufferable-calendar').textContent), 'the calendar under lang="en" does not say November');
+    return 'the host says lang="it" and a calendar with no nearer lang says novembre; the table reads its language the same way';
+  });
+
+  await check('Popover and dialog: in the top layer, styled from the root, the backdrop shaded', async () => {
+    const [share, opener] = [root.getElementById('share'), kit.querySelector('[commandfor="share"][command="toggle-popover"]')];
+    opener.click();
+    await wait();
+    expect(share.matches(':popover-open'), 'the popover did not open');
+    const place = under(share, opener);
+    expect(place.ok, place.text);
+    expect(getComputedStyle(share).backgroundColor !== 'rgba(0, 0, 0, 0)', 'the popover has no surface');
+    share.hidePopover();
+    const dialog = root.getElementById('discard');
+    kit.querySelector('[commandfor="discard"]').click();
+    await wait();
+    expect(dialog.matches(':modal'), 'the dialog is not modal');
+    const backdrop = getComputedStyle(dialog, '::backdrop').backgroundColor;
+    const there = reference.contentDocument.getElementById('discard');
+    there.showModal();
+    const expected = reference.contentWindow.getComputedStyle(there, '::backdrop').backgroundColor;
+    there.close();
+    dialog.close();
+    expect(backdrop === expected && backdrop !== 'rgba(0, 0, 0, 0.1)', `the backdrop is ${backdrop}, and ${expected} in a document`);
+    return `the popover at ${place.text}; the backdrop is ${backdrop}, as in a document`;
+  });
+
+  // Recorded, not required: the studio needs to know whether a popover in the root can take an element outside it as its anchor.
+  try {
+    const [share, foreign] = [root.getElementById('share'), document.getElementById('foreign')];
+    foreign.scrollIntoView({ block: 'center' });
+    share.showPopover({ source: foreign });
+    await wait();
+    const place = under(share, foreign);
+    share.hidePopover();
+    record('note', 'A popover in the root, given the slotted paragraph as its source', place.ok ? `sits ${place.text}: the implicit anchor crosses the trees` : `sits ${place.text}: the implicit anchor does not cross the trees`);
+  } catch (error) {
+    record('note', 'A popover in the root, given the slotted paragraph as its source', `refused: ${error.message}`);
+  }
+
+  await check('Shell: going narrow closes its panes and says so on their dock buttons', async () => {
+    const [box, button, pane] = [root.getElementById('shell-box'), root.querySelector('.dock > button'), root.getElementById('proof-pane')];
+    expect(button.getAttribute('aria-expanded') === 'true', 'the pane was not open to begin with');
+    box.style.inlineSize = '18rem';
+    await until(() => pane.hasAttribute('popover'));
+    const [narrow, said] = [pane.hasAttribute('popover'), button.getAttribute('aria-expanded')];
+    box.style.inlineSize = '';
+    await until(() => !pane.hasAttribute('popover'));
+    expect(narrow, document.visibilityState === 'visible' ? 'the shell did not go narrow' : 'the shell did not go narrow: this page is hidden, so nothing was laid out');
+    expect(said === 'false', 'the dock button still said expanded');
+    expect(button.getAttribute('aria-expanded') === 'true' && !pane.hasAttribute('popover'), 'the pane did not come back');
+    return 'aria-expanded went false and came back true';
+  });
+
+  await check('Nothing leaks out: a button of the document is the browser\'s own', () => {
+    const outside = getComputedStyle(document.getElementById('outside'));
+    expect(outside.borderTopStyle !== 'solid' && !outside.getPropertyValue('--ins-color-accent'), `border ${outside.borderTopStyle}, accent ${outside.getPropertyValue('--ins-color-accent')}`);
+    return `its border is ${outside.borderTopStyle}, and no token is declared in the document`;
+  });
+
+  // The cost the ruling names: what the app slots in inherits from the chrome around its slot, until the app cuts it.
+  const foreign = document.getElementById('foreign');
+  const body = getComputedStyle(document.body);
+  record('note', 'Uncut, the slotted paragraph inherits from the host', `its font is ${getComputedStyle(foreign).fontFamily} and its colour ${getComputedStyle(foreign).color}, where the document's are ${body.fontFamily} and ${body.color}`);
+
+  const chrome = () => [...root.querySelectorAll('.chrome *:not(slot)')].map((element) => LOOK.map((property) => getComputedStyle(element).getPropertyValue(property)).join('|'));
+  const uncut = chrome();
+
+  // The cut, as an app writes it: the host passes the document's text through, and the app's own regions take the page's text instead.
+  const cut = new CSSStyleSheet();
+  cut.replaceSync(`
+    :host { color-scheme: inherit; font: inherit; letter-spacing: inherit; color: inherit; background: none; }
+    .chrome {
+      color-scheme: light dark;
+      font: var(--ins-page-font, var(--ins-typography-body));
+      letter-spacing: var(--ins-page-font-letter-spacing, var(--ins-font-letter-spacing-normal));
+      color: var(--ins-page-color, var(--ins-color-text-1));
+      background-color: var(--ins-page-background-color, var(--ins-color-surface));
+    }`);
+  root.adoptedStyleSheets = [sheet, layout, cut];
+  // The slot leaves the app's region, so what it holds inherits from the host alone.
+  kit.before(kit.querySelector('slot'));
+
+  await check('Cut, the slotted paragraph has the document\'s text, and the app looks the same', () => {
+    const mine = getComputedStyle(foreign);
+    for (const property of ['font-family', 'font-size', 'line-height', 'letter-spacing', 'color', 'color-scheme']) {
+      expect(mine.getPropertyValue(property) === body.getPropertyValue(property), `${property} is ${mine.getPropertyValue(property)}, the document's is ${body.getPropertyValue(property)}`);
+    }
+    const now = chrome();
+    const changed = now.filter((look, index) => look !== uncut[index]).length;
+    expect(now.length === uncut.length && !changed, `${changed} of ${now.length} elements of the app changed their look`);
+    return `${mine.fontFamily}, ${mine.color}; the app's ${now.length} elements look as they did`;
+  });
+
+  record(heard.document.length ? 'fail' : 'pass', 'In the whole run, the document heard no command', `the root heard ${heard.root.length}: ${[...new Set(heard.root)].join(', ')}`);
+
+  host.style.pointerEvents = '';
+  document.getElementById('summary').textContent = `${counts.pass} passed, ${counts.fail} failed, ${counts.note} noted.`;
+  document.documentElement.dataset.done = counts.fail ? 'fail' : 'pass';
+  window.proof = { counts, lines: [...results.children].map((item) => `${item.className.toUpperCase()}  ${item.textContent}`) };
+</script>
+</html>

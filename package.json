@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./styles.css": "./dist/insufferable.css",
+    "./fonts.css": "./dist/fonts.css",
     "./resolver.json": "./tokens/insufferable.resolver.json",
     "./tokens/*": "./tokens/*",
     "./config.schema.json": "./contracts/config.schema.json",

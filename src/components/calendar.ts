@@ -86,7 +86,7 @@ export class InsCalendar extends HTMLElement {
   }
 
   get #lang() {
-    return this.closest('[lang]')?.getAttribute('lang') || document.documentElement.lang || navigator.language;
+    return (this.closest('[lang]') ?? (this.getRootNode() as ShadowRoot).host?.closest('[lang]'))?.getAttribute('lang') || document.documentElement.lang || navigator.language;
   }
 
   /** An attribute that holds a date, or nothing when it holds anything else. */

@@ -96,7 +96,7 @@ export class InsTable extends HTMLElement {
 
   /** Puts the rows of each body in the order of one column. */
   #order(header: HTMLTableCellElement, direction: 1 | -1) {
-    const lang = this.closest('[lang]')?.getAttribute('lang') || document.documentElement.lang || undefined;
+    const lang = (this.closest('[lang]') ?? (this.getRootNode() as ShadowRoot).host?.closest('[lang]'))?.getAttribute('lang') || document.documentElement.lang || undefined;
     const collator = new Intl.Collator(lang, { numeric: true, sensitivity: 'base' });
     const compare = (a: string, b: string) => (isNumber(a) && isNumber(b) ? Number(a) - Number(b) : collator.compare(a, b));
     for (const body of header.closest('table')?.tBodies ?? []) {

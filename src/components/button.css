@@ -10,10 +10,10 @@
  *
  * A tab, a menu item, a sortable column's title and a calendar's day are buttons too, styled by
  * their own element: `@scope … to (…)` keeps these rules out of all of them, so none has to undo
- * the others.
+ * the others. The scope starts at the root of the app's tree: the document's, or its shadow root's host.
  */
 
-@scope (:root) to (insufferable-tabs, insufferable-menu, th[aria-sort], insufferable-calendar td) {
+@scope (:root, :host) to (insufferable-tabs, insufferable-menu, th[aria-sort], insufferable-calendar td) {
   button {
     display: inline-flex;
     align-items: center;
