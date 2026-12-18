@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -42,4 +42,22 @@ test('the generator takes the theme object as well as a path, and writes the fou
   const out = join(mkdtempSync(join(tmpdir(), 'ins-test-')), 'theme');
   assert.deepEqual(generateTheme({ brand: { hue: 250, lock: '#0a6fb8' }, neutral: { hue: 80, chroma: 0.005 } }, out), { out, moved: [] });
   for (const file of ['palette', 'fonts', 'light', 'dark']) assert.ok(existsSync(join(out, `${file}.tokens.json`)), file);
+});
+
+test('the generator describes every family and step of an app\'s palette, the brand in the blue\'s words and any move it made', () => {
+  const system = JSON.parse(readFileSync(new URL('../tokens/palette.tokens.json', import.meta.url), 'utf8')).palette;
+  const held = join(mkdtempSync(join(tmpdir(), 'ins-test-')), 'theme');
+  generateTheme({ brand: { hue: 250, lock: '#0a6fb8' }, neutral: { hue: 80, chroma: 0.005 } }, held);
+  assert.equal(JSON.parse(readFileSync(join(held, 'palette.tokens.json'), 'utf8')).palette.brand.$description, system.blue.$description);
+  const out = join(mkdtempSync(join(tmpdir(), 'ins-test-')), 'theme');
+  const { moved } = generateTheme({ brand: { hue: 38, lock: '#9a3d12' }, neutral: { hue: 80, chroma: 0.005 } }, out);
+  const { palette } = JSON.parse(readFileSync(join(out, 'palette.tokens.json'), 'utf8'));
+  assert.ok(moved.length > 0);
+  assert.ok(palette.brand.$description.startsWith(system.blue.$description));
+  for (const line of moved) assert.ok(palette.brand.$description.includes(line), line);
+  assert.match(palette.brand['600'].$description, /#9a3d12/);
+  for (const [name, family] of Object.entries<Record<string, { $description?: string }>>(palette)) {
+    assert.ok(family.$description, name);
+    for (const [step, token] of Object.entries(family)) if (!step.startsWith('$')) assert.ok(token.$description, `${name}.${step}`);
+  }
 });

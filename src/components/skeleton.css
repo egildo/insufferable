@@ -12,16 +12,18 @@
   box-sizing: border-box;
   inline-size: 100%;
   animation-name: ins-pulse;
-  animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
   @apply --ins-skeleton;
 
   &.circle {
     flex: none;
-    @apply --ins-skeleton-circle;
   }
 }
 
+/*
+ * How far the pulse dims is the shape of the animation, as the sweep's travelling light is its
+ * width: no role holds an opacity, and an element token must alias one, so the half stays here.
+ */
 @keyframes ins-pulse {
   50% { opacity: 0.5; }
 }

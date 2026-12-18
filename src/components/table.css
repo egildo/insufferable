@@ -9,7 +9,7 @@ table {
 }
 
 :is(th, td) {
-  border-bottom-style: solid;
+  border-block-end-style: solid;
   text-align: start;
   vertical-align: top;
   @apply --ins-table-cell;
@@ -44,7 +44,7 @@ insufferable-table {
   & thead th {
     position: sticky;
     inset-block-start: 0;
-    background-color: t(insufferable.ins.color.surface);
+    @apply --ins-table-sticky;
   }
 
   & th[aria-sort] > button {
@@ -62,8 +62,7 @@ insufferable-table {
 
     &::after {
       content: '\eb1d';
-      font-family: t(insufferable.ins.font.family.icon);
-      line-height: 1;
+      @apply --ins-table-sort-mark;
     }
   }
 

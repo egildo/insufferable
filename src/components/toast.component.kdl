@@ -10,7 +10,7 @@ properties {
     TEXT Message default="Saved"
 }
 
-FRAME Toast layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width="{ins.size.toast}" counterAxisAlignItems=CENTER paddingTop="{ins.space.0}" paddingRight="{ins.space.0}" paddingBottom="{ins.space.0}" paddingLeft="{ins.space.0}" itemSpacing="{ins.space.0}" strokeAlign=INSIDE clipsContent=#true {
+FRAME Toast layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width="{ins.toast.region.inlineSize}" counterAxisAlignItems=CENTER paddingTop="{ins.space.0}" paddingRight="{ins.space.0}" paddingBottom="{ins.space.0}" paddingLeft="{ins.space.0}" itemSpacing="{ins.space.0}" strokeAlign=INSIDE clipsContent=#true {
     effects "{ins.shadow.raised}"
     FRAME Bar layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FILL width="{ins.toast.borderInlineStartWidth}" {
         fills "{ins.toast.borderInlineStartColor}"

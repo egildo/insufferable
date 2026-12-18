@@ -164,18 +164,18 @@ One agent per lane, given only the lane's patch, `data-model.md`, `contracts/rul
 
 The integrator, in order, after every lane.
 
-- [ ] T090 Apply the seven patches to the checkout; build
-- [ ] T091 [US2] Remove the old roles from the scales, the type and the two themes: `size.hint`, `toast`, `list`, `dialogSmall`, `dialogLarge`, `side`, `sideMax`; `motion.hintShow`, `hintHide`, `drawer`, `toast`; `typography.tag`, `dock`; `color.text.3`; `border.inset`, `outset`. The build names any reader left
-- [ ] T092 [US1] Run `test/rules.test.ts` with no exception. For each custom property declared and never read: read it, remove it, or leave it as a step of the ladder; `border.icon` and `font.size.lg` among them
-- [ ] T093 [US5] Describe the groups of `tokens/page.tokens.json` and whatever of the scales, the type and the themes has no description yet
-- [ ] T094 [US4] Write `dev/density.html`: the index under lane G's two overrides. No control, tab or pane head stands at the old height
-- [ ] T095 Compare the sheet with the baseline against `data-model.md`, row by row; compare `dev/index.html` with the two pictures, light, dark and right to left; run `dev/shadow.html`
-- [ ] T096 Build the example app from its config
+- [X] T090 Apply the seven patches to the checkout; build
+- [X] T091 [US2] Remove the old roles from the scales, the type and the two themes: `size.hint`, `toast`, `list`, `dialogSmall`, `dialogLarge`, `side`, `sideMax`; `motion.hintShow`, `hintHide`, `drawer`, `toast`; `typography.tag`, `dock`; `color.text.3`; `border.inset`, `outset`. The build names any reader left
+- [X] T092 [US1] Run `test/rules.test.ts` with no exception. For each custom property declared and never read: read it, remove it, or leave it as a step of the ladder; `border.icon` and `font.size.lg` among them
+- [X] T093 [US5] Describe the groups of `tokens/page.tokens.json` and whatever of the scales, the type and the themes has no description yet
+- [X] T094 [US4] Write `dev/density.html`: the index under lane G's two overrides. No control, tab or pane head stands at the old height
+- [X] T095 Compare the sheet with the baseline against `data-model.md`, row by row; compare `dev/index.html` with the two pictures, light, dark and right to left; run `dev/shadow.html`
+- [X] T096 Build the example app from its config
 - [ ] T097 [US4] If a release of `@toghen/postcss` carries the letter-spacing fix, take it and check that the nine properties are read; if none does, report the requirement open
-- [ ] T098 [US5] Write the documents: the token tables and the vocabulary's rules in `specs.md`; the list of what an app may override, the same in `guide.md` and `manual.md`; the lanes' stale lines; `README.md` where it names a renamed token
-- [ ] T099 Write the ruling in `decisions.md`, with what was checked and what was not, and the rename table in `CHANGELOG.md` under 0.3.0
+- [X] T098 [US5] Write the documents: the token tables and the vocabulary's rules in `specs.md`; the list of what an app may override, the same in `guide.md` and `manual.md`; the lanes' stale lines; `README.md` where it names a renamed token
+- [X] T099 Write the ruling in `decisions.md`, with what was checked and what was not, and the rename table in `CHANGELOG.md` under 0.3.0
 - [ ] T100 Run the FigCraft dry run through the wrapper; then the sync, once; count the variables made and the ones left behind; delete the leftovers
-- [ ] T101 Set the version to 0.3.0 in `package.json`. Run `pnpm build`, `pnpm typecheck`, `pnpm test` and the quickstart's seven steps
+- [X] T101 Set the version to 0.3.0 in `package.json`. Run `pnpm build`, `pnpm typecheck`, `pnpm test` and the quickstart's seven steps
 - [ ] T102 Report to the author. Commit nothing
 
 ## Dependencies & Execution Order

@@ -3,81 +3,64 @@
     "shell": {
       "$description": "An application's shell: insufferable-shell, the docks, the side panes and the main pane in a row on the desk; below a width, a side pane opens over the main pane.",
       "backgroundColor": {
-        "$type": "color",
         "$value": "{ins.color.desk}"
       },
       "gap": {
-        "$type": "dimension",
         "$value": "{ins.space.3}"
       },
       "padding": {
-        "$type": "dimension",
         "$value": "{ins.space.3}"
       }
     },
     "pane": {
       "$description": "A pane: aside class=pane at a side, main class=pane in the centre. A rounded surface on the desk, its head on top, scrolling inside.",
       "color": {
-        "$type": "color",
         "$value": "{ins.color.text.1}"
       },
       "backgroundColor": {
-        "$type": "color",
         "$value": "{ins.color.surface}"
       },
       "borderColor": {
-        "$type": "color",
         "$value": "{ins.color.line}"
       },
       "borderWidth": {
-        "$type": "dimension",
         "$value": "{ins.border.1}"
       },
       "borderRadius": {
-        "$type": "dimension",
         "$value": "{ins.radius.2}"
       },
       "padding": {
-        "$type": "dimension",
         "$value": "{ins.space.3}"
       },
       "gap": {
-        "$type": "dimension",
         "$value": "{ins.space.3}"
       },
       "side": {
-        "$description": "A side pane's width at rest.",
+        "$description": "A side pane's width. At rest it is a narrow column of the measures; the splitter moves it between the shell's own smallest width, which is no step of the measures, and a readable line.",
         "inlineSize": {
-          "$type": "dimension",
-          "$value": "{ins.size.side}"
+          "$value": "{ins.size.measure.2}"
         },
         "minInlineSize": {
-          "$type": "dimension",
           "$value": "{ins.size.sideMin}"
         },
         "maxInlineSize": {
-          "$type": "dimension",
-          "$value": "{ins.size.sideMax}"
+          "$value": "{ins.size.measure.3}"
         }
       },
       "head": {
-        "$description": "The pane's head, its header: tabs or a title, then its buttons at the end.",
+        "$description": "The pane's head, its header: tabs or a title, then its buttons at the end. It is at least the control height and has no height of its own, so that an app that makes its controls denser makes its pane heads so too.",
         "gap": {
-          "$type": "dimension",
           "$value": "{ins.space.2}"
         },
         "minBlockSize": {
-          "$type": "dimension",
           "$value": "{ins.size.control}"
         },
         "title": {
           "$description": "The head's heading: the pane's name, in the label style, at whatever level it is.",
           "color": {
-            "$type": "color",
             "$value": "{ins.color.text.1}"
           },
           "font": {
-            "$type": "typography",
             "$value": "{ins.typography.label}"
           }
         }
@@ -85,26 +68,23 @@
       "group": {
         "$description": "A group's heading inside a pane, an hgroup: the heading in small capitals, a line at the end in small grey.",
         "gap": {
-          "$type": "dimension",
           "$value": "{ins.space.2}"
         },
         "heading": {
+          "$description": "The group's name, in small spaced capitals and the second grey, so that it marks a division without competing with the pane's own title.",
           "color": {
-            "$type": "color",
             "$value": "{ins.color.text.2}"
           },
           "font": {
-            "$type": "typography",
-            "$value": "{ins.typography.tag}"
+            "$value": "{ins.typography.caps}"
           }
         },
         "note": {
+          "$description": "A line about the group at the end of its heading, such as a count, small and grey because it is read after the name.",
           "color": {
-            "$type": "color",
             "$value": "{ins.color.text.2}"
           },
           "font": {
-            "$type": "typography",
             "$value": "{ins.typography.small}"
           }
         }
@@ -112,45 +92,46 @@
       "overlay": {
         "$description": "A side pane open over the main pane, a popover: raised, with the raised shadow, over the shade, which a click on closes it.",
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.raised}"
         },
         "boxShadow": {
-          "$type": "shadow",
           "$value": "{ins.shadow.raised}"
         },
         "backdrop": {
+          "$description": "The shade behind a pane open over the main pane: it says that the rest of the shell is out of reach until the pane closes, and a click on it closes the pane.",
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.shade}"
           }
+        }
+      },
+      "sheet": {
+        "$description": "A side pane at the width of a phone, a sheet risen from the bottom edge: its lower corners are square because they sit on the edge of the screen.",
+        "borderEndStartRadius": {
+          "$value": "{ins.radius.0}"
+        },
+        "borderEndEndRadius": {
+          "$value": "{ins.radius.0}"
         }
       }
     },
     "dock": {
       "$description": "A dock: insufferable-toolbar class=dock, vertical, on the desk as a narrow pane. Its buttons open and close panes, each its icon over its word.",
       "backgroundColor": {
-        "$type": "color",
         "$value": "{ins.color.surface}"
       },
       "borderColor": {
-        "$type": "color",
         "$value": "{ins.color.line}"
       },
       "borderWidth": {
-        "$type": "dimension",
         "$value": "{ins.border.1}"
       },
       "borderRadius": {
-        "$type": "dimension",
         "$value": "{ins.radius.2}"
       },
       "padding": {
-        "$type": "dimension",
         "$value": "{ins.space.1}"
       },
       "gap": {
-        "$type": "dimension",
         "$value": "{ins.space.1}"
       },
       "button": {
@@ -167,71 +148,58 @@
           }
         },
         "color": {
-          "$type": "color",
           "$value": "{ins.color.text.2}"
         },
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.clear}"
         },
         "borderColor": {
-          "$type": "color",
           "$value": "{ins.color.clear}"
         },
         "borderRadius": {
-          "$type": "dimension",
           "$value": "{ins.radius.1}"
         },
         "inlineSize": {
-          "$type": "dimension",
           "$value": "{ins.size.dock}"
         },
         "minBlockSize": {
-          "$type": "dimension",
           "$value": "{ins.size.dock}"
         },
         "paddingInline": {
-          "$type": "dimension",
           "$value": "{ins.space.0}"
         },
         "gap": {
-          "$type": "dimension",
           "$value": "{ins.space.0}"
         },
         "font": {
-          "$type": "typography",
-          "$value": "{ins.typography.dock}"
+          "$value": "{ins.typography.caption}"
         },
         "hover": {
+          "$description": "Under the pointer a closed pane's button takes the neutral fill and the first text colour, so that it reads as something to press.",
           "color": {
-            "$type": "color",
             "$value": "{ins.color.text.1}"
           },
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.fill}"
           },
           "borderColor": {
-            "$type": "color",
             "$value": "{ins.color.clear}"
           }
         },
         "open": {
+          "$description": "The button of a pane that is open, in the accent's tint and colour, so that the dock shows at a glance which panes are out.",
           "color": {
-            "$type": "color",
             "$value": "{ins.color.accent}"
           },
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.accentTint}"
           },
           "hover": {
+            "$description": "An open pane's button under the pointer keeps its tint: it is already marked, and the pointer adds nothing to say.",
             "color": {
-              "$type": "color",
               "$value": "{ins.color.accent}"
             },
             "backgroundColor": {
-              "$type": "color",
               "$value": "{ins.color.accentTint}"
             }
           }
@@ -241,24 +209,41 @@
     "splitter": {
       "$description": "A splitter: insufferable-splitter between two panes, in the desk's gap. Its grip is a short line, longer under the pointer and in the accent while held or focused.",
       "color": {
-        "$type": "color",
         "$value": "{ins.color.lineStrong}"
       },
+      "grip": {
+        "$description": "The grip, the splitter's ::before: a short rounded line at its middle, as long as a control is tall, so that the gap between two panes shows where it can be taken.",
+        "inlineSize": {
+          "$value": "{ins.size.grip}"
+        },
+        "blockSize": {
+          "$value": "{ins.size.control}"
+        },
+        "borderRadius": {
+          "$value": "{ins.radius.round}"
+        },
+        "long": {
+          "$description": "The grip while the splitter is under the pointer, held or focused: as long as a dock button, so that the line answers before it is dragged.",
+          "blockSize": {
+            "$value": "{ins.size.dock}"
+          }
+        }
+      },
       "hover": {
+        "$description": "Under the pointer the grip darkens to the second text colour, to show that the gap can be taken.",
         "color": {
-          "$type": "color",
           "$value": "{ins.color.text.2}"
         }
       },
       "active": {
+        "$description": "While held the grip is in the accent: the pane follows the pointer.",
         "color": {
-          "$type": "color",
           "$value": "{ins.color.accent}"
         }
       },
       "focus": {
+        "$description": "Focused, the grip is in the accent, since the splitter draws no outline: it is moved with the arrows then.",
         "color": {
-          "$type": "color",
           "$value": "{ins.color.accent}"
         }
       }

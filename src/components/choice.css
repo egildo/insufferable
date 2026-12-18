@@ -5,7 +5,7 @@
  * beside its words, and greys with it when it is disabled.
  *
  * The switch is the input itself, with no extra markup: its track is the
- * background, its thumb a circle in the text colour, at the start and, checked,
+ * background, its thumb a circle in the surface colour, at the start and, checked,
  * at the end. Right to left, it is mirrored.
  */
 
@@ -28,7 +28,7 @@ input[type=checkbox][role=switch] {
   border-style: solid;
   outline-style: solid;
   background-image: radial-gradient(circle closest-side, currentColor 75%, transparent calc(75% + 1px));
-  background-size: t(insufferable.ins.size.box) t(insufferable.ins.size.box);
+  background-size: t(insufferable.ins.switch.blockSize) t(insufferable.ins.switch.blockSize);
   background-repeat: no-repeat;
   background-position: left center;
   @apply --ins-switch;

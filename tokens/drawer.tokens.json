@@ -1,7 +1,7 @@
 {
   "ins": {
     "drawer": {
-      "$description": "A native dialog pinned to the end edge of the window, as tall as it, with the dialog's surface and the menu's shadow; class=start for the other edge. It slides in from its edge.",
+      "$description": "A native dialog pinned to the end edge of the window and as tall as it, for what sits beside the page rather than over it: filters, settings, a record's details. It has the dialog's raised surface and the menu's shadow, and only the edge that faces the page; its corners are square, since they meet the window's. It slides in from its edge on the shared curve. class=start pins it to the other edge.",
       "$extensions": {
         "com.toghen": {
           "css": {
@@ -14,62 +14,63 @@
         }
       },
       "color": {
-        "$type": "color",
         "$value": "{ins.color.text.1}"
       },
       "backgroundColor": {
-        "$type": "color",
         "$value": "{ins.color.raised}"
       },
       "borderColor": {
-        "$type": "color",
         "$value": "{ins.color.line}"
       },
       "borderInlineStartWidth": {
-        "$type": "dimension",
         "$value": "{ins.border.1}"
       },
+      "borderRadius": {
+        "$value": "{ins.radius.0}"
+      },
       "padding": {
-        "$type": "dimension",
         "$value": "{ins.space.5}"
       },
       "gap": {
-        "$type": "dimension",
         "$value": "{ins.space.3}"
       },
       "inlineSize": {
-        "$type": "dimension",
-        "$value": "{ins.size.side}"
+        "$value": "{ins.size.measure.2}"
       },
       "boxShadow": {
-        "$type": "shadow",
         "$value": "{ins.shadow.raised}"
       },
       "transitionDuration": {
-        "$type": "duration",
-        "$value": "{ins.motion.drawer}"
+        "$value": "{ins.motion.slow}"
+      },
+      "transitionTimingFunction": {
+        "$value": "{ins.motion.ease}"
       },
       "start": {
+        "$description": "Pinned to the start edge, so the edge that faces the page moves to the other side.",
         "borderInlineStartWidth": {
-          "$type": "dimension",
-          "$value": {
-            "value": 0,
-            "unit": "px"
-          }
+          "$value": "{ins.border.0}"
         },
         "borderInlineEndWidth": {
-          "$type": "dimension",
           "$value": "{ins.border.1}"
         }
       },
       "backdrop": {
+        "$description": "The shade the drawer lays over the page while it is modal. It fades in and out with the drawer's slide, at the same speed and on the same curve, so the two arrive together.",
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.shade}"
         },
         "transitionDuration": {
-          "$type": "duration",
-          "$value": "{ins.motion.drawer}"
+          "$value": "{ins.motion.slow}"
+        },
+        "transitionTimingFunction": {
+          "$value": "{ins.motion.ease}"
+        },
+        "closed": {
+          "$description": "The shade before the drawer opens and after it closes: clear, so that it has something to fade from and to.",
+          "backgroundColor": {
+            "$value": "{ins.color.clear}"
+          }
         }
       }
     }

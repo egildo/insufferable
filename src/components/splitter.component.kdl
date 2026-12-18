@@ -7,10 +7,10 @@ description "The line between two panes: drag it, or focus it and use the arrows
 
 guard long { any { is (input)pointer hover; is (input)pointer active; is (input)focus focus; } }
 
-FRAME Splitter layoutMode=VERTICAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.space.3}" height=(literal)120 primaryAxisAlignItems=CENTER counterAxisAlignItems=CENTER {
+FRAME Splitter layoutMode=VERTICAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.shell.gap}" height=(literal)120 primaryAxisAlignItems=CENTER counterAxisAlignItems=CENTER {
     fills
-    FRAME Grip layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.space.1}" height="{ins.size.control}" cornerRadius="{ins.radius.round}" {
+    FRAME Grip layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.splitter.grip.inlineSize}" height="{ins.splitter.grip.blockSize}" cornerRadius="{ins.splitter.grip.borderRadius}" {
         fills "{ins.splitter.color}"
-        when long height="{ins.size.dock}"
+        when long height="{ins.splitter.grip.long.blockSize}"
     }
 }

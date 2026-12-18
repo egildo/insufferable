@@ -1,7 +1,7 @@
 {
   "ins": {
     "callout": {
-      "$description": "A note set apart from the text: role=note, or role=alert when it must be announced. A tinted ground and a bar at the start in the accent; class=danger in the danger, class=warn in the warning.",
+      "$description": "A note set apart from the text around it: role=note, or role=alert when it appears after an action and must be announced. A ground tinted with the accent and a bar at the start in the accent, so that it is seen as aside from the text and still read as part of the page. class=warn and class=danger carry the same note in the warning and the danger.",
       "$extensions": {
         "com.toghen": {
           "css": {
@@ -15,48 +15,40 @@
         }
       },
       "color": {
-        "$type": "color",
         "$value": "{ins.color.text.1}"
       },
       "backgroundColor": {
-        "$type": "color",
         "$value": "{ins.color.accentTint}"
       },
       "borderInlineStartColor": {
-        "$type": "color",
         "$value": "{ins.color.accent}"
       },
       "borderInlineStartWidth": {
-        "$type": "dimension",
         "$value": "{ins.border.2}"
       },
       "paddingBlock": {
-        "$type": "dimension",
         "$value": "{ins.space.3}"
       },
       "paddingInline": {
-        "$type": "dimension",
         "$value": "{ins.space.3}"
       },
       "danger": {
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.dangerTint}"
         },
         "borderInlineStartColor": {
-          "$type": "color",
           "$value": "{ins.color.danger}"
-        }
+        },
+        "$description": "class=danger, for what has gone wrong or will be lost: the danger's tint and its bar."
       },
       "warn": {
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.warnTint}"
         },
         "borderInlineStartColor": {
-          "$type": "color",
           "$value": "{ins.color.warn}"
-        }
+        },
+        "$description": "class=warn, for what should be heeded before going on: the warning's tint and its bar."
       }
     }
   }

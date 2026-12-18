@@ -1,78 +1,71 @@
 {
   "ins": {
-    "toasts": {
-      "$description": "The region toasts appear in: fixed to a corner of the window, one above another, as wide as a side pane. It is a live region, polite, and does not catch the pointer outside its toasts.",
-      "insetBlockEnd": {
-        "$type": "dimension",
-        "$value": "{ins.space.3}"
-      },
-      "insetInlineEnd": {
-        "$type": "dimension",
-        "$value": "{ins.space.3}"
-      },
-      "inlineSize": {
-        "$type": "dimension",
-        "$value": "{ins.size.toast}"
-      },
-      "gap": {
-        "$type": "dimension",
-        "$value": "{ins.space.2}"
-      }
-    },
     "toast": {
-      "$description": "A message that comes and goes without being asked for: the raised surface, a bar at the start in the accent, the words and, when it can be undone or closed, buttons. class=danger for an error.",
+      "$description": "A message that comes and goes without being asked for: the raised surface and its shadow, a bar at the start in the accent, the words and, when it can be undone or closed, buttons. It comes in with a short fade and rise on the shared curve, quick enough not to hold up what it reports. class=danger is an error.",
       "color": {
-        "$type": "color",
         "$value": "{ins.color.text.1}"
       },
       "backgroundColor": {
-        "$type": "color",
         "$value": "{ins.color.raised}"
       },
       "borderColor": {
-        "$type": "color",
         "$value": "{ins.color.line}"
       },
       "borderWidth": {
-        "$type": "dimension",
         "$value": "{ins.border.1}"
       },
       "borderInlineStartColor": {
-        "$type": "color",
         "$value": "{ins.color.accent}"
       },
       "borderInlineStartWidth": {
-        "$type": "dimension",
         "$value": "{ins.border.2}"
       },
       "borderRadius": {
-        "$type": "dimension",
         "$value": "{ins.radius.2}"
       },
       "paddingBlock": {
-        "$type": "dimension",
         "$value": "{ins.space.2}"
       },
       "paddingInline": {
-        "$type": "dimension",
         "$value": "{ins.space.3}"
       },
       "gap": {
-        "$type": "dimension",
         "$value": "{ins.space.2}"
       },
       "boxShadow": {
-        "$type": "shadow",
         "$value": "{ins.shadow.raised}"
       },
       "transitionDuration": {
-        "$type": "duration",
-        "$value": "{ins.motion.toast}"
+        "$value": "{ins.motion.medium}"
       },
       "danger": {
         "borderInlineStartColor": {
-          "$type": "color",
           "$value": "{ins.color.danger}"
+        },
+        "$description": "class=danger, an error: the bar in the danger, so that it is told from a plain message before it is read."
+      },
+      "transitionTimingFunction": {
+        "$value": "{ins.motion.ease}"
+      },
+      "entering": {
+        "$description": "Where a toast starts from as it comes in: a little below its place, from which it rises as it fades in.",
+        "insetBlockStart": {
+          "$value": "{ins.space.2}"
+        }
+      },
+      "region": {
+        "$description": "The region toasts stack in, one above another: fixed to the end corner of the window, as wide as a narrow column, and never wider than the window less its margins. It is a live region that sits in the page from the start, so that what is put into it is announced, and it lets the pointer through everywhere but on a toast.",
+        "insetBlockEnd": {
+          "$value": "{ins.space.3}"
+        },
+        "insetInlineEnd": {
+          "$value": "{ins.space.3}"
+        },
+        "inlineSize": {
+          "$value": "{ins.size.measure.2}"
+        },
+        "gap": {
+          "$value": "{ins.space.2}"
         }
       }
     }

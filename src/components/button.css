@@ -27,6 +27,6 @@
   }
 
   button[aria-label]:has(> insufferable-icon) {
-    @apply --ins-icon-button;
+    @apply --ins-button-icon;
   }
 }

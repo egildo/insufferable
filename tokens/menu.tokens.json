@@ -1,114 +1,94 @@
 {
   "ins": {
     "menu": {
-      "$description": "A menu: a popover of buttons on a raised surface, under the button that opens it.",
+      "$description": "A menu of commands under the button that opens it: a popover of buttons on the raised surface, with the shadow, since it floats over the page. It is padded less than a popover, so that its items reach nearly to its edge.",
       "color": {
-        "$type": "color",
         "$value": "{ins.color.text.1}"
       },
       "backgroundColor": {
-        "$type": "color",
         "$value": "{ins.color.raised}"
       },
       "borderColor": {
-        "$type": "color",
         "$value": "{ins.color.line}"
       },
       "borderWidth": {
-        "$type": "dimension",
         "$value": "{ins.border.1}"
       },
       "borderRadius": {
-        "$type": "dimension",
         "$value": "{ins.radius.1}"
       },
       "padding": {
-        "$type": "dimension",
         "$value": "{ins.space.1}"
       },
       "marginBlock": {
-        "$type": "dimension",
         "$value": "{ins.space.1}"
       },
       "boxShadow": {
-        "$type": "shadow",
         "$value": "{ins.shadow.raised}"
       },
       "item": {
-        "$description": "One item: a plain button across the menu. Under the pointer the fill; focused, the accent ring inside, as a tab's.",
+        "$description": "One command: a plain button across the menu, padded as a combobox's option is, so that both lists read alike and give the pointer the same room; a listbox's option is denser, as the platform's own list is. Under the pointer it takes the fill, and pressed the deeper fill. Focus reaches an item, so it draws the ring, inside the item as a tab's is, since a ring outside would be cut off by the menu's edge or cover the next item.",
         "color": {
-          "$type": "color",
           "$value": "{ins.color.text.1}"
         },
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.clear}"
         },
         "paddingBlock": {
-          "$type": "dimension",
           "$value": "{ins.space.2}"
         },
         "paddingInline": {
-          "$type": "dimension",
           "$value": "{ins.space.3}"
         },
         "gap": {
-          "$type": "dimension",
           "$value": "{ins.space.2}"
         },
         "borderRadius": {
-          "$type": "dimension",
           "$value": "{ins.radius.1}"
         },
         "outlineColor": {
-          "$type": "color",
           "$value": "{ins.color.clear}"
         },
         "outlineWidth": {
-          "$type": "dimension",
-          "$value": "{ins.border.2}"
+          "$value": "{ins.ring.width}"
         },
         "outlineOffset": {
-          "$type": "dimension",
-          "$value": "{ins.border.inset}"
+          "$value": "{ins.ring.inset}"
         },
         "hover": {
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.fill}"
-          }
+          },
+          "$description": "Under the pointer: the fill, the neutral tint a control takes there."
         },
         "active": {
           "backgroundColor": {
-            "$type": "color",
-            "$value": "{ins.color.line}"
-          }
+            "$value": "{ins.color.fillDeep}"
+          },
+          "$description": "Pressed: the deeper fill, one step past the pointer's, so that the press is felt."
         },
         "focus": {
           "outlineColor": {
-            "$type": "color",
-            "$value": "{ins.color.accent}"
-          }
+            "$value": "{ins.ring.color}"
+          },
+          "$description": "Reached by the keyboard: the ring takes the accent, the colour every focus ring in the kit wears, so that the place of the keyboard reads the same everywhere."
         },
         "disabled": {
           "color": {
-            "$type": "color",
-            "$value": "{ins.color.text.3}"
+            "$value": "{ins.color.text.disabled}"
           },
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.clear}"
-          }
+          },
+          "$description": "A command that cannot be run now: its words in the disabled text, and no fill under the pointer, so that it does not offer itself."
         },
         "font": {
-          "$type": "typography",
           "$value": "{ins.typography.label}"
         }
       },
       "separator": {
-        "$description": "An hr between items: the divider's line, with less room.",
+        "$description": "An hr between groups of items: the divider's line, with less room than between paragraphs, since it parts items of one menu.",
         "marginBlock": {
-          "$type": "dimension",
           "$value": "{ins.space.1}"
         }
       }

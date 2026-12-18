@@ -234,7 +234,7 @@ quince-listbox > [role='option'] {
 }
 quince-listbox > [role='option']:hover { background: var(--ins-color-fill); }
 quince-listbox > [role='option'][aria-selected='true'] { background: var(--ins-color-accent); color: var(--ins-color-on-accent); }
-quince-listbox > [role='option'][aria-disabled='true'] { color: var(--ins-color-text-3); }
+quince-listbox > [role='option'][aria-disabled='true'] { color: var(--ins-color-text-disabled); }
 quince-listbox > [role='option']:focus-visible { outline: 2px solid var(--ins-color-accent); outline-offset: -2px; }
 quince-listbox > [role='option'][aria-selected='true']:focus-visible { outline-color: var(--ins-color-on-accent); }
 quince-listbox > [role='option'] > small { margin-inline-start: auto; color: inherit; opacity: 0.8; }
@@ -256,15 +256,27 @@ Listed under `tokens` in the config, it comes out as `--quince-listbox-max-heigh
 
 ## 7. Tokens and the theme
 
-Everything visible is a token, and the tokens are in three tiers under one group, `ins`. Knowing the tiers is knowing what to change.
+Everything visible is a token, and the tokens are in four layers under one group, `ins`. Knowing the layers is knowing what to change.
 
-**Primitives** mean nothing on screen until something names them. `ins.quanta` is the ladder: Fibonacci and Lucas numbers in rem, interleaved, so any two steps two apart stand in the golden ratio. `ins.space`, `ins.radius`, `ins.size` and `ins.font.size` each name a quantum; `ins.border` is hairlines in px; `ins.motion` is durations, Fibonacci numbers in milliseconds. The palette, `palette`, is five families of twelve steps, written by gosfuig in OKLCH and never edited by hand.
+**Primitives** mean nothing on screen until something names them. `ins.quanta` is the ladder: Fibonacci and Lucas numbers in rem, interleaved, so any two steps two apart stand in the golden ratio. The palette, `palette`, is five families of twelve steps, written by gosfuig in OKLCH and never edited by hand. `ins.font.size` is the sizes of type.
 
-**Roles** are what the elements read. `ins.color.text.1`, `ins.color.surface`, `ins.color.accent` and its companions, `ins.color.line`: each refers to a step of the palette in each scheme, and lives in the theme modifier, one file per scheme. `ins.typography` is the text styles, each referring to primitives under `ins.font`.
+**Scales** cut their steps from the primitives. `ins.space`, `ins.radius` and `ins.size` each name a quantum; `ins.border` is hairlines in px; `ins.motion` is durations, Fibonacci numbers in milliseconds, and one easing; `ins.shadow` is the raised shadow; `ins.font` holds the families, the weights, the line heights and the letter spacings. A width a surface is read at is a measure, `ins.size.measure.1` to `4`, and one step serves many surfaces.
 
-**Component tokens**, one group per element keyed by CSS property, refer to roles and never hold a literal. `ins.button.solid.hover.backgroundColor` is `{ins.color.accentStrong}`. The stylesheet applies a group as a mixin, so changing the role changes every element that reads it, and no element can be out of step with the theme.
+**Roles** are what the elements read. `ins.color.text.1`, `ins.color.surface`, `ins.color.accent` and its companions, `ins.color.line`: each refers to a step of the palette in each scheme, and lives in the theme modifier, one file per scheme. `ins.typography` is the text styles, each referring to steps under `ins.font`. `ins.ring` is the focus ring: its colour, its width and its two offsets, read by every outline.
 
-**What to change.** Any role, by its token or its custom property. The ladder's roles: which quantum `space.2` names, not the number 8. The radii. The fonts. The icons' weight, `ins.border.icon`, which is the stroke the icon font is cut at. Any role with its companions: the accent comes with `accentStrong`, `accentDeep`, `accentTint` and `onAccent`, named apart so that each pair the elements put together can be measured, so set them together.
+**Element tokens**, one group per element keyed by CSS property, are aliases of a role or of a scale: none holds a literal, none reads a primitive, and a sub-element is a group nested in its element, as `ins.dialog.header`. `ins.button.solid.hover.backgroundColor` is `{ins.color.accentStrong}`. The stylesheet applies a group as a mixin, so changing the role changes every element that reads it, and no element can be out of step with the theme.
+
+**What to change.** By its token or its custom property:
+
+- **Any role or step of a scale** by its token: the colours under `ins.color`, the text styles `ins.typography`, the focus ring `ins.ring`, and the steps of `ins.space`, `ins.radius`, `ins.border`, `ins.size`, `ins.motion`, `ins.shadow` and `ins.font`.
+- **The ladder.** Every dimension is cut from `ins.quanta`, the Fibonacci and Lucas numbers in rem. Change what a step names, not the numbers.
+- **A token of one element,** as `ins.button.borderRadius`, where one element alone should differ. It stays an alias: point it at another step, and write no literal.
+- **The weight of the icons,** `ins.border.icon`, the stroke on their 24px grid (1.5 by default). The build draws the icon font from the icons' SVGs at that weight, so an app's own build gets the weight it chose.
+- **The icons themselves,** by name, Tabler's or your own SVGs.
+- **The prefix of the elements,** and with it the name of the icon font.
+- **Tokens of your own,** in a group of your own.
+
+A role comes with its companions: the accent with `accentStrong`, `accentDeep`, `accentTint` and `onAccent`, named apart so that each pair the elements put together can be measured, so set them together.
 
 **What to keep.** The names. The stylesheet refers to every token by name, the FigCraft component files refer to them by name, and an app that renames one has to rebuild the world. Override values, add groups of your own, rename nothing.
 

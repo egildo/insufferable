@@ -1,112 +1,93 @@
 {
   "ins": {
     "combobox": {
-      "$description": "The list of a combobox: a popover on a raised surface under the text field, as wide as the field, scrolling past ins.size.list.",
+      "$description": "The list of a combobox, drawn in place of the platform's datalist: a popover on the menu's raised surface, under the text field and at least as wide as it, with the shadow, since it floats over the page. It scrolls past the measure of a narrow column, so that a long list does not run off the window.",
       "color": {
-        "$type": "color",
         "$value": "{ins.color.text.1}"
       },
       "backgroundColor": {
-        "$type": "color",
         "$value": "{ins.color.raised}"
       },
       "borderColor": {
-        "$type": "color",
         "$value": "{ins.color.line}"
       },
       "borderWidth": {
-        "$type": "dimension",
         "$value": "{ins.border.1}"
       },
       "borderRadius": {
-        "$type": "dimension",
         "$value": "{ins.radius.1}"
       },
       "padding": {
-        "$type": "dimension",
         "$value": "{ins.space.1}"
       },
       "marginBlock": {
-        "$type": "dimension",
         "$value": "{ins.space.1}"
       },
       "maxBlockSize": {
-        "$type": "dimension",
-        "$value": "{ins.size.list}"
+        "$value": "{ins.size.measure.2}"
       },
       "boxShadow": {
-        "$type": "shadow",
         "$value": "{ins.shadow.raised}"
-      }
-    },
-    "comboboxOption": {
-      "$description": "One option. The active one, which a key has reached and focus has not, is aria-selected and takes the accent; under the pointer the fill.",
-      "color": {
-        "$type": "color",
-        "$value": "{ins.color.text.1}"
       },
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{ins.color.clear}"
-      },
-      "paddingBlock": {
-        "$type": "dimension",
-        "$value": "{ins.space.2}"
-      },
-      "paddingInline": {
-        "$type": "dimension",
-        "$value": "{ins.space.3}"
-      },
-      "borderRadius": {
-        "$type": "dimension",
-        "$value": "{ins.radius.1}"
-      },
-      "hover": {
-        "backgroundColor": {
-          "$type": "color",
-          "$value": "{ins.color.fill}"
-        }
-      },
-      "selected": {
+      "option": {
+        "$description": "One option, padded as a menu's item is, so that both lists read alike; a listbox's option is denser, as the platform's own list is. Focus stays in the field, so an option is never focused and draws no ring: the active one, which a key has reached, is aria-selected and takes the accent, and the one under the pointer the fill.",
         "color": {
-          "$type": "color",
-          "$value": "{ins.color.onAccent}"
+          "$value": "{ins.color.text.1}"
         },
         "backgroundColor": {
-          "$type": "color",
-          "$value": "{ins.color.accent}"
+          "$value": "{ins.color.clear}"
+        },
+        "paddingBlock": {
+          "$value": "{ins.space.2}"
+        },
+        "paddingInline": {
+          "$value": "{ins.space.3}"
+        },
+        "borderRadius": {
+          "$value": "{ins.radius.1}"
         },
         "hover": {
           "backgroundColor": {
-            "$type": "color",
-            "$value": "{ins.color.accentStrong}"
-          }
-        }
-      },
-      "disabled": {
-        "color": {
-          "$type": "color",
-          "$value": "{ins.color.text.3}"
+            "$value": "{ins.color.fill}"
+          },
+          "$description": "Under the pointer: the fill, the neutral tint a control takes there."
         },
-        "backgroundColor": {
-          "$type": "color",
-          "$value": "{ins.color.clear}"
+        "selected": {
+          "color": {
+            "$value": "{ins.color.onAccent}"
+          },
+          "backgroundColor": {
+            "$value": "{ins.color.accent}"
+          },
+          "hover": {
+            "backgroundColor": {
+              "$value": "{ins.color.accentStrong}"
+            },
+            "$description": "The active option under the pointer: the stronger accent, so that the pointer still shows."
+          },
+          "$description": "The active option, which a key has reached: the accent, the mark focus would give it if focus could leave the field."
+        },
+        "disabled": {
+          "color": {
+            "$value": "{ins.color.text.disabled}"
+          },
+          "backgroundColor": {
+            "$value": "{ins.color.clear}"
+          },
+          "$description": "An option that cannot be chosen: its words in the disabled text, and no fill under the pointer, so that it does not offer itself."
         }
-      }
-    },
-    "comboboxEmpty": {
-      "$description": "The line shown when nothing matches what was typed.",
-      "color": {
-        "$type": "color",
-        "$value": "{ins.color.text.2}"
       },
-      "paddingBlock": {
-        "$type": "dimension",
-        "$value": "{ins.space.2}"
-      },
-      "paddingInline": {
-        "$type": "dimension",
-        "$value": "{ins.space.3}"
+      "empty": {
+        "$description": "The line shown when nothing matches what was typed: the app's words, in the secondary text and padded as an option, so that it sits where the first option would.",
+        "color": {
+          "$value": "{ins.color.text.2}"
+        },
+        "paddingBlock": {
+          "$value": "{ins.space.2}"
+        },
+        "paddingInline": {
+          "$value": "{ins.space.3}"
+        }
       }
     }
   }

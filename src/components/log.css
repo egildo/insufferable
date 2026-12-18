@@ -20,9 +20,10 @@ ol.log {
     align-items: baseline;
   }
 
+  /* The figures are set after the type style, whose `font` shorthand would reset them. */
   & > li > time {
-    font-variant-numeric: tabular-nums;
     @apply --ins-log-time;
+    font-variant-numeric: tabular-nums;
   }
 
   & > li > small.status {

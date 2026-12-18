@@ -14,32 +14,29 @@
         }
       },
       "backgroundColor": {
-        "$type": "color",
         "$value": "{ins.color.line}"
       },
       "blockSize": {
-        "$type": "dimension",
         "$value": "{ins.size.box}"
       },
       "borderRadius": {
-        "$type": "dimension",
         "$value": "{ins.radius.1}"
       },
       "animationDuration": {
-        "$type": "duration",
         "$value": "{ins.motion.sweep}"
       },
+      "animationTimingFunction": {
+        "$value": "{ins.motion.ease}"
+      },
       "circle": {
+        "$description": "A round skeleton stands for an avatar or a picture: it takes the avatar's size and a round corner, so that the page does not move when the picture comes.",
         "inlineSize": {
-          "$type": "dimension",
           "$value": "{ins.size.control}"
         },
         "blockSize": {
-          "$type": "dimension",
           "$value": "{ins.size.control}"
         },
         "borderRadius": {
-          "$type": "dimension",
           "$value": "{ins.radius.round}"
         }
       }

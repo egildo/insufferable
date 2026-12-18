@@ -179,6 +179,6 @@ export async function buildApp(configPath) {
   }
 
   const { load } = await loadSystem(resolver);
-  checkOverrides(load.origins, join(packageDir, 'tokens'));
+  checkOverrides(load.origins, join(packageDir, 'tokens'), config.theme ? [join(dir, 'theme', 'palette.tokens.json')] : []);
   return [await writeCss(resolver, out), ...moved].join('\n');
 }

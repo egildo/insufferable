@@ -3,49 +3,40 @@
     "meter": {
       "$description": "A native meter: a measure within a known range, such as disk used. A track, and the value inside it, drawn by the three groups below.",
       "blockSize": {
-        "$type": "dimension",
         "$value": "{ins.size.dot}"
       },
       "borderRadius": {
-        "$type": "dimension",
         "$value": "{ins.radius.round}"
       },
       "backgroundColor": {
-        "$type": "color",
         "$value": "{ins.color.line}"
-      }
-    },
-    "meterOptimum": {
-      "$description": "The value of a meter in the best part of its range.",
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{ins.color.ok}"
       },
-      "borderRadius": {
-        "$type": "dimension",
-        "$value": "{ins.radius.round}"
-      }
-    },
-    "meterSuboptimum": {
-      "$description": "The value of a meter in the middle part of its range.",
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{ins.color.warn}"
+      "optimum": {
+        "$description": "The value of a meter in the best part of its range, in the ok colour. The colour only helps: the number is written beside the meter.",
+        "backgroundColor": {
+          "$value": "{ins.color.ok}"
+        },
+        "borderRadius": {
+          "$value": "{ins.radius.round}"
+        }
       },
-      "borderRadius": {
-        "$type": "dimension",
-        "$value": "{ins.radius.round}"
-      }
-    },
-    "meterWorst": {
-      "$description": "The value of a meter in the worst part of its range.",
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{ins.color.danger}"
+      "suboptimum": {
+        "$description": "The value of a meter in the middle part of its range, in the warning colour, short of the best and not yet the worst.",
+        "backgroundColor": {
+          "$value": "{ins.color.warn}"
+        },
+        "borderRadius": {
+          "$value": "{ins.radius.round}"
+        }
       },
-      "borderRadius": {
-        "$type": "dimension",
-        "$value": "{ins.radius.round}"
+      "worst": {
+        "$description": "The value of a meter in the worst part of its range, in the danger colour, since it asks for something to be done.",
+        "backgroundColor": {
+          "$value": "{ins.color.danger}"
+        },
+        "borderRadius": {
+          "$value": "{ins.radius.round}"
+        }
       }
     }
   }

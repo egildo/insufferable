@@ -3,153 +3,132 @@
     "tabs": {
       "$description": "A tab list: the strip and its tabs. The selected tab draws its line over the strip line.",
       "gap": {
-        "$type": "dimension",
         "$value": "{ins.space.1}"
       },
-      "borderBottomColor": {
-        "$type": "color",
+      "borderBlockEndColor": {
         "$value": "{ins.color.line}"
       },
-      "borderBottomWidth": {
-        "$type": "dimension",
+      "borderBlockEndWidth": {
         "$value": "{ins.border.1}"
       },
       "tab": {
+        "$description": "One tab, a button on the strip: quiet in the second grey, its line clear at rest so that the selected one can take it without moving the others. Its ring is drawn inside, since the strip would cut one outside.",
         "color": {
-          "$type": "color",
           "$value": "{ins.color.text.2}"
         },
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.clear}"
         },
         "paddingBlock": {
-          "$type": "dimension",
           "$value": "{ins.space.2}"
         },
         "paddingInline": {
-          "$type": "dimension",
           "$value": "{ins.space.3}"
         },
-        "borderBottomColor": {
-          "$type": "color",
+        "borderBlockEndColor": {
           "$value": "{ins.color.clear}"
         },
-        "borderBottomWidth": {
-          "$type": "dimension",
+        "borderBlockEndWidth": {
           "$value": "{ins.border.2}"
         },
         "outlineColor": {
-          "$type": "color",
           "$value": "{ins.color.clear}"
         },
         "outlineWidth": {
-          "$type": "dimension",
-          "$value": "{ins.border.2}"
+          "$value": "{ins.ring.width}"
         },
         "outlineOffset": {
-          "$type": "dimension",
-          "$value": "{ins.border.inset}"
+          "$value": "{ins.ring.inset}"
         },
         "selected": {
+          "$description": "The selected tab, whose panel shows: in the first text colour, its line in the accent drawn over the strip's.",
           "color": {
-            "$type": "color",
             "$value": "{ins.color.text.1}"
           },
-          "borderBottomColor": {
-            "$type": "color",
+          "borderBlockEndColor": {
             "$value": "{ins.color.accent}"
           }
         },
         "hover": {
+          "$description": "Under the pointer a tab takes the first text colour, to show it can be chosen.",
           "color": {
-            "$type": "color",
             "$value": "{ins.color.text.1}"
           }
         },
         "focus": {
+          "$description": "The tab that has focus shows the ring; the arrows move it along the strip.",
           "outlineColor": {
-            "$type": "color",
-            "$value": "{ins.color.accent}"
+            "$value": "{ins.ring.color}"
           }
         },
         "disabled": {
+          "$description": "A tab that cannot be chosen is in the disabled text colour, and keeps its place on the strip.",
           "color": {
-            "$type": "color",
-            "$value": "{ins.color.text.3}"
+            "$value": "{ins.color.text.disabled}"
           }
         },
         "font": {
-          "$type": "typography",
           "$value": "{ins.typography.label}"
         }
       },
       "pill": {
         "$description": "Pill tabs, insufferable-tabs class=pill: no strip; the selected tab is a pill on the accent's tint.",
         "gap": {
-          "$type": "dimension",
           "$value": "{ins.space.1}"
         },
         "tab": {
+          "$description": "One pill tab: round, with no line, and less padding above and below, since the pill itself marks the tab.",
           "color": {
-            "$type": "color",
             "$value": "{ins.color.text.2}"
           },
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.clear}"
           },
           "borderRadius": {
-            "$type": "dimension",
             "$value": "{ins.radius.round}"
           },
           "paddingBlock": {
-            "$type": "dimension",
             "$value": "{ins.space.1}"
           },
           "paddingInline": {
-            "$type": "dimension",
             "$value": "{ins.space.3}"
           },
           "selected": {
+            "$description": "The selected pill sits on the accent's tint, in the accent's colour, the mark the pill uses in place of a line.",
             "color": {
-              "$type": "color",
               "$value": "{ins.color.accent}"
             },
             "backgroundColor": {
-              "$type": "color",
               "$value": "{ins.color.accentTint}"
             },
             "hover": {
+              "$description": "A selected pill under the pointer keeps its tint: the fill would take away the mark of the selection.",
               "backgroundColor": {
-                "$type": "color",
                 "$value": "{ins.color.accentTint}"
               }
             },
             "disabled": {
+              "$description": "A selected pill that cannot be chosen keeps a ground, in the edge's grey, so that it still reads as the selected one, and its text is disabled.",
               "color": {
-                "$type": "color",
-                "$value": "{ins.color.text.3}"
+                "$value": "{ins.color.text.disabled}"
               },
               "backgroundColor": {
-                "$type": "color",
                 "$value": "{ins.color.line}"
               }
             }
           },
           "hover": {
+            "$description": "Under the pointer a pill takes the neutral fill, to show it can be chosen.",
             "backgroundColor": {
-              "$type": "color",
               "$value": "{ins.color.fill}"
             }
           },
           "disabled": {
+            "$description": "A pill that cannot be chosen is in the disabled text colour, with no ground, even under the pointer.",
             "color": {
-              "$type": "color",
-              "$value": "{ins.color.text.3}"
+              "$value": "{ins.color.text.disabled}"
             },
             "backgroundColor": {
-              "$type": "color",
               "$value": "{ins.color.clear}"
             }
           }

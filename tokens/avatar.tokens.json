@@ -3,39 +3,37 @@
     "avatar": {
       "$description": "A person or a thing, as a picture or as its initials, in a circle the height of a control. Initials sit on the accent's tint.",
       "color": {
-        "$type": "color",
         "$value": "{ins.color.accentDeep}"
       },
       "backgroundColor": {
-        "$type": "color",
         "$value": "{ins.color.accentTint}"
       },
       "inlineSize": {
-        "$type": "dimension",
         "$value": "{ins.size.control}"
       },
       "blockSize": {
-        "$type": "dimension",
         "$value": "{ins.size.control}"
       },
       "borderRadius": {
-        "$type": "dimension",
         "$value": "{ins.radius.round}"
       },
       "font": {
-        "$type": "typography",
         "$value": "{ins.typography.label}"
-      }
-    },
-    "avatars": {
-      "$description": "Avatars side by side, each overlapping the one before by a ring in the page's colour, so the edges stay apart.",
-      "borderColor": {
-        "$type": "color",
-        "$value": "{ins.color.surface}"
       },
-      "borderWidth": {
-        "$type": "dimension",
-        "$value": "{ins.border.2}"
+      "stack": {
+        "$description": "A list of avatars side by side, ul class=avatars. Each after the first reaches back over the one before by this much, so that a crowd takes little room; the stylesheet turns it negative, and no rule applies the group whole.",
+        "marginInlineStart": {
+          "$value": "{ins.space.2}"
+        }
+      },
+      "stacked": {
+        "$description": "An avatar inside a stack: a ring in the page's colour sets it off from the one it overlaps, so the edges stay apart. A stack on a raised surface takes that surface's colour, in the app's own sheet.",
+        "borderColor": {
+          "$value": "{ins.color.surface}"
+        },
+        "borderWidth": {
+          "$value": "{ins.border.2}"
+        }
       }
     }
   }

@@ -32,11 +32,11 @@ ul.avatars {
   }
 
   & > li + li {
-    margin-inline-start: calc(-1 * t(insufferable.ins.space.2));
+    margin-inline-start: calc(-1 * t(insufferable.ins.avatar.stack.marginInlineStart));
   }
 
   & > li > .avatar {
     border-style: solid;
-    @apply --ins-avatars;
+    @apply --ins-avatar-stacked;
   }
 }

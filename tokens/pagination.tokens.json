@@ -3,88 +3,75 @@
     "pagination": {
       "$description": "Pages of a list: nav holding a ul class=pagination, a link or button for each page, the current one with aria-current=page.",
       "gap": {
-        "$type": "dimension",
         "$value": "{ins.space.1}"
       },
       "font": {
-        "$type": "typography",
         "$value": "{ins.typography.body}"
-      }
-    },
-    "paginationItem": {
-      "$description": "One page: a link or a button, square like an icon button, a wash under the pointer; the current page takes the accent.",
-      "color": {
-        "$type": "color",
-        "$value": "{ins.color.text.1}"
       },
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{ins.color.clear}"
-      },
-      "minInlineSize": {
-        "$type": "dimension",
-        "$value": "{ins.size.control}"
-      },
-      "minBlockSize": {
-        "$type": "dimension",
-        "$value": "{ins.size.control}"
-      },
-      "paddingInline": {
-        "$type": "dimension",
-        "$value": "{ins.space.2}"
-      },
-      "borderRadius": {
-        "$type": "dimension",
-        "$value": "{ins.radius.1}"
-      },
-      "outlineColor": {
-        "$type": "color",
-        "$value": "{ins.color.clear}"
-      },
-      "outlineWidth": {
-        "$type": "dimension",
-        "$value": "{ins.border.2}"
-      },
-      "outlineOffset": {
-        "$type": "dimension",
-        "$value": "{ins.border.outset}"
-      },
-      "hover": {
-        "backgroundColor": {
-          "$type": "color",
-          "$value": "{ins.color.fill}"
-        }
-      },
-      "active": {
-        "backgroundColor": {
-          "$type": "color",
-          "$value": "{ins.color.line}"
-        }
-      },
-      "focus": {
-        "outlineColor": {
-          "$type": "color",
-          "$value": "{ins.color.accent}"
-        }
-      },
-      "current": {
+      "item": {
+        "$description": "One page: a link or a button, square like an icon button, a wash under the pointer; the current page takes the accent.",
         "color": {
-          "$type": "color",
-          "$value": "{ins.color.onAccent}"
+          "$value": "{ins.color.text.1}"
         },
         "backgroundColor": {
-          "$type": "color",
-          "$value": "{ins.color.accent}"
-        }
-      },
-      "disabled": {
-        "color": {
-          "$type": "color",
-          "$value": "{ins.color.text.3}"
-        },
-        "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.clear}"
+        },
+        "minInlineSize": {
+          "$value": "{ins.size.control}"
+        },
+        "minBlockSize": {
+          "$value": "{ins.size.control}"
+        },
+        "paddingInline": {
+          "$value": "{ins.space.2}"
+        },
+        "borderRadius": {
+          "$value": "{ins.radius.1}"
+        },
+        "outlineColor": {
+          "$value": "{ins.color.clear}"
+        },
+        "outlineWidth": {
+          "$value": "{ins.ring.width}"
+        },
+        "outlineOffset": {
+          "$value": "{ins.ring.outset}"
+        },
+        "hover": {
+          "$description": "A page under the pointer takes the fill, so that the row shows which page a click would open.",
+          "backgroundColor": {
+            "$value": "{ins.color.fill}"
+          }
+        },
+        "active": {
+          "$description": "A page while it is pressed sinks a step deeper than under the pointer, as every neutral control does.",
+          "backgroundColor": {
+            "$value": "{ins.color.fillDeep}"
+          }
+        },
+        "focus": {
+          "$description": "The focused page draws the ring outside its edge: the pages stand apart by the gap, so the ring has room.",
+          "outlineColor": {
+            "$value": "{ins.ring.color}"
+          }
+        },
+        "current": {
+          "$description": "The page shown now sits on the accent, so that the reader finds where they are before anything else.",
+          "color": {
+            "$value": "{ins.color.onAccent}"
+          },
+          "backgroundColor": {
+            "$value": "{ins.color.accent}"
+          }
+        },
+        "disabled": {
+          "$description": "A page out of reach, the previous one on the first page, is quiet and takes no ground, since it leads nowhere.",
+          "color": {
+            "$value": "{ins.color.text.disabled}"
+          },
+          "backgroundColor": {
+            "$value": "{ins.color.clear}"
+          }
         }
       }
     }

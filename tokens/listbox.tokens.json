@@ -5,88 +5,77 @@
       "option": {
         "$description": "One option. Chosen is the platform's :checked. No room above or below: the platform sizes the list from size and its own row height, and a taller row would show fewer than size. Where the platform lets an option take focus (the customizable select), it is ringed inside: in the accent, or on a chosen option in the text on the accent.",
         "color": {
-          "$type": "color",
           "$value": "{ins.color.text.1}"
         },
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.clear}"
         },
         "paddingBlock": {
-          "$type": "dimension",
           "$value": "{ins.space.0}"
         },
         "paddingInline": {
-          "$type": "dimension",
           "$value": "{ins.space.2}"
         },
         "borderRadius": {
-          "$type": "dimension",
           "$value": "{ins.radius.1}"
         },
         "outlineColor": {
-          "$type": "color",
           "$value": "{ins.color.clear}"
         },
         "outlineWidth": {
-          "$type": "dimension",
-          "$value": "{ins.border.2}"
+          "$value": "{ins.ring.width}"
         },
         "outlineOffset": {
-          "$type": "dimension",
-          "$value": "{ins.border.inset}"
+          "$value": "{ins.ring.inset}"
         },
         "hover": {
+          "$description": "Under the pointer an option shows the fill.",
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.fill}"
           }
         },
         "selected": {
+          "$description": "A chosen option takes the accent's ground, so a list of several chosen reads at a glance.",
           "color": {
-            "$type": "color",
             "$value": "{ins.color.onAccent}"
           },
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.accent}"
           },
           "hover": {
+            "$description": "Under the pointer a chosen option darkens one step of the accent.",
             "backgroundColor": {
-              "$type": "color",
               "$value": "{ins.color.accentStrong}"
             }
           },
           "focus": {
+            "$description": "On a chosen option the ring takes the text on the accent, since a ring in the accent would vanish into its ground.",
             "outlineColor": {
-              "$type": "color",
               "$value": "{ins.color.onAccent}"
             }
           },
           "disabled": {
+            "$description": "A chosen option that cannot change keeps a neutral ground in place of the accent, so the choice still shows.",
             "color": {
-              "$type": "color",
-              "$value": "{ins.color.text.3}"
+              "$value": "{ins.color.text.disabled}"
             },
             "backgroundColor": {
-              "$type": "color",
               "$value": "{ins.color.line}"
             }
           }
         },
         "focus": {
+          "$description": "Where the platform lets an option take focus, it is ringed inside its edge, so the ring is not clipped by the list.",
           "outlineColor": {
-            "$type": "color",
-            "$value": "{ins.color.accent}"
+            "$value": "{ins.ring.color}"
           }
         },
         "disabled": {
+          "$description": "An option that cannot be chosen keeps no ground and greys its words.",
           "color": {
-            "$type": "color",
-            "$value": "{ins.color.text.3}"
+            "$value": "{ins.color.text.disabled}"
           },
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.clear}"
           }
         }

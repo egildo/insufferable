@@ -23,6 +23,6 @@
   }
 
   & > insufferable-icon {
-    font-size: t(insufferable.ins.font.size.display);
+    font-size: t(insufferable.ins.empty.icon.fontSize);
   }
 }

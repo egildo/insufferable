@@ -25,7 +25,6 @@ ol.breadcrumb {
 
   & > li:not(:last-child)::after {
     content: '\ea61' / '';
-    line-height: 1;
     @apply --ins-breadcrumb-separator;
   }
 
@@ -35,6 +34,6 @@ ol.breadcrumb {
 
   & [aria-current=page] {
     text-decoration: none;
-    @apply --ins-breadcrumb-current;
+    @apply --ins-breadcrumb-page;
   }
 }

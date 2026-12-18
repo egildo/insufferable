@@ -1,5 +1,5 @@
 // GroupHeader: a group's heading inside a pane, an hgroup. Source: ins.pane.group in tokens/shell.tokens.json.
-// The heading in small capitals in the tag's style, a note at the end in the small style, both in the second grey.
+// The heading in small spaced capitals, the caps style, a note at the end in the small style, both in the second grey.
 component GroupHeader tokens="{ins.pane.group}"
 description "A group's heading in a pane: its name in small capitals, a note at the end."
 

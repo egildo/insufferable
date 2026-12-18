@@ -3,239 +3,205 @@
     "button": {
       "$description": "A native button. Outlined by default; solid for the main action, plain for a quiet one.",
       "color": {
-        "$type": "color",
         "$value": "{ins.color.text.1}"
       },
       "backgroundColor": {
-        "$type": "color",
         "$value": "{ins.color.surface}"
       },
       "borderColor": {
-        "$type": "color",
         "$value": "{ins.color.lineStrong}"
       },
       "borderWidth": {
-        "$type": "dimension",
         "$value": "{ins.border.1}"
       },
       "borderRadius": {
-        "$type": "dimension",
         "$value": "{ins.radius.1}"
       },
       "minBlockSize": {
-        "$type": "dimension",
         "$value": "{ins.size.control}"
       },
       "paddingInline": {
-        "$type": "dimension",
         "$value": "{ins.space.3}"
       },
       "gap": {
-        "$type": "dimension",
         "$value": "{ins.space.2}"
       },
       "outlineColor": {
-        "$type": "color",
         "$value": "{ins.color.clear}"
       },
       "outlineWidth": {
-        "$type": "dimension",
-        "$value": "{ins.border.2}"
+        "$value": "{ins.ring.width}"
       },
       "outlineOffset": {
-        "$type": "dimension",
-        "$value": "{ins.border.outset}"
+        "$value": "{ins.ring.outset}"
       },
       "hover": {
+        "$description": "Under the pointer the outlined button takes the fill, so the press it invites shows before it happens; its edge stays.",
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.fill}"
         },
         "borderColor": {
-          "$type": "color",
           "$value": "{ins.color.lineStrong}"
         }
       },
       "active": {
+        "$description": "While it is pressed the ground deepens one more step, the deep fill, so the press is felt under the pointer.",
         "backgroundColor": {
-          "$type": "color",
-          "$value": "{ins.color.line}"
+          "$value": "{ins.color.fillDeep}"
         },
         "borderColor": {
-          "$type": "color",
           "$value": "{ins.color.lineStrong}"
         }
       },
       "focus": {
+        "$description": "From the keyboard the ring is drawn round the button, outside its edge.",
         "outlineColor": {
-          "$type": "color",
-          "$value": "{ins.color.accent}"
+          "$value": "{ins.ring.color}"
         }
       },
       "disabled": {
+        "$description": "A button that does nothing keeps its shape but loses its contrast: the disabled text on the surface, a light edge.",
         "color": {
-          "$type": "color",
-          "$value": "{ins.color.text.3}"
+          "$value": "{ins.color.text.disabled}"
         },
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.surface}"
         },
         "borderColor": {
-          "$type": "color",
           "$value": "{ins.color.line}"
         }
       },
       "solid": {
+        "$description": "The main action, class=solid: filled with the accent, so there is one of it to find on a screen.",
         "color": {
-          "$type": "color",
           "$value": "{ins.color.onAccent}"
         },
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.accent}"
         },
         "borderColor": {
-          "$type": "color",
           "$value": "{ins.color.accent}"
         },
         "hover": {
+          "$description": "Under the pointer the solid button darkens one step of the accent, ground and edge together.",
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.accentStrong}"
           },
           "borderColor": {
-            "$type": "color",
             "$value": "{ins.color.accentStrong}"
           }
         },
         "active": {
+          "$description": "While it is pressed the solid button takes the deepest step of the accent.",
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.accentDeep}"
           },
           "borderColor": {
-            "$type": "color",
             "$value": "{ins.color.accentDeep}"
           }
         },
         "disabled": {
+          "$description": "A main action that does nothing gives up the accent for the fill, so it no longer reads as the way forward.",
           "color": {
-            "$type": "color",
-            "$value": "{ins.color.text.3}"
+            "$value": "{ins.color.text.disabled}"
           },
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.fill}"
           },
           "borderColor": {
-            "$type": "color",
             "$value": "{ins.color.fill}"
           }
         }
       },
       "plain": {
+        "$description": "A quiet action, class=plain: no ground and no edge until the pointer comes, for buttons that sit among others in a bar.",
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.clear}"
         },
         "borderColor": {
-          "$type": "color",
           "$value": "{ins.color.clear}"
         },
         "hover": {
+          "$description": "Under the pointer the plain button shows the fill, the only sign that it is a button.",
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.fill}"
           },
           "borderColor": {
-            "$type": "color",
             "$value": "{ins.color.clear}"
           }
         },
         "active": {
+          "$description": "While it is pressed the plain button takes the deep fill, as the outlined one does.",
           "backgroundColor": {
-            "$type": "color",
-            "$value": "{ins.color.line}"
+            "$value": "{ins.color.fillDeep}"
           },
           "borderColor": {
-            "$type": "color",
             "$value": "{ins.color.clear}"
           }
         },
         "disabled": {
+          "$description": "A plain button that does nothing stays clear under the pointer too, so it offers nothing.",
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.clear}"
           },
           "borderColor": {
-            "$type": "color",
             "$value": "{ins.color.clear}"
           }
         }
       },
       "font": {
-        "$type": "typography",
         "$value": "{ins.typography.label}"
       },
       "pressed": {
+        "$description": "A toggle that is on, aria-pressed=true: the accent's ground, as the main action's, since a lighter wash would fall under the 3:1 a state's mark needs.",
         "color": {
-          "$type": "color",
           "$value": "{ins.color.onAccent}"
         },
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.accent}"
         },
         "borderColor": {
-          "$type": "color",
           "$value": "{ins.color.accent}"
         },
         "hover": {
+          "$description": "Under the pointer a toggle that is on darkens one step of the accent.",
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.accentStrong}"
           },
           "borderColor": {
-            "$type": "color",
             "$value": "{ins.color.accentStrong}"
           }
         },
         "active": {
+          "$description": "While it is pressed a toggle that is on takes the deepest step of the accent.",
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.accentDeep}"
           },
           "borderColor": {
-            "$type": "color",
             "$value": "{ins.color.accentDeep}"
           }
         },
         "disabled": {
+          "$description": "A toggle that is on and does nothing keeps a neutral ground, the deep fill, so its state still shows without the accent's call.",
           "color": {
-            "$type": "color",
-            "$value": "{ins.color.text.3}"
+            "$value": "{ins.color.text.disabled}"
           },
           "backgroundColor": {
-            "$type": "color",
-            "$value": "{ins.color.line}"
+            "$value": "{ins.color.fillDeep}"
           },
           "borderColor": {
-            "$type": "color",
             "$value": "{ins.color.line}"
           }
         }
-      }
-    },
-    "iconButton": {
-      "$description": "A button that holds only an icon and is named by aria-label: square, as wide as it is tall.",
-      "inlineSize": {
-        "$type": "dimension",
-        "$value": "{ins.size.control}"
       },
-      "paddingInline": {
-        "$type": "dimension",
-        "$value": "{ins.space.0}"
+      "icon": {
+        "$description": "A button that holds only an icon and is named by aria-label: square, as wide as it is tall.",
+        "inlineSize": {
+          "$value": "{ins.size.control}"
+        },
+        "paddingInline": {
+          "$value": "{ins.space.0}"
+        }
       }
     }
   }

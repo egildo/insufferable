@@ -1,90 +1,75 @@
 {
   "ins": {
     "dialog": {
-      "$description": "A native dialog, on the raised surface: a header, a body and a footer. Modal, it lays the shade over the page; not modal, it floats (dialogFloating). class=small or large for the other widths; role=alertdialog for one that must be answered (dialogAlert).",
+      "$description": "A native dialog, for what must be read or answered before going on: a header, a body and a footer, on the raised surface. Its width is a readable line. Modal, it lays the shade over the page; not modal, it floats on the shadow. class=small and class=large are the other two widths; role=alertdialog is one that must be answered.",
       "color": {
-        "$type": "color",
         "$value": "{ins.color.text.1}"
       },
       "backgroundColor": {
-        "$type": "color",
         "$value": "{ins.color.raised}"
       },
       "borderColor": {
-        "$type": "color",
         "$value": "{ins.color.line}"
       },
       "borderWidth": {
-        "$type": "dimension",
         "$value": "{ins.border.1}"
       },
       "borderRadius": {
-        "$type": "dimension",
         "$value": "{ins.radius.2}"
       },
       "padding": {
-        "$type": "dimension",
         "$value": "{ins.space.5}"
       },
       "gap": {
-        "$type": "dimension",
         "$value": "{ins.space.3}"
       },
       "inlineSize": {
-        "$type": "dimension",
         "$value": "{ins.size.measure.3}"
       },
       "backdrop": {
+        "$description": "The shade a modal dialog lays over the page, so that the page reads as out of reach while the dialog is open.",
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.shade}"
         }
-      }
-    },
-    "dialogHeader": {
-      "$description": "The dialog's header: its title and, at the end, the button that closes it.",
-      "gap": {
-        "$type": "dimension",
-        "$value": "{ins.space.3}"
-      }
-    },
-    "dialogFooter": {
-      "$description": "The dialog's footer: its actions, at the end, the main one last.",
-      "gap": {
-        "$type": "dimension",
-        "$value": "{ins.space.2}"
-      }
-    },
-    "dialogSmall": {
-      "$description": "The width of class=small.",
-      "inlineSize": {
-        "$type": "dimension",
-        "$value": "{ins.size.dialogSmall}"
-      }
-    },
-    "dialogLarge": {
-      "$description": "The width of class=large.",
-      "inlineSize": {
-        "$type": "dimension",
-        "$value": "{ins.size.dialogLarge}"
-      }
-    },
-    "dialogAlert": {
-      "$description": "A dialog that must be answered, role=alertdialog: a bar at the start in the danger.",
-      "borderInlineStartColor": {
-        "$type": "color",
-        "$value": "{ins.color.danger}"
       },
-      "borderInlineStartWidth": {
-        "$type": "dimension",
-        "$value": "{ins.border.2}"
-      }
-    },
-    "dialogFloating": {
-      "$description": "A dialog that is not modal floats on the shadow.",
-      "boxShadow": {
-        "$type": "shadow",
-        "$value": "{ins.shadow.raised}"
+      "header": {
+        "$description": "The row that names the dialog, its title with the button that closes it at the end, spaced a little wider than the footer's so that the title stands apart from its control.",
+        "gap": {
+          "$value": "{ins.space.3}"
+        }
+      },
+      "footer": {
+        "$description": "The row of the dialog's actions, set at the end with the main one last, where the eye ends its reading; its buttons sit close, one step tighter than the header, so that they read as one set of choices.",
+        "gap": {
+          "$value": "{ins.space.2}"
+        }
+      },
+      "small": {
+        "$description": "class=small, for a question with a short answer: as narrow as a note.",
+        "inlineSize": {
+          "$value": "{ins.size.measure.2}"
+        }
+      },
+      "large": {
+        "$description": "class=large, for what needs room across: a table, a form in two columns.",
+        "inlineSize": {
+          "$value": "{ins.size.measure.4}"
+        }
+      },
+      "alert": {
+        "$description": "role=alertdialog, a dialog that must be answered: a bar at the start in the danger, so that it is told from an ordinary one before it is read.",
+        "borderInlineStartColor": {
+          "$value": "{ins.color.danger}"
+        },
+        "borderInlineStartWidth": {
+          "$value": "{ins.border.2}"
+        }
+      },
+      "floating": {
+        "$description": "A dialog that is not modal lays no shade, so it floats on the raised shadow to stand off the page it leaves in reach.",
+        "boxShadow": {
+          "$value": "{ins.shadow.raised}"
+        }
       }
     }
   }

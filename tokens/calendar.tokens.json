@@ -3,148 +3,134 @@
     "calendar": {
       "$description": "A month, one day to a cell, as the date picker grid of the Authoring Practices: a heading with the month's name between two buttons, and the weeks under the weekdays.",
       "color": {
-        "$type": "color",
         "$value": "{ins.color.text.1}"
       },
       "gap": {
-        "$type": "dimension",
         "$value": "{ins.space.2}"
       },
       "font": {
-        "$type": "typography",
         "$value": "{ins.typography.body}"
-      }
-    },
-    "calendarTitle": {
-      "$description": "The month's name, between the buttons that change it.",
-      "color": {
-        "$type": "color",
-        "$value": "{ins.color.text.1}"
       },
-      "font": {
-        "$type": "typography",
-        "$value": "{ins.typography.label}"
-      }
-    },
-    "calendarWeekday": {
-      "$description": "A weekday's heading above its column, quiet.",
-      "color": {
-        "$type": "color",
-        "$value": "{ins.color.text.2}"
+      "header": {
+        "$description": "The row above the weeks: the month's name between the buttons that change it, kept apart by this gap so that a long name never touches a button.",
+        "gap": {
+          "$value": "{ins.space.2}"
+        }
       },
-      "font": {
-        "$type": "typography",
-        "$value": "{ins.typography.small}"
-      }
-    },
-    "calendarDay": {
-      "$description": "One day: a button the size of a control. Under the pointer the fill; the chosen day takes the accent; today has a ring in the accent; a day out of range is quiet.",
-      "$extensions": {
-        "com.toghen": {
-          "css": {
-            "parts": {
-              "selection": {
-                "selected": "[aria-selected=true] > *"
-              },
-              "current": {
-                "today": "[aria-current=date]"
+      "title": {
+        "$description": "The month's name, between the buttons that change it. It takes the text colour and the label's weight, so that it reads as the heading of the month without the size of a title, which would crowd the buttons beside it.",
+        "color": {
+          "$value": "{ins.color.text.1}"
+        },
+        "font": {
+          "$value": "{ins.typography.label}"
+        }
+      },
+      "weekday": {
+        "$description": "A weekday's heading above its column. It is quiet, the secondary text in the small style, because it only names the columns: the eye should go to the days under it.",
+        "color": {
+          "$value": "{ins.color.text.2}"
+        },
+        "font": {
+          "$value": "{ins.typography.small}"
+        }
+      },
+      "day": {
+        "$description": "One day: a button the size of a control. Under the pointer the fill; the chosen day takes the accent; today has a ring in the accent; a day out of range is quiet.",
+        "$extensions": {
+          "com.toghen": {
+            "css": {
+              "parts": {
+                "selection": {
+                  "selected": "[aria-selected=true] > *"
+                },
+                "current": {
+                  "today": "[aria-current=date]"
+                }
               }
             }
           }
-        }
-      },
-      "color": {
-        "$type": "color",
-        "$value": "{ins.color.text.1}"
-      },
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{ins.color.clear}"
-      },
-      "borderColor": {
-        "$type": "color",
-        "$value": "{ins.color.clear}"
-      },
-      "borderWidth": {
-        "$type": "dimension",
-        "$value": "{ins.border.1}"
-      },
-      "inlineSize": {
-        "$type": "dimension",
-        "$value": "{ins.size.control}"
-      },
-      "blockSize": {
-        "$type": "dimension",
-        "$value": "{ins.size.control}"
-      },
-      "borderRadius": {
-        "$type": "dimension",
-        "$value": "{ins.radius.1}"
-      },
-      "outlineColor": {
-        "$type": "color",
-        "$value": "{ins.color.clear}"
-      },
-      "outlineWidth": {
-        "$type": "dimension",
-        "$value": "{ins.border.2}"
-      },
-      "outlineOffset": {
-        "$type": "dimension",
-        "$value": "{ins.border.inset}"
-      },
-      "font": {
-        "$type": "typography",
-        "$value": "{ins.typography.body}"
-      },
-      "hover": {
-        "backgroundColor": {
-          "$type": "color",
-          "$value": "{ins.color.fill}"
-        }
-      },
-      "active": {
-        "backgroundColor": {
-          "$type": "color",
-          "$value": "{ins.color.line}"
-        }
-      },
-      "focus": {
-        "outlineColor": {
-          "$type": "color",
-          "$value": "{ins.color.accent}"
-        }
-      },
-      "today": {
-        "borderColor": {
-          "$type": "color",
-          "$value": "{ins.color.accent}"
-        }
-      },
-      "selected": {
+        },
         "color": {
-          "$type": "color",
-          "$value": "{ins.color.onAccent}"
+          "$value": "{ins.color.text.1}"
         },
         "backgroundColor": {
-          "$type": "color",
-          "$value": "{ins.color.accent}"
+          "$value": "{ins.color.clear}"
+        },
+        "borderColor": {
+          "$value": "{ins.color.clear}"
+        },
+        "borderWidth": {
+          "$value": "{ins.border.1}"
+        },
+        "inlineSize": {
+          "$value": "{ins.size.control}"
+        },
+        "blockSize": {
+          "$value": "{ins.size.control}"
+        },
+        "borderRadius": {
+          "$value": "{ins.radius.1}"
+        },
+        "outlineColor": {
+          "$value": "{ins.color.clear}"
+        },
+        "outlineWidth": {
+          "$value": "{ins.ring.width}"
+        },
+        "outlineOffset": {
+          "$value": "{ins.ring.inset}"
+        },
+        "font": {
+          "$value": "{ins.typography.body}"
         },
         "hover": {
+          "$description": "A day under the pointer takes the fill, so that the grid shows which day a click would choose.",
           "backgroundColor": {
-            "$type": "color",
-            "$value": "{ins.color.accentStrong}"
+            "$value": "{ins.color.fill}"
           }
-        }
-      },
-      "disabled": {
-        "color": {
-          "$type": "color",
-          "$value": "{ins.color.text.3}"
         },
-        "backgroundColor": {
-          "$type": "color",
-          "$value": "{ins.color.clear}"
+        "active": {
+          "$description": "A day while it is pressed sinks a step deeper than under the pointer, as every neutral control does.",
+          "backgroundColor": {
+            "$value": "{ins.color.fillDeep}"
+          }
+        },
+        "focus": {
+          "$description": "The focused day draws the ring inside its own box: the days touch, and a ring outside would cover the next one.",
+          "outlineColor": {
+            "$value": "{ins.ring.color}"
+          }
+        },
+        "today": {
+          "$description": "Today is drawn by its border in the accent, not by its ground, so that it stays visible when it is also the chosen day.",
+          "borderColor": {
+            "$value": "{ins.color.accent}"
+          }
+        },
+        "selected": {
+          "$description": "The chosen day sits on the accent, the strongest mark of the grid, since it is the answer the calendar gives.",
+          "color": {
+            "$value": "{ins.color.onAccent}"
+          },
+          "backgroundColor": {
+            "$value": "{ins.color.accent}"
+          },
+          "hover": {
+            "$description": "The chosen day under the pointer darkens its accent, as the fill does on the other days.",
+            "backgroundColor": {
+              "$value": "{ins.color.accentStrong}"
+            }
+          }
+        },
+        "disabled": {
+          "$description": "A day out of range is quiet and takes no ground, since it cannot be chosen.",
+          "color": {
+            "$value": "{ins.color.text.disabled}"
+          },
+          "backgroundColor": {
+            "$value": "{ins.color.clear}"
+          }
         }
       }
     }

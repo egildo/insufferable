@@ -2,6 +2,7 @@
   "palette": {
     "gray": {
       "25": {
+        "$description": "Step 1 of 12 from the lightest, at lightness 0.97 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -13,6 +14,7 @@
         }
       },
       "50": {
+        "$description": "Step 2 of 12 from the lightest, at lightness 0.9481 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -24,6 +26,7 @@
         }
       },
       "100": {
+        "$description": "Step 3 of 12 from the lightest, at lightness 0.9081 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -35,6 +38,7 @@
         }
       },
       "200": {
+        "$description": "Step 4 of 12 from the lightest, at lightness 0.8533 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -46,6 +50,7 @@
         }
       },
       "300": {
+        "$description": "Step 5 of 12 from the lightest, at lightness 0.7859 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -57,6 +62,7 @@
         }
       },
       "400": {
+        "$description": "Step 6 of 12 from the lightest, at lightness 0.7088 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -68,6 +74,7 @@
         }
       },
       "500": {
+        "$description": "Step 7 of 12 from the lightest, at lightness 0.6255 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -79,6 +86,7 @@
         }
       },
       "600": {
+        "$description": "Step 8 of 12 from the lightest, at lightness 0.5398 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -90,6 +98,7 @@
         }
       },
       "700": {
+        "$description": "Step 9 of 12 from the lightest, at lightness 0.4552 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -101,6 +110,7 @@
         }
       },
       "800": {
+        "$description": "Step 10 of 12 from the lightest, at lightness 0.3737 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -112,6 +122,7 @@
         }
       },
       "900": {
+        "$description": "Step 11 of 12 from the lightest, at lightness 0.2959 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -123,6 +134,7 @@
         }
       },
       "950": {
+        "$description": "Step 12 of 12 from the lightest, at lightness 0.22 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -133,10 +145,12 @@
           "hex": "#1c1a18"
         }
       },
+      "$description": "The neutrals, given a trace of hue so that they sit with the paper rather than against it: they carry the text, the lines, the fills and, in dark, the grounds, which is every colour of the kit that is not a signal. A step is a place on the ramp from light to dark, 25 the lightest and 950 the darkest; only the colour roles read a step, never an element, so a step can move without an element knowing. In light the text reads the dark end and the fills the light one; in dark the two swap ends.",
       "$type": "color"
     },
     "blue": {
       "25": {
+        "$description": "Step 1 of 12 from the lightest, at lightness 0.98 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -148,6 +162,7 @@
         }
       },
       "50": {
+        "$description": "Step 2 of 12 from the lightest, at lightness 0.926 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -159,6 +174,7 @@
         }
       },
       "100": {
+        "$description": "Step 3 of 12 from the lightest, at lightness 0.8687 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -170,6 +186,7 @@
         }
       },
       "200": {
+        "$description": "Step 4 of 12 from the lightest, at lightness 0.8066 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -181,6 +198,7 @@
         }
       },
       "300": {
+        "$description": "Step 5 of 12 from the lightest, at lightness 0.74 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -192,6 +210,7 @@
         }
       },
       "400": {
+        "$description": "Step 6 of 12 from the lightest, at lightness 0.6702 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -203,6 +222,7 @@
         }
       },
       "500": {
+        "$description": "Step 7 of 12 from the lightest, at lightness 0.5993 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -214,6 +234,7 @@
         }
       },
       "600": {
+        "$description": "Step 8 of 12 from the lightest, at lightness 0.5295 in OKLCH. A lock in the config holds it at #0a6fb8; the ramp does not place it.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -225,6 +246,7 @@
         }
       },
       "700": {
+        "$description": "Step 9 of 12 from the lightest, at lightness 0.4355 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -236,6 +258,7 @@
         }
       },
       "800": {
+        "$description": "Step 10 of 12 from the lightest, at lightness 0.3461 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -247,6 +270,7 @@
         }
       },
       "900": {
+        "$description": "Step 11 of 12 from the lightest, at lightness 0.2614 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -258,6 +282,7 @@
         }
       },
       "950": {
+        "$description": "Step 12 of 12 from the lightest, at lightness 0.18 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -268,10 +293,12 @@
           "hex": "#001226"
         }
       },
+      "$description": "The accent: the selection, the focus ring, the link and the solid button, the one colour that says where the action is. An app's theme puts its brand in this place. A step is a place on the ramp from light to dark, 25 the lightest and 950 the darkest; only the colour roles read a step, never an element, so a step can move without an element knowing. The solid accent stands at 600 in light and at 400 in dark, its tint at the far light or dark end.",
       "$type": "color"
     },
     "red": {
       "25": {
+        "$description": "Step 1 of 12 from the lightest, at lightness 0.98 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -283,6 +310,7 @@
         }
       },
       "50": {
+        "$description": "Step 2 of 12 from the lightest, at lightness 0.9265 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -294,6 +322,7 @@
         }
       },
       "100": {
+        "$description": "Step 3 of 12 from the lightest, at lightness 0.8697 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -305,6 +334,7 @@
         }
       },
       "200": {
+        "$description": "Step 4 of 12 from the lightest, at lightness 0.8082 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -316,6 +346,7 @@
         }
       },
       "300": {
+        "$description": "Step 5 of 12 from the lightest, at lightness 0.7421 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -327,6 +358,7 @@
         }
       },
       "400": {
+        "$description": "Step 6 of 12 from the lightest, at lightness 0.6728 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -338,6 +370,7 @@
         }
       },
       "500": {
+        "$description": "Step 7 of 12 from the lightest, at lightness 0.6023 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -349,6 +382,7 @@
         }
       },
       "600": {
+        "$description": "Step 8 of 12 from the lightest, at lightness 0.533 in OKLCH. A lock in the config holds it at #c4271b; the ramp does not place it.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -360,6 +394,7 @@
         }
       },
       "700": {
+        "$description": "Step 9 of 12 from the lightest, at lightness 0.4382 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -371,6 +406,7 @@
         }
       },
       "800": {
+        "$description": "Step 10 of 12 from the lightest, at lightness 0.3478 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -382,6 +418,7 @@
         }
       },
       "900": {
+        "$description": "Step 11 of 12 from the lightest, at lightness 0.2623 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -393,6 +430,7 @@
         }
       },
       "950": {
+        "$description": "Step 12 of 12 from the lightest, at lightness 0.18 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -403,10 +441,12 @@
           "hex": "#230705"
         }
       },
+      "$description": "Danger: an error, an invalid field, an action that destroys. It is kept for those, so that it still means something when it appears. A step is a place on the ramp from light to dark, 25 the lightest and 950 the darkest; only the colour roles read a step, never an element, so a step can move without an element knowing. The signal stands at 600 in light and at 300 in dark, its tint at 25 in light and at 900 in dark.",
       "$type": "color"
     },
     "green": {
       "25": {
+        "$description": "Step 1 of 12 from the lightest, at lightness 0.98 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -418,6 +458,7 @@
         }
       },
       "50": {
+        "$description": "Step 2 of 12 from the lightest, at lightness 0.916 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -429,6 +470,7 @@
         }
       },
       "100": {
+        "$description": "Step 3 of 12 from the lightest, at lightness 0.8488 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -440,6 +482,7 @@
         }
       },
       "200": {
+        "$description": "Step 4 of 12 from the lightest, at lightness 0.7768 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -451,6 +494,7 @@
         }
       },
       "300": {
+        "$description": "Step 5 of 12 from the lightest, at lightness 0.7002 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -462,6 +506,7 @@
         }
       },
       "400": {
+        "$description": "Step 6 of 12 from the lightest, at lightness 0.6205 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -473,6 +518,7 @@
         }
       },
       "500": {
+        "$description": "Step 7 of 12 from the lightest, at lightness 0.5395 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -484,6 +530,7 @@
         }
       },
       "600": {
+        "$description": "Step 8 of 12 from the lightest, at lightness 0.4598 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -495,6 +542,7 @@
         }
       },
       "700": {
+        "$description": "Step 9 of 12 from the lightest, at lightness 0.3832 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -506,6 +554,7 @@
         }
       },
       "800": {
+        "$description": "Step 10 of 12 from the lightest, at lightness 0.3112 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -517,6 +566,7 @@
         }
       },
       "900": {
+        "$description": "Step 11 of 12 from the lightest, at lightness 0.244 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -528,6 +578,7 @@
         }
       },
       "950": {
+        "$description": "Step 12 of 12 from the lightest, at lightness 0.18 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -538,10 +589,12 @@
           "hex": "#001705"
         }
       },
+      "$description": "Success: a check that passed, a state that is well. It is a signal, not a decoration. A step is a place on the ramp from light to dark, 25 the lightest and 950 the darkest; only the colour roles read a step, never an element, so a step can move without an element knowing. The signal stands at 500 in light and at 300 in dark, its tint at 25 in light and at 900 in dark.",
       "$type": "color"
     },
     "amber": {
       "25": {
+        "$description": "Step 1 of 12 from the lightest, at lightness 0.98 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -553,6 +606,7 @@
         }
       },
       "50": {
+        "$description": "Step 2 of 12 from the lightest, at lightness 0.916 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -564,6 +618,7 @@
         }
       },
       "100": {
+        "$description": "Step 3 of 12 from the lightest, at lightness 0.8488 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -575,6 +630,7 @@
         }
       },
       "200": {
+        "$description": "Step 4 of 12 from the lightest, at lightness 0.7768 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -586,6 +642,7 @@
         }
       },
       "300": {
+        "$description": "Step 5 of 12 from the lightest, at lightness 0.7002 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -597,6 +654,7 @@
         }
       },
       "400": {
+        "$description": "Step 6 of 12 from the lightest, at lightness 0.6205 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -608,6 +666,7 @@
         }
       },
       "500": {
+        "$description": "Step 7 of 12 from the lightest, at lightness 0.5395 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -619,6 +678,7 @@
         }
       },
       "600": {
+        "$description": "Step 8 of 12 from the lightest, at lightness 0.4598 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -630,6 +690,7 @@
         }
       },
       "700": {
+        "$description": "Step 9 of 12 from the lightest, at lightness 0.3832 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -641,6 +702,7 @@
         }
       },
       "800": {
+        "$description": "Step 10 of 12 from the lightest, at lightness 0.3112 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -652,6 +714,7 @@
         }
       },
       "900": {
+        "$description": "Step 11 of 12 from the lightest, at lightness 0.244 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -663,6 +726,7 @@
         }
       },
       "950": {
+        "$description": "Step 12 of 12 from the lightest, at lightness 0.18 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
@@ -673,6 +737,7 @@
           "hex": "#1c0e00"
         }
       },
+      "$description": "Warning: something that holds for now and asks to be looked at, short of danger. A step is a place on the ramp from light to dark, 25 the lightest and 950 the darkest; only the colour roles read a step, never an element, so a step can move without an element knowing. The signal stands at 500 in light and at 300 in dark, its tint at 25 in light and at 900 in dark.",
       "$type": "color"
     }
   }

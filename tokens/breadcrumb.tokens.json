@@ -3,38 +3,31 @@
     "breadcrumb": {
       "$description": "Where the page sits in its parents: nav holding an ol class=breadcrumb, links, and the page itself last with aria-current=page.",
       "color": {
-        "$type": "color",
         "$value": "{ins.color.text.1}"
       },
       "gap": {
-        "$type": "dimension",
         "$value": "{ins.space.2}"
       },
       "font": {
-        "$type": "typography",
         "$value": "{ins.typography.body}"
-      }
-    },
-    "breadcrumbSeparator": {
-      "$description": "The mark between two steps, a chevron of the icon font; it only separates, so it is left unspoken.",
-      "color": {
-        "$type": "color",
-        "$value": "{ins.color.text.2}"
       },
-      "font": {
-        "$type": "typography",
-        "$value": "{ins.typography.icon}"
-      }
-    },
-    "breadcrumbCurrent": {
-      "$description": "The page itself, last: set apart from the links by the text colour and a heavier weight.",
-      "color": {
-        "$type": "color",
-        "$value": "{ins.color.text.1}"
+      "separator": {
+        "$description": "The mark between two steps, a chevron of the icon font; it only separates, so it is left unspoken.",
+        "color": {
+          "$value": "{ins.color.text.2}"
+        },
+        "font": {
+          "$value": "{ins.typography.icon}"
+        }
       },
-      "fontWeight": {
-        "$type": "fontWeight",
-        "$value": "{ins.font.weight.medium}"
+      "page": {
+        "$description": "The page itself, last: set apart from the links by the text colour and a heavier weight. Named the page and not the current one, since current is a state of the vocabulary and would be read as the trail's own.",
+        "color": {
+          "$value": "{ins.color.text.1}"
+        },
+        "fontWeight": {
+          "$value": "{ins.font.weight.medium}"
+        }
       }
     }
   }

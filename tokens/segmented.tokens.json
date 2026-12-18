@@ -14,41 +14,33 @@
         }
       },
       "gap": {
-        "$type": "dimension",
         "$value": "{ins.space.0}"
       },
       "padding": {
-        "$type": "dimension",
         "$value": "{ins.space.0}"
       },
       "borderColor": {
-        "$type": "color",
         "$value": "{ins.color.lineStrong}"
       },
       "borderWidth": {
-        "$type": "dimension",
         "$value": "{ins.border.1}"
       },
       "borderRadius": {
-        "$type": "dimension",
         "$value": "{ins.radius.1}"
       },
       "outlineColor": {
-        "$type": "color",
         "$value": "{ins.color.clear}"
       },
       "outlineWidth": {
-        "$type": "dimension",
-        "$value": "{ins.border.2}"
+        "$value": "{ins.ring.width}"
       },
       "outlineOffset": {
-        "$type": "dimension",
-        "$value": "{ins.border.outset}"
+        "$value": "{ins.ring.outset}"
       },
       "focus": {
+        "$description": "The ring is drawn round the whole group when its checked input has focus from the keyboard, since the input is hidden; the checked segment says which one.",
         "outlineColor": {
-          "$type": "color",
-          "$value": "{ins.color.accent}"
+          "$value": "{ins.ring.color}"
         }
       },
       "option": {
@@ -68,77 +60,69 @@
           }
         },
         "color": {
-          "$type": "color",
           "$value": "{ins.color.text.1}"
         },
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.clear}"
         },
         "paddingBlock": {
-          "$type": "dimension",
           "$value": "{ins.space.2}"
         },
         "paddingInline": {
-          "$type": "dimension",
           "$value": "{ins.space.3}"
         },
         "hover": {
+          "$description": "Under the pointer a segment shows the fill.",
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.fill}"
           }
         },
         "active": {
+          "$description": "While it is pressed a segment takes the deep fill, as a button does.",
           "backgroundColor": {
-            "$type": "color",
-            "$value": "{ins.color.line}"
+            "$value": "{ins.color.fillDeep}"
           }
         },
         "selected": {
+          "$description": "The checked segment takes the accent's ground, the group's one strong mark.",
           "color": {
-            "$type": "color",
             "$value": "{ins.color.onAccent}"
           },
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.accent}"
           },
           "hover": {
+            "$description": "Under the pointer the checked segment darkens one step of the accent.",
             "backgroundColor": {
-              "$type": "color",
               "$value": "{ins.color.accentStrong}"
             }
           },
           "active": {
+            "$description": "While it is pressed the checked segment takes the deepest step of the accent.",
             "backgroundColor": {
-              "$type": "color",
               "$value": "{ins.color.accentDeep}"
             }
           },
           "disabled": {
+            "$description": "A checked segment that cannot change keeps a neutral ground in place of the accent, so the choice still shows.",
             "color": {
-              "$type": "color",
-              "$value": "{ins.color.text.3}"
+              "$value": "{ins.color.text.disabled}"
             },
             "backgroundColor": {
-              "$type": "color",
               "$value": "{ins.color.line}"
             }
           }
         },
         "disabled": {
+          "$description": "A segment that cannot be chosen keeps no ground and greys its words.",
           "color": {
-            "$type": "color",
-            "$value": "{ins.color.text.3}"
+            "$value": "{ins.color.text.disabled}"
           },
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.clear}"
           }
         },
         "font": {
-          "$type": "typography",
           "$value": "{ins.typography.label}"
         }
       }

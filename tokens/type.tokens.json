@@ -40,52 +40,65 @@
         },
         "$type": "dimension",
         "sm": {
-          "$value": "{ins.quanta.fi.13}"
+          "$value": "{ins.quanta.fi.13}",
+          "$description": "Small text: a label, a note, code"
         },
         "md": {
           "$value": {
             "value": 1,
             "unit": "rem"
-          }
+          },
+          "$description": "The reader's own size, one rem: the text of a page and of a control"
         },
         "lg": {
-          "$value": "{ins.quanta.lu.18}"
+          "$value": "{ins.quanta.lu.18}",
+          "$description": "A lead: running text a step larger, at the head of a page. No text style reads it yet"
         },
         "xl": {
-          "$value": "{ins.quanta.fi.21}"
+          "$value": "{ins.quanta.fi.21}",
+          "$description": "A heading inside a page"
         },
         "xxl": {
-          "$value": "{ins.quanta.lu.29}"
+          "$value": "{ins.quanta.lu.29}",
+          "$description": "A title: what names a surface"
         },
         "icon": {
-          "$value": "{ins.quanta.fi.21}"
+          "$value": "{ins.quanta.fi.21}",
+          "$description": "An icon beside text"
         },
         "display": {
-          "$value": "{ins.quanta.lu.47}"
+          "$value": "{ins.quanta.lu.47}",
+          "$description": "Large type that stands alone, and the icon of an empty state"
         }
       },
       "weight": {
         "$type": "fontWeight",
         "regular": {
-          "$value": 400
+          "$value": 400,
+          "$description": "Running text"
         },
         "medium": {
-          "$value": 500
+          "$value": 500,
+          "$description": "What names a thing: a label, a title, the page a breadcrumb ends on"
         },
         "semibold": {
-          "$value": 600
+          "$value": 600,
+          "$description": "A heading, and small capitals, which need the weight to hold at their size"
         }
       },
       "lineHeight": {
         "$type": "number",
         "tight": {
-          "$value": 1
+          "$value": 1,
+          "$description": "One line and no more: an icon, a row of a tree or of a table, where the row gives the height"
         },
         "snug": {
-          "$value": 1.2
+          "$value": 1.2,
+          "$description": "Short text of a few lines: a label, a title, a heading"
         },
         "normal": {
-          "$value": 1.5
+          "$value": 1.5,
+          "$description": "Running text, read in paragraphs"
         }
       },
       "letterSpacing": {
@@ -94,7 +107,8 @@
           "$value": {
             "value": 0,
             "unit": "px"
-          }
+          },
+          "$description": "As the face was drawn"
         },
         "wide": {
           "$value": {
@@ -184,26 +198,6 @@
           "lineHeight": "{ins.font.lineHeight.normal}"
         },
         "$description": "Small print: a note, a caption"
-      },
-      "tag": {
-        "$value": {
-          "fontFamily": "{ins.font.family.sans}",
-          "fontSize": "{ins.font.size.xs}",
-          "fontWeight": "{ins.font.weight.semibold}",
-          "letterSpacing": "{ins.font.letterSpacing.wide}",
-          "lineHeight": "{ins.font.lineHeight.normal}"
-        },
-        "$description": "A tag: a kind or a status, in small capitals"
-      },
-      "dock": {
-        "$value": {
-          "fontFamily": "{ins.font.family.sans}",
-          "fontSize": "{ins.font.size.xs}",
-          "fontWeight": "{ins.font.weight.medium}",
-          "letterSpacing": "{ins.font.letterSpacing.normal}",
-          "lineHeight": "{ins.font.lineHeight.snug}"
-        },
-        "$description": "A word under an icon: a dock button's label"
       },
       "caps": {
         "$value": {

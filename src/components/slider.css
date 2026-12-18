@@ -28,7 +28,7 @@ input[type=range] {
     appearance: none;
     border: 0;
     background-color: currentColor;
-    margin-block-start: calc((t(insufferable.ins.size.dot) - t(insufferable.ins.size.box)) / 2);
+    margin-block-start: calc((t(insufferable.ins.slider.track.blockSize) - t(insufferable.ins.slider.thumb.blockSize)) / 2);
     @apply --ins-slider-thumb;
   }
 

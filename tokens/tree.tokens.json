@@ -5,15 +5,12 @@
       "indent": {
         "$description": "How far a group of child nodes sits in from the guide, and the guide: a hairline down the parent's chevron.",
         "paddingInlineStart": {
-          "$type": "dimension",
           "$value": "{ins.space.2}"
         },
         "borderInlineStartColor": {
-          "$type": "color",
           "$value": "{ins.color.line}"
         },
         "borderInlineStartWidth": {
-          "$type": "dimension",
           "$value": "{ins.border.1}"
         }
       },
@@ -34,75 +31,70 @@
           }
         },
         "color": {
-          "$type": "color",
           "$value": "{ins.color.text.1}"
         },
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.clear}"
         },
         "borderRadius": {
-          "$type": "dimension",
           "$value": "{ins.radius.1}"
         },
         "paddingBlock": {
-          "$type": "dimension",
           "$value": "{ins.space.1}"
         },
         "paddingInline": {
-          "$type": "dimension",
           "$value": "{ins.space.2}"
         },
         "gap": {
-          "$type": "dimension",
           "$value": "{ins.space.2}"
         },
         "outlineColor": {
-          "$type": "color",
           "$value": "{ins.color.clear}"
         },
         "outlineWidth": {
-          "$type": "dimension",
-          "$value": "{ins.border.2}"
+          "$value": "{ins.ring.width}"
         },
         "outlineOffset": {
-          "$type": "dimension",
-          "$value": "{ins.border.inset}"
+          "$value": "{ins.ring.inset}"
         },
         "font": {
-          "$type": "typography",
           "$value": "{ins.typography.body}"
         },
         "hover": {
+          "$description": "Under the pointer a row takes the neutral fill, so that the node about to be chosen is plain.",
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.fill}"
           }
         },
         "selected": {
+          "$description": "The selected node's row sits on the accent's tint, as a selected option does elsewhere in the kit.",
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.accentTint}"
           },
           "hover": {
+            "$description": "A selected row under the pointer keeps its tint: the fill would take away the mark of the selection.",
             "backgroundColor": {
-              "$type": "color",
               "$value": "{ins.color.accentTint}"
             }
           }
         },
         "focus": {
+          "$description": "The row of the node that has focus shows the ring, drawn inside the row so that the rows above and below do not cover it.",
           "outlineColor": {
-            "$type": "color",
-            "$value": "{ins.color.accent}"
+            "$value": "{ins.ring.color}"
           }
         }
       },
       "chevron": {
-        "$description": "The chevron before a parent node's row, a glyph of the icon font; an end node keeps its room empty.",
+        "$description": "The chevron before a parent node's row, a glyph of the icon font set on one line, so that it sits in the middle of the row whatever the row's type; an end node keeps its room empty.",
         "color": {
-          "$type": "color",
           "$value": "{ins.color.text.2}"
+        },
+        "fontFamily": {
+          "$value": "{ins.font.family.icon}"
+        },
+        "lineHeight": {
+          "$value": "{ins.font.lineHeight.tight}"
         }
       }
     }

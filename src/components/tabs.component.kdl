@@ -4,7 +4,7 @@ component Tabs
 description "A tab list: tabs on a strip, one selected."
 
 FRAME Tabs tokens="{ins.tabs}" layoutMode=HORIZONTAL layoutSizingHorizontal=HUG layoutSizingVertical=HUG {
-    strokes "{ins.tabs.borderBottomColor}"
+    strokes "{ins.tabs.borderBlockEndColor}"
     INSTANCE First component=Tab {
         set selection=selected Label="Apple"
     }

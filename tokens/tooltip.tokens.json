@@ -1,49 +1,39 @@
 {
   "ins": {
     "tooltip": {
-      "$description": "A hint beside the control it explains: a popover on the inverse of the page, small, under its trigger. It never carries what a person needs.",
+      "$description": "A hint beside the control it explains, small, under it. It is the inverse of the page, the text colour for its ground and the surface for its words, so that it keeps the page's contrast in either scheme and is never taken for part of the page. It never carries what a person needs: the control already has its name.",
       "color": {
-        "$type": "color",
         "$value": "{ins.color.surface}"
       },
       "backgroundColor": {
-        "$type": "color",
         "$value": "{ins.color.text.1}"
       },
       "borderRadius": {
-        "$type": "dimension",
         "$value": "{ins.radius.1}"
       },
       "paddingBlock": {
-        "$type": "dimension",
         "$value": "{ins.space.1}"
       },
       "paddingInline": {
-        "$type": "dimension",
         "$value": "{ins.space.2}"
       },
       "marginBlock": {
-        "$type": "dimension",
         "$value": "{ins.space.1}"
       },
       "maxInlineSize": {
-        "$type": "dimension",
-        "$value": "{ins.size.hint}"
+        "$value": "{ins.size.measure.1}"
       },
       "font": {
-        "$type": "typography",
         "$value": "{ins.typography.small}"
-      }
-    },
-    "tooltipTrigger": {
-      "$description": "What a control with a hint waits before showing it and before hiding it, read by the platform and, where it has none, by the element.",
-      "interestDelayStart": {
-        "$type": "duration",
-        "$value": "{ins.motion.hintShow}"
       },
-      "interestDelayEnd": {
-        "$type": "duration",
-        "$value": "{ins.motion.hintHide}"
+      "trigger": {
+        "$description": "The control a hint is for. It waits a long beat before showing the hint, so that a pointer passing over does not flash it, and a short one before hiding it, so that the pointer may cross the gap to it. The platform reads the two delays; where it has no hints the element reads the same custom properties.",
+        "interestDelayStart": {
+          "$value": "{ins.motion.slow}"
+        },
+        "interestDelayEnd": {
+          "$value": "{ins.motion.fast}"
+        }
       }
     }
   }

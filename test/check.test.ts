@@ -10,9 +10,9 @@ const systemDir = resolve('tokens');
 const dimension = { $type: 'dimension', $value: { value: 1, unit: 'px' } };
 
 /** The origins of a resolver that lists the system's base set, reached by `tokens`, and an app file in a second set. */
-async function originsOf(app: object, tokens = systemDir) {
+async function originsOf(app: object, tokens = systemDir, name = 'app.tokens.json') {
   const dir = mkdtempSync(join(tmpdir(), 'insufferable-check-'));
-  const file = join(dir, 'app.tokens.json');
+  const file = join(dir, name);
   writeFileSync(file, JSON.stringify(app));
   const resolver = join(dir, 'app.resolver.json');
   writeFileSync(resolver, JSON.stringify({
@@ -20,7 +20,7 @@ async function originsOf(app: object, tokens = systemDir) {
     name: 'app',
     sets: {
       base: { sources: [{ $ref: `${tokens}/insufferable.resolver.json#/sets/base` }] },
-      app: { sources: [{ $ref: 'app.tokens.json' }] },
+      app: { sources: [{ $ref: name }] },
     },
     resolutionOrder: [{ $ref: '#/sets/base' }, { $ref: '#/sets/app' }],
   }));
@@ -42,6 +42,21 @@ test('a path under ins the system does not define stops the build, naming the pa
 test('an override of a path the system defines passes', async () => {
   const { origins } = await originsOf({ ins: { radius: { 1: dimension } } });
   checkOverrides(origins, systemDir);
+});
+
+test('a palette step the generated palette does not hold stops the build, naming the path and the steps there are', async () => {
+  const color = { $type: 'color', $value: { colorSpace: 'srgb', components: [0, 0, 0], hex: '#000000' } };
+  const { origins, file } = await originsOf({ palette: { gray: { 975: color } } });
+  assert.throws(() => checkOverrides(origins, systemDir), ({ message }: Error) =>
+    message.includes('palette.gray.975') && message.includes(file) && /the steps of gray are 25, 50, .*950/.test(message));
+  checkOverrides((await originsOf({ palette: { gray: { 950: color } } })).origins, systemDir);
+});
+
+test('a palette is the generated one by its place, not by its name: only the theme script\'s file may add a step', async () => {
+  const color = { $type: 'color', $value: { colorSpace: 'srgb', components: [0, 0, 0], hex: '#000000' } };
+  const { origins, file } = await originsOf({ palette: { gray: { 975: color } } }, systemDir, 'palette.tokens.json');
+  assert.throws(() => checkOverrides(origins, systemDir), ({ message }: Error) => message.includes('palette.gray.975') && message.includes(file));
+  checkOverrides(origins, systemDir, [file]);
 });
 
 test("a token in the app's own group passes", async () => {

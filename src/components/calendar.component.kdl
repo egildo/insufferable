@@ -1,5 +1,5 @@
-// Calendar: a month of days, November 2026 from a Monday, the 2nd chosen. Source: ins.calendar, ins.calendarTitle and
-// ins.calendarWeekday in tokens/calendar.tokens.json. The heading is the month's name between the buttons that change
+// Calendar: a month of days, November 2026 from a Monday, the 2nd chosen. Source: ins.calendar, ins.calendar.title and
+// ins.calendar.weekday in tokens/calendar.tokens.json. The heading is the month's name between the buttons that change
 // it; the weeks are CalendarDay instances, and a cell with no day is empty. The weeks and the names are the design's
 // own: the element writes them from the language. Seven days of the control's width make it 238. Not drawn: the heading's buttons' states.
 component Calendar tokens="{ins.calendar}"
@@ -12,60 +12,60 @@ FRAME Calendar layoutMode=VERTICAL layoutSizingHorizontal=FIXED layoutSizingVert
         TEXT Previous textStyle="{ins.icon.font}" characters="\u{ea60}" textAutoResize=WIDTH_AND_HEIGHT {
             fills "{ins.calendar.color}"
         }
-        TEXT Title characters="November 2026" tokens="{ins.calendarTitle}" textAutoResize=WIDTH_AND_HEIGHT
+        TEXT Title characters="November 2026" tokens="{ins.calendar.title}" textAutoResize=WIDTH_AND_HEIGHT
         TEXT Next textStyle="{ins.icon.font}" characters="\u{ea61}" textAutoResize=WIDTH_AND_HEIGHT {
             fills "{ins.calendar.color}"
         }
     }
     FRAME Weekdays layoutMode=HORIZONTAL layoutSizingHorizontal=FILL layoutSizingVertical=HUG {
         fills
-        FRAME Weekday1 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width="{ins.calendarDay.inlineSize}" primaryAxisAlignItems=CENTER {
+        FRAME Weekday1 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width="{ins.calendar.day.inlineSize}" primaryAxisAlignItems=CENTER {
             fills
-            TEXT Name1 characters="M" tokens="{ins.calendarWeekday}" textAutoResize=WIDTH_AND_HEIGHT
+            TEXT Name1 characters="M" tokens="{ins.calendar.weekday}" textAutoResize=WIDTH_AND_HEIGHT
         }
-        FRAME Weekday2 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width="{ins.calendarDay.inlineSize}" primaryAxisAlignItems=CENTER {
+        FRAME Weekday2 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width="{ins.calendar.day.inlineSize}" primaryAxisAlignItems=CENTER {
             fills
-            TEXT Name2 characters="T" tokens="{ins.calendarWeekday}" textAutoResize=WIDTH_AND_HEIGHT
+            TEXT Name2 characters="T" tokens="{ins.calendar.weekday}" textAutoResize=WIDTH_AND_HEIGHT
         }
-        FRAME Weekday3 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width="{ins.calendarDay.inlineSize}" primaryAxisAlignItems=CENTER {
+        FRAME Weekday3 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width="{ins.calendar.day.inlineSize}" primaryAxisAlignItems=CENTER {
             fills
-            TEXT Name3 characters="W" tokens="{ins.calendarWeekday}" textAutoResize=WIDTH_AND_HEIGHT
+            TEXT Name3 characters="W" tokens="{ins.calendar.weekday}" textAutoResize=WIDTH_AND_HEIGHT
         }
-        FRAME Weekday4 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width="{ins.calendarDay.inlineSize}" primaryAxisAlignItems=CENTER {
+        FRAME Weekday4 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width="{ins.calendar.day.inlineSize}" primaryAxisAlignItems=CENTER {
             fills
-            TEXT Name4 characters="T" tokens="{ins.calendarWeekday}" textAutoResize=WIDTH_AND_HEIGHT
+            TEXT Name4 characters="T" tokens="{ins.calendar.weekday}" textAutoResize=WIDTH_AND_HEIGHT
         }
-        FRAME Weekday5 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width="{ins.calendarDay.inlineSize}" primaryAxisAlignItems=CENTER {
+        FRAME Weekday5 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width="{ins.calendar.day.inlineSize}" primaryAxisAlignItems=CENTER {
             fills
-            TEXT Name5 characters="F" tokens="{ins.calendarWeekday}" textAutoResize=WIDTH_AND_HEIGHT
+            TEXT Name5 characters="F" tokens="{ins.calendar.weekday}" textAutoResize=WIDTH_AND_HEIGHT
         }
-        FRAME Weekday6 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width="{ins.calendarDay.inlineSize}" primaryAxisAlignItems=CENTER {
+        FRAME Weekday6 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width="{ins.calendar.day.inlineSize}" primaryAxisAlignItems=CENTER {
             fills
-            TEXT Name6 characters="S" tokens="{ins.calendarWeekday}" textAutoResize=WIDTH_AND_HEIGHT
+            TEXT Name6 characters="S" tokens="{ins.calendar.weekday}" textAutoResize=WIDTH_AND_HEIGHT
         }
-        FRAME Weekday7 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width="{ins.calendarDay.inlineSize}" primaryAxisAlignItems=CENTER {
+        FRAME Weekday7 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width="{ins.calendar.day.inlineSize}" primaryAxisAlignItems=CENTER {
             fills
-            TEXT Name7 characters="S" tokens="{ins.calendarWeekday}" textAutoResize=WIDTH_AND_HEIGHT
+            TEXT Name7 characters="S" tokens="{ins.calendar.weekday}" textAutoResize=WIDTH_AND_HEIGHT
         }
     }
     FRAME Week1 layoutMode=HORIZONTAL layoutSizingHorizontal=FILL layoutSizingVertical=HUG {
         fills
-        FRAME Empty11 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendarDay.inlineSize}" height="{ins.calendarDay.blockSize}" {
+        FRAME Empty11 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendar.day.inlineSize}" height="{ins.calendar.day.blockSize}" {
             fills
         }
-        FRAME Empty12 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendarDay.inlineSize}" height="{ins.calendarDay.blockSize}" {
+        FRAME Empty12 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendar.day.inlineSize}" height="{ins.calendar.day.blockSize}" {
             fills
         }
-        FRAME Empty13 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendarDay.inlineSize}" height="{ins.calendarDay.blockSize}" {
+        FRAME Empty13 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendar.day.inlineSize}" height="{ins.calendar.day.blockSize}" {
             fills
         }
-        FRAME Empty14 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendarDay.inlineSize}" height="{ins.calendarDay.blockSize}" {
+        FRAME Empty14 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendar.day.inlineSize}" height="{ins.calendar.day.blockSize}" {
             fills
         }
-        FRAME Empty15 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendarDay.inlineSize}" height="{ins.calendarDay.blockSize}" {
+        FRAME Empty15 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendar.day.inlineSize}" height="{ins.calendar.day.blockSize}" {
             fills
         }
-        FRAME Empty16 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendarDay.inlineSize}" height="{ins.calendarDay.blockSize}" {
+        FRAME Empty16 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendar.day.inlineSize}" height="{ins.calendar.day.blockSize}" {
             fills
         }
         INSTANCE Day1 component=CalendarDay { set Label="1"; }
@@ -113,22 +113,22 @@ FRAME Calendar layoutMode=VERTICAL layoutSizingHorizontal=FIXED layoutSizingVert
     FRAME Week6 layoutMode=HORIZONTAL layoutSizingHorizontal=FILL layoutSizingVertical=HUG {
         fills
         INSTANCE Day30 component=CalendarDay { set Label="30"; }
-        FRAME Empty62 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendarDay.inlineSize}" height="{ins.calendarDay.blockSize}" {
+        FRAME Empty62 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendar.day.inlineSize}" height="{ins.calendar.day.blockSize}" {
             fills
         }
-        FRAME Empty63 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendarDay.inlineSize}" height="{ins.calendarDay.blockSize}" {
+        FRAME Empty63 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendar.day.inlineSize}" height="{ins.calendar.day.blockSize}" {
             fills
         }
-        FRAME Empty64 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendarDay.inlineSize}" height="{ins.calendarDay.blockSize}" {
+        FRAME Empty64 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendar.day.inlineSize}" height="{ins.calendar.day.blockSize}" {
             fills
         }
-        FRAME Empty65 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendarDay.inlineSize}" height="{ins.calendarDay.blockSize}" {
+        FRAME Empty65 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendar.day.inlineSize}" height="{ins.calendar.day.blockSize}" {
             fills
         }
-        FRAME Empty66 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendarDay.inlineSize}" height="{ins.calendarDay.blockSize}" {
+        FRAME Empty66 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendar.day.inlineSize}" height="{ins.calendar.day.blockSize}" {
             fills
         }
-        FRAME Empty67 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendarDay.inlineSize}" height="{ins.calendarDay.blockSize}" {
+        FRAME Empty67 layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.calendar.day.inlineSize}" height="{ins.calendar.day.blockSize}" {
             fills
         }
     }

@@ -4,8 +4,9 @@
  * `insufferable build` runs it from the `theme` key of an app's config; see `config.mjs`.
  *
  * The palette is gosfuig's, the system's own families with the neutral's hue and chroma changed and a `brand`
- * family added. The roles are not a second table: they are the system's own theme files with every reference to
- * the blue family pointed at the brand, so a change to the system's roles reaches every generated theme. Three
+ * family added, described by the same lines as the system's own (`palette.mjs`), the brand in the blue's words. The
+ * roles are not a second table: they are the system's own theme files with every reference to the blue family
+ * pointed at the brand, so a change to the system's roles reaches every generated theme. Three
  * roles are written values tied to the neutral, the paper, the raised surface and the dark desk, and are computed.
  * The gate then measures every pair the elements use, in both themes. A solid brand role that falls short moves
  * along the ramp until it holds, and the generator says so; a theme that cannot hold is refused, and nothing is written.
@@ -17,6 +18,7 @@ import { tmpdir } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { failures, oklchToHex } from '../dist/color.js';
+import { describePalette } from './palette.mjs';
 
 const at = (...parts) => resolve(fileURLToPath(new URL('../', import.meta.url)), ...parts);
 /** gosfuig's command line, found as Node finds the package. */
@@ -35,7 +37,8 @@ function paletteConfig(config) {
   const families = base.families.flatMap((family) => {
     if (family.name === 'gray') return [{ ...family, hue: config.neutral.hue, chroma: { kind: 'constant', value: config.neutral.chroma } }];
     if (family.name === 'blue') {
-      const brand = { name: 'brand', hue: config.brand.hue };
+      // The brand takes the blue's place and its words: it is the accent the words describe.
+      const brand = { name: 'brand', hue: config.brand.hue, $extensions: family.$extensions };
       if (config.brand.lock) brand.locks = { 600: config.brand.lock };
       return [brand];
     }
@@ -73,10 +76,11 @@ export function generateTheme(configOrPath, out = resolve(dirname(configOrPath),
   const config = typeof configOrPath === 'string' ? read(configOrPath) : configOrPath;
   const work = mkdtempSync(resolve(tmpdir(), 'insufferable-theme-'));
   try {
-    write(resolve(work, 'palette.config.json'), paletteConfig(config));
+    const spec = paletteConfig(config);
+    write(resolve(work, 'palette.config.json'), spec);
     const run = spawnSync(process.execPath, [gosfuig, resolve(work, 'palette.config.json'), '--no-dashboard', '-o', resolve(work, 'out')], { encoding: 'utf8' });
     if (run.status !== 0 && run.status !== 1) throw new Error(`gosfuig failed:\n${run.stderr || run.stdout}`);
-    const palette = read(resolve(work, 'out/tokens.json'));
+    const palette = describePalette(read(resolve(work, 'out/tokens.json')), spec);
 
     // The roles: the system's theme files, the blue's references pointed at the brand, and the three computed values.
     const { hue, chroma } = config.neutral;
@@ -116,6 +120,9 @@ export function generateTheme(configOrPath, out = resolve(dirname(configOrPath),
       }
       if (!partial[mode]) throw new Error(`The theme does not hold its contrast, even moved along the ramp:\n  ${tried.join('\n  ')}`);
     }
+    // The blue's words name the steps the solid accent reads before any move; a brand that moved says so, or its
+    // description would name a step the role no longer reads.
+    if (moved.length) palette.palette.brand.$description += ` In this theme the solid accent has moved: ${moved.join('; ')}.`;
 
     const stack = (name, ...rest) => ({ $value: [name, ...rest], $type: 'fontFamily' });
     const fonts = {

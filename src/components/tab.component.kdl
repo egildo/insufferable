@@ -16,7 +16,7 @@ FRAME Tab layoutMode=HORIZONTAL layoutSizingHorizontal=HUG layoutSizingVertical=
     strokes "{ins.tabs.tab.outlineColor}"
     FRAME Face tokens="{ins.tabs.tab}" layoutMode=HORIZONTAL layoutSizingHorizontal=HUG layoutSizingVertical=HUG counterAxisAlignItems=CENTER {
         // The group binds the fill, the padding and the line's width; the line's colour is a side's, which it does not bind.
-        strokes "{ins.tabs.tab.borderBottomColor}"
+        strokes "{ins.tabs.tab.borderBlockEndColor}"
         TEXT Label characters=(property)Label textStyle="{ins.tabs.tab.font}" textAutoResize=WIDTH_AND_HEIGHT {
             fills "{ins.tabs.tab.color}"
         }

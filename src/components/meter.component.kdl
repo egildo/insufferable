@@ -13,12 +13,12 @@ guard suboptimum { is (input)zone suboptimum }
 guard worst { is (input)zone worst }
 
 FRAME Meter layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width=(literal)240 height="{ins.meter.blockSize}" clipsContent=#true {
-    FRAME Value tokens="{ins.meterOptimum}" layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FILL width=(literal)144 {
+    FRAME Value tokens="{ins.meter.optimum}" layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=FILL width=(literal)144 {
         when suboptimum {
-            fills "{ins.meterSuboptimum.backgroundColor}"
+            fills "{ins.meter.suboptimum.backgroundColor}"
         }
         when worst {
-            fills "{ins.meterWorst.backgroundColor}"
+            fills "{ins.meter.worst.backgroundColor}"
         }
     }
 }

@@ -97,7 +97,9 @@ The shape follows `@toghen/ui`, written in TypeScript. `tsc` writes the modules 
 
 ## Tokens
 
-Three tiers in one group, `ins`: primitives (`ins.quanta`, then `ins.space`, `ins.border`, `ins.radius`, `ins.size`, `ins.font`, `ins.motion`), the semantic tier (the colours under `ins.color`, and the text styles `ins.typography`), and one group per element keyed by CSS property, whose values refer to the tiers above. No component token holds a literal.
+Four layers in one group, `ins`. **Primitives** hold the literals: the ladder `ins.quanta`, the palette, and the font sizes `ins.font.size`. **Scales** cut their steps from them: `ins.space`, `ins.border`, `ins.radius`, `ins.size`, `ins.motion`, `ins.shadow`, and the font's families, weights, line heights and letter spacings. **Roles** say what a step is for: the colours under `ins.color`, the text styles `ins.typography`, and the focus ring `ins.ring`. **Elements** are one group each, keyed by CSS property, and every token of an element is an alias of a role or of a scale: none holds a literal and none reads a primitive.
+
+A sub-element is a group nested in its element: `ins.dialog.header`, `ins.slider.thumb`, `ins.table.row`. A key is logical, `borderBlockEnd…` and never `borderBottom…`, and reads its own family: a padding reads a space, a corner a radius, an outline the ring. A stylesheet reads tokens of its own element only, and names no colour but `currentColor` and no easing by keyword but `linear`. These are eleven rules, written in `specs/002-token-refinement/contracts/rules.md` and held by `test/rules.test.ts`, which names the token that breaks one.
 
 A state is a part: a subgroup named after its value, such as `ins.tabs.tab.selected`. The vocabulary in the `com.toghen` extension of `ins` spells each value as the platform does:
 
@@ -113,7 +115,9 @@ A state is a part: a subgroup named after its value, such as `ins.tabs.tab.selec
 
 A later axis wins over an earlier one, so a disabled tab stays grey under the pointer. Within an axis a later value wins where both match: a control held down is under the pointer too, and `active` comes after `hover`. A variant comes first, and its own states nest under it, as `ins.button.solid.hover`.
 
-A group may spell a value its own way, in its own `com.toghen` extension: a label holding a checkbox is disabled when its input is, `:has(> input:is(:disabled, [aria-disabled='true']))`.
+A group may spell a value its own way, in its own `com.toghen` extension: a label holding a checkbox is disabled when its input is, `:has(> input:is(:disabled, [aria-disabled='true']))`. An element may declare a variant of its own there too: the skeleton's `circle`, the drawer's `start`.
+
+A nested group named a word of the vocabulary is read as a state, so a sub-element is never named one: the last page of a breadcrumb is `ins.breadcrumb.page`, not `current`. A state re-points keys its element has at rest, so each of its tokens has a twin there; a variant is another shape of the element and may add what the plain shape lacks.
 
 ### Quanta
 
@@ -125,9 +129,12 @@ A quantum is pure: it means nothing on screen until a role names it. A role in `
 |---|---|---|---|
 | `space.1` · `2` · `3` · `4` · `5` | 5 · 8 · 13 · 21 · 34 | `size.control` | 34 |
 | `radius.1` · `2` | 8 · 13 | `size.dock` | 55 |
-| `size.track` | 29 | `size.side` · `sideMin` · `sideMax` | 322 · 233 · 521 |
-| `size.dot` | 8 | `size.measure` | 521 |
+| `size.track` | 29 | `size.measure.1` · `2` · `3` · `4` | 199 · 322 · 521 · 610 |
+| `size.dot` | 8 | `size.sideMin` | 233 |
 | `size.shellNarrow` · `shellPhone` | 987 · 610 | `size.box` | 1rem, the body's size |
+| `size.icon` · `iconLarge` | 21 · 47 | `size.grip` | 5 |
+
+A measure is a width a surface is read at, and one step serves many: a hint is `measure.1` wide at most; a toast, a drawer, a small dialog and a side pane at rest are `measure.2`; a dialog, a popover and a side pane at its widest are `measure.3`; a large dialog is `measure.4`. `space.0`, `border.0` and `radius.0` are nothing, written as steps so that an element says "none" by name.
 
 The raised shadow is two layers, offsets 2 and 8 with blurs 5 and 21.
 
@@ -139,9 +146,11 @@ The colours are in two tiers. **The palette**, `palette` in `tokens/palette.toke
 
 | Role | Light | Dark | What it is |
 |---|---|---|---|
-| `ins.color.text.1` · `2` · `3` | `gray.950` · `600` · `400` | `gray.50` · `400` · `600` | Text, quieter text, disabled text |
+| `ins.color.text.1` · `2` | `gray.950` · `600` | `gray.50` · `400` | Text, and quieter text: a note, a placeholder |
+| `ins.color.text.disabled` | `gray.400` | `gray.600` | Disabled text. It owes no contrast: WCAG exempts an inactive control |
 | `ins.color.surface` | `#fdfcfa`, paper | `gray.950` | The page, a field, a dialog |
 | `ins.color.fill` | `gray.25` | `gray.900` | A control under the pointer, a disabled field |
+| `ins.color.fillDeep` | `gray.100` | `gray.800` | A neutral control's ground while it is pressed: the fill, a step deeper |
 | `ins.color.line` | `gray.100` | `gray.800` | A divider, a disabled edge |
 | `ins.color.lineStrong` | `gray.500` | `gray.500` | A control's edge: at least 3:1 on the surface, as WCAG asks of a control's boundary |
 | `ins.color.accent` · `accentStrong` · `accentDeep` | `blue.600` · `700` · `800` | `blue.400` · `300` · `200` | The accent, under the pointer, and pressed |
@@ -150,6 +159,9 @@ The colours are in two tiers. **The palette**, `palette` in `tokens/palette.toke
 | `ins.color.danger` | `red.600` | `red.300` | An invalid field |
 | `ins.color.dangerTint` | `red.25` | `red.900` | A ground tinted with the danger: a callout that warns |
 | `ins.color.desk` | `gray.50` | `#0f0e0d` | The ground an application's panes sit on |
+| `ins.color.sunk` | `gray.50` | the desk | A ground below the surface it sits in: a track, a well. Text keeps 4.5:1 on it; the quieter text does not, and is not used there |
+| `ins.color.pasteboard` | `gray.100` | the desk | The desk around paper, as the layout tools call it: what shows beside a page being made |
+| `ins.color.okTint` | `green.25` | `green.900` | A ground tinted with the ok: a callout that tells of a thing done |
 | `ins.color.ok` · `warn` | `green.500` · `amber.500` | `green.300` · `amber.300` | A status in order, a status that needs a look: 4.5:1 on the page |
 | `ins.color.raised` | `#fffefd` | `gray.900` | What sits above the page: a menu, a dialog |
 | `ins.color.shadow` | black at 9% | clear | A raised surface's shadow: in dark the lighter ground sets it apart |
@@ -157,6 +169,8 @@ The colours are in two tiers. **The palette**, `palette` in `tokens/palette.toke
 | `ins.color.clear` | nothing | nothing | A colour that is not there |
 
 Paper, white, the dark desk and nothing are written as values: none is a step of a family, and a reference cannot change a colour's opacity. In dark the accent is lighter and the text on it dark, so the accent also reads as text on the dark page.
+
+**The focus ring** is a role of its own, `ins.ring`: its colour, the accent; its width, `ins.border.2`; and two offsets, `inset` (−2px) for an element that fills its row and `outset` (2px) for one that stands free. Every outline reads it, so an app changes the ring in one place. The selected option's ring alone stays on a colour role.
 
 ### Themes
 
@@ -233,17 +247,18 @@ A text style is a W3C `typography` token: font family, size, weight, letter spac
 
 | Style | Family | Size | Weight | Line height | Read by |
 |---|---|---|---|---|---|
-| `ins.typography.body` | Archivo | 1rem | 400 | 1.375 | the page (the root: `html`, or a shadow root's host) |
-| `ins.typography.label` | Archivo | 13 | 500 | 1.17 | a tab, a summary, a button, a field's label |
-| `ins.typography.small` | Archivo | 13 | 400 | 1.375 | small print and a caption (`small`, `figcaption`) |
-| `ins.typography.tag` | Archivo | 11 | 600 | 1.375 | a tag and a group's heading, in capitals, tracked 0.5px |
-| `ins.typography.dock` | Archivo | 11 | 500 | 1.17 | a word under an icon: a dock button |
-| `ins.typography.heading` | Archivo | 21 | 600 | 1.17 | a heading within a section (`h3`) |
-| `ins.typography.title` | Fraunces | 29 | 600 | 1.17 | a section's heading (`h2`), a dialog's title |
-| `ins.typography.display` | Fraunces | 47 | 600 | 1.17 | the top heading (`h1`) |
+| `ins.typography.body` | Archivo | 1rem | 400 | 1.5 | the page (the root: `html`, or a shadow root's host) |
+| `ins.typography.label` | Archivo | 13 | 500 | 1.2 | a tab, a summary, a button, a field's label |
+| `ins.typography.small` | Archivo | 13 | 400 | 1.5 | small print and a caption (`small`, `figcaption`) |
+| `ins.typography.caps` | Archivo | 11 | 600 | 1.5 | a tag and a group's heading, in capitals, tracked 0.5px |
+| `ins.typography.caption` | Archivo | 11 | 500 | 1.2 | a word under an icon: a dock button |
+| `ins.typography.code` | ui-monospace | 13 | 400 | 1.5 | text in the monospace face that stands alone: a log's time |
+| `ins.typography.heading` | Archivo | 21 | 600 | 1.2 | a heading within a section (`h3`) |
+| `ins.typography.title` | Fraunces | 29 | 500 | 1.2 | a section's heading (`h2`), a dialog's title |
+| `ins.typography.display` | Fraunces | 47 | 500 | 1.2 | the top heading (`h1`) |
 | `ins.typography.icon` | insufferable-icons | 21 | 400 | 1 | an icon |
 
-The sizes are quanta, in pixels at the default size: `ins.font.size.xs` to `xxl` are 11, 13, 16, 18, 21 and 29, and `display` is 47. Body keeps 1rem, which is on no ladder: it is the browser's own ground, and the user's setting. The smallest is for a tag and a word under an icon; 18 is for a lead and is read by no style yet. `h4` to `h6` take no style of their own: the body style in bold (600). Code takes `ins.font.family.mono`, the platform's `ui-monospace` then `monospace`, and keeps the size of the text around it: a W3C dimension cannot say "the size around it", so code has a family and no style.
+The sizes are quanta, in pixels at the default size: `ins.font.size.xs` to `xxl` are 11, 13, 16, 18, 21 and 29, and `display` is 47. Body keeps 1rem, which is on no ladder: it is the browser's own ground, and the user's setting. The smallest is for a tag and a word under an icon; 18 is for a lead and is read by no style yet. `h4` to `h6` take no style of their own: the body style in bold (600). Code in running text takes `ins.font.family.mono`, the platform's `ui-monospace` then `monospace`, and keeps the size of the text around it: a W3C dimension cannot say "the size around it", so `code` has a family and no style. Text in the monospace face that stands alone takes `ins.typography.code`, the same face at 13.
 
 ### The house fonts
 
@@ -433,7 +448,7 @@ The native `<button>`. Its keyboard, focus and form behaviour are the platform's
 - **A toggle button** has `aria-pressed`; pressed (`"true"`) it takes the accent's ground and the text on it, in any variant, the strong accent under the pointer. The fill would be 1.16:1 against the page, under the 3:1 a state's mark wants. Pressed and disabled, it keeps a grey ground, the line's, with the disabled text, so the state still shows while nothing answers the pointer.
 - **Its size:** 2.25rem tall at least (`ins.size.control`), as a field is, so the two sit on one line.
 - **A tab and a menu item are buttons too.** The rule sits in `@scope (:root) to (insufferable-tabs, insufferable-menu)`, so it never reaches either, and each element styles its own without undoing anything.
-- **An icon button** is a button that holds an icon and is named by `aria-label`, which an icon alone needs anyway: `button[aria-label]:has(> insufferable-icon)`. It is square, as wide as it is tall (`ins.iconButton`), with no padding. Pressed, it takes the accent as any button does: a wash, as other tools draw it, would fall under the 3:1 a state's mark wants.
+- **An icon button** is a button that holds an icon and is named by `aria-label`, which an icon alone needs anyway: `button[aria-label]:has(> insufferable-icon)`. It is square, as wide as it is tall (`ins.button.icon`), with no padding. Pressed, it takes the accent as any button does: a wash, as other tools draw it, would fall under the 3:1 a state's mark wants.
 - **A count** after its name is a `<data>`: see [Count](#count).
 
 Not built: sizes.
@@ -529,9 +544,9 @@ The native `<dialog>`, with a header, a body and a footer. There is no custom el
 
 - **Opened and closed by the platform's own commands:** `show-modal`, `show` for one that is not modal, `close`, `request-close`. Escape closes a modal one.
 - **An app that wants to know** listens for `close` in the capture phase, as it hears `toggle`, and reads `returnValue`: the value of the form's button that closed it.
-- **Open,** it lays out what it holds in one column, on the raised surface, `ins.size.measure` wide (32rem) unless the window is narrower, its children spaced by its gap and keeping no margin of their own; it scrolls when it is too tall. Modal, it lays `ins.color.shade` over the page (`::backdrop`).
-- **The parts.** A `<header>` holds the title and, at the end, the button that closes it (`ins.dialogHeader`). The body is whatever else is in it. A `<footer>` holds the actions at the end, the main one last (`ins.dialogFooter`); it may sit in a `<form method="dialog">`, whose buttons close the dialog with their `value`.
-- **Widths.** `class="small"` is `ins.size.dialogSmall` (20 rem), `class="large"` `ins.size.dialogLarge` (38 rem).
+- **Open,** it lays out what it holds in one column, on the raised surface, `ins.size.measure.3` wide (521) unless the window is narrower, its children spaced by its gap and keeping no margin of their own; it scrolls when it is too tall. Modal, it lays `ins.color.shade` over the page (`::backdrop`).
+- **The parts.** A `<header>` holds the title and, at the end, the button that closes it (`ins.dialog.header`). The body is whatever else is in it. A `<footer>` holds the actions at the end, the main one last (`ins.dialog.footer`); it may sit in a `<form method="dialog">`, whose buttons close the dialog with their `value`.
+- **Widths.** `class="small"` is `ins.size.measure.2` (322), `class="large"` `ins.size.measure.4` (610).
 - **An alert,** `role="alertdialog"`: one that must be answered, a confirmation. It takes a bar at the start in the danger (`ins.dialogAlert`), and its header has no close button, so Escape and the footer's buttons are the ways out. It is named by `aria-labelledby` and described by `aria-describedby`.
 - **Not modal,** opened by `show`: no shade, the page stays usable behind it, and it floats on the raised shadow (`ins.dialogFloating`, the `:not(:modal)` state).
 - **The drawer** is this dialog pinned to an edge, and shares its header, body and footer.
@@ -595,7 +610,7 @@ A number after a control's name: `<data value="26">26</data>` inside a `button`,
 
 ### Tag
 
-A kind or a status beside a name: `<small class="tag">`. Small capitals on the fill, in the tag's text style (`ins.typography.tag`: 0.75rem, semibold, tracked 0.5px), 12:1 in light and in dark.
+A kind or a status beside a name: `<small class="tag">`. Small capitals on the fill, in the tag's text style (`ins.typography.caps`: 11, semibold, tracked 0.5px), 12:1 in light and in dark.
 
 ```html
 <code>cliente</code> <small class="tag">String</small>
@@ -738,7 +753,7 @@ An application on a desk: `<insufferable-shell>` holding, in a row, a dock, the 
 ```
 
 - **The desk** is the shell's ground, `ins.color.desk`, a step below the surface: the lightest grey in light, black in dark. The panes take the surface, so every control on them keeps the contrast it has on a page.
-- **The panes are landmarks:** `aside.pane` (complementary) at a side, `main.pane` in the centre, each named by its heading, so a screen reader moves between them. A pane is a rounded surface with a hairline, and scrolls inside. A side pane is `ins.size.side` wide; the main pane takes the rest; a hidden pane takes no room.
+- **The panes are landmarks:** `aside.pane` (complementary) at a side, `main.pane` in the centre, each named by its heading, so a screen reader moves between them. A pane is a rounded surface with a hairline, and scrolls inside. A side pane is `ins.size.measure.2` wide; the main pane takes the rest; a hidden pane takes no room.
 - **The pane's head** is its `<header>`: tabs or a heading, then anything else, and its buttons at the end. Its heading, at whatever level, is in the label style.
 - **A group's heading** in a pane is an `<hgroup>`, the platform's element for a heading with a line beside it: the heading in small capitals, in the tag's style, and a `<p>` at the end in small grey. An `hgroup` outside a pane is the document's and keeps its own look.
 - **The dock** is the toolbar, `class="dock"` and vertical, a narrow pane of disclosure buttons, each naming its pane. Each button is its icon over its word in the dock's style (0.75rem, medium), square (`ins.size.dock`); open, the accent's tint. A status inside a button, `new`, sits at the icon's corner: the dot that says a closed pane has news, read with the button's name.
@@ -789,7 +804,7 @@ The native `<progress>`, `<progress class="spinner">` and `<meter>`, each drawn 
 
 ### Slider
 
-The native `<input type="range">`: a track (`ins.sliderTrack`) and a round thumb (`ins.sliderThumb`) in the accent. Horizontal only.
+The native `<input type="range">`: a track (`ins.slider.track`) and a round thumb (`ins.slider.thumb`) in the accent. Horizontal only.
 
 ```html
 <label>Volume <input type="range" min="0" max="100" value="40"></label>
@@ -814,7 +829,7 @@ A trail of where the page sits: `<nav aria-label="Breadcrumb">` holding an `<ol 
 </nav>
 ```
 
-- **The page itself is last,** `aria-current="page"`, in the text colour and a medium weight (`ins.breadcrumbCurrent`), with no underline.
+- **The page itself is last,** `aria-current="page"`, in the text colour and a medium weight (`ins.breadcrumb.page`), with no underline.
 - **The mark between two steps** is the tree's chevron (a glyph of the icon font, `ins.breadcrumbSeparator`), drawn by the stylesheet with empty alternative text so nobody hears it, and mirrored right to left. It sits at the end of its step, so a trail that wraps never starts a line with one.
 - **No script.**
 
@@ -866,7 +881,7 @@ A short hint beside the control that explains it: `<insufferable-tooltip popover
 - **Never where a person learns something they need.** The control keeps its own name; a tooltip adds to it, and a touch screen may never show it.
 - **Where the platform has hints** (`interestfor` and `popover="hint"`, in Chrome since 142), it shows and hides the tooltip, with the delays of the control's `interest-delay`, which are tokens (`ins.tooltipTrigger`, 377 ms before showing and 144 ms before hiding, written on every control with `interestfor`). The element only writes `role="tooltip"` and `aria-describedby` on each control that names it.
 - **Where it has not,** the element is the fallback: the tooltip becomes a manual popover, and the element shows it, with the same delays, when the pointer rests on the control or focus reaches it, and hides it when either leaves or on Escape. A touch is ignored. This is the only fallback code the kit carries; it stands there until the platform has the feature in every browser, and is then deleted.
-- **The surface** is the inverse of the page: the text colour for the ground and the page's for the text (`ins.tooltip`), small, at most `ins.size.hint` wide. It sits under its control, centred, and flips above when there is no room.
+- **The surface** is the inverse of the page: the text colour for the ground and the page's for the text (`ins.tooltip`), small, at most `ins.size.measure.1` wide. It sits under its control, centred, and flips above when there is no room.
 - **No transition:** a tooltip appears at once.
 
 ### Toast
@@ -885,10 +900,10 @@ A message that comes and goes without being asked for: a region, `<div class="to
 
 - **The region sits in the page from the start, empty,** so that what is put into it is announced, politely. A toast that must interrupt is `role="alert"`, and `class="danger"` makes it an error.
 - **No element, and no state.** The app puts each toast in and takes it out, as it does a chip. The time-out is the app's, and it must stop while the pointer or focus is on the toast (WCAG 2.2.1). The close button sends `--dismiss`, which the app hears at the root.
-- **Placement:** fixed to the end corner of the window (`ins.toasts`), `ins.size.toast` wide, its toasts one above another, and the region lets the pointer through everywhere but on a toast.
+- **Placement:** fixed to the end corner of the window (`ins.toast.region`), `ins.size.measure.2` wide, its toasts one above another, and the region lets the pointer through everywhere but on a toast.
 - **The surface** is the card's raised colour with the menu's shadow and a bar at the start, in the accent, or in the danger (`ins.toast`).
 - **Not in the top layer.** A menu open over it covers it, and a modal dialog makes everything outside the dialog inert, a toast included: a toast a dialog raises goes in a region inside that dialog.
-- **Motion:** a toast comes in with a fade and a short rise, `ins.motion.toast` (233 ms), from `@starting-style`. It leaves at once, since the app removes it. Where motion is reduced, it simply appears.
+- **Motion:** a toast comes in with a fade and a short rise, `ins.motion.medium` (233 ms), from `@starting-style`. It leaves at once, since the app removes it. Where motion is reduced, it simply appears.
 
 ### Combobox
 
@@ -924,7 +939,7 @@ The native `popover` attribute on a `<div>` or a `<section>`: a panel of any con
 ```
 
 - **Opened and closed by the platform:** `toggle-popover`, `show-popover` and `hide-popover` commands, light dismiss, Escape, and focus handed back to the button. An app that wants to know listens for `toggle`.
-- **The surface** is the menu's, wider and padded (`ins.popover`): raised, a hairline, the raised shadow, at most `ins.size.measure` wide. What it holds is laid out in one column, spaced by its gap, its children with no margin of their own.
+- **The surface** is the menu's, wider and padded (`ins.popover`): raised, a hairline, the raised shadow, at most `ins.size.measure.3` wide. What it holds is laid out in one column, spaced by its gap, its children with no margin of their own.
 - **Placed by anchor positioning** under its button, at its start, flipping above when there is no room, as the menu is.
 - **A panel that must be answered is a dialog,** and a list of actions a menu; the popover is for what a person may glance at and leave: a form of two fields, a colour, a definition.
 - **An `aside` is left alone.** The shell makes its side panes popovers below a width and draws them itself.
@@ -943,7 +958,7 @@ A person or a thing, as a picture or as its initials: `<img class="avatar">`, or
 
 - **A circle the height of a control** (`ins.avatar`). A picture fills it, cropped to the middle; initials sit centred in the label style, on the accent's tint.
 - **Named once.** The picture by `alt`, the initials by `aria-label` on a `role="img"`, so a screen reader says the person, not the letters.
-- **A group** is a list, `ul.avatars`: each avatar overlaps the one before by `ins.space.2` and is set off by a ring of `ins.avatars`, in the page's colour. On a card or any other surface the app sets the ring's colour to that surface. A count of the ones left out, `+2`, is an avatar with `aria-hidden`, and the list's `aria-label` names them all.
+- **A group** is a list, `ul.avatars`: each avatar overlaps the one before by `ins.space.2` (`ins.avatar.stack`) and is set off by a ring (`ins.avatar.stacked`), in the page's colour. On a card or any other surface the app sets the ring's colour to that surface. A count of the ones left out, `+2`, is an avatar with `aria-hidden`, and the list's `aria-label` names them all.
 - **One size.** A smaller or a larger avatar is a size the app asks for; the kit has one control height.
 
 ### Skeleton
@@ -994,9 +1009,9 @@ The native `<dialog class="drawer">`, pinned to the end edge of the window and a
 ```
 
 - **`class="start"`** pins it to the other edge. Right to left turns both.
-- **The dialog's surface** (`ins.drawer`, with the dialog's header, body and footer): raised, a hairline on the edge that faces the page, the raised shadow, `ins.size.side` wide (20 rem) or the window's width if that is less, the dialog's padding and gap. Modal, it lays `ins.color.shade` over the page.
+- **The dialog's surface** (`ins.drawer`, with the dialog's header, body and footer): raised, a hairline on the edge that faces the page, the raised shadow, `ins.size.measure.2` wide (322) or the window's width if that is less, the dialog's padding and gap. Modal, it lays `ins.color.shade` over the page.
 - **It scrolls** when what it holds is taller than the window.
-- **It slides in from its edge and out again,** and the shade fades with it, in `ins.motion.drawer` (377 ms), from `@starting-style` and with `transition-behavior: allow-discrete`, so the platform keeps it drawn until it has left. Where motion is reduced it simply appears.
+- **It slides in from its edge and out again,** and the shade fades with it, in `ins.motion.slow` (377 ms), eased by `ins.motion.ease`, from `@starting-style` and with `transition-behavior: allow-discrete`, so the platform keeps it drawn until it has left. Where motion is reduced it simply appears.
 - **A drawer that is not modal** is opened by `show` and has no shade. The same markup holds, but focus is not kept inside it: use it for a panel the page can be read beside.
 - **Not built:** a drawer from the top or the bottom (a sheet: the shell draws one at a phone's width), a drawer that is resized, and one that is pushed in beside the page.
 
@@ -1020,7 +1035,7 @@ A month of days, one of them chosen: `<insufferable-calendar>`. The date picker 
 
 ### Motion
 
-The system's first motion, kept to what a spinner and a busy bar cannot do without: `ins.motion.spin` (987 ms) and `ins.motion.sweep` (1597 ms), then a toast's entrance (`toast`, 233 ms), a drawer's slide (`drawer`, 377 ms) and a hint's two delays (`hintShow`, 377 ms, and `hintHide`, 144 ms): Fibonacci numbers in milliseconds, on the same ladder as the dimensions. They are `duration` tokens, which FigCraft has no variable for, so the library skips them. The skeleton's pulse takes the sweep's duration. There are no other transitions: a state changes at once. Every animation stands still where the person asks for less motion.
+The system's first motion, kept to what a spinner and a busy bar cannot do without: `ins.motion.spin` (987 ms) and `ins.motion.sweep` (1597 ms), then three steps named for their pace, `fast`, `medium` and `slow` (144, 233 and 377 ms): a toast comes in at `medium`, a drawer slides at `slow`, and a hint waits `slow` to show and `fast` to leave. They are Fibonacci numbers in milliseconds, on the same ladder as the dimensions. There is one easing, `ins.motion.ease`, a cubic Bézier that the drawer, the toast and the skeleton's pulse read. They are `duration` tokens, which FigCraft has no variable for, so the library skips them. The skeleton's pulse takes the sweep's duration. There are no other transitions: a state changes at once. Every animation stands still where the person asks for less motion.
 
 ## Commands
 

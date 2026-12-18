@@ -17,6 +17,12 @@
         "min": 0.22,
         "gamma": 1.4,
         "sCurve": 0.2
+      },
+      "$extensions": {
+        "insufferable": {
+          "description": "The neutrals, given a trace of hue so that they sit with the paper rather than against it: they carry the text, the lines, the fills and, in dark, the grounds, which is every colour of the kit that is not a signal.",
+          "steps": "A step is a place on the ramp from light to dark, 25 the lightest and 950 the darkest; only the colour roles read a step, never an element, so a step can move without an element knowing. In light the text reads the dark end and the fills the light one; in dark the two swap ends."
+        }
       }
     },
     {
@@ -24,6 +30,12 @@
       "hue": 250,
       "locks": {
         "600": "#0a6fb8"
+      },
+      "$extensions": {
+        "insufferable": {
+          "description": "The accent: the selection, the focus ring, the link and the solid button, the one colour that says where the action is. An app's theme puts its brand in this place.",
+          "steps": "A step is a place on the ramp from light to dark, 25 the lightest and 950 the darkest; only the colour roles read a step, never an element, so a step can move without an element knowing. The solid accent stands at 600 in light and at 400 in dark, its tint at the far light or dark end."
+        }
       }
     },
     {
@@ -31,15 +43,33 @@
       "hue": 28,
       "locks": {
         "600": "#c4271b"
+      },
+      "$extensions": {
+        "insufferable": {
+          "description": "Danger: an error, an invalid field, an action that destroys. It is kept for those, so that it still means something when it appears.",
+          "steps": "A step is a place on the ramp from light to dark, 25 the lightest and 950 the darkest; only the colour roles read a step, never an element, so a step can move without an element knowing. The signal stands at 600 in light and at 300 in dark, its tint at 25 in light and at 900 in dark."
+        }
       }
     },
     {
       "name": "green",
-      "hue": 150
+      "hue": 150,
+      "$extensions": {
+        "insufferable": {
+          "description": "Success: a check that passed, a state that is well. It is a signal, not a decoration.",
+          "steps": "A step is a place on the ramp from light to dark, 25 the lightest and 950 the darkest; only the colour roles read a step, never an element, so a step can move without an element knowing. The signal stands at 500 in light and at 300 in dark, its tint at 25 in light and at 900 in dark."
+        }
+      }
     },
     {
       "name": "amber",
-      "hue": 70
+      "hue": 70,
+      "$extensions": {
+        "insufferable": {
+          "description": "Warning: something that holds for now and asks to be looked at, short of danger.",
+          "steps": "A step is a place on the ramp from light to dark, 25 the lightest and 950 the darkest; only the colour roles read a step, never an element, so a step can move without an element knowing. The signal stands at 500 in light and at 300 in dark, its tint at 25 in light and at 900 in dark."
+        }
+      }
     }
   ]
 }

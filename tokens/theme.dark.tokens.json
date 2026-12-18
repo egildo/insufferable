@@ -4,13 +4,12 @@
       "$type": "color",
       "text": {
         "1": {
-          "$value": "{palette.gray.50}"
+          "$value": "{palette.gray.50}",
+          "$description": "Text at full strength: what is read"
         },
         "2": {
-          "$value": "{palette.gray.400}"
-        },
-        "3": {
-          "$value": "{palette.gray.600}"
+          "$value": "{palette.gray.400}",
+          "$description": "Quieter text: a note, a placeholder, a column's head. It still owes 4.5:1 where it is used"
         },
         "disabled": {
           "$value": "{palette.gray.600}",
@@ -54,14 +53,16 @@
         "$description": "The desk around paper, as the layout tools call it: what shows beside a page being made. In dark it is the desk's own ground: the ramp has nothing darker"
       },
       "line": {
-        "$value": "{palette.gray.800}"
+        "$value": "{palette.gray.800}",
+        "$description": "A hairline: a divider, the edge of a surface or of a control at rest"
       },
       "lineStrong": {
         "$value": "{palette.gray.500}",
         "$description": "The edge of a control: at least 3:1 against the surface, as WCAG asks of a control's boundary"
       },
       "accent": {
-        "$value": "{palette.blue.400}"
+        "$value": "{palette.blue.400}",
+        "$description": "The brand's colour where it acts: a solid button, a link, what is selected, the focus ring"
       },
       "accentStrong": {
         "$value": "{palette.blue.300}",

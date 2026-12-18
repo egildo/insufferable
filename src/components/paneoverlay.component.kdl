@@ -14,7 +14,7 @@ properties {
 FRAME PaneOverlay layoutMode=VERTICAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.pane.side.inlineSize}" height=(literal)480 strokeAlign=INSIDE {
     fills "{ins.pane.overlay.backgroundColor}"
     effects "{ins.pane.overlay.boxShadow}"
-    FRAME Head tokens="{ins.pane.head}" layoutMode=HORIZONTAL layoutSizingHorizontal=FILL layoutSizingVertical=HUG counterAxisAlignItems=CENTER {
+    FRAME Head tokens="{ins.pane.head}" layoutMode=HORIZONTAL layoutSizingHorizontal=FILL layoutSizingVertical=HUG minHeight="{ins.pane.head.minBlockSize}" counterAxisAlignItems=CENTER {
         fills
         TEXT Title tokens="{ins.pane.head.title}" characters=(property)Title layoutSizingHorizontal=FILL textAutoResize=HEIGHT
         INSTANCE Action component=IconButton {

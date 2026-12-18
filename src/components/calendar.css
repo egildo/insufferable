@@ -15,7 +15,7 @@ insufferable-calendar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: t(insufferable.ins.space.2);
+    @apply --ins-calendar-header;
   }
 
   & > header > button > insufferable-icon:dir(rtl) {

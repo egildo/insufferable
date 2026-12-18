@@ -18,84 +18,71 @@
         }
       },
       "backgroundColor": {
-        "$type": "color",
         "$value": "{ins.color.text.2}"
       },
       "borderColor": {
-        "$type": "color",
         "$value": "{ins.color.text.2}"
       },
       "inlineSize": {
-        "$type": "dimension",
         "$value": "{ins.size.dot}"
       },
       "blockSize": {
-        "$type": "dimension",
         "$value": "{ins.size.dot}"
       },
       "borderRadius": {
-        "$type": "dimension",
         "$value": "{ins.radius.round}"
       },
       "borderWidth": {
-        "$type": "dimension",
         "$value": "{ins.border.2}"
       },
       "ok": {
+        "$description": "All is well, so the quietest mark: a round dot in the ok colour.",
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.ok}"
         },
         "borderColor": {
-          "$type": "color",
           "$value": "{ins.color.ok}"
         }
       },
       "warn": {
+        "$description": "So that its shape tells it from ok without the colour, a triangle in the warn colour, cut by the stylesheet from a square.",
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.warn}"
         },
         "borderColor": {
-          "$type": "color",
           "$value": "{ins.color.warn}"
         },
         "borderRadius": {
-          "$type": "dimension",
-          "$value": "{ins.space.0}"
+          "$value": "{ins.radius.0}"
         }
       },
       "danger": {
+        "$description": "So that its shape tells it from ok without the colour, a square in the danger colour.",
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.danger}"
         },
         "borderColor": {
-          "$type": "color",
           "$value": "{ins.color.danger}"
         },
         "borderRadius": {
-          "$type": "dimension",
-          "$value": "{ins.space.0}"
+          "$value": "{ins.radius.0}"
         }
       },
       "off": {
+        "$description": "Nothing is running, so nothing fills it: the ring alone, in the strong edge's grey.",
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.clear}"
         },
         "borderColor": {
-          "$type": "color",
           "$value": "{ins.color.lineStrong}"
         }
       },
       "new": {
+        "$description": "News, on a dock button: the danger's round dot, which draws the eye to a pane that is closed.",
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.danger}"
         },
         "borderColor": {
-          "$type": "color",
           "$value": "{ins.color.danger}"
         }
       }

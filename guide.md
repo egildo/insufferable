@@ -128,8 +128,9 @@ The build then reads your W3C Resolver document as it is, composes nothing and g
 
 ## What you may change
 
-- **Any role or primitive** by its token: the colours under `ins.color`, `ins.space`, `ins.radius`, `ins.size`, `ins.font`, `ins.shadow`.
-- **The ladder.** Every dimension is cut from `ins.quanta`, the Fibonacci and Lucas numbers in rem. Change what a role names, not the numbers.
+- **Any role or step of a scale** by its token: the colours under `ins.color`, the text styles `ins.typography`, the focus ring `ins.ring`, and the steps of `ins.space`, `ins.radius`, `ins.border`, `ins.size`, `ins.motion`, `ins.shadow` and `ins.font`.
+- **The ladder.** Every dimension is cut from `ins.quanta`, the Fibonacci and Lucas numbers in rem. Change what a step names, not the numbers.
+- **A token of one element,** as `ins.button.borderRadius`, where one element alone should differ. It stays an alias: point it at another step, and write no literal.
 - **The weight of the icons,** `ins.border.icon`, the stroke on their 24px grid (1.5 by default). The build draws the icon font from the icons' SVGs at that weight, so an app's own build gets the weight it chose.
 - **The icons themselves,** by name, Tabler's or your own SVGs.
 - **The prefix of the elements,** and with it the name of the icon font.

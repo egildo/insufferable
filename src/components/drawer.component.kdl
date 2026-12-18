@@ -12,7 +12,7 @@ properties {
 
 guard start { is (input)variant start }
 
-FRAME Drawer layoutMode=VERTICAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.drawer.inlineSize}" height=(literal)480 strokeTopWeight="{ins.space.0}" strokeRightWeight="{ins.space.0}" strokeBottomWeight="{ins.space.0}" strokeLeftWeight="{ins.drawer.borderInlineStartWidth}" strokeAlign=INSIDE {
+FRAME Drawer layoutMode=VERTICAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.drawer.inlineSize}" height=(literal)480 strokeTopWeight="{ins.border.0}" strokeRightWeight="{ins.border.0}" strokeBottomWeight="{ins.border.0}" strokeLeftWeight="{ins.drawer.borderInlineStartWidth}" strokeAlign=INSIDE {
     effects "{ins.shadow.raised}"
     strokes "{ins.drawer.borderColor}"
     when start strokeLeftWeight="{ins.drawer.start.borderInlineStartWidth}"

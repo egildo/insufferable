@@ -3,7 +3,6 @@
     "choices": {
       "$description": "Choice rows: fieldset class=choices holding labels, each a radio button, a title, a description in small and a count. The checked row sits on the accent's tint.",
       "gap": {
-        "$type": "dimension",
         "$value": "{ins.space.1}"
       },
       "option": {
@@ -23,75 +22,65 @@
           }
         },
         "color": {
-          "$type": "color",
           "$value": "{ins.color.text.1}"
         },
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.clear}"
         },
         "borderRadius": {
-          "$type": "dimension",
           "$value": "{ins.radius.1}"
         },
         "paddingBlock": {
-          "$type": "dimension",
           "$value": "{ins.space.2}"
         },
         "paddingInline": {
-          "$type": "dimension",
           "$value": "{ins.space.3}"
         },
         "columnGap": {
-          "$type": "dimension",
           "$value": "{ins.space.3}"
         },
         "font": {
-          "$type": "typography",
           "$value": "{ins.typography.body}"
         },
         "hover": {
+          "$description": "Under the pointer a row takes the neutral fill, so that the choice about to be made is plain.",
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.fill}"
           }
         },
         "selected": {
+          "$description": "The checked row sits on the accent's tint, as a selected option does elsewhere in the kit.",
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.accentTint}"
           },
           "hover": {
+            "$description": "A checked row under the pointer keeps its tint: the fill would take away the mark of the choice.",
             "backgroundColor": {
-              "$type": "color",
               "$value": "{ins.color.accentTint}"
             }
           },
           "disabled": {
+            "$description": "A checked row that cannot be changed keeps a ground, in the edge's grey in place of the tint, so that it still reads as the checked one; its text is disabled.",
             "color": {
-              "$type": "color",
-              "$value": "{ins.color.text.3}"
+              "$value": "{ins.color.text.disabled}"
             },
             "backgroundColor": {
-              "$type": "color",
               "$value": "{ins.color.line}"
             }
           }
         },
         "disabled": {
+          "$description": "A row that cannot be chosen is in the disabled text colour, with no ground, even under the pointer.",
           "color": {
-            "$type": "color",
-            "$value": "{ins.color.text.3}"
+            "$value": "{ins.color.text.disabled}"
           },
           "backgroundColor": {
-            "$type": "color",
             "$value": "{ins.color.clear}"
           }
         },
         "description": {
           "$description": "The row's small: what the choice reaches, often a selector in code.",
           "color": {
-            "$type": "color",
             "$value": "{ins.color.text.2}"
           }
         }

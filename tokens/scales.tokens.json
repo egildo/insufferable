@@ -4,6 +4,7 @@
       "$type": "dimension",
       "$description": "The raw dimensions every size is cut from: Fibonacci and Lucas numbers, in rem so the reader's font size scales them. A role names a quantum; a component never does",
       "fi": {
+        "$description": "The Fibonacci row: each step is the sum of the two before it, so any two steps stand near the golden ratio. The key is the number, in pixels at the default font size",
         "2": {
           "$value": {
             "value": 0.125,
@@ -90,6 +91,7 @@
         }
       },
       "lu": {
+        "$description": "The Lucas row, which falls between the steps of the Fibonacci row and grows by the same ratio: the steps the other row skips. The key is the number, in pixels at the default font size",
         "4": {
           "$value": {
             "value": 0.25,
@@ -163,23 +165,29 @@
         "$value": {
           "value": 0,
           "unit": "px"
-        }
+        },
+        "$description": "Nothing: parts that touch, as the options of a segmented control do"
       },
       "1": {
-        "$value": "{ins.quanta.fi.5}"
+        "$value": "{ins.quanta.fi.5}",
+        "$description": "The smallest gap: between chips, between a label and its field, above and below the text of a field"
       },
       "2": {
-        "$value": "{ins.quanta.fi.8}"
+        "$value": "{ins.quanta.fi.8}",
+        "$description": "The gap between the parts of one thing: a pane, a toast, a calendar; above and below the text of a table's cell"
       },
       "3": {
-        "$value": "{ins.quanta.fi.13}"
+        "$value": "{ins.quanta.fi.13}",
+        "$description": "A control's padding at its sides, and the gap between controls that stand together: a field, a tab, a menu's item"
       },
       "$type": "dimension",
       "4": {
-        "$value": "{ins.quanta.fi.21}"
+        "$value": "{ins.quanta.fi.21}",
+        "$description": "The padding of a card, and the room above and below a divider"
       },
       "5": {
-        "$value": "{ins.quanta.fi.34}"
+        "$value": "{ins.quanta.fi.34}",
+        "$description": "The padding of a surface that stands alone: a dialog, a drawer, an empty state"
       }
     },
     "border": {
@@ -194,29 +202,17 @@
         "$value": {
           "value": 1,
           "unit": "px"
-        }
+        },
+        "$description": "A hairline: the edge of a field, a menu, a dialog, and the divider itself"
       },
       "2": {
         "$value": {
           "value": 2,
           "unit": "px"
-        }
+        },
+        "$description": "An edge that marks: the bar at the side of a callout or a toast, the focus ring, a link's underline"
       },
       "$type": "dimension",
-      "inset": {
-        "$value": {
-          "value": -2,
-          "unit": "px"
-        },
-        "$description": "An outline drawn inside its element"
-      },
-      "outset": {
-        "$value": {
-          "value": 2,
-          "unit": "px"
-        },
-        "$description": "An outline drawn outside its element, clear of its edge"
-      },
       "icon": {
         "$value": {
           "value": 1.5,
@@ -234,11 +230,13 @@
         "$description": "A square corner"
       },
       "1": {
-        "$value": "{ins.quanta.fi.8}"
+        "$value": "{ins.quanta.fi.8}",
+        "$description": "The corner of a control: a button, a field, an option"
       },
       "$type": "dimension",
       "2": {
-        "$value": "{ins.quanta.fi.13}"
+        "$value": "{ins.quanta.fi.13}",
+        "$description": "The corner of a surface: a dialog, a card, a popover, a pane"
       },
       "round": {
         "$value": {
@@ -288,6 +286,14 @@
         "$value": "{ins.quanta.fi.21}",
         "$description": "The box an icon sits in: the icon's own size, for a control that holds nothing else"
       },
+      "iconLarge": {
+        "$value": "{ins.quanta.lu.47}",
+        "$description": "An icon that stands alone and carries the place, as in an empty state: the size of display type"
+      },
+      "grip": {
+        "$value": "{ins.quanta.fi.5}",
+        "$description": "The thickness of a line that is taken hold of: the splitter's grip"
+      },
       "dot": {
         "$value": "{ins.quanta.fi.8}",
         "$description": "A status dot, and the mark of a property row"
@@ -296,17 +302,9 @@
         "$value": "{ins.quanta.fi.55}",
         "$description": "A dock button, square. The shell's own measure, read by the shell alone, so it keeps the shell's word"
       },
-      "side": {
-        "$value": "{ins.quanta.lu.322}",
-        "$description": "A side pane's width at rest, and the splitter's middle"
-      },
       "sideMin": {
         "$value": "{ins.quanta.fi.233}",
         "$description": "A side pane at its smallest: where the splitter's value is 0. Not a step of the measures: the shell's own"
-      },
-      "sideMax": {
-        "$value": "{ins.quanta.lu.521}",
-        "$description": "A side pane at its largest: where the splitter's value is 100"
       },
       "shellNarrow": {
         "$value": "{ins.quanta.fi.987}",
@@ -315,26 +313,6 @@
       "shellPhone": {
         "$value": "{ins.quanta.fi.610}",
         "$description": "Below this width a shell's side pane opens as a sheet from the bottom. The shell's script reads it by name"
-      },
-      "hint": {
-        "$type": "dimension",
-        "$value": "{ins.quanta.lu.199}"
-      },
-      "toast": {
-        "$type": "dimension",
-        "$value": "{ins.quanta.lu.322}"
-      },
-      "list": {
-        "$type": "dimension",
-        "$value": "{ins.quanta.lu.322}"
-      },
-      "dialogSmall": {
-        "$type": "dimension",
-        "$value": "{ins.quanta.lu.322}"
-      },
-      "dialogLarge": {
-        "$type": "dimension",
-        "$value": "{ins.quanta.fi.610}"
       }
     },
     "shadow": {
@@ -422,45 +400,15 @@
           "unit": "ms"
         },
         "$description": "One pass of a busy bar. It names a motion, not a speed, and nothing else reads it"
-      },
-      "hintShow": {
-        "$type": "duration",
-        "$value": {
-          "value": 377,
-          "unit": "ms"
-        }
-      },
-      "hintHide": {
-        "$type": "duration",
-        "$value": {
-          "value": 144,
-          "unit": "ms"
-        }
-      },
-      "toast": {
-        "$type": "duration",
-        "$value": {
-          "value": 233,
-          "unit": "ms"
-        }
-      },
-      "drawer": {
-        "$type": "duration",
-        "$value": {
-          "value": 377,
-          "unit": "ms"
-        }
       }
     },
     "ring": {
       "$description": "The focus ring: the outline every focusable element draws, written once so that an app changes it in one place.",
       "color": {
-        "$type": "color",
         "$value": "{ins.color.accent}",
         "$description": "The ring's colour while the element has focus; at rest the outline is clear"
       },
       "width": {
-        "$type": "dimension",
         "$value": "{ins.border.2}",
         "$description": "The ring's thickness"
       },

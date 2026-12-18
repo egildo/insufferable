@@ -3,137 +3,139 @@
     "table": {
       "$description": "A native table: rows divided by a line, the header cells quieter, in the label style, over a stronger line.",
       "cell": {
+        "$description": "A data cell: the body style and the first text colour, with a line below it, so that the rows are told apart without a ground.",
         "color": {
-          "$type": "color",
           "$value": "{ins.color.text.1}"
         },
         "paddingBlock": {
-          "$type": "dimension",
           "$value": "{ins.space.2}"
         },
         "paddingInline": {
-          "$type": "dimension",
           "$value": "{ins.space.3}"
         },
-        "borderBottomColor": {
-          "$type": "color",
+        "borderBlockEndColor": {
           "$value": "{ins.color.line}"
         },
-        "borderBottomWidth": {
-          "$type": "dimension",
+        "borderBlockEndWidth": {
           "$value": "{ins.border.1}"
         },
         "font": {
-          "$type": "typography",
           "$value": "{ins.typography.body}"
         }
       },
       "header": {
+        "$description": "A header cell, a th: quieter, in the label style and the second grey, over a stronger line that closes the head of the table.",
         "color": {
-          "$type": "color",
           "$value": "{ins.color.text.2}"
         },
-        "borderBottomColor": {
-          "$type": "color",
+        "borderBlockEndColor": {
           "$value": "{ins.color.lineStrong}"
         },
         "font": {
-          "$type": "typography",
           "$value": "{ins.typography.label}"
         }
       },
       "caption": {
+        "$description": "The table's caption, its name, in the label style and the second grey, at the start of the table.",
         "color": {
-          "$type": "color",
           "$value": "{ins.color.text.2}"
         },
         "paddingBlock": {
-          "$type": "dimension",
           "$value": "{ins.space.2}"
         },
         "font": {
-          "$type": "typography",
           "$value": "{ins.typography.label}"
         }
-      }
-    },
-    "tableSort": {
-      "$description": "A sortable column's header: the title is a button, quiet like the header, with a mark after it that shows the order; the sorted column is in the text colour.",
-      "$extensions": {
-        "com.toghen": {
-          "css": {
-            "parts": {
-              "sort": {
-                "sorted": ":is([aria-sort=ascending] > *, [aria-sort=descending] > *)"
-              }
-            }
-          }
-        }
       },
-      "color": {
-        "$type": "color",
-        "$value": "{ins.color.text.2}"
-      },
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{ins.color.clear}"
-      },
-      "borderRadius": {
-        "$type": "dimension",
-        "$value": "{ins.radius.1}"
-      },
-      "gap": {
-        "$type": "dimension",
-        "$value": "{ins.space.1}"
-      },
-      "outlineColor": {
-        "$type": "color",
-        "$value": "{ins.color.clear}"
-      },
-      "outlineWidth": {
-        "$type": "dimension",
-        "$value": "{ins.border.2}"
-      },
-      "outlineOffset": {
-        "$type": "dimension",
-        "$value": "{ins.border.outset}"
-      },
-      "hover": {
-        "color": {
-          "$type": "color",
-          "$value": "{ins.color.text.1}"
-        }
-      },
-      "focus": {
-        "outlineColor": {
-          "$type": "color",
-          "$value": "{ins.color.accent}"
-        }
-      },
-      "sorted": {
-        "color": {
-          "$type": "color",
-          "$value": "{ins.color.text.1}"
-        }
-      }
-    },
-    "tableRow": {
-      "$description": "A row of a table that has a checkbox in it: with the box checked, the row takes the accent's tint.",
-      "$extensions": {
-        "com.toghen": {
-          "css": {
-            "parts": {
-              "selection": {
-                "selected": ":has(input:checked)"
-              }
-            }
-          }
-        }
-      },
-      "selected": {
+      "sticky": {
+        "$description": "A header cell of a table in insufferable-table, which stays at the top while the rows scroll under it: it takes the surface's ground so that the rows do not show through.",
         "backgroundColor": {
-          "$type": "color",
-          "$value": "{ins.color.accentTint}"
+          "$value": "{ins.color.surface}"
+        }
+      },
+      "sort": {
+        "$description": "A sortable column's header: the title is a button, quiet like the header, with a mark after it that shows the order; the sorted column is in the text colour.",
+        "$extensions": {
+          "com.toghen": {
+            "css": {
+              "parts": {
+                "sort": {
+                  "sorted": ":is([aria-sort=ascending] > *, [aria-sort=descending] > *)"
+                }
+              }
+            }
+          }
+        },
+        "color": {
+          "$value": "{ins.color.text.2}"
+        },
+        "backgroundColor": {
+          "$value": "{ins.color.clear}"
+        },
+        "borderRadius": {
+          "$value": "{ins.radius.1}"
+        },
+        "gap": {
+          "$value": "{ins.space.1}"
+        },
+        "outlineColor": {
+          "$value": "{ins.color.clear}"
+        },
+        "outlineWidth": {
+          "$value": "{ins.ring.width}"
+        },
+        "outlineOffset": {
+          "$value": "{ins.ring.outset}"
+        },
+        "mark": {
+          "$description": "The mark after a sortable column's title, a glyph of the icon font set on one line so that it sits in the middle of the title: two chevrons while the column is not sorted, an arrow for the order when it is.",
+          "fontFamily": {
+            "$value": "{ins.font.family.icon}"
+          },
+          "lineHeight": {
+            "$value": "{ins.font.lineHeight.tight}"
+          }
+        },
+        "hover": {
+          "$description": "Under the pointer a sortable column's title takes the first text colour, to show it can be pressed.",
+          "color": {
+            "$value": "{ins.color.text.1}"
+          }
+        },
+        "focus": {
+          "$description": "The title that has focus shows the ring, outside the button, since the cell around it has room.",
+          "outlineColor": {
+            "$value": "{ins.ring.color}"
+          }
+        },
+        "sorted": {
+          "$description": "The title of the sorted column is in the first text colour, so that the order the rows follow is seen at a glance.",
+          "color": {
+            "$value": "{ins.color.text.1}"
+          }
+        }
+      },
+      "row": {
+        "$description": "A row of a table that has a checkbox in it: with the box checked, the row takes the accent's tint.",
+        "$extensions": {
+          "com.toghen": {
+            "css": {
+              "parts": {
+                "selection": {
+                  "selected": ":has(input:checked)"
+                }
+              }
+            }
+          }
+        },
+        "backgroundColor": {
+          "$value": "{ins.color.clear}"
+        },
+        "selected": {
+          "$description": "A row whose box is checked sits on the accent's tint, the kit's mark for what is selected.",
+          "backgroundColor": {
+            "$value": "{ins.color.accentTint}"
+          }
         }
       }
     }

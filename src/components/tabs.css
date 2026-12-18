@@ -9,26 +9,27 @@
 
 insufferable-tabs {
   display: flex;
-  border-bottom-style: solid;
+  border-block-end-style: solid;
   @apply --ins-tabs;
 }
 
 insufferable-tabs > button {
-  margin: 0 0 calc(-1 * t(insufferable.ins.border.1));
+  margin: 0;
+  margin-block-end: calc(-1 * t(insufferable.ins.tabs.borderBlockEndWidth));
   border: 0;
-  border-bottom-style: solid;
+  border-block-end-style: solid;
   outline-style: solid;
   white-space: nowrap;
   @apply --ins-tabs-tab;
 }
 
 insufferable-tabs.pill {
-  border-bottom-style: none;
+  border-block-end-style: none;
   @apply --ins-tabs-pill;
 }
 
 insufferable-tabs.pill > button {
   margin: 0;
-  border-bottom-style: none;
+  border-block-end-style: none;
   @apply --ins-tabs-pill-tab;
 }

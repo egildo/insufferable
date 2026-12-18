@@ -3,35 +3,29 @@
     "properties": {
       "$description": "Property rows: fieldset class=properties, each div.property a mark, a name, its value, a unit and a reset. The rows share one grid.",
       "rowGap": {
-        "$type": "dimension",
         "$value": "{ins.space.2}"
       },
       "columnGap": {
-        "$type": "dimension",
         "$value": "{ins.space.2}"
       },
       "legend": {
+        "$description": "The name of the inspector's rows, in the label style and the second grey, with room below it before the first row.",
         "color": {
-          "$type": "color",
           "$value": "{ins.color.text.2}"
         },
         "font": {
-          "$type": "typography",
           "$value": "{ins.typography.label}"
         },
         "paddingBlockEnd": {
-          "$type": "dimension",
           "$value": "{ins.space.2}"
         }
       },
       "name": {
         "$description": "The property's name, a label in the monospace.",
         "color": {
-          "$type": "color",
           "$value": "{ins.color.text.1}"
         },
         "fontFamily": {
-          "$type": "fontFamily",
           "$value": "{ins.font.family.mono}"
         }
       },
@@ -49,50 +43,45 @@
           }
         },
         "color": {
-          "$type": "color",
           "$value": "{ins.color.lineStrong}"
         },
         "inlineSize": {
-          "$type": "dimension",
           "$value": "{ins.size.box}"
         },
         "blockSize": {
-          "$type": "dimension",
           "$value": "{ins.size.box}"
         },
+        "borderRadius": {
+          "$value": "{ins.radius.round}"
+        },
         "outlineColor": {
-          "$type": "color",
           "$value": "{ins.color.clear}"
         },
         "outlineWidth": {
-          "$type": "dimension",
-          "$value": "{ins.border.2}"
+          "$value": "{ins.ring.width}"
         },
         "outlineOffset": {
-          "$type": "dimension",
-          "$value": "{ins.border.outset}"
+          "$value": "{ins.ring.outset}"
         },
         "selected": {
+          "$description": "A checked mark is filled with the accent: the row will be written as a declaration.",
           "color": {
-            "$type": "color",
             "$value": "{ins.color.accent}"
           }
         },
         "focus": {
+          "$description": "The mark that has focus shows the ring, outside the dot.",
           "outlineColor": {
-            "$type": "color",
-            "$value": "{ins.color.accent}"
+            "$value": "{ins.ring.color}"
           }
         }
       },
       "notice": {
         "$description": "A notice in a row, such as a conflict: a callout under the row's controls, its words and its buttons side by side.",
         "columnGap": {
-          "$type": "dimension",
           "$value": "{ins.space.3}"
         },
         "rowGap": {
-          "$type": "dimension",
           "$value": "{ins.space.1}"
         }
       }

@@ -14,122 +14,101 @@
         }
       },
       "color": {
-        "$type": "color",
         "$value": "{ins.color.text.1}"
       },
       "gap": {
-        "$type": "dimension",
         "$value": "{ins.space.2}"
       },
       "disabled": {
+        "$description": "A label whose input is disabled greys with it, so the words and the box say the same thing.",
         "color": {
-          "$type": "color",
-          "$value": "{ins.color.text.3}"
+          "$value": "{ins.color.text.disabled}"
         }
       },
       "font": {
-        "$type": "typography",
         "$value": "{ins.typography.body}"
       }
     },
     "checkbox": {
       "$description": "A native checkbox or radio button, drawn by the platform in the accent.",
       "accentColor": {
-        "$type": "color",
         "$value": "{ins.color.accent}"
       },
       "inlineSize": {
-        "$type": "dimension",
         "$value": "{ins.size.box}"
       },
       "blockSize": {
-        "$type": "dimension",
         "$value": "{ins.size.box}"
       },
       "outlineColor": {
-        "$type": "color",
         "$value": "{ins.color.clear}"
       },
       "outlineWidth": {
-        "$type": "dimension",
-        "$value": "{ins.border.2}"
+        "$value": "{ins.ring.width}"
       },
       "outlineOffset": {
-        "$type": "dimension",
-        "$value": "{ins.border.outset}"
+        "$value": "{ins.ring.outset}"
       },
       "focus": {
+        "$description": "From the keyboard the box is ringed outside its edge.",
         "outlineColor": {
-          "$type": "color",
-          "$value": "{ins.color.accent}"
+          "$value": "{ins.ring.color}"
         }
       }
     },
     "switch": {
-      "$description": "A checkbox with role=switch: a track, and a thumb in the text colour that moves to the end when checked.",
+      "$description": "A checkbox with role=switch: a track, and a thumb in the surface colour that moves to the end when checked.",
       "color": {
-        "$type": "color",
         "$value": "{ins.color.surface}"
       },
       "backgroundColor": {
-        "$type": "color",
         "$value": "{ins.color.lineStrong}"
       },
       "borderColor": {
-        "$type": "color",
         "$value": "{ins.color.lineStrong}"
       },
       "borderWidth": {
-        "$type": "dimension",
         "$value": "{ins.border.1}"
       },
       "borderRadius": {
-        "$type": "dimension",
         "$value": "{ins.radius.round}"
       },
       "inlineSize": {
-        "$type": "dimension",
         "$value": "{ins.size.track}"
       },
       "blockSize": {
-        "$type": "dimension",
         "$value": "{ins.size.box}"
       },
       "outlineColor": {
-        "$type": "color",
         "$value": "{ins.color.clear}"
       },
       "outlineWidth": {
-        "$type": "dimension",
-        "$value": "{ins.border.2}"
+        "$value": "{ins.ring.width}"
       },
       "outlineOffset": {
-        "$type": "dimension",
-        "$value": "{ins.border.outset}"
+        "$value": "{ins.ring.outset}"
       },
       "selected": {
+        "$description": "A switch that is on fills its track with the accent, and its thumb sits at the end.",
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.accent}"
         },
         "borderColor": {
-          "$type": "color",
           "$value": "{ins.color.accent}"
         }
       },
       "focus": {
+        "$description": "From the keyboard the switch is ringed outside its track.",
         "outlineColor": {
-          "$type": "color",
-          "$value": "{ins.color.accent}"
+          "$value": "{ins.ring.color}"
         }
       },
       "disabled": {
+        "$description": "A switch that cannot be turned shows a light track, on or off.",
         "backgroundColor": {
-          "$type": "color",
           "$value": "{ins.color.line}"
         },
         "borderColor": {
-          "$type": "color",
           "$value": "{ins.color.line}"
         }
       }

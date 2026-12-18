@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.3.0 — 2026-12-18
+
+- **The tokens are in four layers, and eleven rules hold them.** Primitives, scales, roles and elements: an element's token is an alias of a role or of a scale, reads its own family, is keyed by a logical property, and nests its sub-elements. A stylesheet reads tokens of its own element only, and names no colour but `currentColor` and no easing by keyword but `linear`. `test/rules.test.ts` holds the rules and names the token that breaks one.
+- **Breaking: names changed.** An app that sets one of these custom properties, or overrides the token behind it, renames it. A sub-element that was only nested, as `ins.dialogHeader` to `ins.dialog.header`, changed its token's path and not its custom property.
+
+  | Was | Is |
+  |---|---|
+  | `--ins-color-text-3` | `--ins-color-text-disabled` |
+  | `--ins-border-inset` · `outset` | `--ins-ring-inset` · `outset` |
+  | `--ins-size-hint` | `--ins-size-measure-1` |
+  | `--ins-size-toast` · `list` · `side` · `dialog-small` | `--ins-size-measure-2` |
+  | `--ins-size-measure` · `side-max` | `--ins-size-measure-3` |
+  | `--ins-size-dialog-large` | `--ins-size-measure-4` |
+  | `--ins-motion-hint-hide` | `--ins-motion-fast` |
+  | `--ins-motion-toast` | `--ins-motion-medium` |
+  | `--ins-motion-hint-show` · `drawer` | `--ins-motion-slow` |
+  | `--ins-typography-tag` | `--ins-typography-caps` |
+  | `--ins-typography-dock` | `--ins-typography-caption` |
+  | `--ins-icon-button-…` | `--ins-button-icon-…` |
+  | `--ins-avatars-…` | `--ins-avatar-stacked-…` |
+  | `--ins-breadcrumb-current-…` | `--ins-breadcrumb-page-…` |
+  | `--ins-toasts-…` | `--ins-toast-region-…` |
+  | `--ins-…-border-bottom-…`, on the table and the tabs | `--ins-…-border-block-end-…` |
+  | `--ins-spinner-border-top-color` | `--ins-spinner-border-block-start-color` |
+  | `--ins-log-time-font-family` | `--ins-log-time-font` |
+
+- **New roles.** The focus ring, `ins.ring`: colour, width and two offsets, read by every outline. Five colours: `text.disabled`, `fillDeep`, `sunk`, `pasteboard` and `okTint`, the grounds measured for contrast with the text they carry. Three text styles: `caps`, `caption` and `code`. Four measures, `ins.size.measure.1` to `4`, in place of a width named after each surface. Three paces, `ins.motion.fast`, `medium` and `slow`, and one easing, `ins.motion.ease`. The sizes `icon`, `iconLarge` and `grip`, and the steps `space.0`, `border.0` and `radius.0` for nothing.
+- **A placeholder is the quieter text,** `text.2`, and no longer the disabled grey, so it keeps 4.5:1. It is the one value that changed among the custom properties that kept their names.
+- **Every token says what it is for.** A description on each role, each step of a scale and each group of an element; the palette's steps are described by `pnpm palette`, from words kept in its config, and an app's generated palette carries them too.
+- **An app's override of a palette step that its palette does not hold stops the build,** naming the path and the steps that exist.
+- **Toghen moved:** `@toghen/postcss` 0.2.0 and `@toghen/lib` 0.2.2. The stylesheet they write is the same, byte for byte.
+
 ## 0.2.0 — 2026-12-18
 
 - **An app may live in one shadow root, and the kit goes with it.** The tokens, the page's text and the button rules are written on `:root, :host`; the build writes `fonts.css`, the faces alone, for the document to link, and the package exports it; the shell, the tree, the table and the calendar look in their own tree. `dev/shadow.html` is the proof. Nothing changes for an app in a document.

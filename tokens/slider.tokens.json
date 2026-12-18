@@ -3,76 +3,64 @@
     "slider": {
       "$description": "A native range input. Its colour is the thumb's, through currentColor; the ring is drawn round the input, since the thumb is not an element.",
       "color": {
-        "$type": "color",
         "$value": "{ins.color.accent}"
       },
       "blockSize": {
-        "$type": "dimension",
         "$value": "{ins.size.box}"
       },
       "borderRadius": {
-        "$type": "dimension",
         "$value": "{ins.radius.round}"
       },
       "outlineColor": {
-        "$type": "color",
         "$value": "{ins.color.clear}"
       },
       "outlineWidth": {
-        "$type": "dimension",
-        "$value": "{ins.border.2}"
+        "$value": "{ins.ring.width}"
       },
       "outlineOffset": {
-        "$type": "dimension",
-        "$value": "{ins.border.outset}"
+        "$value": "{ins.ring.outset}"
       },
       "hover": {
+        "$description": "Under the pointer the thumb darkens one step of the accent, through the input's colour.",
         "color": {
-          "$type": "color",
           "$value": "{ins.color.accentStrong}"
         }
       },
       "focus": {
+        "$description": "From the keyboard the ring is drawn round the whole input, since the thumb is not an element and cannot take one.",
         "outlineColor": {
-          "$type": "color",
-          "$value": "{ins.color.accent}"
+          "$value": "{ins.ring.color}"
         }
       },
       "disabled": {
+        "$description": "A slider that cannot move draws its thumb in the strong line's colour in place of the accent.",
         "color": {
-          "$type": "color",
           "$value": "{ins.color.lineStrong}"
         }
-      }
-    },
-    "sliderTrack": {
-      "$description": "The line the thumb of a slider moves along.",
-      "blockSize": {
-        "$type": "dimension",
-        "$value": "{ins.size.dot}"
       },
-      "borderRadius": {
-        "$type": "dimension",
-        "$value": "{ins.radius.round}"
+      "track": {
+        "$description": "The line the thumb of a slider moves along.",
+        "blockSize": {
+          "$value": "{ins.size.dot}"
+        },
+        "borderRadius": {
+          "$value": "{ins.radius.round}"
+        },
+        "backgroundColor": {
+          "$value": "{ins.color.line}"
+        }
       },
-      "backgroundColor": {
-        "$type": "color",
-        "$value": "{ins.color.line}"
-      }
-    },
-    "sliderThumb": {
-      "$description": "The thumb of a slider, a disc in the slider's colour.",
-      "inlineSize": {
-        "$type": "dimension",
-        "$value": "{ins.size.box}"
-      },
-      "blockSize": {
-        "$type": "dimension",
-        "$value": "{ins.size.box}"
-      },
-      "borderRadius": {
-        "$type": "dimension",
-        "$value": "{ins.radius.round}"
+      "thumb": {
+        "$description": "The thumb of a slider, a disc in the slider's colour.",
+        "inlineSize": {
+          "$value": "{ins.size.box}"
+        },
+        "blockSize": {
+          "$value": "{ins.size.box}"
+        },
+        "borderRadius": {
+          "$value": "{ins.radius.round}"
+        }
       }
     }
   }

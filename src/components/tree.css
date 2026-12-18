@@ -25,7 +25,7 @@ insufferable-tree ul {
 
 insufferable-tree ul ul {
   /* The guide runs down the parent's chevron: the row's padding and half the chevron's width. */
-  margin-inline-start: calc(t(insufferable.ins.space.2) + 0.5em);
+  margin-inline-start: calc(t(insufferable.ins.tree.row.paddingInline) + 0.5em);
   border-inline-start-style: solid;
   @apply --ins-tree-indent;
 }
@@ -51,8 +51,6 @@ insufferable-tree li[role=treeitem] {
     content: '';
     flex: none;
     inline-size: 1em;
-    font-family: t(insufferable.ins.font.family.icon);
-    line-height: 1;
     text-align: center;
     @apply --ins-tree-chevron;
   }
