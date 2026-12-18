@@ -1,0 +1,63 @@
+# Contract: the rules of the tokens, as the test holds them
+
+The lanes meet here. The lane that writes the test writes it against this page and not against the tokens as they
+are; the lanes that move the tokens make them pass it. No rule has a list of exceptions. Each failure names the
+token's path, its file and the rule.
+
+The test is `test/rules.test.ts`. It reads the token files the resolver names and the built stylesheet, through
+`@toghen/lib` where it needs a resolved value, and has one test per rule, named in prose.
+
+## The layers
+
+| Layer | Where | May read |
+|---|---|---|
+| Primitive | `quanta`, `palette`, `font.size` | nothing: a literal |
+| Scale | `space`, `radius`, `border`, `size`, `motion`, `shadow`, `font.family`, `font.weight`, `font.lineHeight`, `font.letterSpacing` | a primitive, or a literal where the ladder has no step (a border of 1 px, a duration) |
+| Role | `color.*`, `typography.*`, `ring.*` | a primitive or a scale; the ring's colour reads the accent, a role |
+| Element | every other group under `ins` | a role or a scale, never a primitive, never a literal |
+
+## The rules
+
+1. **An element token is an alias.** Its value is one whole reference.
+2. **An element token reads no primitive.** Not a quantum, not a palette step, not a font size.
+3. **A key reads its own family.** The table below; a key not in it fails until it is added here with its reason.
+4. **A key is logical.** No `Top`, `Bottom`, `Left`, `Right`, `width`, `height`.
+5. **A sub-element is nested.** No group at the top level is named another top-level group's name followed by a
+   capital.
+6. **A nested group is not a vocabulary word by accident.** A plain sub-element or variant group is not named a
+   word of the vocabulary in force at its parent; a group that is so named sits where the vocabulary puts a state.
+7. **A stylesheet reads no role or scale.** Every `t(insufferable.…)` in `src/components/*.css` names a token of
+   an element.
+8. **A stylesheet names no easing by keyword** but `linear`, and no colour but `currentColor`.
+9. **A description is owed** by every primitive, scale step, role, palette step and every group of an element. An
+   alias repeats no `$type`.
+10. **A name written by hand exists.** Every `--ins-…` in `src/**/*.ts` is declared in the built stylesheet.
+11. **Nothing is declared and never read,** but the steps of the ladder and of the palette, and the colour roles,
+    which are an app's vocabulary as much as the kit's: every other custom property of the built stylesheet is
+    read by a `var()` there, or named in `src/**/*.ts`. The run prints the list when it fails.
+
+## A key and its family
+
+| Keys | Family |
+|---|---|
+| `color`, `backgroundColor`, `border…Color`, `outlineColor`, `accentColor` | `color` |
+| `padding…`, `margin…`, `gap`, `rowGap`, `columnGap`, `inset…` | `space` |
+| `borderRadius` | `radius` |
+| `border…Width`, `textDecorationThickness`, `textUnderlineOffset` | `border` |
+| `outlineWidth`, `outlineOffset` | `ring` |
+| `inlineSize`, `blockSize` and their `min` and `max` | `size` |
+| `font` | `typography` |
+| `fontFamily`, `fontWeight` | `font.family`, `font.weight` |
+| `boxShadow` | `shadow` |
+| `transitionDuration`, `animationDuration`, `interestDelayStart`, `interestDelayEnd`, `transitionTimingFunction` | `motion` |
+
+## Proving a rule
+
+Each rule's test also runs on a token made to break it, in memory, and asserts the failure names it. One broken
+token per rule, no fixtures on disk.
+
+## The app's side
+
+`scripts/check.mjs` already stops an app's build on an override of a token path that does not exist. It gains the
+palette: an override of `palette.<family>.<step>` that the generated palette does not hold stops the build, naming
+the path and the steps that exist. Its check is in `test/check.test.ts`.
