@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 2026-12-18
 
 - **An app may live in one shadow root, and the kit goes with it.** The tokens, the page's text and the button rules are written on `:root, :host`; the build writes `fonts.css`, the faces alone, for the document to link, and the package exports it; the shell, the tree, the table and the calendar look in their own tree. `dev/shadow.html` is the proof. Nothing changes for an app in a document.
 
