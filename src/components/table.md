@@ -1,6 +1,6 @@
 # Table
 
-The native `<table>`, its cells and its caption, by element name.
+The native `<table>`, its cells and its caption, drawn by element name. Wrapped in `<insufferable-table>`, a column sorts and a checkbox selects a row; without script it is a table whose sort buttons do nothing and whose boxes check.
 
 ```html
 <table>
@@ -10,16 +10,7 @@ The native `<table>`, its cells and its caption, by element name.
 </table>
 ```
 
-- **Rows are divided by a line,** and the borders collapse.
-- **A header cell, `th`,** is quieter (`text.2`), in the label style, over a stronger line (`lineStrong`). A row's header is one too.
-- **Cells start where the text starts,** in either direction, and sit at the top of their row.
-- **The caption** is quieter, in the label style, at the start.
-
-Not built: numbers aligned to the end, a row under the pointer. Sorting and selecting a row, and a header that stays at the top, are the table element's, below.
-
-## Sort and select
-
-`<insufferable-table>` wraps a native `<table>`; without script it is a table whose sort buttons do nothing and whose boxes check.
+To sort and select:
 
 ```html
 <insufferable-table>
@@ -36,9 +27,82 @@ Not built: numbers aligned to the end, a row under the pointer. Sorting and sele
 </insufferable-table>
 ```
 
-- **A column sorts when its header cell has `aria-sort`** and a `<button>` holds its title, as the Authoring Practices' sortable table has it (https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/). The element writes `commandfor` and `command="--sort"` on the button.
-- **`--sort` sets `aria-sort`** on the header that sent it, `ascending` then `descending` at each press, and `none` on the others, and puts the rows of each `<tbody>` in that order. A cell is read as the `value` of a `<data>` or the `datetime` of a `<time>` it holds, else as its text; two numbers sort as numbers, and any other text in the page's language, digits by value, in any case. The sort is stable. An app that holds its rows elsewhere cancels the command, sorts, and writes `aria-sort`.
-- **The mark** after the title is a glyph of the icon font: two chevrons while unsorted, an arrow up, an arrow down. The sorted column's title is in the text colour, the others' in the header's quieter one.
-- **Selecting is the platform's.** A row is selected by a checkbox in it. The checkbox in the header checks and unchecks the others and shows, as a checkbox does, that only some are checked (`indeterminate`). A row with its box checked takes the accent's tint (`ins.tableRow`, by `:has(:checked)`). The element sends nothing: the checkboxes' own `change` is heard, and the app reads which are checked. `aria-selected` is not written on a row, since it is not allowed on a row of a table; the checkbox says it.
-- **The element is a box** that scrolls sideways when the table is wider than it is, and up when the app gives it a height; the header stays at the top of it (`position: sticky`).
-- **Not built:** a grid in the Authoring Practices' sense, with the arrows moving from cell to cell and cells that are edited; a column that is resized, moved or hidden; sorting by more than one column; virtual scrolling. Whether any of them is a table or another element is open.
+Its page is [`dev/table.html`](../../dev/table.html), which links back here.
+
+## Writes
+
+The native table: nothing; the stylesheet draws it.
+
+`<insufferable-table>`:
+
+- **On itself:** an `id`, `ins-table-` and a number, when it has none.
+- **On the sort button** of each header cell in a `thead` that has `aria-sort`, the first `<button>` in it: `commandfor`, naming the element, always; and `command="--sort"` unless the button names another command.
+- **On the header cells,** in the command's default: `aria-sort`, `ascending` and then `descending` at each press on the one that sent it, `none` on the other sortable ones.
+- **The rows,** in the command's default: the rows of each `<tbody>` of the table, put in the column's order, by moving them.
+- **On the checkbox in the `thead`:** its `checked`, when every enabled box in the bodies is checked, and its `indeterminate`, when some are and some are not. When it is changed, it sets `checked` on every enabled box in the bodies to its own.
+
+`aria-selected` is not written on a row, since it is not allowed on a row of a table; the checkbox says it. It writes the buttons and the header's box at once, and again whenever the app adds or removes rows or headers, and after each change of a box.
+
+## Reads
+
+- **The native table, by element name:** `table`, `th`, `td` and `caption`. A row's header, a `th` in the body, is drawn as a header too.
+- **No class.** `<insufferable-table>` is not a variant but the element that wraps the table.
+- **On a header cell in a `thead`:** `aria-sort`, which makes its column sortable and says its order, and the `<button>` inside it, which holds its title, as the [Authoring Practices' sortable table](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/) has it; whether the button has a `command`.
+- **A cell, when sorting:** the `value` of a `<data>` or the `datetime` of a `<time>` it holds, else its text. Two numbers sort as numbers; any other text in the language of the nearest `lang` around the element, or around the host of its shadow root, or the document's, with digits by value and in any case.
+- **The checkboxes:** the one in the `thead`, and those in the bodies that are not `disabled`, with their `checked`, and their `change`.
+- It watches the rows and the headers coming and going, not their attributes: a box checked by script, which sends no `change`, is read at the next change.
+- **The platform's own states:** on a sort button `:hover` and `:focus-visible`; on a row `:has(input:checked)`.
+- **The tokens:** the group `ins.table`, in `tokens/table.tokens.json`, and nothing outside it; each of its tokens is an alias of a role or a scale, but the sort mark's face, `font.family.icon`, and its line, `font.lineHeight.tight`.
+
+## Sends
+
+`--sort`, from a column's sort button, to the element, on a click, Enter or Space. The command is the platform's, sent by the button's `commandfor` and `command`, so an app hears it with one `command` listener at its root and cancels it to own the order. The element sends nothing when a box is checked: the checkboxes' own `change` is the platform's, and the app reads which are checked.
+
+## Default
+
+Unless the app cancels `--sort`, the element sets `aria-sort` on the header that sent it, `ascending` then `descending` at each press, and `none` on the others, and puts the rows of each `<tbody>` in that order. The sort is stable: rows with the same key keep the order they had. An app that holds its rows elsewhere cancels the command, sorts, and writes `aria-sort` itself.
+
+Drawn, the borders collapse and the rows are divided by a line, `color.line` at `border.1` (1 px). A cell is in the body style, `typography.body`, in `color.text.1`, padded `space.2` (8 px) above and below and `space.3` (13 px) along the line; it starts where the text starts, in either direction, and sits at the top of its row. A header cell, `th`, is quieter, `color.text.2`, in the label style, `typography.label`, over a stronger line, `color.lineStrong`. The caption is quieter, `color.text.2`, in the label style, at the start, padded `space.2` (8 px) above and below.
+
+`<insufferable-table>` is a box that scrolls sideways when the table is wider than it, and up when the app gives it a height; the table fills its width, and the header stays at the top of it (`position: sticky`), on the surface, `color.surface`, so the rows do not show through. A sortable column's title is a button as quiet as the header, with corners of `radius.1` (8 px) and a mark after it, `space.1` (5 px) away: a glyph of the icon font, two chevrons while unsorted, an arrow up for ascending, an arrow down for descending.
+
+## States
+
+- **Sorted** (`aria-sort="ascending"` or `"descending"`): the column's title is in the text colour, `color.text.1`, the others in the header's quieter one, and the mark is the order's arrow.
+- **A title under the pointer** (`:hover`) takes the first text colour, to show it can be pressed.
+- **A selected row,** whose box is checked, takes the accent's tint, `color.accentTint`.
+- **The header's box** is checked when every row is, and shows, as a checkbox does, that only some are (`indeterminate`).
+
+## Keyboard
+
+None of its own. A sort button is a button: Tab reaches it, and Enter or Space presses it. A checkbox is a checkbox: Tab reaches it, and Space checks it. The arrows do not move from cell to cell.
+
+## Focus
+
+A sort button, reached from the keyboard (`:focus-visible`), draws the ring outside itself, since the cell around it has room: an outline of `ring.width` (2 px) in `ring.color`, the accent, `ring.outset` (2 px) away. The outline is always there and clear at rest. A checkbox draws its own: see [Checkbox, radio, switch](./choice.md).
+
+## Right to left
+
+Cells start where the text starts, at the right, and the columns run from the right, as a table's do. The mark follows the title, to its left. Nothing is mirrored by the element.
+
+## Contrast
+
+The pairs it forms, in light and in dark, as measured on the hex values of the built stylesheet with `contrast` from `src/color.ts`. Those marked as gated are in the contrast gate, `src/color.ts`, which refuses a theme that breaks them.
+
+| Pair | Owes | Light | Dark | |
+|---|---|---|---|---|
+| `text.1` on `surface`, a cell, and a sorted or pointed title | 4.5 | 16.92 | 14.88 | gated |
+| `text.2` on `surface`, a header cell and the caption | 4.5 | 4.96 | 6.73 | gated |
+| `lineStrong` on `surface`, the line under the header | 3 | 3.49 | 4.84 | gated |
+| `text.1` on `accentTint`, a selected row | 4.5 | 16.39 | 13.20 | gated |
+| `accent` on `surface`, the focus ring | 3 | 5.15 | 5.81 | gated, at 4.5 |
+
+The line between the rows, `line` on `surface`, 1.28:1 in light and 1.68:1 in dark, owes nothing: it parts rows that their text already tells apart.
+
+## Without script
+
+The table is drawn the same. The sort buttons do nothing, the boxes check one by one, and the header's box neither checks the others nor shows that some are checked; a checked row still takes the tint, which is the stylesheet's.
+
+## Not built
+
+Numbers aligned to the end; a row under the pointer; a grid in the Authoring Practices' sense, with the arrows moving from cell to cell and cells that are edited; a column that is resized, moved or hidden; sorting by more than one column; virtual scrolling. Whether any of them is a table or another element is open.

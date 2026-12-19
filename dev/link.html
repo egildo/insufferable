@@ -4,23 +4,107 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · link</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-</style>
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/link.md">
+<script type="module" src="page.js"></script>
 
-<h1>Links</h1>
+<section id="anatomy">
+  <p>The native <code>a</code> with an <code>href</code>, in the accent and always underlined.</p>
+  <p data-sample>A quince is the fruit of <a href="#anatomy">Cydonia oblonga</a>.</p>
+  <dl>
+    <dt>The words</dt>
+    <dd>In the accent, in the font of the text around them.</dd>
+    <dt>The underline</dt>
+    <dd>Always there, a little below the words; it thickens under the pointer.</dd>
+    <dt>The focus ring</dt>
+    <dd>Drawn outside the words when the link is reached from the keyboard: press Tab to see it.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <p>A quince is the fruit of <a href="#anatomy">Cydonia oblonga</a>.</p>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <p>A quince is the fruit of <a href="#anatomy">Cydonia oblonga</a>.</p>
+    </div>
+  </div>
+</section>
 
-<h2>In running text</h2>
-<p>A quince is the fruit of <a href="#cydonia">Cydonia oblonga</a>, a small tree of the rose family. Raw it is hard and sour; <a href="#cooking">cooked</a>, it turns pink and fragrant.</p>
+<section id="variants">
+  <p>None: a link reads no class, and takes the font of the text around it.</p>
+</section>
 
-<h2>Beside a label and a heading</h2>
-<p><label>Name <input placeholder="Quince"></label></p>
-<p><a href="#help">What should I write here?</a></p>
+<section id="states">
+  <p>Hover and focus are yours to try: point at a link, reach it with Tab. A link has no attribute state of its own; an <code>a</code> with no <code>href</code> is no link to the platform, and stays text.</p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Variant</th>
+        <th scope="col">At rest</th>
+        <th scope="col">No <code>href</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Link</th>
+        <td><a href="#states">Cydonia oblonga</a></td>
+        <td><a>Cydonia oblonga</a></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
 
-<h2>Not a link</h2>
-<p>An <code>a</code> with no <code>href</code> is <a>text to the platform</a>, and stays plain.</p>
+<section id="long-text">
+  <p>A link wraps with its sentence, and its underline follows each line.</p>
+  <p><a href="#long-text">The quince, the medlar and the service tree, three fruits of the rose family that stay hard and sour until frost or keeping softens them</a></p>
+  <div class="narrow">
+    <p>See <a href="#long-text">the quince, the medlar and the service tree, three fruits of the rose family</a>.</p>
+  </div>
+</section>
 
-<p id="cydonia">Cydonia.</p>
-<p id="cooking">Cooking.</p>
-<p id="help">Help.</p>
+<section id="rtl">
+  <div dir="rtl" lang="ar">
+    <p>السفرجل ثمرة <a href="#rtl">شجرة السفرجل الشائع</a>، من الفصيلة الوردية.</p>
+  </div>
+</section>
+
+<section id="composition">
+  <p>In running text, between words that are not links.</p>
+  <p>A quince is the fruit of <a href="#composition">Cydonia oblonga</a>, a small tree of the rose family. Raw it is hard and sour; <a href="#composition">cooked</a>, it turns pink and fragrant.</p>
+  <p>In a heading and in small print, in their fonts.</p>
+  <h3>Read <a href="#composition">the season's list</a></h3>
+  <p><small>Picked on <a href="#composition">the first of October</a>.</small></p>
+  <p>Under a field, as its help.</p>
+  <div class="stack">
+    <label>Name <input placeholder="Quince"></label>
+    <a href="#composition">What should I write here?</a>
+  </div>
+  <p>Beside a button: the button acts, the link goes somewhere.</p>
+  <p class="row">
+    <button class="solid">Save</button>
+    <a href="#composition">Read the recipe first</a>
+  </p>
+</section>
+
+<section id="events">
+  <p>A link sends the platform's <code>click</code> and goes where its <code>href</code> says. Here the page writes the click to the log and keeps you where you are; an app would let it go.</p>
+  <p class="row">
+    <a href="#anatomy">Cydonia</a>
+    <a href="#composition">Cooking</a>
+    <a>No href</a>
+  </p>
+</section>
+
+<script type="module">
+  import { log } from './page.js';
+
+  // The app hears the clicks on the links in this section; an `a` with no `href` hears one too, and goes nowhere.
+  document.getElementById('events').addEventListener('click', (event) => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    event.preventDefault();
+    log(`click on "${link.textContent}", ${link.hasAttribute('href') ? `to ${link.getAttribute('href')}` : 'no href'}`);
+  });
+</script>
 </html>

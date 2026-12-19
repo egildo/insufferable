@@ -124,7 +124,7 @@ An element's document is a file beside its code, `src/components/<element>.md`, 
 
 The eleven after the name are second-level headings. A heading with nothing under it says "None.", so that an absence is written and not forgotten. A figure with a unit follows the token it comes from, the value in brackets, as `size.control` (34 px): the token is the source, and the figure only saves the reader a lookup. The document links its page, and the page links back.
 
-Six tests are to hold the standard, in `test/standard.test.ts`, each failure naming the element and the file: every stylesheet has a page of its name and every basic element a document; every basic element's document has the twelve headings in order; no page holds a colour written by hand, or a style element outside the frame's allowance; every figure in a document follows a token and agrees with it; every class variant of a basic element is a row of its page's state table; every basic element's page has the seven written sections in order. The list of the basic elements is one array in that test, the only list kept by hand. The tests are not written yet.
+Six tests hold the standard, in `test/standard.test.ts`, each failure naming the element and the file: every stylesheet has a page of its name and every basic element a document; every basic element's document has the twelve headings in order; no page holds a colour written by hand, or a style element outside the frame's allowance; every figure in a document follows a token and agrees with it; every class variant of a basic element is a row of its page's state table; every basic element's page has the seven written sections in order. The list of the basic elements is one array in that test, the only list kept by hand.
 
 ## What it holds
 
@@ -260,7 +260,7 @@ An app themes insufferable with its own CSS after the stylesheet. The stylesheet
 }
 ```
 
-`light-dark()` is the platform's way to give one colour for each scheme in one declaration; it reads the page's `color-scheme`, which the base sets to `light dark`. An app's own `light-dark()` colours follow `color-scheme` set on `:root` or on one container, as the stock roles do. `dev/theme.html` is the demo page restyled this way: a terracotta accent in both schemes, with square corners, in ten lines.
+`light-dark()` is the platform's way to give one colour for each scheme in one declaration; it reads the page's `color-scheme`, which the base sets to `light dark`. An app's own `light-dark()` colours follow `color-scheme` set on `:root` or on one container, as the stock roles do. The Theme switch on every page of `dev/` restyles the page this way: a terracotta accent in both schemes, with square corners, in ten lines of `dev/page.css`.
 
 What an app may set: any role under `ins.color`, `ins.radius`, `ins.space`, `ins.size` and `ins.font`, by its custom property. What it should set together: a role and its companions (the accent with its strong, deep, tint and the text on it), since the system names them apart so that each pair can be measured. This route does not measure for the app, and it does not regenerate a palette: a brand colour is chosen by hand, and its contrast checked by hand. A derived theme, from a hue and a warmth, with the contrast gate, is the config's `theme`, below.
 
@@ -347,7 +347,7 @@ The base layer sets, by element name:
 
 - **The page** in the body style, the text colour and the surface (`ins.page`), in either colour scheme.
 - **Every heading** with 24px above it and 8px below, in the body style in bold (`ins.heading`); `h1`, `h2` and `h3` then take the display, title and heading styles (`ins.heading.h1` to `h3`).
-- **Small print and a caption** in the small style (`ins.small`), and **code, `kbd`, `samp` and `pre`** in the monospace (`ins.code`).
+- **Small print and a caption** in the small style (`ins.small`), and **code, `samp` and `pre`** in the monospace (`ins.code`). A key, `kbd`, is not code: it is a keycap, drawn by its own stylesheet, [`src/components/kbd.css`](./src/components/kbd.css), and told in [its document](./src/components/kbd.md).
 
 Everything else inherits, and keeps the browser's own margins: paragraphs, lists, quotes. The base sets no line length; that is the page's. The type page in `dev/` shows the styles, both families across their axes, and an article that uses them all.
 
@@ -440,6 +440,10 @@ An inspector: `<fieldset class="properties">` holding a `<legend>` and `div.prop
 ### Status
 
 A status: `<small class="status ok">Synced</small>`, with `ok`, `warn`, `danger` or `off`. Its document is [`src/components/status.md`](./src/components/status.md).
+
+### Kbd
+
+A key of the keyboard, drawn as a keycap: `<kbd>`, and a chord as a `<kbd>` that holds one per key. Its document is [`src/components/kbd.md`](./src/components/kbd.md).
 
 ### Log
 

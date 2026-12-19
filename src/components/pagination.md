@@ -13,7 +13,9 @@ Pages of a list: `<nav aria-label="Pagination">` holding a `<ul class="paginatio
 </nav>
 ```
 
-- **A link or a button** per page: a link where each page is an address, a button where the app swaps the page itself. Both are drawn alike (`ins.paginationItem`), square at `control`, a wash under the pointer.
+- **A link or a button** per page: a link where each page is an address, a button where the app swaps the page itself. Both are drawn alike (`ins.paginationItem`), square at `size.control` (34 px), a wash under the pointer.
 - **The current page** has `aria-current="page"` and takes the accent, with the text on it 5.3:1 in light and 5.8:1 in dark. It is the app that says which page is current: the element keeps no state, and which pages to show, ellipsis included, is the app's.
 - **A page out of reach** is `aria-disabled="true"` and goes grey.
 - **Right to left.** The previous and next icons are the app's to choose; the stylesheet does not turn them.
+
+Not built: the choice of which pages to show and the ellipsis between them, which are the app's; previous and next icons that turn right to left.

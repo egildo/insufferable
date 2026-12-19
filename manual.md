@@ -1,6 +1,6 @@
 # insufferable — Manual
 
-> **Audience:** whoever builds an app on insufferable, and whoever writes an element of their own in the same manner. The reference for every element and token is [specs.md](./specs.md); the config, key by key, is [guide.md](./guide.md); the reasons behind each ruling are in [decisions.md](./decisions.md). This is the method.
+> **Audience:** whoever builds an app on insufferable, and whoever writes an element of their own in the same manner. Each element is told by its document, `src/components/<element>.md`, beside its code, and shown by its page, `dev/<element>.html`; the principles, the element contract and the tokens are in [specs.md](./specs.md); the config, key by key, is [guide.md](./guide.md); the reasons behind each ruling are in [decisions.md](./decisions.md). This is the method.
 
 ---
 
@@ -89,14 +89,14 @@ The kit is small on purpose, and some of the restraint is the point. Before reac
 
 **One choice among a few, visible at once:** radios. As a `fieldset.segmented` they are joined segments, as a `fieldset.choices` they are rows with a title and a description. Both are the platform's radio group, and the stylesheet does the rest; neither has an element or a command.
 
-**Something that opens over the page.** Four things do, and the choice is the meaning:
+**Something that opens over the page.** Five things do, and the choice is the meaning:
 
 | It is | Use | Open state |
 |---|---|---|
 | A list of actions | `insufferable-menu popover` | the platform's, by `toggle-popover` |
 | Something to glance at and leave: two fields, a colour, a definition | a `div` with `popover` | the platform's |
 | Something that must be answered | `dialog`, by `show-modal`; `role="alertdialog"` for a confirmation | the platform's, by `show-modal` and `close` |
-| A panel beside the page, the page still readable | `dialog.drawer`, by `show` or `show-modal` | the platform's |
+| A panel beside the page, the page still readable | `dialog.drawer`, by `show-modal`, or by the app's script with `show()` when the page stays usable behind it, since the platform has no command for that | the platform's |
 | A hint that adds to a control's own name | `insufferable-tooltip popover="hint"` | the platform's, by `interestfor` |
 
 A tooltip is never where a person learns something they need: the control keeps its own name, and a touch screen may never show the hint.
@@ -104,6 +104,12 @@ A tooltip is never where a person learns something they need: the control keeps 
 **A message.** A `div[role=note]` is a note in the flow, part of the page. A `div[role=alert]` is one that appears after an action and must be announced. A toast is a message that comes without being asked, into a region that is in the page from the start, `div.toasts[role=status]`, so that what is put into it is announced politely. The app puts a toast in and takes it out, and the time-out is the app's, stopped while the pointer or focus is on it.
 
 **Things that hold things.** A `section.card` is a surface with a hairline. A `section.empty` is a place with nothing in it yet, dashed. A `div.skeleton` stands where content will be, hidden from assistive technology, inside a region that says `aria-busy="true"`. An `insufferable-shell` is an application: a dock, side panes, a main pane, each pane a landmark, a splitter between two of them, and below a width the side panes open over the main one as popovers.
+
+**Small things beside a name.** None of these has a script or a command. A `small.tag` is a kind beside a name, "String", in small capitals; it is not a control, and a tag that does something is a button. A `small.status` is a mark, `ok`, `warn`, `danger`, `off` or `new`, each with a shape as well as a colour; its word is read by assistive technology and not shown, so a page that wants the word seen writes it beside. A count is the platform's `data` after a control's name, `<button>Messages <data value="3">3</data></button>`: it keeps the control's colour, and its figures are tabular, so a count that changes does not move the name. A key is the native `kbd`, drawn as a keycap; a chord is a `kbd` that holds one `kbd` per key, and only the keys inside are drawn.
+
+**A row of controls.** An `insufferable-toolbar` holds buttons and gives them one tab stop, which the arrows move along. A button in it with `aria-pressed` is a toggle and sends `--press`; one with `aria-expanded` and `aria-controls` shows and hides what it names and sends `--expand`; any other is left as it is. Moving along the toolbar presses nothing.
+
+**A break.** An `hr` is a thematic break: what follows it is about something else. It has one look, and a menu draws its own, tighter.
 
 **Composing.** Elements compose because none of them owns anything:
 
@@ -280,7 +286,7 @@ A role comes with its companions: the accent with `accentStrong`, `accentDeep`, 
 
 **What to keep.** The names. The stylesheet refers to every token by name, the FigCraft component files refer to them by name, and an app that renames one has to rebuild the world. Override values, add groups of your own, rename nothing.
 
-**Why we measure.** A brand colour chosen by eye is the commonest way an interface fails the people with the least sight to spare. The config's `theme` generates a palette from a hue and a neutral, points the system's roles at it, and then measures every pair of roles the elements put together, in both schemes: text on each surface at 4.5:1, a control's edge at 3:1, the text on the accent, the statuses. A brand role that falls short moves along its ramp a step at a time, and the build says how far it moved; a brand that cannot hold is refused with every pair named. The stock system passes unmoved. The first step up, a role set by hand in CSS, measures nothing, and is fine for a prototype; an app that will be used builds from a config.
+**Why we measure.** A brand colour chosen by eye is the commonest way an interface fails the people with the least sight to spare. The config's `theme` generates a palette from a hue and a neutral, points the system's roles at it, and then measures the pairs of roles listed in `src/color.ts`, in both schemes: text on each surface at 4.5:1, a control's edge at 3:1, the text on the accent, the statuses. A basic element's document lists the pairs it owes under "Contrast"; a pair the list does not hold is not gated. A brand role that falls short moves along its ramp a step at a time, and the build says how far it moved; a brand that cannot hold is refused with every pair named. The stock system passes unmoved. The first step up, a role set by hand in CSS, measures nothing, and is fine for a prototype; an app that will be used builds from a config.
 
 **The three steps up**, in full in [guide.md](./guide.md):
 
@@ -306,11 +312,11 @@ There is almost none, and that is a position. A state changes at once: a tab sel
 
 ## 10. Checking your work
 
-**Look at it.** Every element has a page in `dev/`, and `dev/index.html` shows them all. Serve the folder, open it, switch the system scheme, narrow the window, press Tab and the arrows. An app built from a config looks at its own page the same way; `dev/theme.html` and `examples/app` show the two theming routes side by side.
+**Look at it.** Every stylesheet in `src/components` has a page of its name in `dev/`, which a test holds; the spinner and the splitter, which have no stylesheet of their own, are shown on the progress page and the shell page. Serve the folder, open `dev/index.html` or an element's page, switch the system scheme, narrow the window, press Tab and the arrows. An app built from a config looks at its own page the same way; the Theme switch on every page of `dev/`, on `dev/demo.html` among them, and `examples/app` show the two theming routes side by side.
 
-**Measure it.** The colours the build checks are listed in `scripts/color.ts` as pairs with the ratio each owes. An app's own element that puts two roles together that the list does not pair should check the pair once, in both schemes. The kit's rule of thumb: 4.5:1 for text, 3:1 for the edge of a control and for a graphic that carries meaning, and a state's mark should never be colour alone, which is why a status has a shape as well as a colour and a link is always underlined.
+**Measure it.** The colours the build checks are listed in `src/color.ts` as pairs with the ratio each owes. An app's own element that puts two roles together that the list does not pair should check the pair once, in both schemes. The kit's rule of thumb: 4.5:1 for text, 3:1 for the edge of a control and for a graphic that carries meaning, and a state's mark should never be colour alone, which is why a status has a shape as well as a colour and a link is always underlined.
 
-**Test the rules, not the DOM.** `pnpm test` runs the kit's tests with Node's own test runner and type stripping, no browser, because what is tested is the pure functions: the keyboard walks, the date arithmetic, the filtering, the config's refusals, the build's layout. An element is thin by design, and a test that mounts one proves little the function tests did not.
+**Test the rules, not the DOM.** `pnpm test` runs the kit's tests with Node's own test runner and type stripping, no browser, because what is tested is the pure functions: the keyboard walks, the date arithmetic, the filtering, the config's refusals, the build's layout. The same run reads the tokens and the stylesheets against the rules of the element tokens, and the pages and the documents against the standard of [specs.md](./specs.md#the-standard-a-page-and-a-document). An element is thin by design, and a test that mounts one proves little the function tests did not.
 
 **Browsers.** Checked in Chrome. Firefox and Safari are not yet checked, and the honest expectation is that anchor positioning and `interestfor` are where they will differ first. The tooltip carries its fallback; the menu and the popover open where the browser puts a popover when anchor positioning is missing, which is usable and not pretty. Screen readers and touch are not yet checked on the newer elements either. These are the open items, written down so they are not mistaken for a position.
 
@@ -327,4 +333,4 @@ Written plainly, so that the next person does not have to rediscover the reasons
 - **A design system's habit as a reference.** Many systems draw a pressed icon button as a wash. The wash is 1.16:1 against the page, under the 3:1 a state's mark wants, so the kit draws it in the accent and says why in the element's section. When a habit and a measurement disagree, the measurement is kept.
 - **Renaming.** A prefix renames the elements, and only the elements. Custom properties, token paths, commands and classes keep their names, so that two apps built from the kit, and the kit's own FigCraft files, speak one vocabulary.
 
-What is not refused, only not built yet, is listed at the end of each element's section in [specs.md](./specs.md) under "Not built", and in [guide.md](./guide.md#not-yet).
+What is not refused, only not built yet, is listed under "Not built" in each element's document: under a heading of that name in a basic element's, which a test holds, and in a "Not built" list in the others'. What the kit as a whole has not built is in [guide.md](./guide.md#not-yet).

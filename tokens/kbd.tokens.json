@@ -1,0 +1,37 @@
+{
+  "ins": {
+    "kbd": {
+      "$description": "A key, the native kbd, drawn as a keycap: a strong line all round and a heavier one below, on the fill, its legend in the caption style. A kbd that holds kbd elements is a chord, and only the keys inside are drawn.",
+      "color": {
+        "$value": "{ins.color.text.1}"
+      },
+      "backgroundColor": {
+        "$value": "{ins.color.fill}"
+      },
+      "borderColor": {
+        "$value": "{ins.color.lineStrong}"
+      },
+      "borderWidth": {
+        "$value": "{ins.border.1}"
+      },
+      "borderBlockEndWidth": {
+        "$value": "{ins.border.2}"
+      },
+      "borderRadius": {
+        "$value": "{ins.radius.1}"
+      },
+      "paddingInline": {
+        "$value": "{ins.space.1}"
+      },
+      "minInlineSize": {
+        "$value": "{ins.size.icon}"
+      },
+      "minBlockSize": {
+        "$value": "{ins.size.icon}"
+      },
+      "font": {
+        "$value": "{ins.typography.caption}"
+      }
+    }
+  }
+}

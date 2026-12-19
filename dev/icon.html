@@ -4,35 +4,142 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · icon</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/icon.md">
 <script type="module" src="../dist/components/icon.js"></script>
 <script type="module" src="../dist/components/tabs.js"></script>
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  .row { display: flex; gap: 1rem; align-items: center; }
-</style>
+<script type="module" src="page.js"></script>
 
-<h1>Icons</h1>
+<section id="anatomy">
+  <p><code>insufferable-icon</code> naming a shipped icon in its <code>name</code>. The stylesheet draws it, from the icon font.</p>
+  <div class="stack">
+    <insufferable-icon name="heart" aria-label="Favourite" data-sample></insufferable-icon>
+  </div>
+  <dl>
+    <dt>The box</dt>
+    <dd>One em square, clipping what overflows, set on the middle of the text around it.</dd>
+    <dt>The glyph</dt>
+    <dd>The icon's character in the icon font, at the icon style's size, in the text colour around it.</dd>
+    <dt>The name</dt>
+    <dd>With <code>aria-label</code> or <code>aria-labelledby</code> it is an image of that name; without, decoration, hidden from assistive technology.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <p class="row">
+        <insufferable-icon name="home"></insufferable-icon>
+        <insufferable-icon name="search"></insufferable-icon>
+        <insufferable-icon name="settings"></insufferable-icon>
+        <insufferable-icon name="heart" aria-label="Favourite"></insufferable-icon>
+      </p>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <p class="row">
+        <insufferable-icon name="home"></insufferable-icon>
+        <insufferable-icon name="search"></insufferable-icon>
+        <insufferable-icon name="settings"></insufferable-icon>
+        <insufferable-icon name="heart" aria-label="Favourite"></insufferable-icon>
+      </p>
+    </div>
+  </div>
+</section>
 
-<h2>Glyphs</h2>
-<p class="row">
-  <insufferable-icon name="home"></insufferable-icon>
-  <insufferable-icon name="search"></insufferable-icon>
-  <insufferable-icon name="settings"></insufferable-icon>
-  <insufferable-icon name="x"></insufferable-icon>
-  <insufferable-icon name="heart" id="named" aria-label="Favourite"></insufferable-icon>
-  <insufferable-icon name="info-circle" style="color: #0a6fb8"></insufferable-icon>
-</p>
+<section id="variants">
+  <p>The icon reads no class: it has one look, and the name picks the glyph. These are the icons insufferable ships.</p>
+  <p class="row" id="shipped">
+    <insufferable-icon name="adjustments-horizontal"></insufferable-icon>
+    <insufferable-icon name="arrow-back-up"></insufferable-icon>
+    <insufferable-icon name="arrow-down"></insufferable-icon>
+    <insufferable-icon name="arrow-forward-up"></insufferable-icon>
+    <insufferable-icon name="arrow-up"></insufferable-icon>
+    <insufferable-icon name="bold"></insufferable-icon>
+    <insufferable-icon name="check"></insufferable-icon>
+    <insufferable-icon name="chevron-down"></insufferable-icon>
+    <insufferable-icon name="chevron-left"></insufferable-icon>
+    <insufferable-icon name="chevron-right"></insufferable-icon>
+    <insufferable-icon name="code"></insufferable-icon>
+    <insufferable-icon name="folder"></insufferable-icon>
+    <insufferable-icon name="heart"></insufferable-icon>
+    <insufferable-icon name="help-circle"></insufferable-icon>
+    <insufferable-icon name="home"></insufferable-icon>
+    <insufferable-icon name="inbox"></insufferable-icon>
+    <insufferable-icon name="info-circle"></insufferable-icon>
+    <insufferable-icon name="italic"></insufferable-icon>
+    <insufferable-icon name="list-tree"></insufferable-icon>
+    <insufferable-icon name="mail"></insufferable-icon>
+    <insufferable-icon name="moon"></insufferable-icon>
+    <insufferable-icon name="printer"></insufferable-icon>
+    <insufferable-icon name="restore"></insufferable-icon>
+    <insufferable-icon name="search"></insufferable-icon>
+    <insufferable-icon name="selector"></insufferable-icon>
+    <insufferable-icon name="settings"></insufferable-icon>
+    <insufferable-icon name="stack-2"></insufferable-icon>
+    <insufferable-icon name="x"></insufferable-icon>
+  </p>
+</section>
 
-<h2>Inside the other elements</h2>
-<insufferable-tabs aria-label="Places">
-  <button aria-controls="home"><insufferable-icon name="home"></insufferable-icon> Home</button>
-  <button aria-controls="mail"><insufferable-icon name="mail"></insufferable-icon> Mail</button>
-</insufferable-tabs>
-<div id="home">Home.</div>
-<div id="mail">Mail.</div>
+<section id="states">
+  <p>An icon has no hover, press or focus of its own: it is never reached. What it is to assistive technology follows its attributes, and a name it does not ship draws an empty box and a warning in the console.</p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Variant</th>
+        <th scope="col">At rest, decoration</th>
+        <th scope="col"><code>aria-label</code></th>
+        <th scope="col"><code>aria-labelledby</code></th>
+        <th scope="col">A name not shipped</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Icon</th>
+        <td><insufferable-icon name="heart"></insufferable-icon></td>
+        <td><insufferable-icon name="heart" aria-label="Favourite"></insufferable-icon></td>
+        <td><insufferable-icon name="heart" aria-labelledby="states-name"></insufferable-icon> <span id="states-name">Favourite</span></td>
+        <td><insufferable-icon name="quince"></insufferable-icon></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
 
-<details>
-  <summary><insufferable-icon name="help-circle"></insufferable-icon> What is a quince?</summary>
-  A hard, fragrant fruit, eaten cooked.
-</details>
+<section id="long-text">
+  <p>An icon has no text of its own. Beside a label that wraps it keeps its square and sits on the middle of its line.</p>
+  <div class="narrow">
+    <p><insufferable-icon name="info-circle"></insufferable-icon> The recipes saved for the whole kitchen, with the drafts nobody has read yet</p>
+  </div>
+</section>
+
+<section id="rtl">
+  <p>An icon mirrors nothing: a chevron that points right points right in either direction, so an app that means "next" picks the icon for its direction.</p>
+  <p class="row" dir="rtl" lang="ar">
+    <insufferable-icon name="chevron-right"></insufferable-icon>
+    <insufferable-icon name="arrow-back-up"></insufferable-icon>
+    <span><insufferable-icon name="search"></insufferable-icon> بحث</span>
+    <insufferable-icon name="heart" aria-label="مفضلة"></insufferable-icon>
+  </p>
+</section>
+
+<section id="composition">
+  <p>Inside a button, a tab and a summary, in the colour of the text around it.</p>
+  <p class="row">
+    <button><insufferable-icon name="mail"></insufferable-icon> Messages</button>
+    <button class="solid"><insufferable-icon name="check"></insufferable-icon> Done</button>
+    <button class="plain" aria-label="Settings"><insufferable-icon name="settings"></insufferable-icon></button>
+  </p>
+  <insufferable-tabs aria-label="Places">
+    <button aria-controls="home"><insufferable-icon name="home"></insufferable-icon> Home</button>
+    <button aria-controls="mail"><insufferable-icon name="mail"></insufferable-icon> Mail</button>
+  </insufferable-tabs>
+  <div id="home">Home.</div>
+  <div id="mail">Mail.</div>
+  <details>
+    <summary><insufferable-icon name="help-circle"></insufferable-icon> What is a quince?</summary>
+    A hard, fragrant fruit, eaten cooked.
+  </details>
+</section>
+
+<section id="events">
+  <p>None: an icon sends nothing.</p>
+</section>
 </html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>insufferable · meter</title>
+<link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/meter.md">
+<script type="module" src="page.js"></script>
+<style>
+  /*
+   * What this page stacks is as wide as its container, and a bar's length is what it says: the frame's column,
+   * which keeps each item at its own width, would shrink it to its label. So here each item takes the column's.
+   */
+  .stack > * { align-self: stretch; }
+</style>
+
+<p>The native <code>&lt;meter&gt;</code>: a measure in a known range. The platform's own <code>low</code>, <code>high</code> and <code>optimum</code> sort the value into the best part, the middle and the worst. The length says how much and the colour only which part, so the number is written beside it.</p>
+
+<div class="stack">
+  <label data-sample>Disk used, 24 of 100 GB <meter min="0" max="100" low="60" high="85" optimum="0" value="24"></meter></label>
+</div>
+
+<h2>The three parts</h2>
+<p>Where the best lies is <code>optimum</code>: low for a disk, high for a score.</p>
+<div class="stack">
+  <label>Disk used, 24 of 100 GB, the best part <meter min="0" max="100" low="60" high="85" optimum="0" value="24"></meter></label>
+  <label>Disk used, 72 of 100 GB, the middle <meter min="0" max="100" low="60" high="85" optimum="0" value="72"></meter></label>
+  <label>Disk used, 93 of 100 GB, the worst <meter min="0" max="100" low="60" high="85" optimum="0" value="93"></meter></label>
+  <label>Score, 8 of 10, the best part <meter min="0" max="10" low="4" high="7" optimum="10" value="8"></meter></label>
+  <label>Score, 2 of 10, the worst <meter min="0" max="10" low="4" high="7" optimum="10" value="2"></meter></label>
+</div>
+
+<h2>In a narrow box</h2>
+<div class="narrow">
+  <label>Pantry used, 14 of 20 kilograms, a label longer than the box <meter min="0" max="20" low="12" high="18" optimum="0" value="14"></meter></label>
+</div>
+
+<h2>Right to left</h2>
+<div class="stack" dir="rtl" lang="ar">
+  <label>المساحة المستخدمة، ٧٢ من ١٠٠ <meter min="0" max="100" low="60" high="85" optimum="0" value="72"></meter></label>
+</div>
+
+<h2>In a card</h2>
+<section class="card" aria-labelledby="pantry">
+  <h3 id="pantry">Pantry</h3>
+  <meter min="0" max="20" low="12" high="18" optimum="0" value="14" aria-label="Pantry used, 14 of 20 kilograms"></meter>
+  <small>14 of 20 kilograms</small>
+</section>
+</html>

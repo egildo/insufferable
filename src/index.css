@@ -35,6 +35,7 @@
 @import './components/toolbar.css' layer(ins.components);
 @import './components/count.css' layer(ins.components);
 @import './components/tag.css' layer(ins.components);
+@import './components/kbd.css' layer(ins.components);
 @import './components/chips.css' layer(ins.components);
 @import './components/choices.css' layer(ins.components);
 @import './components/properties.css' layer(ins.components);

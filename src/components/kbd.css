@@ -1,0 +1,23 @@
+/*
+ * kbd: a key, `<kbd>Esc</kbd>`, drawn as a keycap, with a heavier edge below
+ * as the key's own side. A chord is written as HTML writes it, a `kbd` that
+ * holds one `kbd` per key, `<kbd><kbd>Ctrl</kbd>+<kbd>C</kbd></kbd>`; the outer
+ * one is text around the keys and is not drawn, so only a `kbd` that holds no
+ * `kbd` is a cap. The outer one takes the font of the text around it, since
+ * the browser would set it in its own monospace, and the signs between the
+ * keys with it. A key's legend is set in the interface face, as on the
+ * keyboard itself, and a single letter is as wide as it is tall.
+ */
+
+kbd:not(:has(kbd)) {
+  display: inline-grid;
+  place-content: center;
+  box-sizing: border-box;
+  border-style: solid;
+  white-space: nowrap;
+  @apply --ins-kbd;
+}
+
+kbd:has(kbd) {
+  font: inherit;
+}

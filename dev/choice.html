@@ -4,32 +4,176 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · checkbox, radio, switch</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  fieldset { display: grid; gap: 0.5rem; justify-items: start; border: 0; padding: 0; margin: 0 0 1.5rem; }
-</style>
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/choice.md">
+<script type="module" src="page.js"></script>
 
-<h1>Checkboxes, radio buttons, switches</h1>
+<section id="anatomy">
+  <p>The native checkbox and radio button, drawn by the platform in the accent, and the switch, a checkbox with <code>role="switch"</code>, each held by its <code>label</code>.</p>
+  <div class="stack">
+    <label data-sample><input type="checkbox" checked> Ripe</label>
+    <label data-sample><input type="checkbox" role="switch" checked> Notifications</label>
+  </div>
+  <dl>
+    <dt>The box</dt>
+    <dd>The checkbox's square or the radio button's circle, drawn by the platform in the accent.</dd>
+    <dt>The track</dt>
+    <dd>The switch's ground and edge, round at both ends; in the accent when it is on.</dd>
+    <dt>The thumb</dt>
+    <dd>The switch's circle, in the surface colour: at the start when it is off, at the end when it is on.</dd>
+    <dt>The words</dt>
+    <dd>The label's, in the body style, beside the box.</dd>
+    <dt>The focus ring</dt>
+    <dd>Drawn outside the box or the track when it is reached from the keyboard: press Tab to see it.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <p class="row">
+        <label><input type="checkbox" checked> Ripe</label>
+        <label><input type="radio" name="light-cook" checked> Baked</label>
+        <label><input type="checkbox" role="switch" checked> Notifications</label>
+        <label><input type="checkbox" role="switch"> Sound</label>
+      </p>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <p class="row">
+        <label><input type="checkbox" checked> Ripe</label>
+        <label><input type="radio" name="dark-cook" checked> Baked</label>
+        <label><input type="checkbox" role="switch" checked> Notifications</label>
+        <label><input type="checkbox" role="switch"> Sound</label>
+      </p>
+    </div>
+  </div>
+</section>
 
-<fieldset>
-  <legend>Checkboxes</legend>
-  <label><input type="checkbox" checked> Ripe</label>
-  <label><input type="checkbox"> Peeled</label>
-  <label><input type="checkbox" disabled> Sold out</label>
-</fieldset>
+<section id="variants">
+  <p>No class: the kinds are the platform's input types, and the switch is a checkbox with <code>role="switch"</code>, which is both what it means and what draws it.</p>
+  <div class="stack">
+    <label data-sample><input type="checkbox"> Peeled</label>
+    <label data-sample><input type="radio" name="variant"> Stewed</label>
+    <label data-sample><input type="checkbox" role="switch"> Sound</label>
+  </div>
+</section>
 
-<fieldset>
-  <legend>Radio buttons</legend>
-  <label><input type="radio" name="cook" checked> Baked</label>
-  <label><input type="radio" name="cook"> Stewed</label>
-  <label><input type="radio" name="cook" disabled> Raw</label>
-</fieldset>
+<section id="states">
+  <p>Hover, press and focus are yours to try: point at one, press it, reach it with Tab. The checkbox's third state, <code>indeterminate</code>, is a property only script sets: the page's script sets it on the last checkbox.</p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Variant</th>
+        <th scope="col">At rest</th>
+        <th scope="col"><code>checked</code></th>
+        <th scope="col"><code>disabled</code></th>
+        <th scope="col">Checked and disabled</th>
+        <th scope="col"><code>aria-disabled="true"</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Checkbox</th>
+        <td><label><input type="checkbox"> Ripe</label></td>
+        <td><label><input type="checkbox" checked> Ripe</label></td>
+        <td><label><input type="checkbox" disabled> Ripe</label></td>
+        <td><label><input type="checkbox" checked disabled> Ripe</label></td>
+        <td><label><input type="checkbox" aria-disabled="true"> Ripe</label></td>
+      </tr>
+      <tr>
+        <th scope="row">Radio</th>
+        <td><label><input type="radio" name="state-rest"> Baked</label></td>
+        <td><label><input type="radio" name="state-checked" checked> Baked</label></td>
+        <td><label><input type="radio" name="state-disabled" disabled> Baked</label></td>
+        <td><label><input type="radio" name="state-both" checked disabled> Baked</label></td>
+        <td><label><input type="radio" name="state-aria" aria-disabled="true"> Baked</label></td>
+      </tr>
+      <tr>
+        <th scope="row">Switch, <code>role="switch"</code></th>
+        <td><label><input type="checkbox" role="switch"> Sound</label></td>
+        <td><label><input type="checkbox" role="switch" checked> Sound</label></td>
+        <td><label><input type="checkbox" role="switch" disabled> Sound</label></td>
+        <td><label><input type="checkbox" role="switch" checked disabled> Sound</label></td>
+        <td><label><input type="checkbox" role="switch" aria-disabled="true"> Sound</label></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="row">
+    <label><input type="checkbox" id="some"> Some of the fruit is ripe</label>
+  </p>
+</section>
 
-<fieldset>
-  <legend>Switches</legend>
-  <label><input type="checkbox" role="switch" checked> Notifications</label>
-  <label><input type="checkbox" role="switch"> Sound</label>
-  <label><input type="checkbox" role="switch" disabled> Location</label>
-  <label dir="rtl"><input type="checkbox" role="switch" checked> من اليمين</label>
-</fieldset>
+<section id="long-text">
+  <p>Long words wrap beside the box.</p>
+  <div class="stack">
+    <label><input type="checkbox"> Send me a note each morning with the fruit that came in overnight and what the kitchen did with it</label>
+    <label><input type="checkbox" role="switch"> Tell the whole kitchen whenever a crate of quinces arrives at the back door</label>
+  </div>
+  <div class="narrow">
+    <label><input type="radio" name="long"> Baked slowly with honey and a little lemon</label>
+    <label><input type="checkbox" role="switch" checked> Tell the whole kitchen when a crate arrives</label>
+  </div>
+</section>
+
+<section id="rtl">
+  <p>The switch is mirrored: off, its thumb sits at the right; on, at the left.</p>
+  <div class="stack" dir="rtl" lang="ar">
+    <label><input type="checkbox" checked> ناضج</label>
+    <label><input type="radio" name="rtl" checked> مخبوز</label>
+    <label><input type="checkbox" role="switch" checked> الإشعارات</label>
+    <label><input type="checkbox" role="switch"> الصوت</label>
+  </div>
+</section>
+
+<section id="composition">
+  <p>A group of checkboxes and a group of radio buttons, each named by its <code>legend</code>.</p>
+  <fieldset>
+    <legend>Toppings</legend>
+    <div class="stack">
+      <label><input type="checkbox" name="topping" checked> Cream</label>
+      <label><input type="checkbox" name="topping"> Honey</label>
+      <label><input type="checkbox" name="topping" disabled> Walnuts, sold out</label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Cooking</legend>
+    <div class="stack">
+      <label><input type="radio" name="cooking" checked> Baked</label>
+      <label><input type="radio" name="cooking"> Stewed</label>
+    </div>
+  </fieldset>
+  <p>A switch beside a field and a button, on one line.</p>
+  <p class="row">
+    <input type="search" aria-label="Search the recipes" placeholder="Quince">
+    <label><input type="checkbox" role="switch" checked> In season</label>
+    <button class="solid">Search</button>
+  </p>
+</section>
+
+<section id="events">
+  <p>Each sends the platform's <code>input</code> and <code>change</code>; the page writes the second. A checkbox with <code>aria-disabled="true"</code> still turns, and the app turns it back; a <code>disabled</code> one hears nothing.</p>
+  <div class="stack" id="settings">
+    <label><input type="checkbox" name="ripe" checked> Ripe</label>
+    <label><input type="radio" name="cook" value="baked" checked> Baked</label>
+    <label><input type="radio" name="cook" value="stewed"> Stewed</label>
+    <label><input type="checkbox" role="switch" name="notify"> Notifications</label>
+    <label><input type="checkbox" name="locked" aria-disabled="true"> Not now</label>
+    <label><input type="checkbox" name="never" disabled> Never</label>
+  </div>
+</section>
+
+<script type="module">
+  import { log } from './page.js';
+
+  // The third state of a checkbox is a property, which only script sets.
+  document.getElementById('some').indeterminate = true;
+
+  // The app hears each change, and turns back a choice that says it is disabled.
+  document.getElementById('settings').addEventListener('change', ({ target }) => {
+    if (target.ariaDisabled === 'true') {
+      target.checked = !target.checked;
+      return log(`change on ${target.name}, turned back: aria-disabled`);
+    }
+    log(`change on ${target.name}${target.type === 'radio' ? ` to ${target.value}` : `: ${target.checked ? 'checked' : 'not checked'}`}`);
+  });
+</script>
 </html>

@@ -9,7 +9,7 @@ The line between two panes that changes their sizes: `<insufferable-splitter>` b
 ```
 
 - **It writes:** `role="separator"`, `aria-orientation="vertical"`, `aria-valuemin="0"`, `aria-valuemax="100"`, `aria-valuenow`, `tabindex="0"`, and `aria-labelledby` naming its pane's heading, so it takes the pane's name; `hidden` while its pane is hidden or a popover; the pane's `inline-size`, from its value.
-- **Its value,** 0 to 100, is the pane's width between its `min-inline-size` and its `max-inline-size` (`ins.size.sideMin` and `sideMax`, 14rem and 32rem): 0 is the pane at its smallest. A splitter given no value starts from the pane's own width.
+- **Its value,** 0 to 100, is the pane's width between its `min-inline-size` and its `max-inline-size` (`size.sideMin` (233 px) and `size.measure.3` (521 px)): 0 is the pane at its smallest. A splitter given no value starts from the pane's own width.
 - **It reads:** `aria-valuenow`, and watches it, so an app that writes it, or `.value`, is followed; its pane's `hidden`.
 - **It sends** what a range input sends: `input` while the value moves, `change` once it settles, with the value in `.value`. See the contract's exception.
 - **The keyboard, as the APG lists it:** Left and Right move the splitter by 5 on its scale, so which of them grows the pane depends on which side of it the pane is; Home and End go to the pane's smallest and largest; Enter collapses the pane to its smallest and restores it.

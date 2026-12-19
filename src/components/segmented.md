@@ -10,8 +10,68 @@ A native radio group drawn as joined segments: `<fieldset class="segmented">` ho
 </fieldset>
 ```
 
-- **The platform does the rest:** one choice, the arrows move it, one tab stop, the form's value, and `change` for an app that wants to know.
-- **Each label is a segment;** its circle is hidden and stays focusable. The checked one, `:has(> input:checked)`, takes the accent's ground; a disabled one is grey, and a checked one that is disabled, as in a disabled fieldset, keeps the line's grey ground, so the choice still shows.
-- **Focus is drawn around the group,** 2px outside, while the checked segment says which; the group clips the segments to its corners.
+Its page is [`dev/segmented.html`](../../dev/segmented.html), which links back here.
+
+## Writes
+
+None. The platform keeps the choice; the stylesheet draws it.
+
+## Reads
+
+- **The class `segmented` on a `fieldset`,** its own and no other. **The selector** is the stylesheet's own; `segmented` is not a value of the variant axis, which would make the token group `ins.segmented` a part of `ins`.
+- **Each label is a segment;** its circle is hidden and stays focusable. The checked one is `:has(> input:checked)`; a disabled one is `:has(> input:disabled)`, which a `disabled` fieldset gives each of its inputs.
 - **The legend names the group and is hidden,** since a fieldset's border breaks around a visible one. A label shown beside the control is the page's.
-- **The selector** is the stylesheet's own; `segmented` is not a value of the variant axis, which would make the token group `ins.segmented` a part of `ins`.
+- **The platform's own states:** `:hover`, `:active`, and `:focus-visible` on the checked input.
+- **The tokens:** the group `ins.segmented`, in `tokens/segmented.tokens.json`, and nothing outside it. Each of its tokens is an alias of a role or a scale.
+
+## Sends
+
+Nothing of its own. **The platform does the rest:** one choice, the arrows move it, one tab stop, the form's value, and `change` for an app that wants to know.
+
+## Default
+
+The group is one edge of `color.lineStrong` at `border.1` (1 px), with corners of `radius.1` (8 px), no padding and no gap: the segments touch, and the group clips them to its corners. A segment's words are in the label style, `typography.label`, in `color.text.1` on no ground, with `space.2` (8 px) across the line and `space.3` (13 px) along it. The group grows with its words; with no room, the segments narrow and their words wrap.
+
+## States
+
+- **Checked**, a segment takes the accent's ground and the text on it, `color.accent` and `color.onAccent`: the group's one strong mark.
+- **Under the pointer** a segment shows the fill, `color.fill`, and the checked one the strong accent, `color.accentStrong`.
+- **Held down** (`:active`) a segment takes the deep fill, `color.fillDeep`, as a button does, and the checked one the deep accent, `color.accentDeep`.
+- **Disabled**, a segment keeps no ground and greys its words, `color.text.disabled`; a checked one that is disabled, as in a disabled fieldset, keeps the line's grey ground, `color.line`, so the choice still shows.
+
+## Keyboard
+
+The platform's radio group: one tab stop, on the checked segment, and the arrows move the choice, skipping a disabled segment.
+
+## Focus
+
+**Focus is drawn around the group,** while the checked segment says which: when the checked input has focus from the keyboard, `:has(input:focus-visible)`, the group takes an outline of `ring.width` (2 px) in `ring.color`, the accent, `ring.outset` (2 px) outside its edge. The outline is always there and clear at rest.
+
+## Right to left
+
+Nothing of its own. The group is an inline flex row, so the first segment sits on the right.
+
+## Contrast
+
+The pairs it forms, in light and in dark, measured with `contrast` from `src/color.ts` on the colours the built stylesheet resolves. A segment at rest has no ground, so its words stand on the page's surface. Those marked as gated are in the contrast gate, `src/color.ts`, which refuses a theme that breaks them.
+
+| Pair | Owes | Light | Dark | |
+|---|---|---|---|---|
+| `text.1` on `surface`, a segment at rest | 4.5 | 16.92 | 14.88 | gated |
+| `text.1` on `fill`, under the pointer | 4.5 | 15.93 | 11.81 | gated |
+| `text.1` on `fillDeep`, held down | 4.5 | 13.17 | 8.85 | gated |
+| `lineStrong` on `surface`, the group's edge | 3 | 3.49 | 4.84 | gated |
+| `onAccent` on `accent`, checked | 4.5 | 5.28 | 5.81 | gated |
+| `onAccent` on `accentStrong`, checked under the pointer | 4.5 | 7.88 | 7.57 | not gated |
+| `onAccent` on `accentDeep`, checked and held down | 4.5 | 11.50 | 9.53 | not gated |
+| `accent` on `surface`, the focus ring | 3 | 5.15 | 5.81 | gated, at 4.5 |
+
+The disabled text owes nothing: WCAG exempts an inactive control.
+
+## Without script
+
+The same. The group, its choice and its keys are the platform's.
+
+## Not built
+
+Sizes. A visible legend: the group's name is hidden, and a label shown beside it is the page's.

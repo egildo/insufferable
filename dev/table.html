@@ -4,51 +4,259 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · table</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/table.md">
+<script type="module" src="../dist/components/icon.js"></script>
 <script type="module" src="../dist/components/table.js"></script>
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-</style>
+<script type="module" src="page.js"></script>
 
-<h1>Tables</h1>
+<section id="anatomy">
+  <p>The native <code>table</code>, drawn by element name; wrapped in <code>insufferable-table</code>, a column sorts and a checkbox selects a row.</p>
+  <insufferable-table data-sample>
+    <table>
+      <caption>Quinces in store</caption>
+      <thead>
+        <tr>
+          <th scope="col"><input type="checkbox" aria-label="Select all"></th>
+          <th scope="col" aria-sort="none"><button>Variety</button></th>
+          <th scope="col" aria-sort="ascending"><button>Kilograms</button></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><input type="checkbox" aria-label="Select Vranja"></td><td>Vranja</td><td>8</td></tr>
+        <tr><td><input type="checkbox" aria-label="Select Champion" checked></td><td>Champion</td><td>12</td></tr>
+      </tbody>
+    </table>
+  </insufferable-table>
+  <dl>
+    <dt>The caption</dt>
+    <dd>The table's name, quieter, in the label style, at the start.</dd>
+    <dt>A header cell</dt>
+    <dd>A <code>th</code>, quieter, in the label style, over a stronger line.</dd>
+    <dt>A cell</dt>
+    <dd>A <code>td</code>, starting where the text starts and set at the top of its row, over a line that divides the rows.</dd>
+    <dt>A sortable column's title</dt>
+    <dd>A button in a header cell with <code>aria-sort</code>, with a mark after it: two chevrons while unsorted, an arrow up, an arrow down. The sorted column's title is in the text colour.</dd>
+    <dt>A selected row</dt>
+    <dd>A row whose checkbox is checked, on the accent's tint. The checkbox in the header shows whether all, some or none are checked.</dd>
+    <dt>The focus ring</dt>
+    <dd>Drawn round a column's title, outside it, when it is reached from the keyboard: press Tab to see it.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <insufferable-table>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><input type="checkbox" aria-label="Select all"></th>
+              <th scope="col" aria-sort="none"><button>Variety</button></th>
+              <th scope="col" aria-sort="ascending"><button>Kilograms</button></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><input type="checkbox" aria-label="Select Vranja"></td><td>Vranja</td><td>8</td></tr>
+            <tr><td><input type="checkbox" aria-label="Select Champion" checked></td><td>Champion</td><td>12</td></tr>
+          </tbody>
+        </table>
+      </insufferable-table>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <insufferable-table>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><input type="checkbox" aria-label="Select all"></th>
+              <th scope="col" aria-sort="none"><button>Variety</button></th>
+              <th scope="col" aria-sort="ascending"><button>Kilograms</button></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><input type="checkbox" aria-label="Select Vranja"></td><td>Vranja</td><td>8</td></tr>
+            <tr><td><input type="checkbox" aria-label="Select Champion" checked></td><td>Champion</td><td>12</td></tr>
+          </tbody>
+        </table>
+      </insufferable-table>
+    </div>
+  </div>
+</section>
 
-<table>
-  <caption>Quinces in store</caption>
-  <thead>
-    <tr><th scope="col">Variety</th><th scope="col">Origin</th><th scope="col">Kilograms</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Champion</td><td>United States</td><td>12</td></tr>
-    <tr><td>Vranja</td><td>Serbia</td><td>8</td></tr>
-    <tr><td>Portugal</td><td>Portugal</td><td>5</td></tr>
-  </tbody>
-</table>
+<section id="variants">
+  <p>The table reads no class. The native table alone is drawn by element name; <code>insufferable-table</code> around it adds sorting, selecting, a box that scrolls and a header that stays at its top.</p>
+  <div class="stack">
+    <table data-sample>
+      <caption>Quinces in store</caption>
+      <thead>
+        <tr><th scope="col">Variety</th><th scope="col">Origin</th><th scope="col">Kilograms</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Champion</td><td>United States</td><td>12</td></tr>
+        <tr><td>Vranja</td><td>Serbia</td><td>8</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
-<h2>Right to left</h2>
-<table dir="rtl">
-  <thead><tr><th scope="col">الصنف</th><th scope="col">الكمية</th></tr></thead>
-  <tbody><tr><td>سفرجل</td><td>١٢</td></tr></tbody>
-</table>
-
-<h2>Sort and select</h2>
-<p>Wrapped in <code>&lt;insufferable-table&gt;</code>, a column with <code>aria-sort</code> and a button sorts its rows, and the box in the header checks them all.</p>
-<insufferable-table id="stock" lang="en">
+<section id="states">
+  <p>Hover, press and focus are yours to try: point at a column's title, press it, reach it with Tab. Each cell is a table as an app writes it, its rows in the order its header says.</p>
   <table>
-    <caption>Quinces in store</caption>
     <thead>
       <tr>
-        <th scope="col"><input type="checkbox" aria-label="Select all"></th>
-        <th scope="col" aria-sort="none"><button>Variety</button></th>
-        <th scope="col" aria-sort="none"><button>Origin</button></th>
-        <th scope="col" aria-sort="none"><button>Kilograms</button></th>
-        <th scope="col" aria-sort="none"><button>Picked</button></th>
+        <th scope="col">Variant</th>
+        <th scope="col"><code>aria-sort="none"</code></th>
+        <th scope="col"><code>aria-sort="ascending"</code></th>
+        <th scope="col"><code>aria-sort="descending"</code></th>
+        <th scope="col">A box <code>checked</code></th>
       </tr>
     </thead>
     <tbody>
-      <tr><td><input type="checkbox" aria-label="Select Champion"></td><td>Champion</td><td>United States</td><td>12</td><td><time datetime="2026-10-04">4 Oct</time></td></tr>
-      <tr><td><input type="checkbox" aria-label="Select Vranja"></td><td>Vranja</td><td>Serbia</td><td>8</td><td><time datetime="2026-09-28">28 Sep</time></td></tr>
-      <tr><td><input type="checkbox" aria-label="Select Portugal"></td><td>Portugal</td><td>Portugal</td><td>105</td><td><time datetime="2026-10-12">12 Oct</time></td></tr>
-      <tr><td><input type="checkbox" aria-label="Select Bereczki"></td><td>Bereczki</td><td>Hungary</td><td>9</td><td><time datetime="2026-10-01">1 Oct</time></td></tr>
+      <tr>
+        <th scope="row">Table</th>
+        <td>
+          <insufferable-table><table>
+            <thead><tr><th scope="col" aria-sort="none"><button>Kg</button></th></tr></thead>
+            <tbody><tr><td>12</td></tr><tr><td>8</td></tr></tbody>
+          </table></insufferable-table>
+        </td>
+        <td>
+          <insufferable-table><table>
+            <thead><tr><th scope="col" aria-sort="ascending"><button>Kg</button></th></tr></thead>
+            <tbody><tr><td>8</td></tr><tr><td>12</td></tr></tbody>
+          </table></insufferable-table>
+        </td>
+        <td>
+          <insufferable-table><table>
+            <thead><tr><th scope="col" aria-sort="descending"><button>Kg</button></th></tr></thead>
+            <tbody><tr><td>12</td></tr><tr><td>8</td></tr></tbody>
+          </table></insufferable-table>
+        </td>
+        <td>
+          <insufferable-table><table>
+            <thead><tr><th scope="col"><input type="checkbox" aria-label="Select all"></th><th scope="col">Kg</th></tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox" aria-label="Select 12" checked></td><td>12</td></tr>
+              <tr><td><input type="checkbox" aria-label="Select 8"></td><td>8</td></tr>
+            </tbody>
+          </table></insufferable-table>
+        </td>
+      </tr>
     </tbody>
   </table>
-</insufferable-table>
+</section>
+
+<section id="long-text">
+  <p>A cell wraps its text, so a table in a narrow box grows taller. What still does not fit, <code>insufferable-table</code> scrolls sideways; a bare table runs past the box's edge.</p>
+  <div class="narrow">
+    <insufferable-table>
+      <table>
+        <thead><tr><th scope="col" aria-sort="none"><button>Variety, as the grower names it in the ledger</button></th><th scope="col" aria-sort="none"><button>Kilograms</button></th></tr></thead>
+        <tbody><tr><td>Champion, picked late in the season from the old orchard by the river</td><td>12</td></tr></tbody>
+      </table>
+    </insufferable-table>
+  </div>
+  <div class="narrow">
+    <table>
+      <thead><tr><th scope="col">Variety</th><th scope="col">Origin</th><th scope="col">Kilograms</th></tr></thead>
+      <tbody><tr><td>Champion</td><td>United States of America</td><td>12</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="rtl">
+  <p>Cells start where the text starts, at the right; the mark follows the title, to its left.</p>
+  <div dir="rtl" lang="ar">
+    <insufferable-table>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"><input type="checkbox" aria-label="تحديد الكل"></th>
+            <th scope="col" aria-sort="none"><button>الصنف</button></th>
+            <th scope="col" aria-sort="none"><button>الكمية</button></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><input type="checkbox" aria-label="تحديد سفرجل"></td><td>سفرجل</td><td><data value="12">١٢</data></td></tr>
+          <tr><td><input type="checkbox" aria-label="تحديد تفاح"></td><td>تفاح</td><td><data value="8">٨</data></td></tr>
+        </tbody>
+      </table>
+    </insufferable-table>
+  </div>
+</section>
+
+<section id="composition">
+  <p>A table that sorts by typed values, a <code>data</code> and a <code>time</code> in a cell, beside a button that acts on what is checked.</p>
+  <p><button>Order the checked quinces</button></p>
+  <insufferable-table lang="en">
+    <table>
+      <caption>Quinces in store</caption>
+      <thead>
+        <tr>
+          <th scope="col"><input type="checkbox" aria-label="Select all"></th>
+          <th scope="col" aria-sort="none"><button>Variety</button></th>
+          <th scope="col" aria-sort="none"><button>Kilograms</button></th>
+          <th scope="col" aria-sort="none"><button>Picked</button></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><input type="checkbox" aria-label="Select Champion"></td><td>Champion</td><td><data value="12">12</data></td><td><time datetime="2026-10-04">4 Oct</time></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select Vranja"></td><td>Vranja</td><td><data value="8">8</data></td><td><time datetime="2026-09-28">28 Sep</time></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select Portugal"></td><td>Portugal</td><td><data value="105">105</data></td><td><time datetime="2026-10-12">12 Oct</time></td></tr>
+      </tbody>
+    </table>
+  </insufferable-table>
+</section>
+
+<section id="events">
+  <p>A column's title sends <code>--sort</code>, and the frame writes it. The first table keeps its own order. The element sends nothing when a box is checked: the page hears the platform's <code>change</code> and writes how many rows are checked.</p>
+  <insufferable-table id="stock" lang="en">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col"><input type="checkbox" aria-label="Select all"></th>
+          <th scope="col" aria-sort="none"><button>Variety</button></th>
+          <th scope="col" aria-sort="none"><button>Origin</button></th>
+          <th scope="col" aria-sort="none"><button>Kilograms</button></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><input type="checkbox" aria-label="Select Champion"></td><td>Champion</td><td>United States</td><td>12</td></tr>
+        <tr><td><input type="checkbox" aria-label="Select Vranja"></td><td>Vranja</td><td>Serbia</td><td>8</td></tr>
+        <tr><td><input type="checkbox" aria-label="Select Portugal"></td><td>Portugal</td><td>Portugal</td><td>105</td></tr>
+        <tr><td><input type="checkbox" aria-label="Select Bereczki"></td><td>Bereczki</td><td>Hungary</td><td>9</td></tr>
+      </tbody>
+    </table>
+  </insufferable-table>
+  <p>In the second the app holds its rows elsewhere: it cancels the command, writes <code>aria-sort</code> itself, and leaves the rows as they are.</p>
+  <insufferable-table id="ledger" lang="en">
+    <table>
+      <thead><tr><th scope="col" aria-sort="none"><button>Variety</button></th><th scope="col">Kilograms</th></tr></thead>
+      <tbody>
+        <tr><td>Champion</td><td>12</td></tr>
+        <tr><td>Vranja</td><td>8</td></tr>
+      </tbody>
+    </table>
+  </insufferable-table>
+</section>
+
+<script type="module">
+  import { log } from './page.js';
+
+  // The app reads which rows are checked from the boxes, on the platform's own change.
+  const stock = document.getElementById('stock');
+  stock.addEventListener('change', () => {
+    const boxes = stock.querySelectorAll('tbody input[type=checkbox]');
+    const checked = [...boxes].filter((box) => box.checked).length;
+    log(`change: ${checked} of ${boxes.length} rows checked`);
+  });
+
+  // The second table's order is the app's: it cancels the command and only turns the header over.
+  document.addEventListener('command', (event) => {
+    if (event.target.id !== 'ledger') return;
+    event.preventDefault();
+    const header = event.source.closest('th');
+    header.ariaSort = header.ariaSort === 'ascending' ? 'descending' : 'ascending';
+    log(`the app writes aria-sort ${header.ariaSort} and fetches the rows`);
+  }, { capture: true });
+</script>
 </html>

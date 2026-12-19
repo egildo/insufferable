@@ -3,8 +3,9 @@
  * and the text colour. Every heading takes the same space around it and the
  * body style in bold; h1 to h3 then take a style of their own. Small print and
  * a caption read the small style; code reads the platform's monospace at the
- * size of the text around it. Everything else inherits, and keeps the
- * browser's own margins. The page takes either colour scheme, as the theme
+ * size of the text around it. A key, `kbd`, is not code: its own stylesheet
+ * draws it as a keycap, and sets a chord of keys in the text around it.
+ * Everything else inherits, and keeps the browser's own margins. The page takes either colour scheme, as the theme
  * does, so the platform draws its own controls and scrollbars in the one the
  * system prefers. The page is the root of the tree the app lives in: the
  * document's, or the host of the one shadow root an app gives itself.
@@ -35,6 +36,6 @@ h3 {
   @apply --ins-small;
 }
 
-:is(code, kbd, samp, pre) {
+:is(code, samp, pre) {
   @apply --ins-code;
 }

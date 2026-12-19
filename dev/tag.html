@@ -4,15 +4,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · tag</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-</style>
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/tag.md">
+<script type="module" src="page.js"></script>
 
-<h1>Tags</h1>
-<p>A kind or a status beside a name, in <code>&lt;small class="tag"&gt;</code>. The text is written as it reads; the capitals are the stylesheet's.</p>
+<section id="anatomy">
+  <p>A kind or a status beside a name, in <code>&lt;small class="tag"&gt;</code>.</p>
+  <p><code>cliente</code> <small class="tag" data-sample>String</small></p>
+  <dl>
+    <dt>The pill</dt>
+    <dd>The fill for its ground, its ends round, a little room each side.</dd>
+    <dt>The words</dt>
+    <dd>In the capitals' style, small, semibold and tracked; the capitals are the stylesheet's, so the text is written as it reads and is spoken as written.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <p><code>cliente</code> <small class="tag">String</small></p>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <p><code>cliente</code> <small class="tag">String</small></p>
+    </div>
+  </div>
+</section>
 
-<p><code>cliente</code> <small class="tag">String</small></p>
-<p><code>domiciliata</code> <small class="tag">Boolean</small></p>
-<p><code>tariffa</code> <small class="tag">String</small> <small class="tag">Inherited</small></p>
-<h2>Quince paste <small class="tag">Draft</small></h2>
+<section id="variants">
+  <p>No class but its own: one look.</p>
+</section>
+
+<section id="states">
+  <p>A tag has no states: it is not a control, and a tag that does something is a button.</p>
+</section>
+
+<section id="long-text">
+  <p>A tag is a word or two; a longer one stays on one line beside its name, and in a narrow box it breaks between its words.</p>
+  <p><code>tariffa</code> <small class="tag">Inherited from the parent template</small></p>
+  <div class="narrow">
+    <p><code>tariffa</code> <small class="tag">Inherited from the parent template</small></p>
+  </div>
+</section>
+
+<section id="rtl">
+  <div dir="rtl" lang="ar">
+    <p><code>cliente</code> <small class="tag">نص</small> <small class="tag">موروث</small></p>
+  </div>
+</section>
+
+<section id="composition">
+  <p>Beside the names it qualifies: a property and its kind, a title and its status.</p>
+  <div data-sample>
+    <p><code>domiciliata</code> <small class="tag">Boolean</small></p>
+    <p><code>tariffa</code> <small class="tag">String</small> <small class="tag">Inherited</small></p>
+    <h3>Quince paste <small class="tag">Draft</small></h3>
+  </div>
+</section>
+
+<section id="events">
+  <p>A tag sends nothing.</p>
+</section>
 </html>

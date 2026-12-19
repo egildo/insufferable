@@ -68,8 +68,11 @@
   root.adoptedStyleSheets = [sheet];
   const page = new DOMParser().parseFromString(await (await fetch('index.html')).text(), 'text/html');
   page.querySelectorAll('script').forEach((script) => script.remove());
+  // The index stands on the frame, whose sheet lays out the body; a root has no body, so the kit's box takes its rules.
+  // ponytail: a word replaced in the sheet's text, which holds if the frame names the body only as `body`.
+  const frame = await (await fetch('page.css')).text();
   const layout = new CSSStyleSheet();
-  layout.replaceSync(`${page.querySelector('style').textContent} #kit { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; } #shell-box { inline-size: 70rem; block-size: 16rem; }`);
+  layout.replaceSync(`${frame.replace(/\bbody\b/g, '#kit')} #shell-box { inline-size: 70rem; block-size: 16rem; }`);
   root.adoptedStyleSheets = [sheet, layout];
   root.innerHTML = `
     <div id="kit" class="chrome" lang="en"><slot name="foreign"></slot></div>
@@ -95,6 +98,15 @@
   await Promise.all(['tabs', 'icon', 'menu', 'toolbar', 'tree', 'tooltip', 'combobox', 'calendar', 'table', 'splitter', 'shell'].map((name) => import(`../dist/components/${name}.js`)));
   const reference = document.getElementById('reference');
   if (reference.contentDocument?.readyState !== 'complete') await new Promise((resolve) => reference.addEventListener('load', resolve, { once: true }));
+  // The frame's script, which the root does not run, wrote the header, a heading for each section and the log into
+  // the reference. They are native elements, so the root takes copies of them, in their places, and holds the page
+  // as it is drawn. The log is the last of them, and the frame's iframe starts as a blank document that is complete
+  // already, so the wait is for the log.
+  await until(() => reference.contentDocument?.readyState === 'complete' && reference.contentDocument.querySelector('body > ol.log'));
+  const drawn = reference.contentDocument.body;
+  kit.prepend(drawn.querySelector(':scope > header').cloneNode(true));
+  for (const heading of drawn.querySelectorAll(':scope > section[id] > h2:first-child')) kit.querySelector(`:scope > section#${heading.parentElement.id}`).prepend(heading.cloneNode(true));
+  kit.append(drawn.querySelector(':scope > ol.log').cloneNode(true));
   await wait(300);
 
   /** Every element of the index in the root against the same element in the reference document, by the properties a look is made of. */

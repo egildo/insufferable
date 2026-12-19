@@ -4,14 +4,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · pagination</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/pagination.md">
 <script type="module" src="../dist/components/icon.js"></script>
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  .row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
-  .stack { display: grid; gap: 1rem; }
-</style>
+<script type="module" src="page.js"></script>
 
-<h1>Pagination</h1>
 <p><code>&lt;nav aria-label="Pagination"&gt;</code> holding a <code>&lt;ul class="pagination"&gt;</code>. An item is a link, or a button where the app swaps the page itself. The current page has <code>aria-current="page"</code>.</p>
 <nav aria-label="Pagination">
   <ul class="pagination">

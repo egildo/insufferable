@@ -4,39 +4,107 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · chips</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/chips.md">
 <script type="module" src="../dist/components/icon.js"></script>
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  pre { background: color-mix(in srgb, currentColor 6%, transparent); padding: 0.5rem; min-height: 3lh; }
-</style>
+<script type="module" src="page.js"></script>
 
-<h1>Chips</h1>
-<p>A list of removable values, <code>&lt;ul class="chips"&gt;</code>. Each button sends <code>--remove</code> to the list with its value; the app removes it. This page is the app.</p>
+<section id="anatomy">
+  <p>A list of removable values, <code>&lt;ul class="chips"&gt;</code>. Each button sends <code>--remove</code> to the list with its value, and the app removes it: this page is the app.</p>
+  <ul class="chips" id="declarations" aria-label="Declarations" data-sample>
+    <li><code>hyphens: none</code> <button commandfor="declarations" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
+    <li><code>letter-spacing: -0.5pt</code> <button commandfor="declarations" command="--remove" value="letter-spacing" aria-label="Remove letter-spacing: -0.5pt"><insufferable-icon name="x"></insufferable-icon></button></li>
+  </ul>
+  <dl>
+    <dt>The list</dt>
+    <dd>The chips in a row that wraps, a little apart, with no bullets.</dd>
+    <dt>The chip</dt>
+    <dd>A pill on the fill with a light edge, its value in the small style.</dd>
+    <dt>The remove button</dt>
+    <dd>A circle the size of the icon, at the chip's end, in the quieter text; named by what it removes, since every one draws the same cross.</dd>
+    <dt>The focus ring</dt>
+    <dd>Drawn inside the remove button when it is reached from the keyboard, since the chip is small: press Tab to see it.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <ul class="chips" id="fruit-light" aria-label="Fruit">
+        <li>Quince <button commandfor="fruit-light" command="--remove" value="quince" aria-label="Remove Quince"><insufferable-icon name="x"></insufferable-icon></button></li>
+        <li>Medlar <button commandfor="fruit-light" command="--remove" value="medlar" aria-label="Remove Medlar"><insufferable-icon name="x"></insufferable-icon></button></li>
+      </ul>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <ul class="chips" id="fruit-dark" aria-label="Fruit">
+        <li>Quince <button commandfor="fruit-dark" command="--remove" value="quince" aria-label="Remove Quince"><insufferable-icon name="x"></insufferable-icon></button></li>
+        <li>Medlar <button commandfor="fruit-dark" command="--remove" value="medlar" aria-label="Remove Medlar"><insufferable-icon name="x"></insufferable-icon></button></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-<h2>Declarations</h2>
-<ul class="chips" id="declarations" aria-label="Declarations">
-  <li><code>hyphens: none</code> <button commandfor="declarations" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
-  <li><code>color: #2a58c5</code> <button commandfor="declarations" command="--remove" value="color" aria-label="Remove color: #2a58c5"><insufferable-icon name="x"></insufferable-icon></button></li>
-  <li><code>letter-spacing: -0.5pt</code> <button commandfor="declarations" command="--remove" value="letter-spacing" aria-label="Remove letter-spacing: -0.5pt"><insufferable-icon name="x"></insufferable-icon></button></li>
-</ul>
+<section id="variants">
+  <p>No class but its own: one look, whether a value is plain words or code.</p>
+</section>
 
-<h2>Fruit</h2>
-<ul class="chips" id="fruit" aria-label="Fruit">
-  <li>Quince <button commandfor="fruit" command="--remove" value="quince" aria-label="Remove Quince"><insufferable-icon name="x"></insufferable-icon></button></li>
-  <li>Medlar <button commandfor="fruit" command="--remove" value="medlar" aria-label="Remove Medlar"><insufferable-icon name="x"></insufferable-icon></button></li>
-</ul>
+<section id="states">
+  <p>The list and its chips read no attribute state, so there is no table to draw. Hover, press and focus on a remove button are yours to try on the chips above: point at one, press it, reach it with Tab.</p>
+</section>
 
-<h2>Every command, heard at the root</h2>
-<pre id="log"></pre>
+<section id="long-text">
+  <p>A long value stays on one line while the row has room; the row wraps between chips, and in a narrow box a value wraps inside its chip.</p>
+  <ul class="chips" id="long" aria-label="Declarations">
+    <li><code>font-feature-settings: "liga" 1, "kern" 1, "onum" 1</code> <button commandfor="long" command="--remove" value="font-feature-settings" aria-label="Remove font-feature-settings"><insufferable-icon name="x"></insufferable-icon></button></li>
+    <li><code>hyphens: none</code> <button commandfor="long" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
+  </ul>
+  <div class="narrow">
+    <ul class="chips" id="long-narrow" aria-label="Fruit">
+      <li>Quinces that fell before they were ripe <button commandfor="long-narrow" command="--remove" value="fallen" aria-label="Remove Quinces that fell before they were ripe"><insufferable-icon name="x"></insufferable-icon></button></li>
+    </ul>
+  </div>
+</section>
+
+<section id="rtl">
+  <div dir="rtl" lang="ar">
+    <ul class="chips" id="rtl-fruit" aria-label="الفاكهة">
+      <li>سفرجل <button commandfor="rtl-fruit" command="--remove" value="quince" aria-label="إزالة سفرجل"><insufferable-icon name="x"></insufferable-icon></button></li>
+      <li>زعرور <button commandfor="rtl-fruit" command="--remove" value="medlar" aria-label="إزالة زعرور"><insufferable-icon name="x"></insufferable-icon></button></li>
+    </ul>
+  </div>
+</section>
+
+<section id="composition">
+  <p>Under the field that adds the values, named by the same words.</p>
+  <div class="stack" data-sample>
+    <label>Fruit <input name="fruit" placeholder="Add a fruit"></label>
+    <ul class="chips" id="picked" aria-label="Fruit">
+      <li>Quince <button commandfor="picked" command="--remove" value="quince" aria-label="Remove Quince"><insufferable-icon name="x"></insufferable-icon></button></li>
+      <li>Medlar <button commandfor="picked" command="--remove" value="medlar" aria-label="Remove Medlar"><insufferable-icon name="x"></insufferable-icon></button></li>
+      <li>Rowan <button commandfor="picked" command="--remove" value="rowan" aria-label="Remove Rowan"><insufferable-icon name="x"></insufferable-icon></button></li>
+    </ul>
+  </div>
+</section>
+
+<section id="events">
+  <p>The command <code>--remove</code>, which the frame writes to the log. The app hears it at the root, removes the value and moves the focus to the next button, or the one before, since the one that had it is gone. Every list on this page answers so.</p>
+  <ul class="chips" id="heard" aria-label="Fruit">
+    <li>Quince <button commandfor="heard" command="--remove" value="quince" aria-label="Remove Quince"><insufferable-icon name="x"></insufferable-icon></button></li>
+    <li>Medlar <button commandfor="heard" command="--remove" value="medlar" aria-label="Remove Medlar"><insufferable-icon name="x"></insufferable-icon></button></li>
+    <li>Rowan <button commandfor="heard" command="--remove" value="rowan" aria-label="Remove Rowan"><insufferable-icon name="x"></insufferable-icon></button></li>
+  </ul>
+</section>
 
 <script type="module">
-  const log = document.getElementById('log');
-  document.addEventListener('command', (event) => {
-    if (event.command !== '--remove') return;
-    log.textContent += `--remove "${event.source.value}" from #${event.target.id}\n`;
-    const item = event.source.closest('li');
+  import { log } from './page.js';
+
+  // The app removes the value the command names, and hands the focus on. The command does not bubble: the capture
+  // phase hears it.
+  document.addEventListener('command', ({ command, source, target }) => {
+    if (command !== '--remove') return;
+    const item = source.closest('li');
     const next = item.nextElementSibling ?? item.previousElementSibling;
     item.remove();
+    log(`removed "${source.value}" from #${target.id}`);
     next?.querySelector('button')?.focus();
   }, { capture: true });
 </script>

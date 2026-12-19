@@ -4,36 +4,167 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · segmented control</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  pre { background: color-mix(in srgb, currentColor 6%, transparent); padding: 0.5rem; min-height: 3lh; }
-</style>
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/segmented.md">
+<script type="module" src="page.js"></script>
 
-<h1>Segmented controls</h1>
-
-<form id="view-form">
-  <fieldset class="segmented">
+<section id="anatomy">
+  <p>A native radio group drawn as joined segments: <code>fieldset class="segmented"</code> holding a <code>label</code> per choice, each holding its radio button.</p>
+  <fieldset class="segmented" data-sample>
     <legend>View</legend>
-    <label><input type="radio" name="view" value="list" checked> List</label>
-    <label><input type="radio" name="view" value="grid"> Grid</label>
-    <label><input type="radio" name="view" value="map" disabled> Map</label>
+    <label><input type="radio" name="anatomy" value="list" checked> List</label>
+    <label><input type="radio" name="anatomy" value="grid"> Grid</label>
+    <label><input type="radio" name="anatomy" value="map"> Map</label>
   </fieldset>
-</form>
+  <dl>
+    <dt>The group</dt>
+    <dd>The fieldset: one edge round all the segments, its corners clipping theirs.</dd>
+    <dt>The legend</dt>
+    <dd>The group's name, read by assistive technology and hidden, since a fieldset's edge breaks around a visible one.</dd>
+    <dt>A segment</dt>
+    <dd>A label, its words in the label style; its radio button is there, hidden and focusable.</dd>
+    <dt>The chosen segment</dt>
+    <dd>The checked one, on the accent's ground.</dd>
+    <dt>The focus ring</dt>
+    <dd>Round the whole group, while the chosen segment says which: press Tab to see it.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <fieldset class="segmented">
+        <legend>View</legend>
+        <label><input type="radio" name="light" checked> List</label>
+        <label><input type="radio" name="light"> Grid</label>
+        <label><input type="radio" name="light" disabled> Map</label>
+      </fieldset>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <fieldset class="segmented">
+        <legend>View</legend>
+        <label><input type="radio" name="dark" checked> List</label>
+        <label><input type="radio" name="dark"> Grid</label>
+        <label><input type="radio" name="dark" disabled> Map</label>
+      </fieldset>
+    </div>
+  </div>
+</section>
 
-<h2>Right to left</h2>
-<fieldset class="segmented" dir="rtl">
-  <legend>العرض</legend>
-  <label><input type="radio" name="rtl" checked> قائمة</label>
-  <label><input type="radio" name="rtl"> شبكة</label>
-</fieldset>
+<section id="variants">
+  <p>None: <code>segmented</code> is the element's own class, and it reads no other.</p>
+</section>
 
-<h2>What the form holds</h2>
-<pre id="log"></pre>
+<section id="states">
+  <p>Hover, press and focus are yours to try: point at a segment, press it, reach the group with Tab.</p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Variant</th>
+        <th scope="col">At rest</th>
+        <th scope="col">A segment <code>disabled</code></th>
+        <th scope="col">The checked one <code>disabled</code></th>
+        <th scope="col">The fieldset <code>disabled</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><code>segmented</code></th>
+        <td>
+          <fieldset class="segmented">
+            <legend>View</legend>
+            <label><input type="radio" name="rest" checked> List</label>
+            <label><input type="radio" name="rest"> Grid</label>
+          </fieldset>
+        </td>
+        <td>
+          <fieldset class="segmented">
+            <legend>View</legend>
+            <label><input type="radio" name="one-off" checked> List</label>
+            <label><input type="radio" name="one-off" disabled> Grid</label>
+          </fieldset>
+        </td>
+        <td>
+          <fieldset class="segmented">
+            <legend>View</legend>
+            <label><input type="radio" name="checked-off" checked disabled> List</label>
+            <label><input type="radio" name="checked-off"> Grid</label>
+          </fieldset>
+        </td>
+        <td>
+          <fieldset class="segmented" disabled>
+            <legend>View</legend>
+            <label><input type="radio" name="all-off" checked> List</label>
+            <label><input type="radio" name="all-off"> Grid</label>
+          </fieldset>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="long-text">
+  <p>The group grows with its words; in a narrow box the segments narrow instead, and their words wrap.</p>
+  <fieldset class="segmented">
+    <legend>Sort</legend>
+    <label><input type="radio" name="long" checked> By the day the crate came in</label>
+    <label><input type="radio" name="long"> By the grower's name as written on the crate</label>
+  </fieldset>
+  <div class="narrow">
+    <fieldset class="segmented">
+      <legend>Sort</legend>
+      <label><input type="radio" name="long-narrow" checked> By the day the crate came in</label>
+      <label><input type="radio" name="long-narrow"> By grower</label>
+    </fieldset>
+  </div>
+</section>
+
+<section id="rtl">
+  <div dir="rtl" lang="ar">
+    <fieldset class="segmented">
+      <legend>العرض</legend>
+      <label><input type="radio" name="rtl" checked> قائمة</label>
+      <label><input type="radio" name="rtl"> شبكة</label>
+      <label><input type="radio" name="rtl"> خريطة</label>
+    </fieldset>
+  </div>
+</section>
+
+<section id="composition">
+  <p>In a bar, with a label of the page's beside it and a search field.</p>
+  <div class="row">
+    <span id="view-name">View</span>
+    <fieldset class="segmented" aria-labelledby="view-name">
+      <legend>View</legend>
+      <label><input type="radio" name="compose" checked> List</label>
+      <label><input type="radio" name="compose"> Grid</label>
+    </fieldset>
+    <input type="search" aria-label="Search the fruit" placeholder="Quince">
+  </div>
+  <p>With a count in each segment.</p>
+  <fieldset class="segmented">
+    <legend>Show</legend>
+    <label><input type="radio" name="count" checked> All <data value="26">26</data></label>
+    <label><input type="radio" name="count"> Ripe <data value="9">9</data></label>
+  </fieldset>
+</section>
+
+<section id="events">
+  <p>No element and no command: the platform's own <code>change</code>, and the form's own value, which the page writes.</p>
+  <form id="view-form">
+    <fieldset class="segmented">
+      <legend>View</legend>
+      <label><input type="radio" name="view" value="list" checked> List</label>
+      <label><input type="radio" name="view" value="grid"> Grid</label>
+      <label><input type="radio" name="view" value="map" disabled> Map</label>
+    </fieldset>
+  </form>
+</section>
 
 <script type="module">
+  import { log } from './page.js';
+
+  // The app reads the form's value on each change.
   const form = document.getElementById('view-form');
-  const log = document.getElementById('log');
-  // No element and no command: the platform's own `change`, and the form's own value.
-  form.addEventListener('change', () => (log.textContent += `view = ${new FormData(form).get('view')}\n`));
+  form.addEventListener('change', () => log(`change: view = ${new FormData(form).get('view')}`));
 </script>
 </html>

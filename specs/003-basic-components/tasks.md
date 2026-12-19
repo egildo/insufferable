@@ -48,11 +48,11 @@ The integration is the integrator's. The story label says which user story a tas
 **Independent Test**: each page has the seven written sections in order and no colour by hand; each document the
 twelve headings; opened light, dark and right to left.
 
-- [ ] T020 [P] [US1] Rewrite the five pages to the eight sections on the frame, as the button's: no style element, no log of their own, every variant a row of the state table, a long label and a right-to-left sample on each
-- [ ] T021 [P] [US1] Write `dev/count.html`, new, to the same standard
-- [ ] T022 [P] [US2] Bring the six documents to the twelve headings. Read each element's stylesheet and tokens for what it reads; write "None." where a heading has nothing; write a "Not built" list for each
-- [ ] T023 [P] [US2] Correct every figure with a unit: the token's path, the value after it in brackets
-- [ ] T024 [P] Report: what a page could not show and why; any place the contract did not fit the element
+- [X] T020 [P] [US1] Rewrite the five pages to the eight sections on the frame, as the button's: no style element, no log of their own, every variant a row of the state table, a long label and a right-to-left sample on each
+- [X] T021 [P] [US1] Write `dev/count.html`, new, to the same standard
+- [X] T022 [P] [US2] Bring the six documents to the twelve headings. Read each element's stylesheet and tokens for what it reads; write "None." where a heading has nothing; write a "Not built" list for each
+- [X] T023 [P] [US2] Correct every figure with a unit: the token's path, the value after it in brackets
+- [X] T024 [P] Report: what a page could not show and why; any place the contract did not fit the element
 
 ---
 
@@ -62,9 +62,9 @@ twelve headings; opened light, dark and right to left.
 
 **Independent Test**: as lane A's; the dialog, the popover and the tooltip are opened by their own commands.
 
-- [ ] T030 [P] [US1] Rewrite the nine pages, as T020. An open dialog, popover or tooltip is reached by the element's own command or interest, never by a class or an attribute set to imitate it
-- [ ] T031 [P] [US2] Bring the nine documents to the twelve headings, as T022; the dialog's figures, its width and its two variants, as T023
-- [ ] T032 [P] Report, as T024
+- [X] T030 [P] [US1] Rewrite the nine pages, as T020. An open dialog, popover or tooltip is reached by the element's own command or interest, never by a class or an attribute set to imitate it
+- [X] T031 [P] [US2] Bring the nine documents to the twelve headings, as T022; the dialog's figures, its width and its two variants, as T023
+- [X] T032 [P] Report, as T024
 
 ---
 
@@ -75,10 +75,10 @@ twelve headings; opened light, dark and right to left.
 **Independent Test**: as lane A's; every attribute, event and key a document names is in the element's script, and
 none the script has is missing.
 
-- [ ] T040 [P] [US1] Rewrite the five pages, as T020. The tabs page loses both of its `id="log"`
-- [ ] T041 [P] [US2] Bring the five documents to the twelve headings. Check "Writes", "Reads", "Sends" and "Keyboard" against `src/components/<element>.ts`, line by line
-- [ ] T042 [P] [US2] Correct the icon's figure, as T023; write in the icon's document that its drawing is generated on each sync and why no file is kept
-- [ ] T043 [P] Report, as T024
+- [X] T040 [P] [US1] Rewrite the five pages, as T020. The tabs page loses both of its `id="log"`
+- [X] T041 [P] [US2] Bring the five documents to the twelve headings. Check "Writes", "Reads", "Sends" and "Keyboard" against `src/components/<element>.ts`, line by line
+- [X] T042 [P] [US2] Correct the icon's figure, as T023; write in the icon's document that its drawing is generated on each sync and why no file is kept
+- [X] T043 [P] Report, as T024
 
 ---
 
@@ -90,12 +90,12 @@ none the script has is missing.
 **Independent Test**: `pnpm test` passes with the keycap's pairs in the contrast gate; `dev/kbd.html` shows one key
 as a cap and a chord as caps, the outer element undrawn, in both schemes.
 
-- [ ] T050 [P] [US3] Write `tokens/kbd.tokens.json`, the group `kbd` as `data-model.md` proposes, every token an alias, every group described; name it in the resolver
-- [ ] T051 [P] [US3] Write `src/components/kbd.css`: `kbd` by its element name, and a `kbd` that holds a `kbd` undrawn; import it in `src/index.css`; take `kbd` out of the monospace rule of `src/base.css`
-- [ ] T052 [P] [US3] Add its two pairs to `src/color.ts`: its text on its ground, its edge on the surface
-- [ ] T053 [P] [US3] Write `dev/kbd.html` and `src/components/kbd.md` to the standard. Set the cap beside the studio's three drawings and fix the proposed values by eye
-- [ ] T054 [P] [US6] Write `src/components/kbd.component.kdl`
-- [ ] T055 [P] Report: the four pages that use `kbd` today and how each changed
+- [X] T050 [P] [US3] Write `tokens/kbd.tokens.json`, the group `kbd` as `data-model.md` proposes, every token an alias, every group described; name it in the resolver
+- [X] T051 [P] [US3] Write `src/components/kbd.css`: `kbd` by its element name, and a `kbd` that holds a `kbd` undrawn; import it in `src/index.css`; take `kbd` out of the monospace rule of `src/base.css`
+- [X] T052 [P] [US3] Add its two pairs to `src/color.ts`: its text on its ground, its edge on the surface. Done without a change: both pairs, the first text on the fill and the strong line on the surface, were in the gate already, and a second copy would print each failure twice
+- [X] T053 [P] [US3] Write `dev/kbd.html` and `src/components/kbd.md` to the standard. Set the cap beside the studio's three drawings and fix the proposed values by eye
+- [X] T054 [P] [US6] Write `src/components/kbd.component.kdl`
+- [X] T055 [P] Report: the four pages that use `kbd` today and how each changed
 
 ---
 
@@ -106,10 +106,10 @@ as a cap and a chord as caps, the outer element undrawn, in both schemes.
 **Independent Test**: each of the six tests fails on a page or a document made to break it, naming the element and
 the file. The run is red until the other lanes are in, and that is expected.
 
-- [ ] T060 [P] [US5] Write the tests for pages: every stylesheet of `src/components` has a page of its name; a basic element's page has the seven written sections in order; no page holds a colour by hand or a style element
-- [ ] T061 [P] [US5] Write the tests for documents: every basic element has one; the twelve headings in order; every figure with a unit follows a token's path and agrees with the resolved token
-- [ ] T062 [P] [US5] Write the test for variants: every class the element's stylesheet names, and every subgroup of its tokens the vocabulary reads as a variant, is a row of the page's state table
-- [ ] T063 [P] [US5] For each test, one case that breaks it in memory and asserts the failure names the element and the file
+- [X] T060 [P] [US5] Write the tests for pages: every stylesheet of `src/components` has a page of its name; a basic element's page has the seven written sections in order; no page holds a colour by hand or a style element
+- [X] T061 [P] [US5] Write the tests for documents: every basic element has one; the twelve headings in order; every figure with a unit follows a token's path and agrees with the resolved token
+- [X] T062 [P] [US5] Write the test for variants: every class the element's stylesheet names, and every subgroup of its tokens the vocabulary reads as a variant, is a row of the page's state table
+- [X] T063 [P] [US5] For each test, one case that breaks it in memory and asserts the failure names the element and the file
 
 ---
 
@@ -121,10 +121,10 @@ combobox, drawer, empty, meter, pagination, progress, skeleton, slider, toast; t
 
 **Independent Test**: no page of the eighteen has a frame of its own or a colour by hand; each opens as it did.
 
-- [ ] T070 [P] [US1] Give the sixteen existing pages the frame: link `page.css` and `page.js`, remove the rules the frame now holds, the hex colours and each page's own log. Keep the page's content and order as they are
-- [ ] T071 [P] [US1] Write `dev/log.html` and `dev/meter.html`, new, on the frame
-- [ ] T072 [P] [US2] In the twenty documents: correct every figure, as T023; add a "Not built" list where there is none; give the drawer's sample its header. Change nothing else
-- [ ] T073 [P] Report: any page whose own layout needed a style element, and why
+- [X] T070 [P] [US1] Give the sixteen existing pages the frame: link `page.css` and `page.js`, remove the rules the frame now holds, the hex colours and each page's own log. Keep the page's content and order as they are
+- [X] T071 [P] [US1] Write `dev/log.html` and `dev/meter.html`, new, on the frame
+- [X] T072 [P] [US2] In the twenty documents: correct every figure, as T023; add a "Not built" list where there is none; give the drawer's sample its header. Change nothing else
+- [X] T073 [P] Report: any page whose own layout needed a style element, and why
 
 ---
 
@@ -134,9 +134,9 @@ combobox, drawer, empty, meter, pagination, progress, skeleton, slider, toast; t
 
 **Independent Test**: the FigCraft dry run, through the wrapper, accepts both files.
 
-- [ ] T080 [P] [US6] Write `src/components/count.component.kdl`, after the tag's
-- [ ] T081 [P] [US6] Draw the select and the textarea in `src/components/field.component.kdl`
-- [ ] T082 [P] [US6] Run the dry run and report what it would create
+- [X] T080 [P] [US6] Write `src/components/count.component.kdl`, after the tag's
+- [X] T081 [P] [US6] Draw the select and the textarea in `src/components/field.component.kdl`
+- [X] T082 [P] [US6] Run the dry run and report what it would create
 
 ---
 
@@ -146,10 +146,10 @@ combobox, drawer, empty, meter, pagination, progress, skeleton, slider, toast; t
 
 **Independent Test**: the page's content is inside one shadow root; the scheme button turns it dark and back.
 
-- [ ] T090 [P] [US7] Draw the page inside one shadow root, as `dev/shadow.html` does: the stylesheet adopted there, the fonts linked in the document
-- [ ] T091 [P] [US7] Make the scheme button set `color-scheme` on the host
-- [ ] T092 [P] [US7] Name, on each of the eight blocks, the studio piece it stands for; list on the page what is inert
-- [ ] T093 [P] [US7] Replace the page's hex colours and its seven rules by tokens and the frame, where the frame holds them
+- [X] T090 [P] [US7] Draw the page inside one shadow root, as `dev/shadow.html` does: the stylesheet adopted there, the fonts linked in the document
+- [X] T091 [P] [US7] Make the scheme button set `color-scheme` on the host
+- [X] T092 [P] [US7] Name, on each of the eight blocks, the studio piece it stands for; list on the page what is inert
+- [X] T093 [P] [US7] Replace the page's hex colours and its seven rules by tokens and the frame, where the frame holds them
 
 ---
 
@@ -157,10 +157,10 @@ combobox, drawer, empty, meter, pagination, progress, skeleton, slider, toast; t
 
 One agent per lane, given only the lane's patch and `contracts/standard.md`.
 
-- [ ] T100 Lanes A, B, C, F: open each page light, dark and right to left; look for a section that shows nothing and does not say so, a state that is imitated, a variant missing from the table, a label that breaks its box
-- [ ] T101 Lanes A, B, C: read each element's script and stylesheet; look for an attribute, an event or a key its document does not name, and for one it names that the code does not have
-- [ ] T102 Lane D: a chord, a long key name, a key inside a button and inside a tooltip, in dark; lane E: a page or a document that breaks the contract and passes; lane H: an id the shell's script looks up that the shadow root hides
-- [ ] T103 Each finding goes back to its lane once; what the lane does not fix is in the integrator's report
+- [X] T100 Lanes A, B, C, F: open each page light, dark and right to left; look for a section that shows nothing and does not say so, a state that is imitated, a variant missing from the table, a label that breaks its box
+- [X] T101 Lanes A, B, C: read each element's script and stylesheet; look for an attribute, an event or a key its document does not name, and for one it names that the code does not have
+- [X] T102 Lane D: a chord, a long key name, a key inside a button and inside a tooltip, in dark; lane E: a page or a document that breaks the contract and passes; lane H: an id the shell's script looks up that the shadow root hides
+- [X] T103 Each finding goes back to its lane once; what the lane does not fix is in the integrator's report
 
 ---
 
@@ -168,17 +168,17 @@ One agent per lane, given only the lane's patch and `contracts/standard.md`.
 
 The integrator, in order, after every lane.
 
-- [ ] T110 Apply the eight patches to the checkout; build
-- [ ] T111 [US5] Run `test/standard.test.ts`; break each guardrail once, as the quickstart's third step
-- [ ] T112 [US4] Rewrite `dev/index.html` as a map: the navigation in three groups, each section linked to its page, on the frame; keep the ids the shadow proof names
-- [ ] T113 [US4] Change `dev/shadow.html` with it: load the frame's stylesheet where it took the index's inline one; run it until every check passes as today
-- [ ] T114 [US4] Give `dev/demo.html` the frame, and with it the theme and the scheme; remove `dev/theme.html`; correct the line that names it in `dev/index.html`, `guide.md`, `specs.md` and `manual.md`
-- [ ] T115 [US6] In `manual.md` and `guide.md`: teach toolbar, divider, tag, count, status and `kbd`; correct `scripts/color.ts` to `src/color.ts` and "Four things do"; say where an element's document and page are
-- [ ] T116 [US6] In `README.md`, `guide.md`, `manual.md`, `specs.md` and the repository's `CLAUDE.md`: leave no promise the tests do not hold, "every element has a page" and "Not built at the end of each section" among them
-- [ ] T117 Write what was checked and what was not into the ruling's entry in `decisions.md`; write the changelog
-- [ ] T118 Count the package after, as T002, and report both
+- [X] T110 Apply the eight patches to the checkout; build
+- [X] T111 [US5] Run `test/standard.test.ts`; break each guardrail once, as the quickstart's third step
+- [X] T112 [US4] Rewrite `dev/index.html` as a map: the navigation in three groups, each section linked to its page, on the frame; keep the ids the shadow proof names
+- [X] T113 [US4] Change `dev/shadow.html` with it: load the frame's stylesheet where it took the index's inline one; run it until every check passes as today
+- [X] T114 [US4] Give `dev/demo.html` the frame, and with it the theme and the scheme; remove `dev/theme.html`; correct the line that names it in `dev/index.html`, `guide.md`, `specs.md` and `manual.md`
+- [X] T115 [US6] In `manual.md` and `guide.md`: teach toolbar, divider, tag, count, status and `kbd`; correct `scripts/color.ts` to `src/color.ts` and "Four things do"; say where an element's document and page are
+- [X] T116 [US6] In `README.md`, `guide.md`, `manual.md`, `specs.md` and the repository's `CLAUDE.md`: leave no promise the tests do not hold, "every element has a page" and "Not built at the end of each section" among them
+- [X] T117 Write what was checked and what was not into the ruling's entry in `decisions.md`; write the changelog
+- [X] T118 Count the package after, as T002, and report both
 - [ ] T118a [US6] The library's one sync, moved here from the token refinement by the author's word of 19 December 2026: the dry run through the wrapper, then the sync, once; count the variables made and the ones left behind; delete the leftovers on his word; write the counts into the token refinement's entry in `decisions.md`, as its status line
-- [ ] T119 Run `pnpm build`, `pnpm typecheck`, `pnpm test` and the quickstart's seven steps
+- [X] T119 Run `pnpm build`, `pnpm typecheck`, `pnpm test` and the quickstart's seven steps
 - [ ] T120 Report to the author. Commit nothing
 
 ## Dependencies & Execution Order

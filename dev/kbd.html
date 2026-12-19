@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>insufferable · kbd</title>
+<link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/kbd.md">
+<script type="module" src="../dist/components/tooltip.js"></script>
+<script type="module" src="page.js"></script>
+
+<section id="anatomy">
+  <p>The native <code>kbd</code>, drawn as a keycap. A chord is a <code>kbd</code> that holds one <code>kbd</code> per key; the outer one is not drawn.</p>
+  <p data-sample><kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd></p>
+  <dl>
+    <dt>The cap</dt>
+    <dd>Its ground and its edge all round, with small corners.</dd>
+    <dt>The side</dt>
+    <dd>A heavier edge below, as the key's own side seen from above.</dd>
+    <dt>The legend</dt>
+    <dd>The key's name, in the caption style, centred, on one line; a single letter sits in a square.</dd>
+    <dt>The chord</dt>
+    <dd>The outer <code>kbd</code>, which holds the keys and the signs between them, in the face and size of the text around it.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <p class="row"><kbd>Esc</kbd> <kbd>K</kbd> <kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd></p>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <p class="row"><kbd>Esc</kbd> <kbd>K</kbd> <kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd></p>
+    </div>
+  </div>
+</section>
+
+<section id="variants">
+  <p>No class: one key, or a chord of keys, as the markup nests them.</p>
+  <div class="stack">
+    <kbd data-sample>Enter</kbd>
+    <kbd data-sample><kbd>Shift</kbd>+<kbd>Tab</kbd></kbd>
+  </div>
+</section>
+
+<section id="states">
+  <p>None: a key is text, and reads no attribute and no state.</p>
+</section>
+
+<section id="long-text">
+  <p>A long name stays on one line: in a narrow box it runs past the edge.</p>
+  <p class="row"><kbd>Print the recipe and its notes on one page</kbd></p>
+  <div class="narrow">
+    <p><kbd>Print the recipe and its notes on one page</kbd></p>
+    <p><kbd><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>Page Down</kbd></kbd></p>
+  </div>
+</section>
+
+<section id="rtl">
+  <div dir="rtl" lang="ar">
+    <p>اضغط <kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd> للطباعة، أو <kbd>إدخال</kbd> للحفظ.</p>
+  </div>
+</section>
+
+<section id="composition">
+  <p>In running text, and in small print.</p>
+  <p data-sample>Press <kbd>Esc</kbd> to close the dialog.</p>
+  <p><small>Press <kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd> to print it.</small></p>
+  <p>Inside a button, after its words; and in a tooltip.</p>
+  <p class="row">
+    <button>Print <kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd></button>
+    <button class="solid">Send <kbd>Enter</kbd></button>
+    <button commandfor="save-hint" command="toggle-popover" interestfor="save-hint">Save</button>
+    <insufferable-tooltip id="save-hint" popover="hint">Save the note <kbd><kbd>Ctrl</kbd>+<kbd>S</kbd></kbd></insufferable-tooltip>
+  </p>
+  <p>In a list of shortcuts.</p>
+  <dl data-sample>
+    <dt>Print</dt>
+    <dd><kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd></dd>
+    <dt>Find</dt>
+    <dd><kbd><kbd>Ctrl</kbd>+<kbd>F</kbd></kbd></dd>
+  </dl>
+</section>
+
+<section id="events">
+  <p>None: a key sends nothing. The button above that opens the tooltip sends its command, which the log shows.</p>
+</section>
+</html>

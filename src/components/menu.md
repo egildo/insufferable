@@ -1,6 +1,6 @@
 # Menu
 
-`<insufferable-menu popover>` holding `<button>`s, opened by a button whose `commandfor` names it and whose `command` is the platform's `toggle-popover`.
+`<insufferable-menu popover>` holding `<button>`s: a list of actions under the button that opens it, whose `commandfor` names it and whose `command` is the platform's `toggle-popover`. A menu button, as the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) describe it.
 
 ```html
 <button commandfor="edit" command="toggle-popover">Edit <insufferable-icon name="chevron-down"></insufferable-icon></button>
@@ -12,12 +12,84 @@
 </insufferable-menu>
 ```
 
-- **Open is the platform's.** The popover opens and closes on the platform's commands, closes on Escape or a click outside, and hands focus back to its button; the platform exposes the button as expanded. An app that wants to know listens for `toggle`; one that wants to refuse an opening cancels `beforetoggle`.
-- **It sends no command of its own.** Each item sends what its author gives it; once one is chosen, the element closes the menu, after the item's command.
-- **It writes** `role="menu"`, a label from its button (`aria-labelledby`), and `role="menuitem"` and `tabindex="-1"` on each item. It gives itself and its button an id when they have none. An `hr` inside is the platform's separator.
-- **The keyboard,** after the WAI-ARIA menu button pattern: on the button, Down opens the menu on its first item and Up on its last; a click opens it on its first. In the menu, Up and Down move and wrap and pass over a disabled item, Home and End go to the ends, Tab closes it and moves on, and Escape closes it.
-- **Placed by anchor positioning** under its button, at its start, flipping above when there is no room; a popover takes the button that opened it as its anchor. Without anchor positioning it opens where the browser puts a popover.
-- **On the raised surface,** with a shadow in light. An item is a plain button across the menu, in the label style: under the pointer the fill, focused the accent ring inside, as a tab's, since the fill alone is 1.16:1 against the menu.
-- **Without script** the popover still opens and closes, and Tab walks its buttons.
+Its page is [`dev/menu.html`](../../dev/menu.html), which links back here.
 
-Not built: checkbox and radio items (`aria-checked`, `--check`), submenus, finding an item by its first letter.
+## Writes
+
+- **On itself:** `role="menu"`; an `id`, `ins-menu-` and a number, when it has none; and `aria-labelledby`, naming its opening button, so the menu takes the button's name.
+- **On its opening button,** the first element in its tree whose `commandfor` names the menu: an `id`, the menu's id and `-opener`, when it has none.
+- **On each item,** a button that is its direct child: `role="menuitem"` and `tabindex="-1"`, which takes the items out of the page's tab order.
+- **Its open state,** through the platform: `showPopover()`, with the opening button as its source, when Down or Up opens it; `hidePopover()` when Tab leaves it, when an item is chosen, and when focus lands outside it.
+- **Focus,** on its first enabled item when it opens, or its last when Up opened it.
+
+It writes the roles and the label at once, and again whenever the app adds or removes an item. The opening button is looked for at those times only.
+
+## Reads
+
+- **No class.** It has one look; an `hr` inside is the platform's separator, and an icon may sit before an item's words.
+- **On each item:** `disabled` or `aria-disabled="true"`, which take it out of the walk, out of the landing on opening, and out of the closing on a click. They are read when a key is pressed or the menu opens, not watched.
+- **Its opening button,** by its `commandfor`, and the keys pressed on it.
+- **Whether it is open,** the platform's `:popover-open`, and the platform's `toggle` on itself.
+- **Where focus goes** when it leaves the menu, from `focusout`.
+- **The platform's own states:** `:popover-open`, and on an item `:hover`, `:active`, `:focus-visible` and `:disabled`.
+- **The tokens:** the group `ins.menu`, in `tokens/menu.tokens.json`, and nothing outside it; each of its tokens is an alias of a role or a scale.
+
+## Sends
+
+No command of its own. The opening button sends the platform's `toggle-popover`; each item sends what its author gives it, by its own `commandfor` and `command`. The platform sends `beforetoggle` and `toggle` on the menu as it opens and closes: an app that wants to know listens for `toggle`, and one that wants to refuse an opening cancels `beforetoggle`.
+
+## Default
+
+Open is the platform's. The popover opens and closes on the platform's commands, closes on Escape or a click outside, and hands focus back to its button; the platform exposes the button as expanded. Once an enabled item is chosen, the element closes the menu, after the item's command has gone out.
+
+Drawn, the menu is a column of items on the raised surface, `color.raised`, in `color.text.1`, with an edge of `color.line` at `border.1` (1 px), corners of `radius.1` (8 px), a padding of `space.1` (5 px), and the raised shadow, `shadow.raised`, which is clear in dark. It is placed by anchor positioning, `space.1` (5 px) under its button, at its start, and flips above when there is no room below; a popover takes the button that opened it as its anchor. Without anchor positioning it opens where the browser puts a popover.
+
+An item is a plain button across the menu, in the label style, `typography.label`, on one line, its words at the start: padded `space.2` (8 px) above and below and `space.3` (13 px) along the line, with corners of `radius.1` (8 px), and an icon `space.2` (8 px) before the words. A separator, `hr`, is the divider's line with `space.1` (5 px) above and below.
+
+## States
+
+- **Open** is `:popover-open`, the platform's, reached only by the opening button's command or the keys on it.
+- **An item under the pointer** (`:hover`) takes the fill, `color.fill`; **held down** (`:active`), the deep fill, `color.fillDeep`.
+- **A disabled item,** by `disabled` or `aria-disabled="true"`, is in the disabled text, `color.text.disabled`, with no fill under the pointer, so that it does not offer itself.
+
+## Keyboard
+
+After the WAI-ARIA menu button pattern:
+
+- **On the opening button,** while the menu is closed: Down opens it on its first enabled item, Up on its last. Enter, Space and a click are the button's own and open it on its first.
+- **In the menu:** Down and Up move to the next and the previous item, and wrap; Home and End go to the first and the last enabled item; a disabled item is passed over.
+- **Enter and Space** are the item's own: they choose it, which sends its command, and the menu closes.
+- **Tab** closes the menu, which hands focus back to its button, and moves on from there.
+- **Escape** is the platform's: it closes the menu and hands focus back.
+
+Finding an item by its first letter is not built.
+
+## Focus
+
+The items are out of the page's tab order; focus enters the menu as it opens, on its first or its last enabled item. From the keyboard (`:focus-visible`) an item draws the ring inside itself, since a ring outside would be cut off by the menu's edge or cover the next item: an outline of `ring.width` (2 px) in `ring.color`, the accent, at `ring.inset` (-2 px). The outline is always there and clear at rest. Focus that lands outside the menu, and not on its button, closes it.
+
+## Right to left
+
+Up and Down are the same in either direction, and an item's words start at its right. Anchor positioning reads the menu's start from the page's root, not from the box the button stands in: on a right-to-left page the menu opens under its button's right edge, but in a right-to-left box on a left-to-right page it opens under its button's left edge.
+
+## Contrast
+
+The pairs it forms, in light and in dark, as measured on the hex values of the built stylesheet with `contrast` from `src/color.ts`. Those marked as gated are in the contrast gate, `src/color.ts`, which refuses a theme that breaks them.
+
+| Pair | Owes | Light | Dark | |
+|---|---|---|---|---|
+| `text.1` on `raised`, an item at rest | 4.5 | 17.22 | 11.81 | gated |
+| `text.1` on `fill`, under the pointer | 4.5 | 15.93 | 11.81 | gated |
+| `text.1` on `fillDeep`, held down | 4.5 | 13.17 | 8.85 | gated |
+| `accent` on `raised`, the focus ring | 3 | 5.24 | 4.61 | not gated |
+| `accent` on `fill`, the focus ring under the pointer | 3 | 4.85 | 4.61 | gated, at 4.5 |
+
+The fill alone is 1.08:1 against the menu in light and 1.00:1 in dark, which is why a focused item draws the ring and not the fill. The menu's edge, `line` on `surface`, is 1.28:1 in light and 1.68:1 in dark and owes nothing: the raised surface and the shadow set it apart. The separator, `line` on `raised`, is 1.31:1 in light and 1.33:1 in dark and owes nothing either, since the items say what they are without it; neither pair is gated. At that figure the separator is barely seen, and parts the groups by its room more than by its line. The disabled text owes nothing: WCAG exempts an inactive control.
+
+## Without script
+
+The popover still opens and closes on its button's command, and closes on Escape or a click outside; Tab walks its buttons, which are in the tab order. It has no role, no label, no arrows, and it stays open after an item is chosen.
+
+## Not built
+
+Checkbox and radio items (`aria-checked`, `--check`), submenus, finding an item by its first letter, a menu opened at the pointer.

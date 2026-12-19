@@ -21,3 +21,5 @@ An inspector: `<fieldset class="properties">` holding a `<legend>` and `div.prop
 - **The reset is an icon button,** Tabler's `restore`, disabled while the value is the one it would return to. The app enables it.
 - **The value's controls are the fields,** at their own size until the density is set.
 - **A notice in a row** is a callout, the last child of `div.property`, across every column, with its words in a `<p>` and its buttons in a `<div>` at the end. A conflict, another writer's value, is `<div role="alert" class="warn">`: "Changed elsewhere to" and the other value in `<data value>`, then **Take theirs**, which sends `--accept`, and **Keep mine**, which sends `--dismiss`. The buttons name the value's control in `commandfor`; the app owns the value, takes or keeps it, removes the notice and drops the control's `aria-describedby`, which names the notice while it shows. The row is in conflict because it holds the notice: nothing else marks it.
+
+Not built: the density that would size the value's controls to the row, which the kit does not have yet.

@@ -15,3 +15,5 @@ A place that has nothing in it yet: `<section class="empty">`, or a `<div class=
 - **The dashed line says the place is waiting,** where the card's solid one says it holds something.
 - **A place that stands for a region** is named by its heading, `aria-labelledby`.
 - **The words are the app's.** The element ships none.
+
+Not built: sizes, a smaller one for a pane and a larger one for a page.

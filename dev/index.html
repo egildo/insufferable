@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
 <script type="module" src="../dist/components/tabs.js"></script>
 <script type="module" src="../dist/components/icon.js"></script>
 <script type="module" src="../dist/components/menu.js"></script>
@@ -13,380 +14,426 @@
 <script type="module" src="../dist/components/combobox.js"></script>
 <script type="module" src="../dist/components/calendar.js"></script>
 <script type="module" src="../dist/components/table.js"></script>
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  section { display: grid; gap: 0.75rem; justify-items: start; margin-block: 2rem; }
-  .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-  h2 { margin: 0; }
-  section > :is(progress, meter, label:has(> :is(progress, meter, input[type=range]))) { inline-size: 100%; }
-</style>
+<script type="module" src="page.js"></script>
 
-<h1>insufferable</h1>
-<p>Every element, in the theme the system prefers; <a href="demo.html">the demo</a> puts them together on one page, and <a href="theme.html">the same page, themed</a> by ten lines of an app's own CSS. Each has its own page: <a href="tabs.html">tabs</a>, <a href="disclosure.html">disclosure</a>, <a href="icon.html">icon</a>, <a href="link.html">link</a>, <a href="divider.html">divider</a>, <a href="table.html">table</a>, <a href="callout.html">callout</a>, <a href="button.html">button</a>, <a href="field.html">field</a>, <a href="listbox.html">listbox</a>, <a href="choice.html">checkbox, radio, switch</a>, <a href="segmented.html">segmented control</a>, <a href="toolbar.html">toolbar</a>, <a href="dialog.html">dialog</a>, <a href="menu.html">menu</a>, <a href="tag.html">tag</a>, <a href="chips.html">chips</a>, <a href="choices.html">choice rows</a>, <a href="properties.html">property rows</a>, <a href="status.html">status and log</a>, <a href="tree.html">tree</a>, <a href="shell.html">shell</a>, <a href="studio.html">the studio screen</a>, <a href="progress.html">progress, spinner, meter</a>, <a href="slider.html">slider</a>, <a href="breadcrumb.html">breadcrumb</a>, <a href="pagination.html">pagination</a>, <a href="card.html">card</a>, <a href="tooltip.html">tooltip</a>, <a href="toast.html">toast</a>, <a href="combobox.html">combobox</a>, <a href="popover.html">popover</a>, <a href="avatar.html">avatar</a>, <a href="skeleton.html">skeleton</a>, <a href="empty.html">empty state</a>, <a href="drawer.html">drawer</a>, <a href="calendar.html">calendar</a>, <a href="type.html">type</a>. <a href="shadow.html">All of them in one shadow root</a>, checked against this page.</p>
+<p>Every element, live, in three groups: the basic ones an app is made of, the structure a tool's screen is built from, and the occasional ones. Each heading leads to the element's own page, and each page leads back here.</p>
 
-<section>
-  <h2>Tabs</h2>
-  <insufferable-tabs aria-label="Fruit">
-    <button aria-controls="apple">Apple</button>
-    <button aria-controls="pear">Pear</button>
-    <button aria-controls="fig" disabled>Fig</button>
-  </insufferable-tabs>
-  <div id="apple">An apple.</div>
-  <div id="pear">A pear.</div>
-  <div id="fig">A fig.</div>
-</section>
+<nav aria-label="Elements">
+  <p><a href="#basic">Basic</a>: <a href="#button">button</a>, <a href="#link">link</a>, <a href="#field">field</a>, <a href="#choice">checkbox, radio, switch</a>, <a href="#listbox">listbox</a>, <a href="#segmented">segmented control</a>, <a href="#disclosure">disclosure</a>, <a href="#dialog">dialog</a>, <a href="#popover">popover</a>, <a href="#tooltip">tooltip</a>, <a href="#table">table</a>, <a href="#divider">divider</a>, <a href="#callout">callout</a>, <a href="#tag">tag</a>, <a href="#count">count</a>, <a href="#chips">chips</a>, <a href="#status">status</a>, <a href="#tabs">tabs</a>, <a href="#toolbar">toolbar</a>, <a href="#menu">menu</a>, <a href="#icon">icon</a>, <a href="#kbd">key</a>.</p>
+  <p><a href="#structure">Structure</a>: <a href="#shell">shell and splitter</a>, <a href="#tree">tree</a>, <a href="#properties">property rows</a>, <a href="#choices">choice rows</a>, <a href="#log">log</a>.</p>
+  <p><a href="#occasional">Occasional</a>: <a href="#avatar">avatar</a>, <a href="#breadcrumb">breadcrumb</a>, <a href="#calendar">calendar</a>, <a href="#card">card</a>, <a href="#combobox">combobox</a>, <a href="#drawer">drawer</a>, <a href="#empty">empty state</a>, <a href="#meter">meter</a>, <a href="#pagination">pagination</a>, <a href="#progress">progress and spinner</a>, <a href="#skeleton">skeleton</a>, <a href="#slider">slider</a>, <a href="#toast">toast</a>.</p>
+  <p>Beside them: <a href="demo.html">the demo</a>, which puts the elements together on one screen; <a href="type.html">the type specimen</a>; <a href="studio.html">the studio benchmark</a>; <a href="shadow.html">the shadow proof</a>, which draws this page in one shadow root and checks it against this page; and <a href="density.html">this page under an app's density</a>.</p>
+</nav>
 
-<section>
-  <h2>Pill tabs</h2>
-  <insufferable-tabs class="pill" aria-label="Pane">
-    <button aria-controls="structure">Structure <data value="26">26</data></button>
-    <button aria-controls="resources">Resources <data value="6">6</data></button>
-    <button aria-controls="log">Print log <data value="2">2</data></button>
-  </insufferable-tabs>
-  <div id="structure">26 blocks.</div>
-  <div id="resources">6 files.</div>
-  <div id="log">2 lines.</div>
-</section>
+<section id="basic">
+  <section id="button">
+    <h3><a href="button.html">Button</a></h3>
+    <p class="row">
+      <button>Outlined</button>
+      <button class="solid"><insufferable-icon name="heart"></insufferable-icon> Solid</button>
+      <button class="plain">Plain</button>
+      <button disabled>Disabled</button>
+      <button class="plain" aria-label="Close"><insufferable-icon name="x"></insufferable-icon></button>
+      <button class="plain" aria-label="Show help" aria-pressed="true"><insufferable-icon name="help-circle"></insufferable-icon></button>
+    </p>
+  </section>
 
-<section>
-  <h2>Disclosure</h2>
-  <details open>
-    <summary>What is a quince?</summary>
-    A hard, fragrant fruit, eaten cooked.
-  </details>
-</section>
+  <section id="link">
+    <h3><a href="link.html">Link</a></h3>
+    <p>A quince is the fruit of <a href="#card">Cydonia oblonga</a>, eaten <a href="#toast">cooked</a>.</p>
+  </section>
 
-<section>
-  <h2>Links</h2>
-  <p>A quince is the fruit of <a href="#cydonia">Cydonia oblonga</a>, eaten <a href="#cooking">cooked</a>.</p>
-</section>
-
-<section>
-  <h2>Divider</h2>
-  <hr style="inline-size: 100%">
-</section>
-
-<section>
-  <h2>Table</h2>
-  <table>
-    <thead><tr><th scope="col">Variety</th><th scope="col">Origin</th><th scope="col">Kilograms</th></tr></thead>
-    <tbody>
-      <tr><td>Champion</td><td>United States</td><td>12</td></tr>
-      <tr><td>Vranja</td><td>Serbia</td><td>8</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<section>
-  <h2>Callouts</h2>
-  <div role="note"><p>A quince is too hard to eat raw. <a href="#cooking">Cook it first</a>.</p></div>
-  <div role="note" class="danger"><p>Quince seeds hold amygdalin. Do not eat them.</p></div>
-</section>
-
-<section>
-  <h2>Buttons</h2>
-  <p class="row">
-    <button>Outlined</button>
-    <button class="solid"><insufferable-icon name="heart"></insufferable-icon> Solid</button>
-    <button class="plain">Plain</button>
-    <button disabled>Disabled</button>
-    <button class="plain" aria-label="Close"><insufferable-icon name="x"></insufferable-icon></button>
-  </p>
-  <p class="row">
-    <button aria-label="Search"><insufferable-icon name="search"></insufferable-icon></button>
-    <button class="plain" aria-label="Settings"><insufferable-icon name="settings"></insufferable-icon></button>
-    <button class="plain" aria-label="Show help" aria-pressed="true"><insufferable-icon name="help-circle"></insufferable-icon></button>
-    <button>Messages <data value="3">3</data></button>
-  </p>
-</section>
-
-<section>
-  <h2>Tags</h2>
-  <p><code>cliente</code> <small class="tag">String</small> <small class="tag">Inherited</small></p>
-</section>
-
-<section>
-  <h2>Chips</h2>
-  <ul class="chips" id="declarations" aria-label="Declarations">
-    <li><code>hyphens: none</code> <button commandfor="declarations" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
-    <li><code>color: #2a58c5</code> <button commandfor="declarations" command="--remove" value="color" aria-label="Remove color: #2a58c5"><insufferable-icon name="x"></insufferable-icon></button></li>
-  </ul>
-</section>
-
-<section>
-  <h2>Fields</h2>
-  <label>Name <input placeholder="Quince"></label>
-  <label>Set by the app <input value="Not a fruit" aria-invalid="true"></label>
-  <label>Season <select><option>Autumn</option><option>Winter</option></select></label>
-  <label>Fruit
-    <select size="4">
-      <option selected>Apple</option>
-      <option>Pear</option>
-      <option disabled>Fig</option>
-      <option>Quince</option>
-    </select>
-  </label>
-</section>
-
-<section>
-  <h2>Checkboxes, radio buttons, switches</h2>
-  <label><input type="checkbox" checked> Ripe</label>
-  <label><input type="radio" name="cook" checked> Baked</label>
-  <label><input type="radio" name="cook"> Stewed</label>
-  <label><input type="checkbox" role="switch" checked> Notifications</label>
-  <label><input type="checkbox" role="switch" disabled> Location</label>
-</section>
-
-<section>
-  <h2>Choice rows</h2>
-  <fieldset class="choices">
-    <legend>Amend</legend>
-    <label><input type="radio" name="scope" checked> <span>This paragraph</span> <small><code>#riepilogo-s1-p2</code></small> <data value="1">1</data></label>
-    <label><input type="radio" name="scope"> <span>The whole document</span> <small><code>body</code></small> <data value="2">2</data></label>
-  </fieldset>
-</section>
-
-<section>
-  <h2>Property rows</h2>
-  <fieldset class="properties">
-    <legend>Type</legend>
-    <div class="property">
-      <input type="checkbox" aria-label="Declare font-size" checked>
-      <label for="size">font-size</label>
-      <input id="size" inputmode="decimal" value="11">
-      <select aria-label="Unit of font-size"><option>pt</option><option>px</option></select>
-      <button type="button" class="plain" aria-label="Reset font-size"><insufferable-icon name="restore"></insufferable-icon></button>
+  <section id="field">
+    <h3><a href="field.html">Field</a></h3>
+    <div class="stack">
+      <label>Name <input placeholder="Quince"></label>
+      <label>Set by the app <input value="Not a fruit" aria-invalid="true"></label>
+      <label>Season <select><option>Autumn</option><option>Winter</option></select></label>
     </div>
-    <div class="property">
-      <input type="checkbox" aria-label="Declare font-weight">
-      <label for="weight">font-weight</label>
-      <select id="weight"><option>400</option><option>700</option></select>
-      <button type="button" class="plain" aria-label="Reset font-weight" disabled><insufferable-icon name="restore"></insufferable-icon></button>
+  </section>
+
+  <section id="choice">
+    <h3><a href="choice.html">Checkbox, radio, switch</a></h3>
+    <div class="stack">
+      <label><input type="checkbox" checked> Ripe</label>
+      <label><input type="radio" name="cook" checked> Baked</label>
+      <label><input type="radio" name="cook"> Stewed</label>
+      <label><input type="checkbox" role="switch" checked> Notifications</label>
+      <label><input type="checkbox" role="switch" disabled> Location</label>
     </div>
-  </fieldset>
-</section>
+  </section>
 
-<section>
-  <h2>Status and log</h2>
-  <ol class="log">
-    <li><time datetime="10:38">10:38</time> <small class="status warn">Warning</small> <span>Font not embedded; the system one was used</span></li>
-    <li><time datetime="10:42">10:42</time> <small class="status ok">Done</small> <span>Printed 2 pages</span></li>
-  </ol>
-</section>
+  <section id="listbox">
+    <h3><a href="listbox.html">Listbox</a></h3>
+    <label>Fruit
+      <select size="4">
+        <option selected>Apple</option>
+        <option>Pear</option>
+        <option disabled>Fig</option>
+        <option>Quince</option>
+      </select>
+    </label>
+  </section>
 
-<section>
-  <h2>Tree</h2>
-  <insufferable-tree aria-label="Structure">
-    <ul>
-      <li aria-expanded="true">
-        <span><small class="tag">Section</small> <span>Paola Esempio</span> <code>.envelope</code></span>
-        <ul>
-          <li aria-selected="true"><span><small class="tag">Paragraph</small> <span>Paola Esempio</span> <code>.name</code></span></li>
-          <li><span><small class="tag">Paragraph</small> <span>Via Immaginaria 12</span></span></li>
-        </ul>
-      </li>
-      <li>
-        <span><small class="tag">Section</small> <span>Come si compone il totale</span> <code>#dettaglio</code></span>
-        <ul>
-          <li><span><small class="tag">Heading</small> <span>Come si compone il totale</span></span></li>
-        </ul>
-      </li>
-    </ul>
-  </insufferable-tree>
-</section>
+  <section id="segmented">
+    <h3><a href="segmented.html">Segmented control</a></h3>
+    <fieldset class="segmented">
+      <legend>View</legend>
+      <label><input type="radio" name="view" checked> List</label>
+      <label><input type="radio" name="view"> Grid</label>
+      <label><input type="radio" name="view"> Map</label>
+    </fieldset>
+  </section>
 
-<section>
-  <h2>Segmented control</h2>
-  <fieldset class="segmented">
-    <legend>View</legend>
-    <label><input type="radio" name="view" checked> List</label>
-    <label><input type="radio" name="view"> Grid</label>
-    <label><input type="radio" name="view"> Map</label>
-  </fieldset>
-</section>
+  <section id="disclosure">
+    <h3><a href="disclosure.html">Disclosure</a></h3>
+    <details open>
+      <summary>What is a quince?</summary>
+      A hard, fragrant fruit, eaten cooked.
+    </details>
+  </section>
 
-<section>
-  <h2>Toolbar</h2>
-  <insufferable-toolbar aria-label="Format">
-    <button class="plain" aria-pressed="true">Bold</button>
-    <button class="plain" aria-pressed="false">Italic</button>
-    <button class="plain">Clear</button>
-  </insufferable-toolbar>
-</section>
+  <section id="dialog">
+    <h3><a href="dialog.html">Dialog</a></h3>
+    <p><button commandfor="discard" command="show-modal">Discard the draft</button></p>
+    <dialog id="discard" aria-labelledby="discard-title">
+      <header><h2 id="discard-title">Discard the draft?</h2></header>
+      <p>The quince recipe you are writing will be lost.</p>
+      <form method="dialog">
+        <footer>
+          <button value="keep" class="plain">Keep it</button>
+          <button value="discard" class="solid">Discard</button>
+        </footer>
+      </form>
+    </dialog>
+  </section>
 
-<section>
-  <h2>Menu</h2>
-  <button commandfor="file" command="toggle-popover">File <insufferable-icon name="chevron-down"></insufferable-icon></button>
-  <insufferable-menu id="file" popover>
-    <button>New</button>
-    <button>Open</button>
-    <hr>
-    <button disabled>Save</button>
-  </insufferable-menu>
-</section>
+  <section id="popover">
+    <h3><a href="popover.html">Popover</a></h3>
+    <p><button commandfor="share" command="toggle-popover">Share</button></p>
+    <div id="share" popover aria-labelledby="share-title">
+      <h3 id="share-title">Share the recipe</h3>
+      <label>Send to <input type="email" name="to" placeholder="name@example.com"></label>
+      <p class="row"><button class="plain" commandfor="share" command="hide-popover">Cancel</button> <button class="solid">Send</button></p>
+    </div>
+  </section>
 
-<section>
-  <h2>Dialog</h2>
-  <button commandfor="discard" command="show-modal">Discard the draft</button>
-  <dialog id="discard" aria-labelledby="discard-title">
-    <h2 id="discard-title">Discard the draft?</h2>
-    <p>The quince recipe you are writing will be lost.</p>
-    <form method="dialog" class="row">
-      <button value="keep" class="plain">Keep it</button>
-      <button value="discard" class="solid">Discard</button>
-    </form>
-  </dialog>
-</section>
+  <section id="tooltip">
+    <h3><a href="tooltip.html">Tooltip</a></h3>
+    <p class="row">
+      <button class="plain" aria-label="Search" interestfor="search-hint"><insufferable-icon name="search"></insufferable-icon></button>
+      <insufferable-tooltip id="search-hint" popover="hint">Search the notebook</insufferable-tooltip>
+      <button interestfor="print-hint"><insufferable-icon name="printer"></insufferable-icon> Print</button>
+      <insufferable-tooltip id="print-hint" popover="hint">Print the recipe on one page, with the notes</insufferable-tooltip>
+    </p>
+  </section>
 
-<section>
-  <h2>Progress, spinner, meter</h2>
-  <label>Upload, 40% <progress value="40" max="100"></progress></label>
-  <label>Waiting for the server <progress></progress></label>
-  <p class="row"><progress class="spinner" aria-label="Loading"></progress> Loading the pantry</p>
-  <label>Disk used, 72 of 100 GB <meter min="0" max="100" low="60" high="85" optimum="0" value="72"></meter></label>
-  <label>Disk used, 93 of 100 GB <meter min="0" max="100" low="60" high="85" optimum="0" value="93"></meter></label>
-</section>
-
-<section>
-  <h2>Slider</h2>
-  <label>Sugar, in grams <input type="range" min="0" max="1000" step="50" value="800"></label>
-  <label>Disabled <input type="range" value="60" disabled></label>
-</section>
-
-<section>
-  <h2>Breadcrumb</h2>
-  <nav aria-label="Breadcrumb">
-    <ol class="breadcrumb">
-      <li><a href="#">Notebook</a></li>
-      <li><a href="#">Recipes</a></li>
-      <li><a href="#" aria-current="page">Quince paste</a></li>
-    </ol>
-  </nav>
-</section>
-
-<section>
-  <h2>Pagination</h2>
-  <nav aria-label="Pagination">
-    <ul class="pagination">
-      <li><a href="#" aria-label="Previous page" aria-disabled="true"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
-      <li><a href="#" aria-current="page">1</a></li>
-      <li><a href="#">2</a></li>
-      <li><a href="#">3</a></li>
-      <li><a href="#" aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></a></li>
-    </ul>
-  </nav>
-</section>
-
-<section>
-  <h2>Card</h2>
-  <article class="card" aria-labelledby="card-quince">
-    <h3 id="card-quince">Quince paste</h3>
-    <p>Quinces are hard and sour raw, and turn rose-red and fragrant when cooked long.</p>
-    <p class="row"><small class="tag">Preserve</small> <small class="tag">Autumn</small></p>
-    <p class="row"><button class="solid">Open</button> <button>Share</button></p>
-  </article>
-</section>
-
-<section>
-  <h2>Tooltip</h2>
-  <p class="row">
-    <button class="plain" aria-label="Search" interestfor="search-hint"><insufferable-icon name="search"></insufferable-icon></button>
-    <insufferable-tooltip id="search-hint" popover="hint">Search the notebook</insufferable-tooltip>
-    <button interestfor="print-hint"><insufferable-icon name="printer"></insufferable-icon> Print</button>
-    <insufferable-tooltip id="print-hint" popover="hint">Print the recipe on one page, with the notes</insufferable-tooltip>
-  </p>
-</section>
-
-<section>
-  <h2>Toast</h2>
-  <p class="row">
-    <button id="toast-saved">Save the recipe</button>
-    <button id="toast-failed">Fail to save</button>
-  </p>
-</section>
-
-<section>
-  <h2>Combobox</h2>
-  <insufferable-combobox results="{n} results" empty="No matches">
-    <label>Variety <input list="variety" name="variety" placeholder="Champion"></label>
-    <datalist id="variety">
-      <option value="Champion">
-      <option value="Vranja">
-      <option value="Portugal">
-      <option value="Pineapple">
-      <option value="Bereczki">
-      <option value="Ekmek">
-    </datalist>
-  </insufferable-combobox>
-</section>
-
-<section>
-  <h2>Popover</h2>
-  <p class="row">
-    <button commandfor="share" command="toggle-popover">Share</button>
-  </p>
-  <div id="share" popover aria-labelledby="share-title">
-    <h3 id="share-title">Share the recipe</h3>
-    <label>Send to <input type="email" name="to" placeholder="name@example.com"></label>
-    <p class="row"><button class="plain" commandfor="share" command="hide-popover">Cancel</button> <button class="solid">Send</button></p>
-  </div>
-</section>
-
-<section>
-  <h2>Avatar</h2>
-  <ul class="avatars" aria-label="Editors: Paola Esempio, Giulio Rossi and Anna Verdi">
-    <li><span class="avatar" role="img" aria-label="Paola Esempio">PE</span></li>
-    <li><span class="avatar" role="img" aria-label="Giulio Rossi">GR</span></li>
-    <li><span class="avatar" role="img" aria-label="Anna Verdi">AV</span></li>
-  </ul>
-</section>
-
-<section>
-  <h2>Skeleton</h2>
-  <article class="card" aria-busy="true" style="inline-size: 100%">
-    <div class="skeleton" aria-hidden="true" style="inline-size: 40%"></div>
-    <div class="skeleton" aria-hidden="true"></div>
-    <div class="skeleton" aria-hidden="true" style="inline-size: 70%"></div>
-  </article>
-</section>
-
-<section>
-  <h2>Empty state</h2>
-  <div class="empty" style="inline-size: 100%">
-    <insufferable-icon name="inbox"></insufferable-icon>
-    <h3>No recipes yet</h3>
-    <p>Write down the first one.</p>
-    <button class="solid">New recipe</button>
-  </div>
-</section>
-
-<section>
-  <h2>Drawer</h2>
-  <p class="row"><button commandfor="drawer" command="show-modal">Filters</button></p>
-  <dialog id="drawer" class="drawer" aria-labelledby="drawer-title">
-    <h3 id="drawer-title">Filters</h3>
-    <label><input type="checkbox" name="cooked"> Cooked only</label>
-    <button class="solid" commandfor="drawer" command="close">Show 12 recipes</button>
-  </dialog>
-</section>
-
-<section>
-  <h2>Calendar</h2>
-  <insufferable-calendar value="2026-11-02" previous="Previous month" next="Next month"></insufferable-calendar>
-</section>
-
-<section>
-  <h2>Sortable table</h2>
-  <insufferable-table>
+  <section id="table">
+    <h3><a href="table.html">Table</a></h3>
     <table>
-      <thead><tr><th scope="col" aria-sort="none"><button>Variety</button></th><th scope="col" aria-sort="none"><button>Kilograms</button></th></tr></thead>
+      <thead><tr><th scope="col">Variety</th><th scope="col">Origin</th><th scope="col">Kilograms</th></tr></thead>
       <tbody>
-        <tr><td>Champion</td><td>12</td></tr>
-        <tr><td>Vranja</td><td>8</td></tr>
-        <tr><td>Portugal</td><td>105</td></tr>
+        <tr><td>Champion</td><td>United States</td><td>12</td></tr>
+        <tr><td>Vranja</td><td>Serbia</td><td>8</td></tr>
       </tbody>
     </table>
-  </insufferable-table>
+    <insufferable-table>
+      <table>
+        <thead><tr><th scope="col" aria-sort="none"><button>Variety</button></th><th scope="col" aria-sort="none"><button>Kilograms</button></th></tr></thead>
+        <tbody>
+          <tr><td>Champion</td><td>12</td></tr>
+          <tr><td>Vranja</td><td>8</td></tr>
+          <tr><td>Portugal</td><td>105</td></tr>
+        </tbody>
+      </table>
+    </insufferable-table>
+  </section>
+
+  <section id="divider">
+    <h3><a href="divider.html">Divider</a></h3>
+    <hr>
+  </section>
+
+  <section id="callout">
+    <h3><a href="callout.html">Callout</a></h3>
+    <div role="note"><p>A quince is too hard to eat raw. <a href="#card">Cook it first</a>.</p></div>
+    <div role="note" class="danger"><p>Quince seeds hold amygdalin. Do not eat them.</p></div>
+  </section>
+
+  <section id="tag">
+    <h3><a href="tag.html">Tag</a></h3>
+    <p><code>cliente</code> <small class="tag">String</small> <small class="tag">Inherited</small></p>
+  </section>
+
+  <section id="count">
+    <h3><a href="count.html">Count</a></h3>
+    <p class="row">
+      <button>Messages <data value="3">3</data></button>
+      <button class="solid">Print <data value="2">2</data></button>
+    </p>
+  </section>
+
+  <section id="chips">
+    <h3><a href="chips.html">Chips</a></h3>
+    <ul class="chips" id="declarations" aria-label="Declarations">
+      <li><code>hyphens: none</code> <button commandfor="declarations" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
+      <li><code>font-size: 11pt</code> <button commandfor="declarations" command="--remove" value="font-size" aria-label="Remove font-size: 11pt"><insufferable-icon name="x"></insufferable-icon></button></li>
+    </ul>
+  </section>
+
+  <section id="status">
+    <h3><a href="status.html">Status</a></h3>
+    <p class="row">
+      <small class="status ok">Synced</small> Synced
+      <small class="status warn">Changed</small> Changed
+      <small class="status danger">Missing</small> Missing
+      <small class="status off">Off</small> Off
+    </p>
+  </section>
+
+  <section id="tabs">
+    <h3><a href="tabs.html">Tabs</a></h3>
+    <insufferable-tabs aria-label="Fruit">
+      <button aria-controls="apple">Apple</button>
+      <button aria-controls="pear">Pear</button>
+      <button aria-controls="fig" disabled>Fig</button>
+    </insufferable-tabs>
+    <div id="apple">An apple.</div>
+    <div id="pear">A pear.</div>
+    <div id="fig">A fig.</div>
+    <insufferable-tabs class="pill" aria-label="Pane">
+      <button aria-controls="blocks">Structure <data value="26">26</data></button>
+      <button aria-controls="files">Resources <data value="6">6</data></button>
+      <button aria-controls="print-log">Print log <data value="2">2</data></button>
+    </insufferable-tabs>
+    <div id="blocks">26 blocks.</div>
+    <div id="files">6 files.</div>
+    <div id="print-log">2 lines.</div>
+  </section>
+
+  <section id="toolbar">
+    <h3><a href="toolbar.html">Toolbar</a></h3>
+    <insufferable-toolbar aria-label="Format">
+      <button class="plain" aria-pressed="true">Bold</button>
+      <button class="plain" aria-pressed="false">Italic</button>
+      <button class="plain">Clear</button>
+    </insufferable-toolbar>
+  </section>
+
+  <section id="menu">
+    <h3><a href="menu.html">Menu</a></h3>
+    <p><button commandfor="file" command="toggle-popover">File <insufferable-icon name="chevron-down"></insufferable-icon></button></p>
+    <insufferable-menu id="file" popover>
+      <button>New</button>
+      <button>Open</button>
+      <hr>
+      <button disabled>Save</button>
+    </insufferable-menu>
+  </section>
+
+  <section id="icon">
+    <h3><a href="icon.html">Icon</a></h3>
+    <p class="row">
+      <insufferable-icon name="heart" aria-label="Favourite"></insufferable-icon>
+      <insufferable-icon name="search" aria-label="Search"></insufferable-icon>
+      <insufferable-icon name="printer" aria-label="Print"></insufferable-icon>
+      <insufferable-icon name="settings" aria-label="Settings"></insufferable-icon>
+    </p>
+  </section>
+
+  <section id="kbd">
+    <h3><a href="kbd.html">Key</a></h3>
+    <p>Print with <kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd>; close with <kbd>Esc</kbd>.</p>
+  </section>
+</section>
+
+<section id="structure">
+  <section id="shell">
+    <h3><a href="shell.html">Shell and splitter</a></h3>
+    <p>The shell is a whole screen, so it has no sample here: its page shows it, the studio benchmark fills it, and the shadow proof draws one beside this page.</p>
+  </section>
+
+  <section id="tree">
+    <h3><a href="tree.html">Tree</a></h3>
+    <insufferable-tree aria-label="Structure">
+      <ul>
+        <li aria-expanded="true">
+          <span><small class="tag">Section</small> <span>Paola Esempio</span> <code>.envelope</code></span>
+          <ul>
+            <li aria-selected="true"><span><small class="tag">Paragraph</small> <span>Paola Esempio</span> <code>.name</code></span></li>
+            <li><span><small class="tag">Paragraph</small> <span>Via Immaginaria 12</span></span></li>
+          </ul>
+        </li>
+        <li>
+          <span><small class="tag">Section</small> <span>Come si compone il totale</span> <code>#dettaglio</code></span>
+          <ul>
+            <li><span><small class="tag">Heading</small> <span>Come si compone il totale</span></span></li>
+          </ul>
+        </li>
+      </ul>
+    </insufferable-tree>
+  </section>
+
+  <section id="properties">
+    <h3><a href="properties.html">Property rows</a></h3>
+    <fieldset class="properties">
+      <legend>Type</legend>
+      <div class="property">
+        <input type="checkbox" aria-label="Declare font-size" checked>
+        <label for="size">font-size</label>
+        <input id="size" inputmode="decimal" value="11">
+        <select aria-label="Unit of font-size"><option>pt</option><option>px</option></select>
+        <button type="button" class="plain" aria-label="Reset font-size"><insufferable-icon name="restore"></insufferable-icon></button>
+      </div>
+      <div class="property">
+        <input type="checkbox" aria-label="Declare font-weight">
+        <label for="weight">font-weight</label>
+        <select id="weight"><option>400</option><option>700</option></select>
+        <button type="button" class="plain" aria-label="Reset font-weight" disabled><insufferable-icon name="restore"></insufferable-icon></button>
+      </div>
+    </fieldset>
+  </section>
+
+  <section id="choices">
+    <h3><a href="choices.html">Choice rows</a></h3>
+    <fieldset class="choices">
+      <legend>Amend</legend>
+      <label><input type="radio" name="scope" checked> <span>This paragraph</span> <small><code>#riepilogo-s1-p2</code></small> <data value="1">1</data></label>
+      <label><input type="radio" name="scope"> <span>The whole document</span> <small><code>body</code></small> <data value="2">2</data></label>
+    </fieldset>
+  </section>
+
+  <section id="log">
+    <h3><a href="log.html">Log</a></h3>
+    <ol class="log">
+      <li><time datetime="10:38">10:38</time> <small class="status warn">Warning</small> <span>Font not embedded; the system one was used</span></li>
+      <li><time datetime="10:42">10:42</time> <small class="status ok">Done</small> <span>Printed 2 pages</span></li>
+    </ol>
+  </section>
+</section>
+
+<section id="occasional">
+  <section id="avatar">
+    <h3><a href="avatar.html">Avatar</a></h3>
+    <ul class="avatars" aria-label="Editors: Paola Esempio, Giulio Rossi and Anna Verdi">
+      <li><span class="avatar" role="img" aria-label="Paola Esempio">PE</span></li>
+      <li><span class="avatar" role="img" aria-label="Giulio Rossi">GR</span></li>
+      <li><span class="avatar" role="img" aria-label="Anna Verdi">AV</span></li>
+    </ul>
+  </section>
+
+  <section id="breadcrumb">
+    <h3><a href="breadcrumb.html">Breadcrumb</a></h3>
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="index.html">insufferable</a></li>
+        <li><a href="#occasional">Occasional</a></li>
+        <li><a href="#breadcrumb" aria-current="page">Breadcrumb</a></li>
+      </ol>
+    </nav>
+  </section>
+
+  <section id="calendar">
+    <h3><a href="calendar.html">Calendar</a></h3>
+    <insufferable-calendar value="2026-11-02" previous="Previous month" next="Next month"></insufferable-calendar>
+  </section>
+
+  <section id="card">
+    <h3><a href="card.html">Card</a></h3>
+    <article class="card" aria-labelledby="card-quince">
+      <h3 id="card-quince">Quince paste</h3>
+      <p>Quinces are hard and sour raw, and turn rose-red and fragrant when cooked long.</p>
+      <p class="row"><small class="tag">Preserve</small> <small class="tag">Autumn</small></p>
+      <p class="row"><button class="solid">Open</button> <button>Share</button></p>
+    </article>
+  </section>
+
+  <section id="combobox">
+    <h3><a href="combobox.html">Combobox</a></h3>
+    <insufferable-combobox results="{n} results" empty="No matches">
+      <label>Variety <input list="variety" name="variety" placeholder="Champion"></label>
+      <datalist id="variety">
+        <option value="Champion">
+        <option value="Vranja">
+        <option value="Portugal">
+        <option value="Pineapple">
+        <option value="Bereczki">
+        <option value="Ekmek">
+      </datalist>
+    </insufferable-combobox>
+  </section>
+
+  <section id="drawer">
+    <h3><a href="drawer.html">Drawer</a></h3>
+    <p><button commandfor="filters" command="show-modal">Filters</button></p>
+    <dialog id="filters" class="drawer" aria-labelledby="filters-title">
+      <h3 id="filters-title">Filters</h3>
+      <label><input type="checkbox" name="cooked"> Cooked only</label>
+      <button class="solid" commandfor="filters" command="close">Show 12 recipes</button>
+    </dialog>
+  </section>
+
+  <section id="empty">
+    <h3><a href="empty.html">Empty state</a></h3>
+    <div class="empty">
+      <insufferable-icon name="inbox"></insufferable-icon>
+      <h3>No recipes yet</h3>
+      <p>Write down the first one.</p>
+      <button class="solid">New recipe</button>
+    </div>
+  </section>
+
+  <section id="meter">
+    <h3><a href="meter.html">Meter</a></h3>
+    <label>Disk used, 72 of 100 GB <meter min="0" max="100" low="60" high="85" optimum="0" value="72"></meter></label>
+    <label>Disk used, 93 of 100 GB <meter min="0" max="100" low="60" high="85" optimum="0" value="93"></meter></label>
+  </section>
+
+  <section id="pagination">
+    <h3><a href="pagination.html">Pagination</a></h3>
+    <nav aria-label="Pagination">
+      <ul class="pagination">
+        <li><a href="#pagination" aria-label="Previous page" aria-disabled="true"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
+        <li><a href="#pagination" aria-current="page">1</a></li>
+        <li><a href="#pagination">2</a></li>
+        <li><a href="#pagination">3</a></li>
+        <li><a href="#pagination" aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <section id="progress">
+    <h3><a href="progress.html">Progress and spinner</a></h3>
+    <div class="stack">
+      <label>Upload, 40% <progress value="40" max="100"></progress></label>
+      <label>Waiting for the server <progress></progress></label>
+      <p class="row"><progress class="spinner" aria-label="Loading"></progress> Loading the pantry</p>
+    </div>
+  </section>
+
+  <section id="skeleton">
+    <h3><a href="skeleton.html">Skeleton</a></h3>
+    <article class="card" aria-busy="true">
+      <div class="skeleton" aria-hidden="true"></div>
+      <div class="skeleton" aria-hidden="true"></div>
+    </article>
+  </section>
+
+  <section id="slider">
+    <h3><a href="slider.html">Slider</a></h3>
+    <div class="stack">
+      <label>Sugar, in grams <input type="range" min="0" max="1000" step="50" value="800"></label>
+      <label>Disabled <input type="range" value="60" disabled></label>
+    </div>
+  </section>
+
+  <section id="toast">
+    <h3><a href="toast.html">Toast</a></h3>
+    <p class="row">
+      <button id="toast-saved">Save the recipe</button>
+      <button id="toast-failed">Fail to save</button>
+    </p>
+  </section>
 </section>
 
 <div class="toasts" role="status"></div>

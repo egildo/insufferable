@@ -4,11 +4,71 @@ A note set apart from the text around it, styled by its role. There is no native
 
 ```html
 <div role="note"><p>A quince is too hard to eat raw.</p></div>
-<div role="note" class="danger"><p>Do not eat the seeds.</p></div>
-<div role="alert" class="danger"><p>The recipe has no title.</p></div>
 ```
 
-- **`role="note"`** for a note that is part of the page; **`role="alert"`** for one that appears after an action and must be announced, as the platform announces an alert when it is added.
-- **A tinted ground and a bar at the start,** in the accent; `class="danger"` in the danger. The tints are pale in light, `blue.25` and `red.25`, because on the next step a link would fall under 4.5:1; every text and link on them keeps it.
-- **`class="warn"`** is the warning's tint, `warnTint` (`amber.25` in light, `amber.900` in dark) with a bar in `ins.color.warn`. Text on it is 14:1 or more in both schemes, the bar 4.9:1 or more.
-- **It holds any flow content,** paragraphs, lists, an icon; its first and last child sit flush with its edges.
+- **It holds any flow content,** paragraphs, lists, an icon, a link; its first and last child sit flush with its edges.
+
+Its page is [`dev/callout.html`](../../dev/callout.html), which links back here.
+
+## Writes
+
+None.
+
+## Reads
+
+- **Its role:** `role="note"` for a note that is part of the page; `role="alert"` for one that appears after an action and must be announced.
+- **The variant, as its class:** the accent by default; `warn` for what should be heeded before going on; `danger` for what has gone wrong or will be lost.
+
+  ```html
+  <div role="note" class="warn"><p>Ripen them apart.</p></div>
+  <div role="alert" class="danger"><p>The recipe has no title.</p></div>
+  ```
+
+- **The tokens:** the group `ins.callout`, in `tokens/callout.tokens.json`, with its variants `ins.callout.warn` and `ins.callout.danger`, and nothing outside it.
+
+## Sends
+
+Nothing. The platform announces an alert when it is added to the page, so an app adds a `role="alert"` callout after the action it answers; one already in the page as it loads is not announced.
+
+## Default
+
+A ground tinted with the accent, `color.accentTint`, and a bar at the start in the accent, `color.accent`, at `border.2` (2 px), so that it is seen as aside from the text and still read as part of the page. Its text is `color.text.1`, its padding `space.3` (13 px) all round.
+
+## States
+
+None of its own. `class="warn"` takes the warning's tint, `color.warnTint`, and a bar in `color.warn`; `class="danger"` the danger's tint, `color.dangerTint`, and a bar in `color.danger`. The tints are pale in light, `blue.25`, `amber.25` and `red.25`, so that every text and link on them keeps 4.5:1; in dark the warning's is `amber.900`.
+
+## Keyboard
+
+None. A callout is not a control; the links inside it are reached as any link.
+
+## Focus
+
+None of its own.
+
+## Right to left
+
+Nothing of its own. The bar is at the start, on the right, and the padding is logical.
+
+## Contrast
+
+The pairs it forms, in light and in dark, measured on the hex values of the built stylesheet with `contrast` from `src/color.ts`. Those marked as gated are in the contrast gate, `src/color.ts`, which refuses a theme that breaks them. Every text and link on a tint keeps 4.5:1.
+
+| Pair | Owes | Light | Dark | |
+|---|---|---|---|---|
+| `text.1` on `accentTint`, its text | 4.5 | 16.39 | 13.20 | gated |
+| `accent` on `accentTint`, a link and the bar | 4.5 | 4.99 | 5.16 | gated |
+| `text.1` on `warnTint` | 4.5 | 16.35 | 14.04 | not gated |
+| `accent` on `warnTint`, a link | 4.5 | 4.97 | 5.49 | not gated |
+| `warn` on `warnTint`, the bar | 3 | 4.91 | 6.03 | not gated |
+| `text.1` on `dangerTint` | 4.5 | 16.32 | 13.60 | gated |
+| `accent` on `dangerTint`, a link | 4.5 | 4.96 | 5.31 | not gated |
+| `danger` on `dangerTint`, the bar | 3 | 5.41 | 6.57 | not gated |
+
+## Without script
+
+The same. A callout is drawn by its role; only an alert's announcement needs it to be added after the page has loaded.
+
+## Not built
+
+A callout that closes; a title line of its own.

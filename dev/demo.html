@@ -4,19 +4,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · demo</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
 <script type="module" src="../dist/components/tabs.js"></script>
 <script type="module" src="../dist/components/icon.js"></script>
 <script type="module" src="../dist/components/menu.js"></script>
 <script type="module" src="../dist/components/toolbar.js"></script>
+<script type="module" src="page.js"></script>
 <style>
-  /* Layout only: every word on the page takes its type from the base layer. */
-  body { max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }
-  header { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; }
-  header h1 { margin: 0; }
-  .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-  [role='tabpanel'] { padding-block: 1rem; }
-  :is(#pantry, #notes):not([hidden]) { display: grid; gap: 1rem; justify-items: start; }
-  form.pantry { display: grid; gap: 0.75rem; justify-items: start; }
+  /*
+   * The screen's own layout, which the frame does not hold: a tab's panel stands apart from its tabs, and the two
+   * panels that are sections lay their parts out in one column, each at its own width but the rule, which spans it.
+   * The panels are not the frame's `stack`, because a display on them would override the `hidden` the tabs set.
+   */
+  [role='tabpanel'] { padding-block: var(--ins-space-3); }
+  :is(#pantry, #notes):not([hidden]) { display: grid; gap: var(--ins-space-3); justify-items: start; }
   hr { inline-size: 100%; }
 </style>
 
@@ -86,11 +87,10 @@
     <button class="solid"><insufferable-icon name="check"></insufferable-icon> Keep it</button>
   </p>
 
-  <p><small>From the notebook, last cooked in November. Press <kbd>Ctrl</kbd>+<kbd>P</kbd> to print it.</small></p>
+  <p><small>From the notebook, last cooked in November. Press <kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd> to print it.</small></p>
 </article>
 
 <section id="pantry">
-  <h2>Pantry</h2>
   <fieldset class="segmented">
     <legend>View</legend>
     <label><input type="radio" name="view" checked> List</label>
@@ -108,7 +108,7 @@
   <hr>
 
   <h3>Add a variety</h3>
-  <form class="pantry">
+  <form class="stack">
     <label>Name <input placeholder="Portugal"></label>
     <label>Kilograms <input type="number" value="25" aria-invalid="true" aria-describedby="most"></label>
     <small id="most">The pantry holds 20 kilograms at most.</small>
@@ -121,7 +121,6 @@
 </section>
 
 <section id="notes">
-  <h2>Notes</h2>
   <div role="note"><p>The paste sets harder in a cold room. <a href="#recipes">See the recipe</a>.</p></div>
   <label>Fruit
     <select size="4">

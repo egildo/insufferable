@@ -4,14 +4,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · combobox</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/combobox.md">
 <script type="module" src="../dist/components/combobox.js"></script>
+<script type="module" src="page.js"></script>
 <style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  .stack { display: grid; gap: 1.5rem; }
-  .log { margin: 0; }
+  /*
+   * Each combobox is a label over its field. At the frame's gap a label would sit as near the field above it as
+   * its own, so the fields here stand apart by the wider space this page had before the frame.
+   */
+  .stack { gap: var(--ins-space-4); }
 </style>
 
-<h1>Combobox</h1>
 <p>A text field with suggestions under it, for a value the person may also write themselves: the platform's own <code>&lt;input list&gt;</code> and <code>&lt;datalist&gt;</code>, drawn by the element. To pick one from a fixed list, use a <code>&lt;select&gt;</code>. Type <kbd>pe</kbd>, or press <kbd>↓</kbd>.</p>
 
 <div class="stack">
@@ -50,12 +54,13 @@
   </insufferable-combobox>
 </div>
 
-<p class="log"><small id="log">Chosen: nothing yet.</small></p>
-
 <script type="module">
+  import { log } from './page.js';
+
   // The app: it hears what the field sends, and, for the third combobox, narrows its own list.
-  const log = document.getElementById('log');
-  document.addEventListener('change', (event) => { log.textContent = `Chosen: ${event.target.name} = ${event.target.value}`; });
+  document.addEventListener('change', (event) => {
+    if (event.target.closest('insufferable-combobox')) log(`Chosen: ${event.target.name} = ${event.target.value}`);
+  });
   const cities = ['Torino', 'Tortona', 'Trento', 'Treviso', 'Trieste', 'Taranto', 'Terni', 'Firenze', 'Foggia', 'Forlì'];
   const city = document.getElementById('city');
   document.querySelector('input[name=city]').addEventListener('input', (event) => {

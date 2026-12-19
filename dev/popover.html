@@ -4,32 +4,121 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · popover</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/popover.md">
 <script type="module" src="../dist/components/icon.js"></script>
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  .row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; }
-</style>
+<script type="module" src="page.js"></script>
 
-<h1>Popover</h1>
-<p>The native <code>popover</code> attribute on a <code>div</code>: a panel of any content under the button that opens it. Light dismiss and Escape are the platform's, and so is whether it is open.</p>
+<section id="anatomy">
+  <p>The native <code>popover</code> attribute on a <code>div</code>, closed until its button's command opens it: open it to see its parts.</p>
+  <p><button commandfor="share" command="toggle-popover"><insufferable-icon name="mail"></insufferable-icon> Share</button></p>
+  <div id="share" popover aria-labelledby="share-title" data-sample>
+    <h3 id="share-title">Share the recipe</h3>
+    <label>Send to <input type="email" name="to" placeholder="name@example.com"></label>
+    <p class="row"><button class="plain" commandfor="share" command="hide-popover">Cancel</button> <button class="solid">Send</button></p>
+  </div>
+  <dl>
+    <dt>The surface</dt>
+    <dd>The raised ground, a light edge, round corners and the raised shadow, no wider than a readable line.</dd>
+    <dt>The column</dt>
+    <dd>What it holds, one under another, spaced by its gap, with no margin of their own.</dd>
+    <dt>The place</dt>
+    <dd>Under the button that opens it, at its start, a little apart; above it when there is no room below.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <p><button commandfor="share-light" command="toggle-popover">About this recipe</button></p>
+      <div id="share-light" popover aria-label="About this recipe">
+        <p>Quince paste keeps for a year in a cool, dark place.</p>
+      </div>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <p><button commandfor="share-dark" command="toggle-popover">About this recipe</button></p>
+      <div id="share-dark" popover aria-label="About this recipe">
+        <p>Quince paste keeps for a year in a cool, dark place.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-<p class="row">
-  <button commandfor="share" command="toggle-popover"><insufferable-icon name="mail"></insufferable-icon> Share</button>
-  <button commandfor="note" command="toggle-popover" class="plain">About this recipe</button>
-  <button commandfor="low" command="toggle-popover">Opens above, with no room below</button>
-</p>
+<section id="variants">
+  <p>No class: one look, on a <code>div</code> or a <code>section</code>. An <code>aside</code> with <code>popover</code> is left alone, since the shell draws its side panes itself.</p>
+  <p><button commandfor="as-section" command="toggle-popover">On a section</button></p>
+  <section id="as-section" popover aria-labelledby="as-section-title" data-sample>
+    <h3 id="as-section-title">Season</h3>
+    <p>October to December.</p>
+  </section>
+</section>
 
-<div id="share" popover aria-labelledby="share-title">
-  <h3 id="share-title">Share the recipe</h3>
-  <label>Send to <input type="email" name="to" placeholder="name@example.com"></label>
-  <p class="row"><button class="plain" commandfor="share" command="hide-popover">Cancel</button> <button class="solid">Send</button></p>
-</div>
+<section id="states">
+  <p>Open is the platform's, reached by the button's command. With <code>popover</code>, a click elsewhere or Escape closes it, and opening another closes it too; with <code>popover="manual"</code> it stays until its own command closes it. Hover and focus inside are the reader's to try.</p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Variant</th>
+        <th scope="col"><code>popover</code></th>
+        <th scope="col"><code>popover="manual"</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Default</th>
+        <td>
+          <button commandfor="state-auto" command="toggle-popover">Open</button>
+          <div id="state-auto" popover aria-label="Closes by itself"><p>A click elsewhere closes it.</p></div>
+        </td>
+        <td>
+          <button commandfor="state-manual" command="toggle-popover">Open</button>
+          <div id="state-manual" popover="manual" aria-label="Stays open"><p>It stays until it is closed.</p><p><button class="plain" commandfor="state-manual" command="hide-popover">Close</button></p></div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
 
-<div id="note" popover aria-label="About this recipe">
-  <p>Quince paste keeps for a year in a cool, dark place. Cut it in squares and eat it with cheese.</p>
-</div>
+<section id="long-text">
+  <p>What it holds wraps at a readable line. A popover sits on the top layer and takes its place from its button, so a narrow box holds the button and not the panel.</p>
+  <div class="narrow">
+    <button commandfor="long" command="toggle-popover">How long quince paste keeps, and where to keep it</button>
+  </div>
+  <div id="long" popover aria-label="How long it keeps">
+    <p>Quince paste keeps for a year in a cool, dark place, wrapped in paper and laid flat in a tin, away from anything with a strong smell; cut it in squares and eat it with a hard cheese, or melt a little into the gravy of a roast.</p>
+  </div>
+</section>
 
-<div id="low" popover aria-label="Above">
-  <p>It flips above the button when the window has no room below.</p>
-</div>
+<section id="rtl">
+  <div dir="rtl" lang="ar">
+    <p><button commandfor="rtl-share" command="toggle-popover"><insufferable-icon name="mail"></insufferable-icon> مشاركة</button></p>
+    <div id="rtl-share" popover aria-labelledby="rtl-share-title">
+      <h3 id="rtl-share-title">مشاركة الوصفة</h3>
+      <label>إلى <input type="email" name="to"></label>
+      <p class="row"><button class="plain" commandfor="rtl-share" command="hide-popover">إلغاء</button> <button class="solid">إرسال</button></p>
+    </div>
+  </div>
+</section>
+
+<section id="composition">
+  <p>Behind a quiet button in the text, for what a person may glance at and leave: a word's meaning, here.</p>
+  <p>Cook it until it turns to <button class="plain" commandfor="membrillo" command="toggle-popover">membrillo</button>, then let it set.</p>
+  <div id="membrillo" popover aria-label="Membrillo" data-sample>
+    <p>The Spanish name for quince paste, eaten with Manchego.</p>
+  </div>
+</section>
+
+<section id="events">
+  <p>The platform's <code>toggle</code>, after a popover opens or closes, with its <code>newState</code>; it does not bubble, so the app hears it at the root in the capture phase. Open this one, then click elsewhere or press Escape.</p>
+  <p><button commandfor="heard" command="toggle-popover">Show the note</button></p>
+  <div id="heard" popover aria-label="A note"><p>Close me by clicking elsewhere.</p></div>
+</section>
+
+<script type="module">
+  import { log } from './page.js';
+
+  // The app hears every popover's toggle at the root; the frame's own markup blocks are details, and not heard here.
+  document.addEventListener('toggle', ({ target, newState }) => {
+    if (target.matches('[popover]')) log(`toggle on #${target.id}: ${newState}`);
+  }, { capture: true });
+</script>
 </html>

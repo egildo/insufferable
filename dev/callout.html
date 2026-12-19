@@ -4,32 +4,133 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · callout</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/callout.md">
 <script type="module" src="../dist/components/icon.js"></script>
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  [role] { margin-block: 1rem; }
-</style>
+<script type="module" src="page.js"></script>
 
-<h1>Callouts</h1>
+<section id="anatomy">
+  <p>A note set apart from the text around it, drawn by its role.</p>
+  <div role="note" data-sample>
+    <p><insufferable-icon name="info-circle"></insufferable-icon> A quince is too hard to eat raw. <a href="#composition">Cook it first</a>.</p>
+  </div>
+  <dl>
+    <dt>The ground</dt>
+    <dd>A pale tint of the accent, so that it reads as aside from the text and still part of the page.</dd>
+    <dt>The bar</dt>
+    <dd>A heavier line at the start, in the accent.</dd>
+    <dt>The content</dt>
+    <dd>Any flow content, its first and last child flush with the padding.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <div role="note"><p>A quince is too hard to eat raw. <a href="#composition">Cook it first</a>.</p></div>
+      <div role="note" class="warn"><p>Ripen them apart.</p></div>
+      <div role="note" class="danger"><p>Do not eat the seeds.</p></div>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <div role="note"><p>A quince is too hard to eat raw. <a href="#composition">Cook it first</a>.</p></div>
+      <div role="note" class="warn"><p>Ripen them apart.</p></div>
+      <div role="note" class="danger"><p>Do not eat the seeds.</p></div>
+    </div>
+  </div>
+</section>
 
-<div role="note">
-  <p><insufferable-icon name="info-circle"></insufferable-icon> A quince is too hard to eat raw. <a href="#cooking">Cook it first</a>.</p>
-</div>
+<section id="variants">
+  <p>The accent by default; <code>class="warn"</code> for what should be heeded before going on, <code>class="danger"</code> for what has gone wrong or will be lost.</p>
+  <div class="stack">
+    <div role="note" data-sample><p>A quince is too hard to eat raw.</p></div>
+    <div role="note" class="warn" data-sample><p>Ripen them apart: a bruise spreads.</p></div>
+    <div role="note" class="danger" data-sample><p>Quince seeds hold amygdalin. Do not eat them.</p></div>
+  </div>
+</section>
 
-<div role="note" class="danger">
-  <p>Quince seeds hold amygdalin. Do not eat them.</p>
-  <p>The flesh is safe once cooked.</p>
-</div>
+<section id="states">
+  <p>No state of its own, and nothing to hover or focus but the links inside. Its role is the one attribute an app chooses: <code>note</code> for a part of the page, <code>alert</code> for one that appears after an action and is announced.</p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Variant</th>
+        <th scope="col"><code>role="note"</code></th>
+        <th scope="col"><code>role="alert"</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Default</th>
+        <td><div role="note"><p>Saved.</p></div></td>
+        <td><div role="alert"><p>Saved.</p></div></td>
+      </tr>
+      <tr>
+        <th scope="row"><code>warn</code></th>
+        <td><div role="note" class="warn"><p>Not saved yet.</p></div></td>
+        <td><div role="alert" class="warn"><p>Not saved yet.</p></div></td>
+      </tr>
+      <tr>
+        <th scope="row"><code>danger</code></th>
+        <td><div role="note" class="danger"><p>Not saved.</p></div></td>
+        <td><div role="alert" class="danger"><p>Not saved.</p></div></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
 
-<p><button id="save">Save the recipe</button></p>
-<div id="out"></div>
+<section id="long-text">
+  <p>It wraps as text does, at the width of what holds it.</p>
+  <div role="note" class="warn">
+    <p>Quinces that fell before they were ripe keep well on a cool shelf, apart, until their scent fills the room; do not stack them, since a bruise spreads from one to the next and a soft one spoils the shelf.</p>
+  </div>
+  <div class="narrow">
+    <div role="note" class="warn">
+      <p>Quinces that fell before they were ripe keep well on a cool shelf, apart, until their scent fills the room.</p>
+    </div>
+  </div>
+</section>
 
-<p id="cooking">Cooking.</p>
+<section id="rtl">
+  <div class="stack" dir="rtl" lang="ar">
+    <div role="note"><p>السفرجل صلب جدًا ليؤكل نيئًا. <a href="#composition">اطبخه أولًا</a>.</p></div>
+    <div role="note" class="danger"><p>لا تأكل البذور.</p></div>
+  </div>
+</section>
+
+<section id="composition">
+  <p>In a form, above its actions, holding a list and a link.</p>
+  <form data-sample>
+    <label>Title <input name="title" value="Quince paste"></label>
+    <div role="note" class="warn">
+      <p>Two steps have no time:</p>
+      <ul>
+        <li>Peel and core.</li>
+        <li>Let it set.</li>
+      </ul>
+      <p><a href="#events">Add the times</a> before you print it.</p>
+    </div>
+    <p class="row"><button class="solid">Save</button></p>
+  </form>
+</section>
+
+<section id="events">
+  <p>A callout sends nothing. An alert is announced by the platform when it is added, so the app adds one after an action: this button does.</p>
+  <p><button id="save" class="solid">Save the recipe</button></p>
+  <div id="outcome"></div>
+</section>
 
 <script type="module">
-  // An alert is announced when it is added: the callout that appears after an action.
+  import { log } from './page.js';
+
+  // The app answers the click by adding an alert, which the platform announces as it appears.
   document.getElementById('save').addEventListener('click', () => {
-    document.getElementById('out').innerHTML = '<div role="alert" class="danger"><p>The recipe has no title.</p></div>';
+    document.getElementById('outcome').innerHTML = '<div role="alert" class="danger"><p>The recipe has no title.</p></div>';
+    log('alert added: "The recipe has no title."');
+  });
+
+  // The form in the composition stays on the page.
+  document.querySelector('#composition form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    log(`submit from "${event.submitter.textContent}"`);
   });
 </script>
 </html>

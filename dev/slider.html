@@ -4,14 +4,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · slider</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/slider.md">
 <script type="module" src="../dist/components/icon.js"></script>
+<script type="module" src="page.js"></script>
 <style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  .row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
-  .stack { display: grid; gap: 1rem; }
+  /*
+   * What this page stacks is as wide as its container, and a bar's length is what it says: the frame's column,
+   * which keeps each item at its own width, would shrink it to its label. So here each item takes the column's.
+   */
+  .stack > * { align-self: stretch; }
 </style>
 
-<h1>Slider</h1>
 <p>The native <code>&lt;input type="range"&gt;</code>: a track and a round thumb, its keyboard and value the platform's. Try the arrows.</p>
 <div class="stack">
   <label>Volume <input type="range" min="0" max="100" value="40"></label>

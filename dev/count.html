@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>insufferable · count</title>
+<link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/count.md">
+<script type="module" src="../dist/components/tabs.js"></script>
+<script type="module" src="../dist/components/tree.js"></script>
+<script type="module" src="page.js"></script>
+
+<section id="anatomy">
+  <p>A number after a control's name: a <code>data</code> whose <code>value</code> a machine can read.</p>
+  <button data-sample>Messages <data value="3">3</data></button>
+  <dl>
+    <dt>The name</dt>
+    <dd>The control's words, in its own style.</dd>
+    <dt>The count</dt>
+    <dd>In the control's colour and a regular weight, which sets it apart from a medium name, as a button's; in a label, a legend or a tree row's name, regular already, only its place does. Its figures are tabular.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <p class="row">
+        <button>Messages <data value="3">3</data></button>
+        <button class="solid">Print <data value="2">2</data></button>
+      </p>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <p class="row">
+        <button>Messages <data value="3">3</data></button>
+        <button class="solid">Print <data value="2">2</data></button>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="variants">
+  <p>No class: a count reads where it sits. Inside a <code>button</code>, a tab among them, a <code>summary</code>, a <code>label</code>, a <code>legend</code> or a tree row's name it is a count; a <code>data</code> in running text is left alone.</p>
+  <div class="stack">
+    <details data-sample>
+      <summary>Ripe <data value="9">9</data></summary>
+      <p>Nine quinces are ripe.</p>
+    </details>
+    <label data-sample><input type="checkbox"> Unread <data value="12">12</data></label>
+    <p data-sample>The crate holds <data value="26">26</data> quinces.</p>
+  </div>
+</section>
+
+<section id="states">
+  <p>A count has no state of its own: it takes its control's colour in each of the control's states. Hover, press and focus are yours to try on the controls.</p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Variant</th>
+        <th scope="col">At rest</th>
+        <th scope="col"><code>disabled</code></th>
+        <th scope="col"><code>aria-pressed="true"</code></th>
+        <th scope="col"><code>aria-selected="true"</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">In a button</th>
+        <td><button>Messages <data value="3">3</data></button></td>
+        <td><button disabled>Messages <data value="3">3</data></button></td>
+        <td><button aria-pressed="true">Messages <data value="3">3</data></button></td>
+        <td>None: a button is not selected.</td>
+      </tr>
+      <tr>
+        <th scope="row">In a <code>solid</code> button</th>
+        <td><button class="solid">Print <data value="2">2</data></button></td>
+        <td><button class="solid" disabled>Print <data value="2">2</data></button></td>
+        <td><button class="solid" aria-pressed="true">Print <data value="2">2</data></button></td>
+        <td>None: a button is not selected.</td>
+      </tr>
+      <tr>
+        <th scope="row">In a <code>plain</code> button</th>
+        <td><button class="plain">Unread <data value="12">12</data></button></td>
+        <td><button class="plain" disabled>Unread <data value="12">12</data></button></td>
+        <td><button class="plain" aria-pressed="true">Unread <data value="12">12</data></button></td>
+        <td>None: a button is not selected.</td>
+      </tr>
+      <tr>
+        <th scope="row">In a tab, the second of two</th>
+        <td>
+          <insufferable-tabs aria-label="Mail">
+            <button aria-controls="rest-inbox">Inbox <data value="26">26</data></button>
+            <button aria-controls="rest-drafts">Drafts <data value="3">3</data></button>
+          </insufferable-tabs>
+          <div id="rest-inbox">Twenty-six messages.</div>
+          <div id="rest-drafts">Three drafts.</div>
+        </td>
+        <td>
+          <insufferable-tabs aria-label="Mail">
+            <button aria-controls="off-inbox">Inbox <data value="26">26</data></button>
+            <button aria-controls="off-drafts" disabled>Drafts <data value="3">3</data></button>
+          </insufferable-tabs>
+          <div id="off-inbox">Twenty-six messages.</div>
+          <div id="off-drafts">Three drafts.</div>
+        </td>
+        <td>None: a tab is selected, not pressed.</td>
+        <td>
+          <insufferable-tabs aria-label="Mail">
+            <button aria-controls="on-inbox">Inbox <data value="26">26</data></button>
+            <button aria-controls="on-drafts" aria-selected="true">Drafts <data value="3">3</data></button>
+          </insufferable-tabs>
+          <div id="on-inbox">Twenty-six messages.</div>
+          <div id="on-drafts">Three drafts.</div>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">In a <code>summary</code></th>
+        <td><details><summary>Ripe <data value="9">9</data></summary><p>Nine quinces are ripe.</p></details></td>
+        <td>None: a summary is not disabled.</td>
+        <td>None: a summary is not pressed.</td>
+        <td>None: a summary is not selected.</td>
+      </tr>
+      <tr>
+        <th scope="row">In a label</th>
+        <td><label><input type="checkbox"> Unread <data value="12">12</data></label></td>
+        <td><label><input type="checkbox" disabled> Unread <data value="12">12</data></label></td>
+        <td>None: a label is not pressed.</td>
+        <td>None: a label is not selected.</td>
+      </tr>
+      <tr>
+        <th scope="row">In a <code>legend</code></th>
+        <td><fieldset><legend>Toppings <data value="2">2</data></legend><label><input type="checkbox" checked> Cream</label></fieldset></td>
+        <td><fieldset disabled><legend>Toppings <data value="2">2</data></legend><label><input type="checkbox" checked> Cream</label></fieldset></td>
+        <td>None: a legend is not pressed.</td>
+        <td>None: a legend is not selected.</td>
+      </tr>
+      <tr>
+        <th scope="row">In a tree row's name, the node closed</th>
+        <td>
+          <insufferable-tree aria-label="Crates">
+            <ul>
+              <li aria-expanded="false"><span><span>Quinces</span> <data value="2">2</data></span>
+                <ul><li><span>Ripe</span></li><li><span>Green</span></li></ul>
+              </li>
+            </ul>
+          </insufferable-tree>
+        </td>
+        <td>None: a tree has no disabled node.</td>
+        <td>None: a node is selected, not pressed.</td>
+        <td>
+          <insufferable-tree aria-label="Crates">
+            <ul>
+              <li aria-expanded="false" aria-selected="true"><span><span>Quinces</span> <data value="2">2</data></span>
+                <ul><li><span>Ripe</span></li><li><span>Green</span></li></ul>
+              </li>
+            </ul>
+          </insufferable-tree>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="long-text">
+  <p>A long count stays beside its name, on the control's one line; in a narrow box the button runs past the edge.</p>
+  <p class="row">
+    <button>Messages from the whole kitchen about the crates <data value="1284">1,284</data></button>
+  </p>
+  <div class="narrow">
+    <button>Messages from the whole kitchen <data value="1284">1,284</data></button>
+  </div>
+</section>
+
+<section id="rtl">
+  <div class="row" dir="rtl" lang="ar">
+    <button>الرسائل <data value="3">٣</data></button>
+    <button class="solid">طباعة <data value="12">١٢</data></button>
+    <label><input type="checkbox"> غير مقروء <data value="26">٢٦</data></label>
+  </div>
+</section>
+
+<section id="composition">
+  <p>In a tab list: the selected tab's count takes the selected tab's colour.</p>
+  <insufferable-tabs aria-label="Mail">
+    <button aria-controls="inbox">Inbox <data value="26">26</data></button>
+    <button aria-controls="drafts">Drafts <data value="3">3</data></button>
+  </insufferable-tabs>
+  <div id="inbox">Twenty-six messages.</div>
+  <div id="drafts">Three drafts.</div>
+  <p>In a segmented control and in a fieldset's legend.</p>
+  <fieldset class="segmented">
+    <legend>Show</legend>
+    <label><input type="radio" name="show" checked> All <data value="26">26</data></label>
+    <label><input type="radio" name="show"> Ripe <data value="9">9</data></label>
+  </fieldset>
+  <fieldset>
+    <legend>Toppings <data value="2">2</data></legend>
+    <p class="row">
+      <label><input type="checkbox" checked> Cream</label>
+      <label><input type="checkbox" checked> Honey</label>
+    </p>
+  </fieldset>
+</section>
+
+<section id="events">
+  <p>A count sends nothing; the app writes it. Here the button adds one to its own count on each click, and the page writes the click. Its figures are tabular, so the count keeps its width while it keeps its number of digits.</p>
+  <p class="row">
+    <button id="more">Messages <data value="9">9</data></button>
+  </p>
+</section>
+
+<script type="module">
+  import { log } from './page.js';
+
+  // The app owns the number: it writes the value a machine reads and the figures a person reads, together.
+  document.getElementById('more').addEventListener('click', ({ currentTarget }) => {
+    const count = currentTarget.querySelector('data');
+    count.value = String(Number(count.value) + 1);
+    count.textContent = count.value;
+    log(`click on "Messages", count ${count.value}`);
+  });
+</script>
+</html>

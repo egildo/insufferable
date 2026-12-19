@@ -88,8 +88,11 @@ pre {
   overflow-x: auto;
 }
 
-/* The event log is the kit's own log; a line has no status, so what happened takes the status's column too. */
-ol.log > li > span {
+/*
+ * The event log is the kit's own log; a line of it has no status, so what happened takes the status's column
+ * too. The rule reads the line, not the list: a log a page shows as a sample keeps its status and its grid.
+ */
+ol.log > li > time + span {
   grid-column: 2 / -1;
 }
 

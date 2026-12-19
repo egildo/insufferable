@@ -49,10 +49,10 @@ Three steps up, each enough on its own.
 |---|---|
 | [manual.md](./manual.md) | How to do UI this way: the method, for an app and its own elements |
 | [guide.md](./guide.md) | How an app uses it, themes it, and builds its own stylesheet: the config, key by key |
-| [specs.md](./specs.md) | The reference: principles, the element contract, every element, the tokens |
+| [specs.md](./specs.md) | The reference: principles, the element contract, the tokens |
 | [decisions.md](./decisions.md) | The archive: dated rulings, what was considered and rejected, what was checked |
 
-Every element has a demo page in `dev/`: serve the folder and open `dev/index.html`.
+Each element is told by its document, `src/components/<element>.md`, beside its code, and shown by its page, `dev/<element>.html`: every stylesheet has a page of its name, which a test holds. Serve the folder and open `dev/index.html`.
 
 ## Status
 

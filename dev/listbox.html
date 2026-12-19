@@ -4,48 +4,244 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · listbox</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  form { display: flex; flex-wrap: wrap; gap: 2rem; align-items: start; }
-  pre { background: color-mix(in srgb, currentColor 6%, transparent); padding: 0.5rem; min-height: 3lh; }
-</style>
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/listbox.md">
+<script type="module" src="page.js"></script>
 
-<h1>Listboxes</h1>
-
-<form id="fruit">
-  <label>One fruit
-    <select name="one" size="5">
+<section id="anatomy">
+  <p>The native <code>select</code> drawn as a list: <code>size</code> above 1, or <code>multiple</code>.</p>
+  <label data-sample>Fruit
+    <select name="fruit" size="4">
       <option selected>Apple</option>
       <option>Pear</option>
       <option disabled>Fig</option>
       <option>Quince</option>
-      <option>Medlar</option>
     </select>
   </label>
-  <label>Several
-    <select name="several" multiple size="6">
-      <optgroup label="Pome">
+  <dl>
+    <dt>The label</dt>
+    <dd>The words that name the list, stacked above it, as a field's.</dd>
+    <dt>The list</dt>
+    <dd>A field's ground, edge and corners, exactly <code>size</code> rows tall.</dd>
+    <dt>An option</dt>
+    <dd>One row; the chosen one on the accent's ground, a disabled one in grey words.</dd>
+    <dt>The focus ring</dt>
+    <dd>Round the list when it takes focus whole, or inside an option where the platform lets an option take focus: press Tab to see it.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <p class="row">
+        <label>Fruit
+          <select size="4">
+            <option selected>Apple</option>
+            <option>Pear</option>
+            <option disabled>Fig</option>
+            <option>Quince</option>
+          </select>
+        </label>
+      </p>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <p class="row">
+        <label>Fruit
+          <select size="4">
+            <option selected>Apple</option>
+            <option>Pear</option>
+            <option disabled>Fig</option>
+            <option>Quince</option>
+          </select>
+        </label>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="variants">
+  <p>No class: a list of one choice is a <code>select</code> with <code>size</code> above 1; a list of several is one with <code>multiple</code>, chosen with Shift and the platform's modifier. Groups are the platform's <code>optgroup</code>.</p>
+  <div class="stack">
+    <label data-sample>Several
+      <select multiple size="6">
+        <optgroup label="Pome">
+          <option selected>Apple</option>
+          <option selected>Quince</option>
+        </optgroup>
+        <optgroup label="Stone">
+          <option>Plum</option>
+          <option>Cherry</option>
+        </optgroup>
+      </select>
+    </label>
+  </div>
+</section>
+
+<section id="states">
+  <p>Hover and focus are yours to try: point at an option, reach the list with Tab. The first two tables hold the states of an option, by the platform and by ARIA, the third the list's own.</p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Variant</th>
+        <th scope="col">At rest</th>
+        <th scope="col"><code>selected</code></th>
+        <th scope="col">An option <code>disabled</code></th>
+        <th scope="col">Selected and disabled</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><code>size="3"</code></th>
+        <td><select aria-label="Fruit" size="3"><option>Apple</option><option>Pear</option><option>Quince</option></select></td>
+        <td><select aria-label="Fruit" size="3"><option selected>Apple</option><option>Pear</option><option>Quince</option></select></td>
+        <td><select aria-label="Fruit" size="3"><option>Apple</option><option disabled>Pear</option><option>Quince</option></select></td>
+        <td><select aria-label="Fruit" size="3"><option selected disabled>Apple</option><option>Pear</option><option>Quince</option></select></td>
+      </tr>
+      <tr>
+        <th scope="row"><code>multiple</code></th>
+        <td><select aria-label="Fruit" multiple size="3"><option>Apple</option><option>Pear</option><option>Quince</option></select></td>
+        <td><select aria-label="Fruit" multiple size="3"><option selected>Apple</option><option>Pear</option><option selected>Quince</option></select></td>
+        <td><select aria-label="Fruit" multiple size="3"><option>Apple</option><option disabled>Pear</option><option>Quince</option></select></td>
+        <td><select aria-label="Fruit" multiple size="3"><option selected disabled>Apple</option><option>Pear</option><option selected>Quince</option></select></td>
+      </tr>
+    </tbody>
+  </table>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Variant</th>
+        <th scope="col">An option <code>aria-selected="true"</code></th>
+        <th scope="col">An option <code>aria-disabled="true"</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><code>size="3"</code></th>
+        <td><select aria-label="Fruit" size="3"><option aria-selected="true">Apple</option><option>Pear</option><option>Quince</option></select></td>
+        <td><select aria-label="Fruit" size="3"><option>Apple</option><option aria-disabled="true">Pear</option><option>Quince</option></select></td>
+      </tr>
+      <tr>
+        <th scope="row"><code>multiple</code></th>
+        <td><select aria-label="Fruit" multiple size="3"><option aria-selected="true">Apple</option><option>Pear</option><option aria-selected="true">Quince</option></select></td>
+        <td><select aria-label="Fruit" multiple size="3"><option>Apple</option><option aria-disabled="true">Pear</option><option>Quince</option></select></td>
+      </tr>
+    </tbody>
+  </table>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Variant</th>
+        <th scope="col"><code>disabled</code></th>
+        <th scope="col"><code>aria-disabled="true"</code></th>
+        <th scope="col"><code>aria-invalid="true"</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><code>size="3"</code></th>
+        <td><select aria-label="Fruit" size="3" disabled><option selected>Apple</option><option>Pear</option><option>Quince</option></select></td>
+        <td><select aria-label="Fruit" size="3" aria-disabled="true"><option selected>Apple</option><option>Pear</option><option>Quince</option></select></td>
+        <td><select aria-label="Fruit" size="3" aria-invalid="true"><option>Apple</option><option>Pear</option><option>Quince</option></select></td>
+      </tr>
+      <tr>
+        <th scope="row"><code>multiple</code></th>
+        <td><select aria-label="Fruit" multiple size="3" disabled><option selected>Apple</option><option>Pear</option><option selected>Quince</option></select></td>
+        <td><select aria-label="Fruit" multiple size="3" aria-disabled="true"><option selected>Apple</option><option>Pear</option><option selected>Quince</option></select></td>
+        <td><select aria-label="Fruit" multiple size="3" aria-invalid="true"><option>Apple</option><option>Pear</option><option>Quince</option></select></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="long-text">
+  <p>The list is as wide as its longest option; in a narrow box it runs past the edge.</p>
+  <div class="stack">
+    <label>The fruit that came in overnight, as the grower wrote it on the crate
+      <select size="3">
+        <option>Cydonia oblonga, the common quince of the rose family, picked in October</option>
+        <option>Mespilus germanica, the medlar, left to blet</option>
+        <option>Pear</option>
+      </select>
+    </label>
+  </div>
+  <div class="narrow">
+    <label>The fruit that came in overnight
+      <select size="3">
+        <option>Cydonia oblonga, the common quince of the rose family</option>
+        <option>Pear</option>
+        <option>Fig</option>
+      </select>
+    </label>
+  </div>
+</section>
+
+<section id="rtl">
+  <div class="stack" dir="rtl" lang="ar">
+    <label>الفاكهة
+      <select size="4">
+        <option selected>تفاح</option>
+        <option>كمثرى</option>
+        <option disabled>تين</option>
+        <option>سفرجل</option>
+      </select>
+    </label>
+  </div>
+</section>
+
+<section id="composition">
+  <p>Beside a field and the form's buttons, in a form that reads its value.</p>
+  <form class="stack" id="basket">
+    <label>Name <input name="name" placeholder="Quince"></label>
+    <label>Fruit
+      <select name="fruit" multiple size="4">
+        <option selected>Apple</option>
+        <option>Pear</option>
+        <option>Quince</option>
+        <option>Medlar</option>
+      </select>
+    </label>
+    <p class="row">
+      <button type="reset" class="plain">Clear</button>
+      <button class="solid">Add to the basket</button>
+    </p>
+  </form>
+</section>
+
+<section id="events">
+  <p>No element and no command: the platform's own <code>change</code>, and the form's own value, which the page writes.</p>
+  <form class="row" id="fruit">
+    <label>One fruit
+      <select name="one" size="5">
+        <option selected>Apple</option>
+        <option>Pear</option>
+        <option disabled>Fig</option>
+        <option>Quince</option>
+        <option>Medlar</option>
+      </select>
+    </label>
+    <label>Several
+      <select name="several" multiple size="5">
         <option selected>Apple</option>
         <option selected>Quince</option>
-      </optgroup>
-      <optgroup label="Stone">
         <option>Plum</option>
         <option>Cherry</option>
-      </optgroup>
-    </select>
-  </label>
-</form>
-
-<h2>What the form holds</h2>
-<pre id="log"></pre>
+        <option>Fig</option>
+      </select>
+    </label>
+  </form>
+</section>
 
 <script type="module">
-  const form = document.getElementById('fruit');
-  const log = document.getElementById('log');
-  // No element and no command: the platform's own `change`, and the form's own value.
-  form.addEventListener('change', () => {
-    const data = new FormData(form);
-    log.textContent += `one = ${data.get('one')}; several = ${data.getAll('several').join(', ')}\n`;
+  import { log } from './page.js';
+
+  // The app reads the form's value on each change, and keeps the page where it is when the basket is sent.
+  const fruit = document.getElementById('fruit');
+  fruit.addEventListener('change', () => {
+    const data = new FormData(fruit);
+    log(`change: one = ${data.get('one')}; several = ${data.getAll('several').join(', ')}`);
+  });
+  document.getElementById('basket').addEventListener('submit', (event) => {
+    event.preventDefault();
+    log(`submit: ${new URLSearchParams(new FormData(event.target))}`);
   });
 </script>
 </html>

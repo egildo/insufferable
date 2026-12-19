@@ -4,12 +4,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · divider</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-</style>
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/divider.md">
+<script type="module" src="page.js"></script>
 
-<h1>Dividers</h1>
-<p>A quince is the fruit of Cydonia oblonga.</p>
-<hr>
-<p>A thematic break: the next part of the page is about something else.</p>
+<section id="anatomy">
+  <p>The native <code>hr</code>, a thematic break: what follows it is about something else.</p>
+  <hr data-sample>
+  <dl>
+    <dt>The line</dt>
+    <dd>One line across, in the line colour; the browser's inset border is cleared.</dd>
+    <dt>The room</dt>
+    <dd>The same room above and below it.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <hr>
+      <p>The next part.</p>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <hr>
+      <p>The next part.</p>
+    </div>
+  </div>
+</section>
+
+<section id="variants">
+  <p>No class: one look. The menu draws its own separator, tighter, on its own <code>hr</code>.</p>
+</section>
+
+<section id="states">
+  <p>A divider has no states: it is the same everywhere.</p>
+</section>
+
+<section id="long-text">
+  <p>A divider holds no text; in a narrow box it runs the box's width.</p>
+  <div class="narrow">
+    <p>A quince is the fruit of Cydonia oblonga.</p>
+    <hr>
+    <p>It is eaten cooked.</p>
+  </div>
+</section>
+
+<section id="rtl">
+  <div dir="rtl" lang="ar">
+    <p>السفرجل ثمرة شجرة السفرجل.</p>
+    <hr>
+    <p>يؤكل مطبوخًا.</p>
+  </div>
+</section>
+
+<section id="composition">
+  <p>Between the parts of a text, where a new heading would say too much.</p>
+  <div data-sample>
+    <p>Peel the quinces, core them, and cook the pieces in a little water until soft.</p>
+    <hr>
+    <p>The next day, weigh the pulp and add the same weight of sugar.</p>
+  </div>
+</section>
+
+<section id="events">
+  <p>A divider sends nothing.</p>
+</section>
 </html>

@@ -55,7 +55,12 @@ export function log(text) {
   list.append(line);
 }
 
-const named = (element) => element.getAttribute('aria-label') ?? element.textContent.trim();
+// What a command's source is called: its label, else the text of the element that labels it, as a tree's node
+// is named, else its own text. A node's own text would be its whole subtree's.
+const named = (element) =>
+  element.getAttribute('aria-label') ??
+  element.getRootNode().getElementById(element.getAttribute('aria-labelledby'))?.textContent.trim() ??
+  element.textContent.trim();
 
 document.addEventListener('command', (event) => {
   log(`command ${event.command} from "${named(event.source)}" to #${event.target.id}`);

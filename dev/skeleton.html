@@ -4,18 +4,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · skeleton</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/skeleton.md">
+<script type="module" src="page.js"></script>
 <style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  .card .head { display: flex; gap: 0.75rem; align-items: center; }
-  .card .lines { display: grid; gap: 0.5rem; flex: 1; }
+  /* The skeleton's own composition: a round one beside two short bars, which grow to the card's width. */
+  .card .head { display: flex; gap: var(--ins-space-3); align-items: center; }
+  .card .lines { display: grid; gap: var(--ins-space-2); flex: 1; }
 </style>
 
-<h1>Skeleton</h1>
 <p>What stands where content will be while it loads. It is decoration, hidden from assistive technology; the region that loads says so with <code>aria-busy</code>.</p>
 
-<button id="toggle" aria-pressed="false">Load the card</button>
+<p><button id="toggle" aria-pressed="false">Load the card</button></p>
 
-<article class="card" id="region" aria-busy="true" aria-labelledby="who" style="margin-top: 1rem">
+<article class="card" id="region" aria-busy="true" aria-labelledby="who">
   <div class="head">
     <div class="skeleton circle" aria-hidden="true"></div>
     <div class="lines">

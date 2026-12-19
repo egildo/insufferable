@@ -4,37 +4,158 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · menu</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/menu.md">
 <script type="module" src="../dist/components/icon.js"></script>
 <script type="module" src="../dist/components/menu.js"></script>
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  pre { background: color-mix(in srgb, currentColor 6%, transparent); padding: 0.5rem; min-height: 4lh; }
-</style>
+<script type="module" src="../dist/components/toolbar.js"></script>
+<script type="module" src="page.js"></script>
 
-<h1>Menus</h1>
+<section id="anatomy">
+  <p>A popover of buttons, <code>insufferable-menu popover</code>, opened by a button whose <code>commandfor</code> names it and whose <code>command</code> is the platform's <code>toggle-popover</code>. A menu is open only by its command: press Edit.</p>
+  <div class="stack"><button commandfor="edit" command="toggle-popover" data-sample>Edit <insufferable-icon name="chevron-down"></insufferable-icon></button></div>
+  <insufferable-menu id="edit" popover data-sample>
+    <button>Cut</button>
+    <button>Copy</button>
+    <hr>
+    <button disabled>Paste</button>
+    <button>Select all</button>
+  </insufferable-menu>
+  <dl>
+    <dt>The opening button</dt>
+    <dd>Any button; the platform exposes it as expanded while the menu is open, and the menu takes its name from it.</dd>
+    <dt>The menu</dt>
+    <dd>On the raised surface, with a line round it and a shadow in light, under its button, at its start.</dd>
+    <dt>An item</dt>
+    <dd>A plain button across the menu, in the label style: under the pointer the fill, held down the deep fill.</dd>
+    <dt>The separator</dt>
+    <dd>An <code>hr</code> between groups of items, the divider's line with less room.</dd>
+    <dt>A disabled item</dt>
+    <dd>In the disabled text, with no fill under the pointer, passed over by the arrows.</dd>
+    <dt>The focus ring</dt>
+    <dd>Drawn inside the item, in the accent: open the menu and move with Up and Down to see it.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <p><button commandfor="edit-light" command="toggle-popover">Edit <insufferable-icon name="chevron-down"></insufferable-icon></button></p>
+      <insufferable-menu id="edit-light" popover>
+        <button>Cut</button>
+        <button>Copy</button>
+        <hr>
+        <button disabled>Paste</button>
+      </insufferable-menu>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <p><button commandfor="edit-dark" command="toggle-popover">Edit <insufferable-icon name="chevron-down"></insufferable-icon></button></p>
+      <insufferable-menu id="edit-dark" popover>
+        <button>Cut</button>
+        <button>Copy</button>
+        <hr>
+        <button disabled>Paste</button>
+      </insufferable-menu>
+    </div>
+  </div>
+</section>
 
-<p>
-  <button commandfor="edit" command="toggle-popover">Edit <insufferable-icon name="chevron-down"></insufferable-icon></button>
-  <button>After the menu</button>
-</p>
-<insufferable-menu id="edit" popover>
-  <button commandfor="editor" command="--cut">Cut</button>
-  <button commandfor="editor" command="--copy">Copy</button>
-  <hr>
-  <button disabled>Paste</button>
-  <button commandfor="editor" command="--select-all">Select all</button>
-</insufferable-menu>
+<section id="variants">
+  <p>The menu reads no class: it has one look. Its items are buttons and nothing else; an icon may sit before an item's words.</p>
+  <div class="stack"><button commandfor="share" command="toggle-popover" data-sample>Share <insufferable-icon name="chevron-down"></insufferable-icon></button></div>
+  <insufferable-menu id="share" popover data-sample>
+    <button><insufferable-icon name="mail"></insufferable-icon> By mail</button>
+    <button><insufferable-icon name="printer"></insufferable-icon> Print</button>
+  </insufferable-menu>
+</section>
 
-<div id="editor" tabindex="-1">An editor the menu's items speak to.</div>
+<section id="states">
+  <p>Open is the platform's: each menu below opens only by its button. Hover, press and focus are yours to try: point at an item, press it, walk the items with Up and Down.</p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Variant</th>
+        <th scope="col">At rest</th>
+        <th scope="col">An item <code>disabled</code></th>
+        <th scope="col">An item <code>aria-disabled="true"</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Menu</th>
+        <td>
+          <button commandfor="states-rest" command="toggle-popover">Open</button>
+          <insufferable-menu id="states-rest" popover><button>Cut</button><button>Copy</button></insufferable-menu>
+        </td>
+        <td>
+          <button commandfor="states-disabled" command="toggle-popover">Open</button>
+          <insufferable-menu id="states-disabled" popover><button>Cut</button><button disabled>Copy</button></insufferable-menu>
+        </td>
+        <td>
+          <button commandfor="states-aria" command="toggle-popover">Open</button>
+          <insufferable-menu id="states-aria" popover><button>Cut</button><button aria-disabled="true">Copy</button></insufferable-menu>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
 
-<h2>What the page heard</h2>
-<pre id="log"></pre>
+<section id="long-text">
+  <p>The long text is the items', seen once the menu is open: press Sort. An item stays on one line, and the menu grows to its longest item; in a narrow box the menu still opens at its button's start and runs past the box.</p>
+  <div class="narrow">
+    <button commandfor="long" command="toggle-popover">Sort <insufferable-icon name="chevron-down"></insufferable-icon></button>
+    <insufferable-menu id="long" popover>
+      <button>By the date they were last cooked, newest first</button>
+      <button>By the name of whoever wrote them down</button>
+    </insufferable-menu>
+  </div>
+</section>
+
+<section id="rtl">
+  <p>Up and Down are the same in either direction. The menu takes its start from the page's root: with the direction switch at right to left it opens at its button's right edge; in this right-to-left box on a left-to-right page, at its left.</p>
+  <div dir="rtl" lang="ar">
+    <button commandfor="rtl-edit" command="toggle-popover">تحرير <insufferable-icon name="chevron-down"></insufferable-icon></button>
+    <insufferable-menu id="rtl-edit" popover>
+      <button>قص</button>
+      <button>نسخ</button>
+      <hr>
+      <button disabled>لصق</button>
+    </insufferable-menu>
+  </div>
+</section>
+
+<section id="composition">
+  <p>Opened from a toolbar, whose arrows walk past its button and leave the menu its own keys.</p>
+  <insufferable-toolbar aria-label="Editor">
+    <button class="plain" aria-label="Bold" aria-pressed="false"><insufferable-icon name="bold"></insufferable-icon></button>
+    <button class="plain" aria-label="Italic" aria-pressed="false"><insufferable-icon name="italic"></insufferable-icon></button>
+    <button class="plain" commandfor="insert" command="toggle-popover">Insert <insufferable-icon name="chevron-down"></insufferable-icon></button>
+  </insufferable-toolbar>
+  <insufferable-menu id="insert" popover>
+    <button>A picture</button>
+    <button>A table</button>
+  </insufferable-menu>
+</section>
+
+<section id="events">
+  <p>The menu sends no command of its own. Its items send theirs, here to an editor, and the frame writes each, the opening button's <code>toggle-popover</code> among them; the page writes when the menu opens and closes, from the platform's <code>toggle</code>.</p>
+  <p class="row">
+    <button commandfor="events-edit" command="toggle-popover">Edit <insufferable-icon name="chevron-down"></insufferable-icon></button>
+    <button>After the menu</button>
+  </p>
+  <insufferable-menu id="events-edit" popover>
+    <button commandfor="editor" command="--cut">Cut</button>
+    <button commandfor="editor" command="--copy">Copy</button>
+    <hr>
+    <button disabled>Paste</button>
+    <button commandfor="editor" command="--select-all">Select all</button>
+  </insufferable-menu>
+  <p id="editor" tabindex="-1">An editor the items speak to.</p>
+</section>
 
 <script type="module">
-  const log = document.getElementById('log');
-  const say = (line) => (log.textContent += line + '\n');
-  // The items' commands and the menu's own opening and closing, all heard at the root in the capture phase.
-  document.addEventListener('command', (event) => say(`command ${event.command} to ${event.target.id}`), { capture: true });
-  document.addEventListener('toggle', (event) => event.target.localName === 'insufferable-menu' && say(`menu ${event.newState}`), { capture: true });
+  import { log } from './page.js';
+
+  // The platform's toggle, heard on the menu, says when the events' menu opens and closes.
+  document.getElementById('events-edit').addEventListener('toggle', (event) => log(`menu #${event.target.id} ${event.newState}`));
 </script>
 </html>

@@ -1,0 +1,18 @@
+// Count: a number after a control's name, <data value="26">26</data> inside a button, a tab, a summary, a label or a
+// legend. Source: ins.count in tokens/count.tokens.json.
+// The count keeps the colour and the font around it and changes only the weight, so the drawing gives it the page's
+// colour, as the icon's glyph takes it, and the label's family, size and line height, written member by member
+// because a text style would also set the weight, which is the count's own.
+// Not drawn: the tabular figures, font-variant-numeric in the stylesheet, which a component file has no field for.
+component Count
+description "A number after a control's name, in the colour around it, set apart by its regular weight."
+
+properties {
+    TEXT Value default="26"
+}
+
+FRAME Count layoutMode=HORIZONTAL layoutSizingHorizontal=HUG layoutSizingVertical=HUG {
+    TEXT Value characters=(property)Value fontFamily="{ins.font.family.sans}" fontSize="{ins.font.size.sm}" fontWeight="{ins.count.fontWeight}" lineHeight="{ins.font.lineHeight.snug}" textAutoResize=WIDTH_AND_HEIGHT {
+        fills "{ins.page.color}"
+    }
+}

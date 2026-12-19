@@ -1,6 +1,6 @@
 # insufferable — Guide
 
-How to use insufferable in an app, and how to make it look like the app's own. The reasons it is built this way are in [specs.md](./specs.md); this is the practice. Every element has a demo page in `dev/`: serve the folder and open `dev/index.html`.
+How to use insufferable in an app, and how to make it look like the app's own. The reasons it is built this way are in [specs.md](./specs.md); this is the practice. Each element is told by its document, `src/components/<element>.md`, beside its code, and shown by its page, `dev/<element>.html`: every stylesheet has a page of its name, which a test holds. Serve the folder and open `dev/index.html`.
 
 Install it from npm, Node 24 or later:
 
@@ -20,6 +20,8 @@ Link the stylesheet and import the scripts of the elements the page uses.
 ```
 
 Most of the system is native markup with a class: `<button class="solid">`, `<div role="note" class="danger">`, `<fieldset class="segmented">`. A custom element, such as `<insufferable-tabs>`, is only there where script is needed, and wraps native markup that works without it. An element takes attributes in and sends commands out, and it never keeps your state: see the element contract in specs.md.
+
+Some are markup alone, with no script. `<small class="tag">String</small>` is a kind beside a name. `<small class="status ok">Synced</small>` is a status mark, `ok`, `warn`, `danger`, `off` or `new`; its word is read and not shown, so write it beside when it should be seen. `<data value="3">3</data>` after the name of a button, a tab, a summary, a label or a legend is a count. `<kbd>Esc</kbd>` is a key, and `<kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd>` a chord. `<hr>` is a break. A row of buttons with one tab stop is `<insufferable-toolbar>`, with its script, `components/toolbar.js`: a button in it with `aria-pressed` toggles, and one with `aria-expanded` and `aria-controls` shows and hides what it names.
 
 The page follows the system's colour scheme, light or dark, with no script. To choose the scheme in your app, set `color-scheme` on the page or on any container: `html { color-scheme: dark; }`, or `light`, or `light dark` for the system's. Every role follows it, a subtree included, so `<aside style="color-scheme: dark">` is a dark panel on a light page. A switch is your state: it sets that one property, however you keep the choice.
 
@@ -47,7 +49,7 @@ Your own rules go in a stylesheet adopted after ours, on `:host` where a page wo
 }
 ```
 
-This costs nothing, and measures nothing: you check the contrast yourself. [`dev/theme.html`](./dev/theme.html) is the demo page restyled this way.
+This costs nothing, and measures nothing: you check the contrast yourself. [`dev/demo.html`](./dev/demo.html) is restyled this way when its Theme switch is turned: the switch is on every page of `dev/`.
 
 **2. Write a config.** One file holds your choices, and the build does the rest. In a new folder, `init` writes a starter config, an empty `icons/` folder and a page to look at, and refuses if a config is already there:
 
@@ -80,7 +82,7 @@ Every key may be left out, and a config of `{}` builds our own look in your fold
 - **`icons`** names the icons you ship, below.
 - **`out`** is where the build writes, when not beside the config. `theme/` stays beside the config.
 
-The theme is measured. The build checks every pair of colours the elements use, in light and dark: 4.5:1 for text, 3:1 for the edge of a control. A brand colour that falls short moves along its ramp, darker in light and lighter in dark, and the build says how far.
+The theme is measured. The build checks the pairs of colours listed in `src/color.ts`, in light and dark: 4.5:1 for text, 3:1 for the edge of a control. A basic element's document lists the pairs it owes under "Contrast"; a pair the list does not hold is not gated. A brand colour that falls short moves along its ramp, darker in light and lighter in dark, and the build says how far.
 
 **What the build writes,** always in this shape, so your page always imports from the same place:
 

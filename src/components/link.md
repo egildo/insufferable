@@ -6,10 +6,59 @@ The native `<a>` with an `href`, which `:any-link` matches. An `a` with no `href
 <p>A quince is the fruit of <a href="/cydonia">Cydonia oblonga</a>.</p>
 ```
 
-- **In the accent, always underlined.** In dark the accent is 2.57:1 against the text around it, under the 3:1 colour alone would need, so the line is what sets a link apart. On the page it is 5.28:1 in light and 5.77:1 in dark.
-- **Under the pointer** the strong accent, and the line thickens from 1px to 2px, so the change is not the colour's alone.
-- **Focus** is the button's ring, 2px outside.
-- **Its font** is the text's around it.
-- **Visited** has no colour of its own: the platform lets a page change only a visited link's colour, and a tool rarely needs it.
+Its page is [`dev/link.html`](../../dev/link.html), which links back here.
 
-Not built: a link drawn as a button, a mark for a link that leaves the site.
+## Writes
+
+None. The stylesheet draws the link, and nothing sets an attribute or a property on it.
+
+## Reads
+
+- **`href`,** through `:any-link`: an `a` without one is not drawn.
+- **No class.** Its font is the text's around it, so a link looks the part in a heading as in small print.
+- **The platform's own states:** `:hover` and `:focus-visible`. **Visited** has no colour of its own: the platform lets a page change only a visited link's colour, and a tool rarely needs it.
+- **The tokens:** the group `ins.link`, in `tokens/link.tokens.json`, and nothing outside it. Each of its tokens is an alias of a role or a scale.
+
+## Sends
+
+Nothing of its own. A link sends what the platform's link sends: `click`, and the navigation to its `href`.
+
+## Default
+
+**In the accent, always underlined.** The words are in the accent, `color.accent`, in the font of the text around them; the underline is `border.1` (1 px) thick and sits `border.2` (2 px) below the words. In dark the accent is 2.56:1 against the text around it, under the 3:1 colour alone would need, so the line is what sets a link apart.
+
+## States
+
+- **Under the pointer** (`:hover`) the strong accent, `color.accentStrong`, and the line thickens from `border.1` (1 px) to `border.2` (2 px), so the change is not the colour's alone.
+- **Without `href`** it is not a link, and stays text.
+
+## Keyboard
+
+The platform's. Tab reaches it, and Enter follows it.
+
+## Focus
+
+From the keyboard (`:focus-visible`) the ring is the button's: an outline of `ring.width` (2 px) in `ring.color`, the accent, `ring.outset` (2 px) outside the words. The outline is always there and clear at rest, so focus changes only its colour.
+
+## Right to left
+
+Nothing of its own. The link runs with its sentence, and its underline follows the words.
+
+## Contrast
+
+The pairs it forms, in light and in dark, measured with `contrast` from `src/color.ts` on the colours the built stylesheet resolves. Those marked as gated are in the contrast gate, `src/color.ts`, which refuses a theme that breaks them.
+
+| Pair | Owes | Light | Dark | |
+|---|---|---|---|---|
+| `accent` on `surface`, the link | 4.5 | 5.15 | 5.81 | gated |
+| `accentStrong` on `surface`, under the pointer | 4.5 | 7.69 | 7.57 | gated |
+| `accent` beside `text.1`, the colour alone | 3 | 3.29 | 2.56 | not gated: the underline sets the link apart |
+| `accent` on `surface`, the focus ring | 3 | 5.15 | 5.81 | gated, at 4.5 |
+
+## Without script
+
+The same. A link is a native element drawn by a stylesheet.
+
+## Not built
+
+A link drawn as a button, a mark for a link that leaves the site.

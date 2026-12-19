@@ -4,16 +4,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · calendar</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/calendar.md">
 <script type="module" src="../dist/components/icon.js"></script>
 <script type="module" src="../dist/components/calendar.js"></script>
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  .row { display: flex; flex-wrap: wrap; gap: 2rem; align-items: start; }
-  pre { background: #f4f4f4; padding: 0.5rem; min-height: 3lh; max-inline-size: 100%; overflow: auto; }
-  @media (prefers-color-scheme: dark) { pre { background: #222; } }
-</style>
+<script type="module" src="page.js"></script>
 
-<h1>Calendar</h1>
 <p>A month of days, one of them chosen. To pick a date in a form, use <code>&lt;input type="date"&gt;</code>; the calendar is for a month that is on the page.</p>
 
 <div class="row">
@@ -23,14 +19,4 @@
 </div>
 
 <h2>What the app hears</h2>
-<pre id="log"></pre>
-
-<script type="module">
-  // The app hears every command at the root, before the element does. Here it only reads them; cancel one to own the state.
-  const log = document.getElementById('log');
-  document.addEventListener('command', (event) => {
-    if (!event.target.matches('insufferable-calendar')) return;
-    log.textContent += event.target.id + ' ' + event.command + ' ' + event.source.value + '\n';
-  }, { capture: true });
-</script>
 </html>

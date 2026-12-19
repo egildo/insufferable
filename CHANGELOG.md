@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **A key is a keycap.** `<kbd>` is drawn as a cap, by its own stylesheet and its own tokens, `ins.kbd`; a `<kbd>` that holds one `<kbd>` per key is a chord, and only the inner ones are drawn. No class, no script. It left the monospace of `code`, `samp` and `pre`, so a page that wrote a key in running text changes its look: the cap is `size.icon` (21 px) tall, taller than a line of small print.
+- **Every element has a document beside its code,** `src/components/<element>.md`, and the package ships them. A basic element's document has the same eleven headings, from what the element writes to what is not built; its figures follow their tokens, and a test holds both.
+- **Every stylesheet has a page of its name in `dev/`,** on one frame, `dev/page.css` and `dev/page.js`: the scheme, the direction and the theme are three switches on every page, the markup stands under every sample, and every command is written to one log. A basic element's page has seven sections, from its anatomy to its events. New pages: `count`, `kbd`, `log`, `meter`. The index is a map of the three groups; the demo takes the frame, and with it the theme, so the themed page, `dev/theme.html`, is removed.
+- **Six tests hold the standard,** in `test/standard.test.ts`: a page for every stylesheet, a document for every basic element, its headings, no colour by hand on a page, every figure agreeing with its token, every class variant a row of its page's state table, the seven sections.
+- **Corrected in the documents, against the code.** A dialog that is not modal is opened by the app's script with `show()`: the platform has no `show` command. A tab or a toolbar button with `aria-disabled="true"` still sends its command when clicked; only the default refuses it. A group of disclosures that share a `name` keeps at most one open, and the reader may close them all.
+- **The drawings.** The count has a component file; the field's draws the select and the textarea beside the input, on a new axis, `control`. The library is not synced yet.
+- **The studio benchmark,** `dev/studio.html`, is drawn in one shadow root, names the studio piece each block stands for, and lists what the kit's parts could not do.
+
 ## 0.3.0 — 2026-12-18
 
 - **The tokens are in four layers, and eleven rules hold them.** Primitives, scales, roles and elements: an element's token is an alias of a role or of a scale, reads its own family, is keyed by a logical property, and nests its sub-elements. A stylesheet reads tokens of its own element only, and names no colour but `currentColor` and no easing by keyword but `linear`. `test/rules.test.ts` holds the rules and names the token that breaks one.

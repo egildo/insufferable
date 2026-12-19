@@ -1,6 +1,6 @@
 # Toolbar
 
-`<insufferable-toolbar>` holding `<button>`s: a row of controls with one tab stop.
+`<insufferable-toolbar>` holding `<button>`s: a row of controls with one tab stop. A toolbar, as the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/) describe it. A button with `aria-pressed` is a toggle button; a button with `aria-expanded` and `aria-controls` is a disclosure button, after the [disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/), which shows and hides the element it names; any other is left as it is.
 
 ```html
 <insufferable-toolbar aria-label="Format">
@@ -10,10 +10,69 @@
 </insufferable-toolbar>
 ```
 
-- **It writes:** `role="toolbar"`; on each button with `aria-pressed`, `commandfor` naming the toolbar and `command="--press"` unless it names another; on each button with `aria-expanded` and `aria-controls`, a disclosure button after the [APG disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/), `commandfor` and `command="--expand"`, and `hidden` on the element it names while it is closed, or, for a popover, shows and hides it, and turns `aria-expanded` back when the platform closes it; the roving `tabindex`, held by the button last focused. It gives itself an id when it has none.
-- **It reads:** `aria-pressed`, `aria-expanded`, `disabled` and `aria-disabled` on its buttons, and `aria-orientation` on itself, and watches them.
-- **It sends:** `--press` from a toggle button and `--expand` from a disclosure button, on a click, Enter or Space.
-- **Its default:** turns the button's `aria-pressed` or `aria-expanded` over, unless the app cancels the command, and shows or hides what a disclosure button names.
-- **The keyboard,** after the WAI-ARIA toolbar pattern: the arrows move between the buttons and wrap, following the reading direction, Home and End go to the ends, a disabled button is passed over. With `aria-orientation="vertical"`, the arrows are Up and Down. Moving presses nothing.
-- **Its buttons are buttons,** styled as any: the demo writes `class="plain"`. A button that is neither a toggle nor a disclosure is left alone.
-- **Without script** the buttons are ordinary buttons in the tab order, and nothing toggles.
+Its page is [`dev/toolbar.html`](../../dev/toolbar.html), which links back here.
+
+## Writes
+
+- **On itself:** `role="toolbar"`, and an `id`, `ins-toolbar-` and a number, when it has none.
+- **On each toggle button and each disclosure button,** a button that is its direct child: `commandfor`, naming the toolbar, always, even over one the button had; and `command`, `--press` for a toggle button and `--expand` for a disclosure button, unless the button names another command.
+- **On every button:** the roving `tabindex`, `0` on the button that holds the tab stop and `-1` on the others. The stop is the button last focused, or the first enabled one when that is gone or cannot be chosen.
+- **On the element a disclosure button names:** `hidden` while the button's `aria-expanded` is not `"true"`, taken away while it is. A popover is shown and hidden instead, by `showPopover()`, with the button as its source, and `hidePopover()`; its `hidden` is taken away.
+- **On the button, in its default:** `aria-pressed` or `aria-expanded`, turned over. When the platform closes a popover a disclosure button names, by Escape or a click outside, it writes `aria-expanded="false"` on every button of the toolbar that names it, and `"true"` when the popover opens.
+
+It writes these at once, and again whenever the app adds or removes a button, writes one of the attributes it watches, or focus moves to another of its buttons.
+
+## Reads
+
+- **No class of its own.** Its buttons are buttons, drawn by the button's rules, and take their variant from their own class: the page writes `class="plain"`. The shell's stylesheet reads `class="dock"` on it, a narrow column of disclosure buttons, each its icon over its word: see [Shell](./shell.md).
+- **On each button:** `aria-pressed`, which makes it a toggle button and says whether it is pressed; `aria-expanded` with `aria-controls`, which make it a disclosure button and say whether what it names is shown; `disabled` or `aria-disabled="true"`, which take it out of the walk and the command's default; and whether it has a `command`.
+- **On itself:** `aria-orientation`; `"vertical"` turns the walk to Up and Down. It changes the keys only: the stylesheet still lays the buttons in a row.
+- **On the element a disclosure button names:** whether it has `popover`, whether it is open (`:popover-open`), and the platform's `toggle` on it.
+- **Its direction,** `:dir(rtl)`, for the arrows.
+- It watches `aria-pressed`, `aria-expanded`, `disabled` and `aria-disabled` on its buttons, `aria-orientation` on itself, and the buttons coming and going. A change to `aria-controls` alone is read at the next of those.
+- **The tokens:** the group `ins.toolbar`, in `tokens/toolbar.tokens.json`: its gap, and nothing else.
+
+## Sends
+
+`--press` from a toggle button and `--expand` from a disclosure button, to the toolbar, on a click, Enter or Space. The command is the platform's, sent by the button's `commandfor` and `command`, so an app hears it with one `command` listener at its root and cancels it to own the state. A button that names another command sends that one, and the toolbar leaves it alone.
+
+## Default
+
+Unless the app cancels the command, the toolbar turns the sending button's `aria-pressed` or `aria-expanded` over, provided the button is one of its own, can be chosen, and has that attribute; then it shows or hides what a disclosure button names. Moving along the toolbar presses nothing.
+
+Drawn, it is a row: its buttons side by side, centred on one line, `space.1` (5 px) apart, wrapping onto the next line when the row is full.
+
+## States
+
+None of its own. A toggle button pressed (`aria-pressed="true"`) takes the accent, as any pressed button does, and a disabled one loses its contrast: see [Button](./button.md#states). An expanded disclosure button looks as it does at rest, since the button draws no expanded state; the dock draws one.
+
+## Keyboard
+
+After the WAI-ARIA toolbar pattern:
+
+- **Tab** reaches the toolbar at one button, the one last focused, or the first enabled one; Tab again leaves it.
+- **Right and Left** move to the next and the previous button, and wrap; right to left, Left is the next and Right the previous.
+- **With `aria-orientation="vertical"`,** Down and Up move instead, and the direction does not turn them.
+- **Home and End** go to the first and the last enabled button.
+- A disabled button is passed over. Moving only moves focus: it presses nothing.
+- **Enter and Space** are the button's own: they press the focused button, which sends its command.
+
+## Focus
+
+One tab stop, held by the button last focused. The ring is the button's own: see [Button](./button.md#focus).
+
+## Right to left
+
+The buttons run from the right, since the toolbar is a flex row, and the arrows follow the reading direction: Left moves to the next button. The toolbar reads the direction where it stands. A vertical toolbar's Up and Down do not turn.
+
+## Contrast
+
+None of its own: the toolbar draws nothing but the gap between its buttons. Its buttons owe the button's pairs: see [Button](./button.md#contrast).
+
+## Without script
+
+The buttons are ordinary buttons, each in the tab order, and nothing toggles: the arrows do nothing, `aria-pressed` and `aria-expanded` stay as written, and what a disclosure button names stays as the page wrote it.
+
+## Not built
+
+A vertical layout of its own, outside the dock; an overflow menu for the buttons that do not fit; a toolbar holding other controls than buttons, such as a field or a select, in its walk.

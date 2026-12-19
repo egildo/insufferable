@@ -2,20 +2,111 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>insufferable · status and log</title>
+<title>insufferable · status</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-</style>
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/status.md">
+<script type="module" src="../dist/components/icon.js"></script>
+<script type="module" src="../dist/components/toolbar.js"></script>
+<script type="module" src="page.js"></script>
 
-<h1>Status</h1>
-<p>A dot, <code>&lt;small class="status ok"&gt;Synced&lt;/small&gt;</code>: the word is read, not shown, and each status has its own shape.</p>
-<p><small class="status ok">Synced</small> ok · <small class="status warn">Changed</small> warn · <small class="status danger">Missing</small> danger · <small class="status off">Not used</small> off</p>
+<section id="anatomy">
+  <p>A mark, <code>&lt;small class="status ok"&gt;</code>: its word is read and not shown, so a page that wants the word seen writes it beside.</p>
+  <p data-sample><small class="status ok">Synced</small> Synced</p>
+  <dl>
+    <dt>The mark</dt>
+    <dd>A dot the size of a dot, filled and edged in its colour.</dd>
+    <dt>The shape</dt>
+    <dd>Its own for each status, so that colour is not the only thing that tells them apart.</dd>
+    <dt>The word</dt>
+    <dd>Inside it and pushed out of sight, so a screen reader reads it and the eye sees only the mark.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <p class="row">
+        <small class="status">Unknown</small>
+        <small class="status ok">Synced</small>
+        <small class="status warn">Changed</small>
+        <small class="status danger">Missing</small>
+        <small class="status off">Not used</small>
+        <small class="status new">New</small>
+      </p>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <p class="row">
+        <small class="status">Unknown</small>
+        <small class="status ok">Synced</small>
+        <small class="status warn">Changed</small>
+        <small class="status danger">Missing</small>
+        <small class="status off">Not used</small>
+        <small class="status new">New</small>
+      </p>
+    </div>
+  </div>
+</section>
 
-<h2>Log</h2>
-<ol class="log">
-  <li><time datetime="10:38">10:38</time> <small class="status warn">Warning</small> <span>Font Source Sans 3 not embedded; the system one was used</span></li>
-  <li><time datetime="10:42">10:42</time> <small class="status ok">Done</small> <span>Printed 2 pages · Caster · 1.3 s</span></li>
-  <li><time datetime="10:44">10:44</time> <small class="status danger">Failed</small> <span>The image qr-pagamento.png was not found</span></li>
-</ol>
+<section id="variants">
+  <p>Without a kind, a grey dot; <code>ok</code> a green dot, <code>warn</code> an amber triangle, <code>danger</code> a red square, <code>off</code> a grey ring, <code>new</code> the news dot on a dock button, red.</p>
+  <p class="row" data-sample>
+    <small class="status">Unknown</small>
+    <small class="status ok">Synced</small>
+    <small class="status warn">Changed</small>
+    <small class="status danger">Missing</small>
+    <small class="status off">Not used</small>
+    <small class="status new">New</small>
+  </p>
+</section>
+
+<section id="states">
+  <p>A status is itself a state, written as its class; it reads no attribute, and has nothing to hover or focus. So the table has one column.</p>
+  <table>
+    <thead>
+      <tr><th scope="col">Variant</th><th scope="col">At rest</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">No kind</th><td><small class="status">Unknown</small></td></tr>
+      <tr><th scope="row"><code>ok</code></th><td><small class="status ok">Synced</small></td></tr>
+      <tr><th scope="row"><code>warn</code></th><td><small class="status warn">Changed</small></td></tr>
+      <tr><th scope="row"><code>danger</code></th><td><small class="status danger">Missing</small></td></tr>
+      <tr><th scope="row"><code>off</code></th><td><small class="status off">Not used</small></td></tr>
+      <tr><th scope="row"><code>new</code></th><td><small class="status new">New</small></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="long-text">
+  <p>The word is never shown, however long; the mark keeps its size, and the words written beside it wrap as text does.</p>
+  <div class="narrow">
+    <p><small class="status warn">The font was not embedded</small> The font Source Sans 3 was not embedded, and the system's was used in its place.</p>
+  </div>
+</section>
+
+<section id="rtl">
+  <div dir="rtl" lang="ar">
+    <p class="row">
+      <small class="status ok">متزامن</small> متزامن
+      <small class="status warn">تغيّر</small> تغيّر
+      <small class="status danger">مفقود</small> مفقود
+    </p>
+  </div>
+</section>
+
+<section id="composition">
+  <p>In the log, between the time and what happened, where the lines share one grid.</p>
+  <ol class="log" data-sample>
+    <li><time datetime="10:38">10:38</time> <small class="status warn">Warning</small> <span>Font Source Sans 3 not embedded; the system one was used</span></li>
+    <li><time datetime="10:42">10:42</time> <small class="status ok">Done</small> <span>Printed 2 pages · Caster · 1.3 s</span></li>
+    <li><time datetime="10:44">10:44</time> <small class="status danger">Failed</small> <span>The image qr-pagamento.png was not found</span></li>
+  </ol>
+  <p>On a dock button, the news dot, its word read with the button's name.</p>
+  <insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Panes" data-sample>
+    <button aria-expanded="false" aria-controls="print-log"><insufferable-icon name="printer"></insufferable-icon> Print log <small class="status new">new</small></button>
+  </insufferable-toolbar>
+</section>
+
+<section id="events">
+  <p>A status sends nothing.</p>
+</section>
 </html>

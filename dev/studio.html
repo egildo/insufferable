@@ -3,34 +3,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · studio</title>
-<link rel="stylesheet" href="../dist/insufferable.css">
-<script type="module" src="../dist/components/icon.js"></script>
-<script type="module" src="../dist/components/tabs.js"></script>
-<script type="module" src="../dist/components/toolbar.js"></script>
-<script type="module" src="../dist/components/tree.js"></script>
-<script type="module" src="../dist/components/splitter.js"></script>
-<script type="module" src="../dist/components/shell.js"></script>
-<style>
-  /* The benchmark: the studio screen, from insufferable's parts alone. This block is what the parts could not do. */
-  html, body { block-size: 100%; margin: 0; }
-  insufferable-shell { block-size: 100vh; }
-  /* The document is the app's own, not the system's: a sheet on the pane. */
-  .sheet { inline-size: 100%; max-inline-size: 35rem; margin: 0 auto 1.5rem; padding: 2rem; box-sizing: border-box; color-scheme: light; background: white; color: black; box-shadow: 0 1px 3px rgb(0 0 0 / 0.2); font-family: "Source Sans 3", Archivo, sans-serif; font-size: 0.8125rem; }
-  .sheet h3 { margin-block: 1rem 0.5rem; font-size: 1rem; }
-  .sheet .amount { font-size: 2rem; font-weight: 600; margin: 0; }
-  .sheet td:last-child, .sheet th:last-child { text-align: end; }
-  .desk-of-pages { overflow: auto; padding: 1.5rem; }
-</style>
+<!-- The document links the faces alone: a face declared in a shadow root's sheet loads nothing. The kit's sheet and the frame's are adopted by the shadow root below. -->
+<link rel="stylesheet" href="../dist/fonts.css">
+<!-- The component scripts are imported by the module at the end, after the sheets are adopted: a splitter reads its pane's width once, when it connects, and before the sheets that width is nothing. -->
 
+<!-- The benchmark: the BelType studio's chrome drawn from insufferable's parts alone, inside one shadow root, as the studio's chrome will live. Each of the eight blocks says which piece of the studio it stands for. -->
+<div id="studio">
+  <template shadowrootmode="open">
 <insufferable-shell>
   <insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Left panes">
     <button aria-expanded="true" aria-controls="structure"><insufferable-icon name="list-tree"></insufferable-icon> Structure</button>
     <button aria-expanded="false" aria-controls="resources"><insufferable-icon name="folder"></insufferable-icon> Resources</button>
     <button aria-expanded="false" aria-controls="print-log"><insufferable-icon name="printer"></insufferable-icon> Print log <small class="status new">new</small></button>
+    <small><code>dock.js</code></small>
   </insufferable-toolbar>
 
   <aside class="pane" id="structure" aria-labelledby="structure-title">
     <header><h2 id="structure-title">Structure <data value="26">26</data></h2></header>
+    <p><small>Stands for <code>&lt;structure-pane&gt;</code>.</small></p>
     <insufferable-tree aria-labelledby="structure-title">
       <ul>
         <li aria-expanded="true">
@@ -64,6 +54,7 @@
 
   <aside class="pane" id="resources" aria-labelledby="resources-title">
     <header><h2 id="resources-title">Resources <data value="6">6</data></h2></header>
+    <p><small>Stands for <code>&lt;resources-pane&gt;</code>.</small></p>
     <table>
       <thead><tr><th scope="col">File</th><th scope="col">Size</th></tr></thead>
       <tbody>
@@ -76,6 +67,7 @@
 
   <aside class="pane" id="print-log" aria-labelledby="print-log-title">
     <header><h2 id="print-log-title">Print log <data value="2">2</data></h2></header>
+    <p><small>Stands for the print dock and <code>&lt;caster-print&gt;</code>.</small></p>
     <ol class="log">
       <li><time datetime="10:38">10:38</time> <small class="status warn">Warning</small> <span>Source Sans 3 not embedded</span></li>
       <li><time datetime="10:42">10:42</time> <small class="status ok">Done</small> <span>Printed 2 pages</span></li>
@@ -83,56 +75,57 @@
   </aside>
   <insufferable-splitter aria-controls="print-log"></insufferable-splitter>
 
-  <main class="pane" aria-labelledby="doc-title">
+  <main class="pane" id="desk" aria-labelledby="doc-title">
     <header>
       <h1 id="doc-title">Bolletta della luce</h1>
       <code>demos/bolletta/index.html</code>
       <small>1 / 2 · <small class="status ok">Synced</small> v12</small>
-      <button class="plain" aria-label="Dark theme" aria-pressed="false"><insufferable-icon name="moon"></insufferable-icon></button>
+      <button class="plain" aria-label="Dark theme" aria-pressed="false" commandfor="desk" command="--scheme"><insufferable-icon name="moon"></insufferable-icon></button>
     </header>
-    <div class="desk-of-pages">
-      <article class="sheet" aria-label="Page 1">
-        <h2 style="margin:0">Energia Esempio S.p.A.</h2>
-        <p>Fattura di energia elettrica · uso domestico · Servizio di maggior tutela</p>
-        <p>Paola Esempio<br>Via Immaginaria 12<br>00000 Borgo Esempio (XX)</p>
-        <p>Importo da pagare</p>
-        <p class="amount">130,72 €</p>
-        <p>Entro il 24/10/2026 paga 130,72 € con bonifico.</p>
-      </article>
-      <article class="sheet" aria-label="Page 2">
-        <h3>Come si compone il totale</h3>
-        <table>
-          <thead><tr><th scope="col">Voce</th><th scope="col">Importo</th></tr></thead>
-          <tbody>
-            <tr><td>Spesa per la materia energia</td><td>74,98 €</td></tr>
-            <tr><td>Trasporto e gestione del contatore</td><td>19,80 €</td></tr>
-            <tr><td>Oneri di sistema</td><td>14,88 €</td></tr>
-            <tr><td>Imposte (accise)</td><td>9,18 €</td></tr>
-            <tr><td>IVA 10%</td><td>11,88 €</td></tr>
-            <tr><td>Totale fattura</td><td>130,72 €</td></tr>
-          </tbody>
-        </table>
-        <h3>Letture e consumi</h3>
-        <table>
-          <thead><tr><th scope="col">Mese</th><th scope="col">Lettura</th><th scope="col">kWh</th></tr></thead>
-          <tbody>
-            <tr><td>Agosto 2026</td><td>14 602</td><td>182</td></tr>
-            <tr><td>Settembre 2026</td><td>14 761</td><td>159</td></tr>
-          </tbody>
-        </table>
-      </article>
-    </div>
+    <p><small>Stands for the pages, the main pane of <code>&lt;studio-viewport&gt;</code>.</small></p>
+    <!-- The document is the author's, not the chrome's: a page of it is a box in the light scheme, whatever the studio's. -->
+    <article class="light" aria-label="Page 1">
+      <h2>Energia Esempio S.p.A.</h2>
+      <p>Fattura di energia elettrica · uso domestico · Servizio di maggior tutela</p>
+      <p>Paola Esempio<br>Via Immaginaria 12<br>00000 Borgo Esempio (XX)</p>
+      <p>Importo da pagare</p>
+      <p><strong>130,72 €</strong></p>
+      <p>Entro il 24/10/2026 paga 130,72 € con bonifico.</p>
+    </article>
+    <article class="light" aria-label="Page 2">
+      <h3>Come si compone il totale</h3>
+      <table>
+        <thead><tr><th scope="col">Voce</th><th scope="col">Importo</th></tr></thead>
+        <tbody>
+          <tr><td>Spesa per la materia energia</td><td>74,98 €</td></tr>
+          <tr><td>Trasporto e gestione del contatore</td><td>19,80 €</td></tr>
+          <tr><td>Oneri di sistema</td><td>14,88 €</td></tr>
+          <tr><td>Imposte (accise)</td><td>9,18 €</td></tr>
+          <tr><td>IVA 10%</td><td>11,88 €</td></tr>
+          <tr><td>Totale fattura</td><td>130,72 €</td></tr>
+        </tbody>
+      </table>
+      <h3>Letture e consumi</h3>
+      <table>
+        <thead><tr><th scope="col">Mese</th><th scope="col">Lettura</th><th scope="col">kWh</th></tr></thead>
+        <tbody>
+          <tr><td>Agosto 2026</td><td>14 602</td><td>182</td></tr>
+          <tr><td>Settembre 2026</td><td>14 761</td><td>159</td></tr>
+        </tbody>
+      </table>
+    </article>
   </main>
 
   <insufferable-splitter aria-controls="styles"></insufferable-splitter>
   <aside class="pane" id="styles" aria-labelledby="styles-title">
     <header>
-      <insufferable-tabs class="pill" aria-label="Styles">
+      <insufferable-tabs class="pill" aria-label="Styles" id="styles-title">
         <button aria-controls="rules">Local Styles <data value="3">3</data></button>
         <button aria-controls="values">Values <data value="6">6</data></button>
       </insufferable-tabs>
       <button class="plain" aria-label="Close Styles"><insufferable-icon name="x"></insufferable-icon></button>
     </header>
+    <p><small>Stands for <code>&lt;amendments-pane&gt;</code> and <code>&lt;store-inspector&gt;</code>.</small></p>
     <div id="rules">
       <hgroup><h3>Rules</h3><p>3, in the sheet’s order</p></hgroup>
       <article class="card" aria-label="Rule #riepilogo p">
@@ -189,7 +182,7 @@
         <div class="property">
           <input type="checkbox" aria-label="Declare color" checked>
           <label for="ink">color</label>
-          <input id="ink" type="color" value="#1c1a17">
+          <input id="ink" type="color">
           <button type="button" class="plain" aria-label="Reset color"><insufferable-icon name="restore"></insufferable-icon></button>
         </div>
       </fieldset>
@@ -202,26 +195,84 @@
   <insufferable-splitter aria-controls="source"></insufferable-splitter>
   <aside class="pane" id="source" aria-labelledby="source-title">
     <header><h2 id="source-title">Source <data value="212">212</data></h2></header>
+    <p><small>Stands for <code>&lt;html-source-pane&gt;</code>.</small></p>
     <pre><code>&lt;p class="name"&gt;Paola Esempio&lt;/p&gt;</code></pre>
   </aside>
 
   <insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Right panes">
     <button aria-expanded="true" aria-controls="styles"><insufferable-icon name="stack-2"></insufferable-icon> Styles</button>
     <button aria-expanded="false" aria-controls="source"><insufferable-icon name="code"></insufferable-icon> Source</button>
+    <small><code>dock.js</code></small>
   </insufferable-toolbar>
 </insufferable-shell>
 
+<section class="pane" aria-labelledby="about-title">
+  <header><h2 id="about-title">What this page is</h2></header>
+  <p>The studio's chrome, drawn from insufferable's parts alone inside one shadow root, which adopts the kit's stylesheet and the frame's; the document links only the fonts. Each block names the piece of the studio it stands for; here they are with their files in the studio, from the start of the row.</p>
+  <ol>
+    <li>The left dock: the pane toggles, which <code>src/dock.js</code> makes and <code>&lt;studio-bar&gt;</code>, in <code>src/chrome/studio-bar.js</code>, seats in the bar.</li>
+    <li>Structure: <code>&lt;structure-pane&gt;</code>, in <code>src/structure/element.js</code>.</li>
+    <li>Resources: the Sources pane, <code>&lt;resources-pane&gt;</code>, in <code>src/resources/element.js</code>.</li>
+    <li>Print log: the print dock, <code>src/print/dock.js</code>, and what <code>&lt;caster-print&gt;</code>, in <code>src/print/caster-print.js</code>, reports of a print.</li>
+    <li>The pages: the main pane of <code>&lt;studio-viewport&gt;</code>, in <code>src/components/studio-viewport.js</code>, headed by what the bar shows, the title and the page count. The studio has no scheme button: its chrome follows the system's scheme.</li>
+    <li>Styles: the amendments pane, <code>&lt;amendments-pane&gt;</code>, in <code>src/amendments-pane.js</code>, its rules and its composer; and the values pane, <code>&lt;store-inspector&gt;</code>, in <code>src/components/store-inspector.js</code>, whose answer to a value changed elsewhere is the one under importo.</li>
+    <li>Source: <code>&lt;html-source-pane&gt;</code>, in <code>src/source-pane/element.js</code>.</li>
+    <li>The right dock: the pane toggles again.</li>
+  </ol>
+  <p>The splitters stand for the gaps of <code>&lt;studio-viewport&gt;</code>, which are its handles.</p>
+  <hgroup><h3>Inert</h3><p>Drawn, and answering nothing</p></hgroup>
+  <ul>
+    <li>The Styles pane's close button.</li>
+    <li>The chips' remove buttons: their <code>--remove</code> command is sent and nobody handles it.</li>
+    <li>The reset buttons of the properties.</li>
+    <li>The Values panel, which holds its heading alone.</li>
+  </ul>
+  <hgroup><h3>Work for the give-back</h3><p>What the parts could not do</p></hgroup>
+  <ul>
+    <li>The shell has no height of its own in a page: the page's one sheet of its own makes the host the window and the shell its whole height, so that each pane scrolls by itself.</li>
+    <li>A table cannot end-align a column of amounts: the Importo column of the second page sits at the start, where the studio's document puts it at the end.</li>
+    <li>The amount to pay has no large display size: it is drawn as strong text of the body's size.</li>
+  </ul>
+  <p>What answers: the pane toggles, one pane open per side; the splitters; the tree; the tabs; the conflict's two answers under importo; and the dark theme button, which sets <code>color-scheme</code> on the host.</p>
+</section>
+  </template>
+</div>
+
 <script type="module">
-  // The app: one pane per side, and the conflict's two answers.
-  document.addEventListener('command', (event) => {
+  import kit from '../dist/insufferable.css' with { type: 'css' };
+  import frame from './page.css' with { type: 'css' };
+
+  const host = document.getElementById('studio');
+  const root = host.shadowRoot;
+  // What the parts could not do, the layout alone: the host is the window, and the shell its whole height, so each pane scrolls on its own.
+  const layout = new CSSStyleSheet();
+  layout.replaceSync(':host { position: fixed; inset: 0; overflow: auto; } insufferable-shell { block-size: 100%; }');
+  root.adoptedStyleSheets = [kit, frame, layout];
+  // The parts are defined only now, with the sheets in place, so that each splitter measures its pane as the kit draws it.
+  await Promise.all(['icon', 'tabs', 'toolbar', 'tree', 'splitter', 'shell'].map((name) => import(`../dist/components/${name}.js`)));
+
+  // The scheme button says the system's scheme until it is first pressed, and follows it while the system changes; pressing it sets the host's, which everything inside inherits.
+  const scheme = root.querySelector('[command="--scheme"]');
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const follow = () => { if (!host.style.colorScheme) scheme.setAttribute('aria-pressed', String(system.matches)); };
+  follow();
+  system.addEventListener('change', follow);
+
+  // The app, listening at the shadow root, since a command does not leave it: one pane per side, the scheme, and the conflict's two answers.
+  root.addEventListener('command', (event) => {
     if (event.command === '--expand' && event.target.matches('insufferable-toolbar.dock')) {
       if (event.source.getAttribute('aria-expanded') === 'true') return;
       for (const other of event.target.querySelectorAll('button[aria-expanded="true"]')) other.setAttribute('aria-expanded', 'false');
     }
+    if (event.command === '--scheme') {
+      const dark = event.source.getAttribute('aria-pressed') !== 'true';
+      event.source.setAttribute('aria-pressed', String(dark));
+      host.style.colorScheme = dark ? 'dark' : 'light';
+    }
     if (event.target.id === 'amount' && (event.command === '--accept' || event.command === '--dismiss')) {
-      if (event.command === '--accept') event.target.value = document.querySelector('#amount-conflict data').textContent;
+      if (event.command === '--accept') event.target.value = root.querySelector('#amount-conflict data').textContent;
       event.target.removeAttribute('aria-describedby');
-      document.getElementById('amount-conflict').remove();
+      root.getElementById('amount-conflict').remove();
     }
   }, { capture: true });
 </script>

@@ -4,26 +4,164 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · field</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  form { display: grid; gap: 1rem; justify-items: start; }
-</style>
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/field.md">
+<script type="module" src="page.js"></script>
 
-<h1>Fields</h1>
+<section id="anatomy">
+  <p>The native <code>input</code> that takes text, <code>textarea</code> and <code>select</code>, each named by a <code>label</code>.</p>
+  <label data-sample>Name <input placeholder="Quince"></label>
+  <dl>
+    <dt>The label</dt>
+    <dd>The words that name the field, in the label style; holding its field, it stacks above it.</dd>
+    <dt>The face</dt>
+    <dd>Its ground, its edge and its corners, at the height of a control, as a button's.</dd>
+    <dt>The value</dt>
+    <dd>What the person types, in the body style.</dd>
+    <dt>The placeholder</dt>
+    <dd>The hint in an empty field, in the secondary text.</dd>
+    <dt>The focus ring</dt>
+    <dd>Drawn outside the edge while the field takes the typing: reach it with Tab or click into it.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <p class="row">
+        <label>Name <input placeholder="Quince"></label>
+        <label>Season <select><option>Autumn</option><option>Winter</option></select></label>
+      </p>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <p class="row">
+        <label>Name <input placeholder="Quince"></label>
+        <label>Season <select><option>Autumn</option><option>Winter</option></select></label>
+      </p>
+    </div>
+  </div>
+</section>
 
-<form>
-  <label>Name <input name="name" placeholder="Quince"></label>
-  <label>Email <input type="email" name="email" required placeholder="you@example.org"></label>
-  <label>Set by the app <input value="Not a fruit" aria-invalid="true"></label>
-  <label>Disabled <input value="Locked" disabled></label>
-  <label>Season
-    <select name="season">
-      <option>Autumn</option>
-      <option>Winter</option>
-    </select>
-  </label>
-  <label>Notes <textarea name="notes" rows="3"></textarea></label>
-  <p><label for="apart">Named from apart</label> <input id="apart"></p>
-</form>
-<p>The email field turns red only once it has been changed and left wrong: the platform's <code>:user-invalid</code>.</p>
+<section id="variants">
+  <p>No class: the kinds are the platform's. Every <code>input</code> that takes text is drawn alike, whatever its <code>type</code>; a <code>textarea</code> grows with its rows; a <code>select</code> takes the platform's customizable look where the browser has it.</p>
+  <div class="stack">
+    <label data-sample>Email <input type="email" placeholder="you@example.org"></label>
+    <label data-sample>Notes <textarea rows="3"></textarea></label>
+    <label data-sample>Season
+      <select>
+        <option>Autumn</option>
+        <option>Winter</option>
+      </select>
+    </label>
+  </div>
+  <p>A label that names its field with <code>for</code> stays where it is, in the label style.</p>
+  <div class="stack">
+    <p data-sample><label for="apart">Named from apart</label> <input id="apart"></p>
+  </div>
+</section>
+
+<section id="states">
+  <p>Hover and focus are yours to try: point at a field, reach it with Tab. The inputs here are eight characters wide, by their own <code>size</code>, so the table fits. The platform's <code>:user-invalid</code> waits for the person, so it is in the events below; here invalid is the app's <code>aria-invalid</code>.</p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Variant</th>
+        <th scope="col">At rest</th>
+        <th scope="col"><code>disabled</code></th>
+        <th scope="col"><code>aria-disabled="true"</code></th>
+        <th scope="col"><code>aria-invalid="true"</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><code>input</code></th>
+        <td><input aria-label="Fruit" size="8" value="Quince"></td>
+        <td><input aria-label="Fruit" size="8" value="Quince" disabled></td>
+        <td><input aria-label="Fruit" size="8" value="Quince" aria-disabled="true"></td>
+        <td><input aria-label="Fruit" size="8" value="Quince" aria-invalid="true"></td>
+      </tr>
+      <tr>
+        <th scope="row"><code>input</code>, empty</th>
+        <td><input aria-label="Fruit" size="8" placeholder="Quince"></td>
+        <td><input aria-label="Fruit" size="8" placeholder="Quince" disabled></td>
+        <td><input aria-label="Fruit" size="8" placeholder="Quince" aria-disabled="true"></td>
+        <td><input aria-label="Fruit" size="8" placeholder="Quince" aria-invalid="true"></td>
+      </tr>
+      <tr>
+        <th scope="row"><code>textarea</code></th>
+        <td><textarea aria-label="Notes" rows="2" cols="10">Ripe in October.</textarea></td>
+        <td><textarea aria-label="Notes" rows="2" cols="10" disabled>Ripe in October.</textarea></td>
+        <td><textarea aria-label="Notes" rows="2" cols="10" aria-disabled="true">Ripe in October.</textarea></td>
+        <td><textarea aria-label="Notes" rows="2" cols="10" aria-invalid="true">Ripe in October.</textarea></td>
+      </tr>
+      <tr>
+        <th scope="row"><code>select</code></th>
+        <td><select aria-label="Season"><option>Autumn</option><option>Winter</option></select></td>
+        <td><select aria-label="Season" disabled><option>Autumn</option><option>Winter</option></select></td>
+        <td><select aria-label="Season" aria-disabled="true"><option>Autumn</option><option>Winter</option></select></td>
+        <td><select aria-label="Season" aria-invalid="true"><option>Autumn</option><option>Winter</option></select></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="long-text">
+  <p>A long label wraps above its field; a long value scrolls inside an input and wraps inside a textarea. In a narrow box the label wraps, and the field narrows to the box.</p>
+  <div class="stack">
+    <label>The name of the fruit as the grower wrote it on the crate, before anyone in the kitchen corrected it <input value="Cydonia oblonga, the common quince of the rose family, picked in October"></label>
+  </div>
+  <div class="narrow">
+    <label>The name of the fruit as the grower wrote it on the crate <input value="Cydonia oblonga, the common quince"></label>
+    <label>Notes <textarea rows="3">Hard and sour raw; cooked slowly with sugar, it turns pink and fragrant.</textarea></label>
+  </div>
+</section>
+
+<section id="rtl">
+  <div class="stack" dir="rtl" lang="ar">
+    <label>الاسم <input placeholder="سفرجل"></label>
+    <label>الموسم <select><option>الخريف</option><option>الشتاء</option></select></label>
+    <label>ملاحظات <textarea rows="2">ناضج في أكتوبر.</textarea></label>
+  </div>
+</section>
+
+<section id="composition">
+  <p>Beside a button, on one line, at the button's height.</p>
+  <form class="row" id="find" data-sample>
+    <input type="search" name="q" aria-label="Search the recipes" placeholder="Quince">
+    <button class="solid">Search</button>
+  </form>
+  <p>In a form, with a checkbox and the form's buttons.</p>
+  <form class="stack" id="order">
+    <label>Name <input name="name" required placeholder="Quince"></label>
+    <label>Season <select name="season"><option>Autumn</option><option>Winter</option></select></label>
+    <label><input type="checkbox" name="ripe" checked> Ripe only</label>
+    <p class="row">
+      <button type="reset" class="plain">Clear</button>
+      <button class="solid">Order</button>
+    </p>
+  </form>
+</section>
+
+<section id="events">
+  <p>A field sends the platform's <code>input</code> as the value changes and <code>change</code> when it is settled; the page writes the second. The email field turns to the danger colour only once it has been changed and left wrong: the platform's <code>:user-invalid</code>. Submitting it as it is sends <code>invalid</code> instead.</p>
+  <form class="stack" id="mail">
+    <label>Email <input type="email" name="email" required placeholder="you@example.org"></label>
+    <label>Season <select name="season"><option>Autumn</option><option>Winter</option></select></label>
+    <button class="solid">Send</button>
+  </form>
+</section>
+
+<script type="module">
+  import { log } from './page.js';
+
+  // The app hears a settled value, a refusal and a submission, and keeps the page where it is.
+  const mail = document.getElementById('mail');
+  mail.addEventListener('change', ({ target }) => log(`change on ${target.name}: "${target.value}"`));
+  mail.addEventListener('invalid', ({ target }) => log(`invalid on ${target.name}: ${target.validationMessage}`), true);
+  for (const form of document.querySelectorAll('form:not([method=dialog])')) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      log(`submit of #${form.id}: ${new URLSearchParams(new FormData(form))}`);
+    });
+  }
+</script>
 </html>

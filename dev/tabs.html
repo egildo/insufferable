@@ -4,74 +4,204 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · tabs</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/tabs.md">
 <script type="module" src="../dist/components/tabs.js"></script>
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  [role='tabpanel'] { padding-block: 1rem; }
-  pre { background: #f4f4f4; padding: 0.5rem; min-height: 4lh; }
-</style>
+<script type="module" src="page.js"></script>
 
-<h2>Uncontrolled</h2>
-<p>No app state: the element applies its own default.</p>
-<insufferable-tabs aria-label="Fruit">
-  <button aria-controls="apple">Apple</button>
-  <button aria-controls="pear">Pear</button>
-  <button aria-controls="fig" disabled>Fig</button>
-  <button aria-controls="plum" aria-disabled="true">Plum</button>
-  <button aria-controls="quince">Quince</button>
-</insufferable-tabs>
-<div id="apple">An apple.</div>
-<div id="pear">A pear.</div>
-<div id="fig">A fig.</div>
-<div id="plum">A plum.</div>
-<div id="quince">A quince.</div>
+<section id="anatomy">
+  <p>Buttons inside <code>insufferable-tabs</code>, each naming its panel with <code>aria-controls</code>; the panels sit anywhere in the page.</p>
+  <div class="stack">
+    <insufferable-tabs aria-label="Fruit" data-sample>
+      <button aria-controls="apple">Apple</button>
+      <button aria-controls="pear">Pear</button>
+      <button aria-controls="fig" disabled>Fig</button>
+    </insufferable-tabs>
+  </div>
+  <div id="apple">An apple.</div>
+  <div id="pear">A pear.</div>
+  <div id="fig">A fig.</div>
+  <dl>
+    <dt>The strip</dt>
+    <dd>The line under the tabs, across the element.</dd>
+    <dt>A tab</dt>
+    <dd>A button on the strip, in the label style, quiet in the second grey.</dd>
+    <dt>The selected tab</dt>
+    <dd>In the first text colour, its line in the accent drawn over the strip's. With no tab marked, the first enabled one is selected.</dd>
+    <dt>A disabled tab</dt>
+    <dd>In the disabled text colour, in its place on the strip, passed over by the arrows.</dd>
+    <dt>A panel</dt>
+    <dd>The element a tab names. Only the selected tab's panel shows; the others are <code>hidden</code>.</dd>
+    <dt>The focus ring</dt>
+    <dd>Drawn inside the tab, since the strip would cut one outside: press Tab to reach the selected tab and see it.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <insufferable-tabs aria-label="Fruit, light">
+        <button aria-controls="light-apple">Apple</button>
+        <button aria-controls="light-pear">Pear</button>
+        <button aria-controls="light-fig" disabled>Fig</button>
+      </insufferable-tabs>
+      <p id="light-apple">An apple.</p>
+      <p id="light-pear">A pear.</p>
+      <p id="light-fig">A fig.</p>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <insufferable-tabs aria-label="Fruit, dark">
+        <button aria-controls="dark-apple">Apple</button>
+        <button aria-controls="dark-pear">Pear</button>
+        <button aria-controls="dark-fig" disabled>Fig</button>
+      </insufferable-tabs>
+      <p id="dark-apple">An apple.</p>
+      <p id="dark-pear">A pear.</p>
+      <p id="dark-fig">A fig.</p>
+    </div>
+  </div>
+</section>
 
-<h2>Pills</h2>
-<p><code>class="pill"</code>: no strip, the selected tab on the accent's tint. A count follows a tab's name.</p>
-<insufferable-tabs class="pill" aria-label="Pane">
-  <button aria-controls="structure">Structure <data value="26">26</data></button>
-  <button aria-controls="resources">Resources <data value="6">6</data></button>
-  <button aria-controls="log">Print log <data value="2">2</data></button>
-  <button aria-controls="source" disabled>Source <data value="212">212</data></button>
-</insufferable-tabs>
-<div id="structure">26 blocks.</div>
-<div id="resources">6 files.</div>
-<div id="log">2 lines.</div>
-<div id="source">212 lines.</div>
+<section id="variants">
+  <p>On a strip by default; <code>class="pill"</code> drops the strip, and the selected tab is a pill on the accent's tint. A count follows a tab's name.</p>
+  <div class="stack">
+    <insufferable-tabs aria-label="Moss" data-sample>
+      <button aria-controls="peat">Peat</button>
+      <button aria-controls="star">Star</button>
+    </insufferable-tabs>
+    <insufferable-tabs class="pill" aria-label="Pane" data-sample>
+      <button aria-controls="structure">Structure <data value="26">26</data></button>
+      <button aria-controls="resources">Resources <data value="6">6</data></button>
+    </insufferable-tabs>
+  </div>
+  <div id="peat">Peat moss.</div>
+  <div id="star">Star moss.</div>
+  <div id="structure">26 blocks.</div>
+  <div id="resources">6 files.</div>
+</section>
 
-<h2>Controlled</h2>
-<p>The app owns the state: it cancels the command and writes <code>aria-selected</code> itself, refusing Lichen.</p>
-<insufferable-tabs id="moss" aria-label="Moss">
-  <button aria-controls="peat" value="peat">Peat</button>
-  <button aria-controls="star" value="star">Star</button>
-  <button aria-controls="lichen" value="lichen">Lichen</button>
-</insufferable-tabs>
-<div id="peat">Peat moss.</div>
-<div id="star">Star moss.</div>
-<div id="lichen">Not a moss.</div>
+<section id="states">
+  <p>Hover, press and focus are yours to try: point at a tab, press it, reach a list with Tab and walk it with the arrows. These tabs name no panel, so only the tabs change.</p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Variant</th>
+        <th scope="col">At rest</th>
+        <th scope="col"><code>aria-selected="true"</code></th>
+        <th scope="col"><code>disabled</code></th>
+        <th scope="col"><code>aria-disabled="true"</code></th>
+        <th scope="col">Selected and disabled</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Strip</th>
+        <td><insufferable-tabs aria-label="At rest"><button>Peat</button><button>Star</button></insufferable-tabs></td>
+        <td><insufferable-tabs aria-label="Selected"><button>Peat</button><button aria-selected="true">Star</button></insufferable-tabs></td>
+        <td><insufferable-tabs aria-label="Disabled"><button>Peat</button><button disabled>Star</button></insufferable-tabs></td>
+        <td><insufferable-tabs aria-label="Disabled by ARIA"><button>Peat</button><button aria-disabled="true">Star</button></insufferable-tabs></td>
+        <td><insufferable-tabs aria-label="Selected and disabled"><button>Peat</button><button aria-selected="true" disabled>Star</button></insufferable-tabs></td>
+      </tr>
+      <tr>
+        <th scope="row"><code>pill</code></th>
+        <td><insufferable-tabs class="pill" aria-label="At rest"><button>Peat</button><button>Star</button></insufferable-tabs></td>
+        <td><insufferable-tabs class="pill" aria-label="Selected"><button>Peat</button><button aria-selected="true">Star</button></insufferable-tabs></td>
+        <td><insufferable-tabs class="pill" aria-label="Disabled"><button>Peat</button><button disabled>Star</button></insufferable-tabs></td>
+        <td><insufferable-tabs class="pill" aria-label="Disabled by ARIA"><button>Peat</button><button aria-disabled="true">Star</button></insufferable-tabs></td>
+        <td><insufferable-tabs class="pill" aria-label="Selected and disabled"><button>Peat</button><button aria-selected="true" disabled>Star</button></insufferable-tabs></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
 
-<h2>Every command, heard at the root</h2>
-<pre id="log"></pre>
+<section id="long-text">
+  <p>A tab stays on one line: in a narrow box the list runs past the edge, and nothing scrolls it.</p>
+  <insufferable-tabs aria-label="Long">
+    <button aria-controls="long-one">The recipes saved for the whole kitchen</button>
+    <button aria-controls="long-two">The drafts nobody has read yet</button>
+  </insufferable-tabs>
+  <div id="long-one">The saved recipes.</div>
+  <div id="long-two">The drafts.</div>
+  <div class="narrow">
+    <insufferable-tabs class="pill" aria-label="Long, narrow">
+      <button aria-controls="narrow-one">The recipes saved for the whole kitchen</button>
+      <button aria-controls="narrow-two">The drafts nobody has read yet</button>
+    </insufferable-tabs>
+    <div id="narrow-one">The saved recipes.</div>
+    <div id="narrow-two">The drafts.</div>
+  </div>
+</section>
+
+<section id="rtl">
+  <p>The tabs run from the right, and the arrows follow the reading direction: Left moves to the next tab.</p>
+  <div dir="rtl" lang="ar">
+    <insufferable-tabs aria-label="فاكهة">
+      <button aria-controls="rtl-apple">تفاح</button>
+      <button aria-controls="rtl-pear">إجاص</button>
+      <button aria-controls="rtl-fig" disabled>تين</button>
+      <button aria-controls="rtl-quince">سفرجل</button>
+    </insufferable-tabs>
+    <p id="rtl-apple">تفاحة.</p>
+    <p id="rtl-pear">إجاصة.</p>
+    <p id="rtl-fig">تينة.</p>
+    <p id="rtl-quince">سفرجلة.</p>
+  </div>
+</section>
+
+<section id="composition">
+  <p>Pill tabs over a pane, each with a count, beside a button that the tabs' rules do not reach.</p>
+  <p class="row">
+    <insufferable-tabs class="pill" aria-label="Pane">
+      <button aria-controls="pane-structure">Structure <data value="26">26</data></button>
+      <button aria-controls="pane-resources">Resources <data value="6">6</data></button>
+      <button aria-controls="pane-print">Print log <data value="2">2</data></button>
+      <button aria-controls="pane-source" disabled>Source <data value="212">212</data></button>
+    </insufferable-tabs>
+    <button class="plain">Refresh</button>
+  </p>
+  <div id="pane-structure">26 blocks.</div>
+  <div id="pane-resources">6 files.</div>
+  <div id="pane-print">2 lines.</div>
+  <div id="pane-source">212 lines.</div>
+</section>
+
+<section id="events">
+  <p>Every tab sends <code>--select</code>, by a click or by the keyboard, and the frame writes it. The first list keeps its own state. In the second the app owns the state: it cancels the command, writes <code>aria-selected</code> itself, and refuses Lichen.</p>
+  <insufferable-tabs id="fruit" aria-label="Fruit">
+    <button aria-controls="events-apple">Apple</button>
+    <button aria-controls="events-pear">Pear</button>
+    <button aria-controls="events-plum" aria-disabled="true">Plum</button>
+    <button aria-controls="events-quince">Quince</button>
+  </insufferable-tabs>
+  <div id="events-apple">An apple.</div>
+  <div id="events-pear">A pear.</div>
+  <div id="events-plum">A plum.</div>
+  <div id="events-quince">A quince.</div>
+  <insufferable-tabs id="moss" aria-label="Moss">
+    <button aria-controls="events-peat" value="peat">Peat</button>
+    <button aria-controls="events-star" value="star">Star</button>
+    <button aria-controls="events-lichen" value="lichen">Lichen</button>
+  </insufferable-tabs>
+  <div id="events-peat">Peat moss.</div>
+  <div id="events-star">Star moss.</div>
+  <div id="events-lichen">Not a moss.</div>
+</section>
 
 <script type="module">
-  const log = document.getElementById('log');
-  let state = { moss: 'peat' };
+  import { log } from './page.js';
 
+  // The app's state for the second list, and the one place that changes it: Lichen is refused.
+  let moss = 'peat';
   const render = () => {
-    for (const tab of document.querySelectorAll('#moss > button')) {
-      tab.setAttribute('aria-selected', String(tab.value === state.moss));
-    }
+    for (const tab of document.querySelectorAll('#moss > button')) tab.ariaSelected = String(tab.value === moss);
   };
 
-  const update = (state, command, source) =>
-    command === '--select' && source.value !== 'lichen' ? { ...state, moss: source.value } : state;
-
   document.addEventListener('command', (event) => {
-    log.textContent += `${event.command} from "${event.source.textContent}" to #${event.target.id}\n`;
     if (event.target.id !== 'moss') return;
     event.preventDefault();
-    state = update(state, event.command, event.source);
+    if (event.source.value === 'lichen') return log(`refused "${event.source.textContent}": the app keeps "${moss}"`);
+    moss = event.source.value;
     render();
+    log(`the app selects "${event.source.textContent}"`);
   }, { capture: true });
 
   render();

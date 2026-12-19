@@ -15,3 +15,5 @@ A trail of where the page sits: `<nav aria-label="Breadcrumb">` holding an `<ol 
 - **The page itself is last,** `aria-current="page"`, in the text colour and a medium weight (`ins.breadcrumb.page`), with no underline.
 - **The mark between two steps** is the tree's chevron (a glyph of the icon font, `ins.breadcrumbSeparator`), drawn by the stylesheet with empty alternative text so nobody hears it, and mirrored right to left. It sits at the end of its step, so a trail that wraps never starts a line with one.
 - **No script.**
+
+Not built: a trail that folds its middle steps into a menu when it is too long.

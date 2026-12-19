@@ -72,6 +72,9 @@
           "$ref": "tag.tokens.json"
         },
         {
+          "$ref": "kbd.tokens.json"
+        },
+        {
           "$ref": "chips.tokens.json"
         },
         {

@@ -13,3 +13,5 @@ A surface that holds its own content: `<section class="card">`, `<article class=
 - **Its children are spaced by the card's gap** and keep no margin of their own, so a heading, a paragraph and a row of buttons sit the same way in any card.
 - **A card that stands for a region** is named by its heading, `aria-labelledby`.
 - **Not interactive.** A card that is a link or a button is a link or a button that holds a card's content; that is the app's.
+
+Not built: a card that is itself a link or a button, which is the app's to compose.

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>insufferable · log</title>
+<link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/log.md">
+<script type="module" src="page.js"></script>
+
+<p>The lines of something that happened, in order: <code>&lt;ol class="log"&gt;</code>, each line a <code>&lt;time datetime&gt;</code>, a status and what happened. The lines share one grid, so the times and the dots line up.</p>
+
+<ol class="log" data-sample>
+  <li><time datetime="10:38">10:38</time> <small class="status warn">Warning</small> <span>Source Sans 3 not embedded</span></li>
+  <li><time datetime="10:41">10:41</time> <small class="status danger">Failed</small> <span>Page 2 could not be drawn: the image is missing</span></li>
+  <li><time datetime="10:42">10:42</time> <small class="status ok">Done</small> <span>Printed 2 pages</span></li>
+  <li><time datetime="10:43">10:43</time> <small class="status off">Skipped</small> <span>No cover, so no cover was printed</span></li>
+</ol>
+
+<h2>A long line, in a narrow box</h2>
+<div class="narrow">
+  <ol class="log">
+    <li><time datetime="10:38">10:38</time> <small class="status warn">Warning</small> <span>Source Sans 3 is not embedded, so the printer will put its own face in its place on every page</span></li>
+    <li><time datetime="10:42">10:42</time> <small class="status ok">Done</small> <span>Printed 2 pages</span></li>
+  </ol>
+</div>
+
+<h2>Right to left</h2>
+<ol class="log" dir="rtl" lang="ar">
+  <li><time datetime="10:38">10:38</time> <small class="status warn">تحذير</small> <span>الخط غير مضمن</span></li>
+  <li><time datetime="10:42">10:42</time> <small class="status ok">تم</small> <span>طُبعت صفحتان</span></li>
+</ol>
+
+<h2>In a pane</h2>
+<aside class="pane" aria-labelledby="print-log-title">
+  <header><h3 id="print-log-title">Print log <data value="2">2</data></h3></header>
+  <ol class="log">
+    <li><time datetime="10:38">10:38</time> <small class="status warn">Warning</small> <span>Source Sans 3 not embedded</span></li>
+    <li><time datetime="10:42">10:42</time> <small class="status ok">Done</small> <span>Printed 2 pages</span></li>
+  </ol>
+</aside>
+
+<h2>The frame's own log</h2>
+<p>The log under this heading is the frame's, the same element: press the button and a line is added.</p>
+<p><button id="add">Add a line</button></p>
+
+<script type="module">
+  import { log } from './page.js';
+
+  document.getElementById('add').addEventListener('click', () => log('A line, added by the page'));
+</script>
+</html>

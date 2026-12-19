@@ -4,75 +4,241 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · dialog</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/dialog.md">
 <script type="module" src="../dist/components/icon.js"></script>
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  .row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
-  pre { background: #f4f4f4; padding: 0.5rem; min-height: 3lh; }
-  @media (prefers-color-scheme: dark) { pre { background: #222; } }
-</style>
+<script type="module" src="page.js"></script>
 
-<h1>Dialogs</h1>
-<p>The native <code>dialog</code>, with a header, a body and a footer. Opened by a button's command, closed by a button or Escape.</p>
+<section id="anatomy">
+  <p>The native <code>dialog</code>, closed until a button's command opens it: open it to see its parts.</p>
+  <p><button commandfor="parts" command="show-modal">Edit the recipe</button></p>
+  <dialog id="parts" aria-labelledby="parts-title" data-sample>
+    <header>
+      <h2 id="parts-title">Edit the recipe</h2>
+      <button class="plain" aria-label="Close" commandfor="parts" command="close"><insufferable-icon name="x"></insufferable-icon></button>
+    </header>
+    <p>Change the title; the notes are kept.</p>
+    <form method="dialog">
+      <footer>
+        <button value="cancel" class="plain">Cancel</button>
+        <button value="save" class="solid">Save</button>
+      </footer>
+    </form>
+  </dialog>
+  <dl>
+    <dt>The surface</dt>
+    <dd>The raised ground, a light edge and round corners, with wide padding, a readable line wide.</dd>
+    <dt>The header</dt>
+    <dd>The title, and at its end the button that closes it.</dd>
+    <dt>The body</dt>
+    <dd>Whatever else it holds, in one column, spaced by its gap; it scrolls when it is too tall.</dd>
+    <dt>The footer</dt>
+    <dd>The actions at the end, the main one last, in a form whose buttons close the dialog with their value.</dd>
+    <dt>The shade</dt>
+    <dd>Laid over the page while a modal dialog is open, so the page reads as out of reach.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <p><button commandfor="parts-light" command="show-modal">Edit the recipe</button></p>
+      <dialog id="parts-light" aria-labelledby="parts-light-title">
+        <header>
+          <h2 id="parts-light-title">Edit the recipe</h2>
+          <button class="plain" aria-label="Close" commandfor="parts-light" command="close"><insufferable-icon name="x"></insufferable-icon></button>
+        </header>
+        <p>Change the title; the notes are kept.</p>
+        <form method="dialog"><footer><button value="cancel" class="plain">Cancel</button> <button value="save" class="solid">Save</button></footer></form>
+      </dialog>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <p><button commandfor="parts-dark" command="show-modal">Edit the recipe</button></p>
+      <dialog id="parts-dark" aria-labelledby="parts-dark-title">
+        <header>
+          <h2 id="parts-dark-title">Edit the recipe</h2>
+          <button class="plain" aria-label="Close" commandfor="parts-dark" command="close"><insufferable-icon name="x"></insufferable-icon></button>
+        </header>
+        <p>Change the title; the notes are kept.</p>
+        <form method="dialog"><footer><button value="cancel" class="plain">Cancel</button> <button value="save" class="solid">Save</button></footer></form>
+      </dialog>
+    </div>
+  </div>
+</section>
 
-<p class="row">
-  <button commandfor="edit" command="show-modal">Edit the recipe</button>
-  <button commandfor="discard" command="show-modal">Discard the draft</button>
-  <button commandfor="small" command="show-modal">Small</button>
-  <button commandfor="large" command="show-modal">Large</button>
-  <button commandfor="floating" command="show">Not modal</button>
-</p>
+<section id="variants">
+  <p>A readable line wide by default; <code>class="small"</code> for a question of one line, <code>class="large"</code> for what needs room across; <code>role="alertdialog"</code> for one that must be answered, with a bar at the start in the danger and no close button.</p>
+  <p><button commandfor="plain-width" command="show-modal">Default</button></p>
+  <dialog id="plain-width" aria-labelledby="plain-width-title" data-sample>
+    <header><h2 id="plain-width-title">Default</h2><button class="plain" aria-label="Close" commandfor="plain-width" command="close"><insufferable-icon name="x"></insufferable-icon></button></header>
+    <p>For most of what is asked.</p>
+  </dialog>
+  <p><button commandfor="small" command="show-modal">Small</button></p>
+  <dialog id="small" class="small" aria-labelledby="small-title" data-sample>
+    <header><h2 id="small-title">Small</h2><button class="plain" aria-label="Close" commandfor="small" command="close"><insufferable-icon name="x"></insufferable-icon></button></header>
+    <p>For a question of one line.</p>
+  </dialog>
+  <p><button commandfor="large" command="show-modal">Large</button></p>
+  <dialog id="large" class="large" aria-labelledby="large-title" data-sample>
+    <header><h2 id="large-title">Large</h2><button class="plain" aria-label="Close" commandfor="large" command="close"><insufferable-icon name="x"></insufferable-icon></button></header>
+    <p>For a form of many fields, or a preview.</p>
+  </dialog>
+  <p><button commandfor="alert" command="show-modal">Alert</button></p>
+  <dialog id="alert" role="alertdialog" aria-labelledby="alert-title" aria-describedby="alert-text" data-sample>
+    <header><h2 id="alert-title">Discard the draft?</h2></header>
+    <p id="alert-text">The quince recipe you are writing will be lost.</p>
+    <form method="dialog"><footer><button value="keep" class="plain">Keep it</button> <button value="discard" class="solid">Discard</button></footer></form>
+  </dialog>
+</section>
 
-<dialog id="edit" aria-labelledby="edit-title">
-  <header>
-    <h2 id="edit-title">Edit the recipe</h2>
-    <button class="plain" aria-label="Close" commandfor="edit" command="close"><insufferable-icon name="x"></insufferable-icon></button>
-  </header>
-  <label>Title <input name="title" value="Quince paste"></label>
-  <label>Notes <textarea name="notes" rows="3">Cook it long.</textarea></label>
-  <form method="dialog">
-    <footer>
-      <button value="cancel" class="plain">Cancel</button>
-      <button value="save" class="solid">Save</button>
-    </footer>
-  </form>
-</dialog>
+<section id="states">
+  <p>Open is the platform's, reached by a command: <code>show-modal</code> lays the shade and holds the page out of reach; the platform has no command for a dialog that is not modal, so the app names its own, <code>--show</code>, and answers it with <code>show()</code>, which leaves the page usable and floats the dialog on the shadow. Hover and focus inside are the reader's to try.</p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Variant</th>
+        <th scope="col"><code>command="show-modal"</code></th>
+        <th scope="col"><code>command="--show"</code>, the app's</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Default</th>
+        <td>
+          <button commandfor="state-modal" command="show-modal">Open</button>
+          <dialog id="state-modal" aria-labelledby="state-modal-title"><header><h2 id="state-modal-title">Modal</h2><button class="plain" aria-label="Close" commandfor="state-modal" command="close"><insufferable-icon name="x"></insufferable-icon></button></header><p>The page waits behind the shade.</p></dialog>
+        </td>
+        <td>
+          <button commandfor="state-show" command="--show">Open</button>
+          <dialog id="state-show" aria-labelledby="state-show-title"><header><h2 id="state-show-title">Not modal</h2><button class="plain" aria-label="Close" commandfor="state-show" command="close"><insufferable-icon name="x"></insufferable-icon></button></header><p>The page stays usable behind it.</p></dialog>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row"><code>small</code></th>
+        <td>
+          <button commandfor="state-small-modal" command="show-modal">Open</button>
+          <dialog id="state-small-modal" class="small" aria-labelledby="state-small-modal-title"><header><h2 id="state-small-modal-title">Modal</h2><button class="plain" aria-label="Close" commandfor="state-small-modal" command="close"><insufferable-icon name="x"></insufferable-icon></button></header><p>The page waits behind the shade.</p></dialog>
+        </td>
+        <td>
+          <button commandfor="state-small-show" command="--show">Open</button>
+          <dialog id="state-small-show" class="small" aria-labelledby="state-small-show-title"><header><h2 id="state-small-show-title">Not modal</h2><button class="plain" aria-label="Close" commandfor="state-small-show" command="close"><insufferable-icon name="x"></insufferable-icon></button></header><p>The page stays usable behind it.</p></dialog>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row"><code>large</code></th>
+        <td>
+          <button commandfor="state-large-modal" command="show-modal">Open</button>
+          <dialog id="state-large-modal" class="large" aria-labelledby="state-large-modal-title"><header><h2 id="state-large-modal-title">Modal</h2><button class="plain" aria-label="Close" commandfor="state-large-modal" command="close"><insufferable-icon name="x"></insufferable-icon></button></header><p>The page waits behind the shade.</p></dialog>
+        </td>
+        <td>
+          <button commandfor="state-large-show" command="--show">Open</button>
+          <dialog id="state-large-show" class="large" aria-labelledby="state-large-show-title"><header><h2 id="state-large-show-title">Not modal</h2><button class="plain" aria-label="Close" commandfor="state-large-show" command="close"><insufferable-icon name="x"></insufferable-icon></button></header><p>The page stays usable behind it.</p></dialog>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row"><code>role="alertdialog"</code></th>
+        <td>
+          <button commandfor="state-alert-modal" command="show-modal">Open</button>
+          <dialog id="state-alert-modal" role="alertdialog" aria-labelledby="state-alert-modal-title"><header><h2 id="state-alert-modal-title">Discard the draft?</h2></header><form method="dialog"><footer><button value="keep" class="plain">Keep it</button> <button value="discard" class="solid">Discard</button></footer></form></dialog>
+        </td>
+        <td>
+          <button commandfor="state-alert-show" command="--show">Open</button>
+          <dialog id="state-alert-show" role="alertdialog" aria-labelledby="state-alert-show-title"><header><h2 id="state-alert-show-title">Discard the draft?</h2></header><form method="dialog"><footer><button value="keep" class="plain">Keep it</button> <button value="discard" class="solid">Discard</button></footer></form></dialog>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
 
-<dialog id="discard" role="alertdialog" aria-labelledby="discard-title" aria-describedby="discard-text">
-  <header><h2 id="discard-title">Discard the draft?</h2></header>
-  <p id="discard-text">The quince recipe you are writing will be lost.</p>
-  <form method="dialog">
-    <footer>
-      <button value="keep" class="plain">Keep it</button>
-      <button value="discard" class="solid">Discard</button>
-    </footer>
-  </form>
-</dialog>
+<section id="long-text">
+  <p>A long title wraps beside its close button, and a dialog taller than the window scrolls inside its edge. A dialog sits on the top layer, sized by its own width and not by the box it is written in, so a narrow box changes nothing: the narrowest dialog is <code>small</code>.</p>
+  <p><button commandfor="long" command="show-modal">Open the long one</button></p>
+  <dialog id="long" aria-labelledby="long-title">
+    <header>
+      <h2 id="long-title">What to do with the quinces that fell before they were ripe, and why they keep so long</h2>
+      <button class="plain" aria-label="Close" commandfor="long" command="close"><insufferable-icon name="x"></insufferable-icon></button>
+    </header>
+    <p>Gather them, wipe off the down, and leave them on a cool shelf, apart, until their scent fills the room.</p>
+    <p>A quince that fell early ripens off the tree as well as one picked; it only wants time, and air around it.</p>
+    <p>Do not stack them: a bruise spreads from one to the next, and a soft one spoils the shelf.</p>
+    <p>When they turn from green to gold and the down rubs off at a touch, they are ready to cook.</p>
+    <p>Peel them, core them, and keep the peels and cores: cooked with the fruit in a muslin bag, they set the paste.</p>
+    <p>Cook the pieces in a little water until soft, weigh the pulp, and add the same weight of sugar.</p>
+    <p>Stir it over a low heat for an hour or more, until it turns deep red and leaves the side of the pan.</p>
+    <p>Pour it into a lined tin, let it dry for a few days, and cut it in squares.</p>
+    <p>It keeps for a year in a cool, dark place, wrapped in paper.</p>
+    <form method="dialog"><footer><button value="done" class="solid">Done</button></footer></form>
+  </dialog>
+</section>
 
-<dialog id="small" class="small" aria-labelledby="small-title">
-  <header><h2 id="small-title">Small</h2><button class="plain" aria-label="Close" commandfor="small" command="close"><insufferable-icon name="x"></insufferable-icon></button></header>
-  <p>For a question of one line.</p>
-</dialog>
+<section id="rtl">
+  <div dir="rtl" lang="ar">
+    <p class="row">
+      <button commandfor="rtl-edit" command="show-modal">تعديل الوصفة</button>
+      <button commandfor="rtl-alert" command="show-modal">حذف المسودة</button>
+    </p>
+    <dialog id="rtl-edit" aria-labelledby="rtl-edit-title">
+      <header><h2 id="rtl-edit-title">تعديل الوصفة</h2><button class="plain" aria-label="إغلاق" commandfor="rtl-edit" command="close"><insufferable-icon name="x"></insufferable-icon></button></header>
+      <label>العنوان <input name="title" value="معجون السفرجل"></label>
+      <form method="dialog"><footer><button value="cancel" class="plain">إلغاء</button> <button value="save" class="solid">حفظ</button></footer></form>
+    </dialog>
+    <dialog id="rtl-alert" role="alertdialog" aria-labelledby="rtl-alert-title">
+      <header><h2 id="rtl-alert-title">حذف المسودة؟</h2></header>
+      <p>ستفقد الوصفة التي تكتبها.</p>
+      <form method="dialog"><footer><button value="keep" class="plain">الإبقاء عليها</button> <button value="discard" class="solid">حذف</button></footer></form>
+    </dialog>
+  </div>
+</section>
 
-<dialog id="large" class="large" aria-labelledby="large-title">
-  <header><h2 id="large-title">Large</h2><button class="plain" aria-label="Close" commandfor="large" command="close"><insufferable-icon name="x"></insufferable-icon></button></header>
-  <p>For a form of many fields, or a preview.</p>
-</dialog>
+<section id="composition">
+  <p>A form of fields, its actions in the footer. The drawer is this dialog pinned to an edge: see <a href="drawer.html">its page</a>.</p>
+  <p><button commandfor="edit" command="show-modal">Edit the recipe</button></p>
+  <dialog id="edit" aria-labelledby="edit-title" data-sample>
+    <header>
+      <h2 id="edit-title">Edit the recipe</h2>
+      <button class="plain" aria-label="Close" commandfor="edit" command="close"><insufferable-icon name="x"></insufferable-icon></button>
+    </header>
+    <label>Title <input name="title" value="Quince paste"></label>
+    <label>Notes <textarea name="notes" rows="3">Cook it long.</textarea></label>
+    <form method="dialog">
+      <footer>
+        <button value="cancel" class="plain">Cancel</button>
+        <button value="save" class="solid">Save</button>
+      </footer>
+    </form>
+  </dialog>
+</section>
 
-<dialog id="floating" aria-labelledby="floating-title">
-  <header><h2 id="floating-title">Not modal</h2><button class="plain" aria-label="Close" commandfor="floating" command="close"><insufferable-icon name="x"></insufferable-icon></button></header>
-  <p>No shade, and the page stays usable behind it. It floats on the shadow.</p>
-</dialog>
-
-<h2>How it closed, heard at the root</h2>
-<pre id="log"></pre>
+<section id="events">
+  <p>The platform's <code>close</code>, after a dialog closes, with <code>returnValue</code>: the value of the form's button that closed it, or nothing for Escape and the close command. <code>request-close</code> sends <code>cancel</code> first, which the app may cancel to keep it open. Neither event bubbles; the app hears them at the root, in the capture phase.</p>
+  <p><button commandfor="ask" command="show-modal">Discard the draft</button></p>
+  <dialog id="ask" role="alertdialog" aria-labelledby="ask-title">
+    <header><h2 id="ask-title">Discard the draft?</h2></header>
+    <form method="dialog">
+      <footer>
+        <button commandfor="ask" command="request-close" type="button">Ask to close</button>
+        <button value="keep" class="plain">Keep it</button>
+        <button value="discard" class="solid">Discard</button>
+      </footer>
+    </form>
+  </dialog>
+</section>
 
 <script type="module">
-  const log = document.getElementById('log');
-  // `close` does not bubble; the capture phase hears it. The form's button sets the dialog's returnValue.
-  document.addEventListener('close', (event) => {
-    log.textContent += `${event.target.id}: ${event.target.returnValue || 'Escape'}\n`;
-    event.target.returnValue = '';
+  import { log } from './page.js';
+
+  // The platform has no command that opens a dialog without making it modal: the app answers its own.
+  document.addEventListener('command', ({ command, target }) => {
+    if (command === '--show' && target.localName === 'dialog') target.show();
+  }, { capture: true });
+
+  // The app hears every dialog of the page close, and reads how; it clears the value so the next close says its own.
+  document.addEventListener('cancel', ({ target }) => {
+    if (target.localName === 'dialog') log(`cancel on #${target.id}`);
+  }, { capture: true });
+  document.addEventListener('close', ({ target }) => {
+    if (target.localName !== 'dialog') return;
+    log(`close on #${target.id}${target.returnValue ? ` with "${target.returnValue}"` : ', no value'}`);
+    target.returnValue = '';
   }, { capture: true });
 </script>
 </html>

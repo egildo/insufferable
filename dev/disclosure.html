@@ -4,41 +4,134 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · disclosure</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  details + details { margin-block-start: 0.5rem; }
-  pre { background: #f4f4f4; padding: 0.5rem; min-height: 4lh; }
-</style>
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/disclosure.md">
+<script type="module" src="page.js"></script>
 
-<h2>One on its own</h2>
-<details>
-  <summary>What is a quince?</summary>
-  A hard, fragrant fruit, eaten cooked.
-</details>
+<section id="anatomy">
+  <p>The native <code>details</code> and its <code>summary</code>, open here so that every part shows.</p>
+  <details open data-sample>
+    <summary>What is a quince?</summary>
+    <p>A hard, fragrant fruit, eaten cooked.</p>
+  </details>
+  <dl>
+    <dt>The edge</dt>
+    <dd>A light line all round, its corners rounded.</dd>
+    <dt>The summary</dt>
+    <dd>The line that opens and closes it, in the label style, after the platform's marker.</dd>
+    <dt>The content</dt>
+    <dd>Whatever follows the summary, shown only while it is open.</dd>
+    <dt>The room below</dt>
+    <dd>Open, it keeps room under its content, so that the edge does not touch the text.</dd>
+    <dt>The focus ring</dt>
+    <dd>Drawn inside the summary when it is reached from the keyboard, since the edge would cut one outside: press Tab to see it.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <details open>
+        <summary>What is a quince?</summary>
+        <p>A hard, fragrant fruit, eaten cooked.</p>
+      </details>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <details open>
+        <summary>What is a quince?</summary>
+        <p>A hard, fragrant fruit, eaten cooked.</p>
+      </details>
+    </div>
+  </div>
+</section>
 
-<h2>An exclusive group</h2>
-<p>The same <code>name</code> on each: the platform keeps one open.</p>
-<details name="moss" open>
-  <summary>Peat</summary>
-  Peat moss.
-</details>
-<details name="moss">
-  <summary>Star</summary>
-  Star moss.
-</details>
-<details name="moss">
-  <summary>Lichen</summary>
-  Not a moss.
-</details>
+<section id="variants">
+  <p>No class: one look. The same <code>name</code> on several makes an exclusive group, and the platform keeps at most one of them open: opening one closes the others, and the reader may close them all.</p>
+  <div class="stack">
+    <div data-sample>
+      <details name="moss" open>
+        <summary>Peat</summary>
+        <p>Peat moss.</p>
+      </details>
+      <details name="moss">
+        <summary>Star</summary>
+        <p>Star moss.</p>
+      </details>
+    </div>
+  </div>
+</section>
 
-<h2>Every toggle, heard at the root</h2>
-<pre id="log"></pre>
+<section id="states">
+  <p>Hover and focus are yours to try: point at a summary, reach it with Tab, open it with Enter or Space.</p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Variant</th>
+        <th scope="col">At rest</th>
+        <th scope="col"><code>open</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Default</th>
+        <td><details><summary>Quince</summary><p>A hard fruit.</p></details></td>
+        <td><details open><summary>Quince</summary><p>A hard fruit.</p></details></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="long-text">
+  <p>A summary wraps, and so does what it holds; in a narrow box both wrap at its edge.</p>
+  <details open>
+    <summary>What to do with the quinces that fell before they were ripe, and why they keep so long</summary>
+    <p>Gather them, wipe off the down, and leave them on a cool shelf, apart, until their scent fills the room. A quince that fell early ripens off the tree as well as one picked.</p>
+  </details>
+  <div class="narrow">
+    <details open>
+      <summary>What to do with the quinces that fell before they were ripe, and why they keep so long</summary>
+      <p>Gather them, wipe off the down, and leave them on a cool shelf.</p>
+    </details>
+  </div>
+</section>
+
+<section id="rtl">
+  <div dir="rtl" lang="ar">
+    <details open>
+      <summary>ما هو السفرجل؟</summary>
+      <p>فاكهة صلبة عطرة، تؤكل مطبوخة.</p>
+    </details>
+  </div>
+</section>
+
+<section id="composition">
+  <p>Holding a field and a button: options a person seldom needs, out of the way until asked for.</p>
+  <details data-sample>
+    <summary>More options</summary>
+    <form class="row">
+      <label>Servings <input type="number" name="servings" value="4" min="1"></label>
+      <button class="solid">Apply</button>
+    </form>
+  </details>
+</section>
+
+<section id="events">
+  <p>The platform's <code>toggle</code>, after each change. It does not bubble, so one listener at the root hears it in the capture phase, and it cannot be cancelled. These two share a <code>name</code>: opening one closes the other, and both are heard.</p>
+  <details name="season">
+    <summary>Autumn</summary>
+    <p>Quinces.</p>
+  </details>
+  <details name="season">
+    <summary>Winter</summary>
+    <p>Medlars.</p>
+  </details>
+</section>
 
 <script type="module">
-  const log = document.getElementById('log');
-  // `toggle` does not bubble either; the capture phase hears it, as it hears commands.
-  document.addEventListener('toggle', (event) => {
-    log.textContent += `${event.target.querySelector('summary').textContent}: ${event.newState}\n`;
+  import { log } from './page.js';
+
+  // The app hears every toggle at the root; the page writes those of its events section to the log.
+  document.addEventListener('toggle', ({ target }) => {
+    if (target.closest('#events')) log(`toggle on "${target.querySelector('summary').textContent}": ${target.open ? 'open' : 'closed'}`);
   }, { capture: true });
 </script>
 </html>
