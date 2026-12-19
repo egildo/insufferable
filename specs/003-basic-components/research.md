@@ -54,6 +54,10 @@ where a finding changes a ruling. No tracked file changed.
   the scheme of the element it is used on. The built sheet has no `@property`. This is the platform's own switch,
   and no state or stylesheet is imitated.
 - **To prove on the first page**: that an inherited colour, the text's, follows the box and not the page.
+- **Proved on the button's page, 19 December 2026, and it does not by itself**: a `color` is resolved where it is
+  set and inherited already resolved, so text in a dark box on a light page keeps the page's dark colour. The box
+  therefore sets its own text colour from the token, beside its ground and its edge, and what it holds follows it.
+  With that, the two boxes read the same at every position of the scheme switch.
 
 ## The state matrix
 

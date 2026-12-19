@@ -174,7 +174,7 @@ The integrator, in order, after every lane.
 - [ ] T097 [US4] If a release of `@toghen/postcss` carries the letter-spacing fix, take it and check that the nine properties are read; if none does, report the requirement open
 - [X] T098 [US5] Write the documents: the token tables and the vocabulary's rules in `specs.md`; the list of what an app may override, the same in `guide.md` and `manual.md`; the lanes' stale lines; `README.md` where it names a renamed token
 - [X] T099 Write the ruling in `decisions.md`, with what was checked and what was not, and the rename table in `CHANGELOG.md` under 0.3.0
-- [ ] T100 Run the FigCraft dry run through the wrapper; then the sync, once; count the variables made and the ones left behind; delete the leftovers
+- [ ] T100 Run the FigCraft dry run through the wrapper; then the sync, once; count the variables made and the ones left behind; delete the leftovers. **Moved, 19 December 2026, by the author's word "Once, after":** the components feature edits the drawings again, so the library is synced once, at that feature's integration, and not here
 - [X] T101 Set the version to 0.3.0 in `package.json`. Run `pnpm build`, `pnpm typecheck`, `pnpm test` and the quickstart's seven steps
 - [ ] T102 Report to the author. Commit nothing
 

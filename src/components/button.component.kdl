@@ -1,9 +1,8 @@
 // Button: the native button, in its variants and states. Source: ins.button in tokens/button.tokens.json.
 // Its axes come from the button's parts: the variant (rest is the outlined one), pointer, focus and availability.
 // The root is the stylesheet's outline, drawn outside the button as outline-offset puts it: always there, clear at
-// rest, so the focus part only changes its colour. Its padding is the outline's width and its offset, 2px each, which
-// is space.1. The root writes every field the group would bind on it, since the group belongs to the face.
-// So a member is 8px wider and taller than the button it draws; the face is the button's own size.
+// rest, so the focus part only changes its colour. The root writes every field the group would bind on it, since the
+// group belongs to the face. The face is the button's own size.
 component Button tokens="{ins.button}"
 description "A native button. Outlined by default; solid for the main action, plain for a quiet one."
 

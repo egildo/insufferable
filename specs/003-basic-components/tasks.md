@@ -20,22 +20,22 @@ The integration is the integrator's. The story label says which user story a tas
 
 ## Phase 1: Setup
 
-- [ ] T001 Confirm the token refinement is integrated in the checkout: `pnpm test` passes with `test/rules.test.ts` in it
-- [ ] T002 Count the package before: `npm pack --dry-run --ignore-scripts --json`, the files and the packed size
+- [X] T001 Confirm the token refinement is integrated in the checkout: `pnpm test` passes with `test/rules.test.ts` in it
+- [X] T002 Count the package before: `npm pack --dry-run --ignore-scripts --json`, the files and the packed size. Before: 222 files, 1 184 082 bytes packed, 1 751 597 unpacked
 
 ## Phase 2: Foundational — the standard, on one element
 
 **Goal**: the frame, the template and one element brought to both, for every lane to copy. Blocks every lane.
 
-- [ ] T003 [US2] Reword principle 10 in `specs.md`: "…then a datasheet per element in the library's own look, its prose the element's own document, a file beside its code." Add the ruling to `decisions.md`, as a new entry that names the October one and does not edit it
-- [ ] T004 [US2] Move the 41 sections of the Elements chapter of `specs.md` to `src/components/<element>.md`, word for word, named as `data-model.md` says; under each heading leave one line that says what the element is, and a link. Turn the two links inside the chapter into links across files. Rewrite nothing in this step
-- [ ] T005 [US1] Write `dev/page.css`: the page's body, the header, the classes `row`, `stack`, `light`, `dark`, `narrow`, the state table, the log, the markup block, and the theme under its attribute; every colour from a token but the theme's own
-- [ ] T006 [US1] Write `dev/page.js`: the header with the link to the index and the three switches; a heading for each section from its id; the log, with `log(text)` exported; the markup under every `data-sample`, read from the element as it stands. Without it a page still shows its sections
-- [ ] T007 [US1] Write the contract into `specs.md`, under "The element contract", from `contracts/standard.md`: a page, a document, what the frame gives
-- [ ] T008 [US1] Bring `dev/button.html` to the eight sections on the frame. Prove on it that the anatomy's two boxes draw light beside dark whatever the page's scheme, an inherited colour among them
-- [ ] T009 [US2] Bring `src/components/button.md` to the twelve headings; correct its figures as the token's name with the value after it; remove the stale comment in `src/components/button.component.kdl`
-- [ ] T010 Run `pnpm build`, `pnpm typecheck`, `pnpm test`; open the button's page light, dark, right to left and themed
-- [ ] T011 Show the model to the author: the page, the document, the frame. On his word, "Commit", the lanes' worktrees are cut from that commit
+- [X] T003 [US2] Reword principle 10 in `specs.md`: "…then a datasheet per element in the library's own look, its prose the element's own document, a file beside its code." Add the ruling to `decisions.md`, as a new entry that names the October one and does not edit it
+- [X] T004 [US2] Move the 41 sections of the Elements chapter of `specs.md` to `src/components/<element>.md`, word for word, named as `data-model.md` says; under each heading leave one line that says what the element is, and a link. Turn the two links inside the chapter into links across files. Rewrite nothing in this step
+- [X] T005 [US1] Write `dev/page.css`: the page's body, the header, the classes `row`, `stack`, `light`, `dark`, `narrow`, the state table, the log, the markup block, and the theme under its attribute; every colour from a token but the theme's own
+- [X] T006 [US1] Write `dev/page.js`: the header with the link to the index and the three switches; a heading for each section from its id; the log, with `log(text)` exported; the markup under every `data-sample`, read from the element as it stands. Without it a page still shows its sections
+- [X] T007 [US1] Write the contract into `specs.md`, under "The element contract", from `contracts/standard.md`: a page, a document, what the frame gives
+- [X] T008 [US1] Bring `dev/button.html` to the eight sections on the frame. Prove on it that the anatomy's two boxes draw light beside dark whatever the page's scheme, an inherited colour among them
+- [X] T009 [US2] Bring `src/components/button.md` to the twelve headings; correct its figures as the token's name with the value after it; remove the stale comment in `src/components/button.component.kdl`
+- [X] T010 Run `pnpm build`, `pnpm typecheck`, `pnpm test`; open the button's page light, dark, right to left and themed
+- [X] T011 Show the model to the author: the page, the document, the frame. On his word, "Commit", the lanes' worktrees are cut from that commit
 
 **Checkpoint**: one element is the standard, and the author has seen it.
 
@@ -177,6 +177,7 @@ The integrator, in order, after every lane.
 - [ ] T116 [US6] In `README.md`, `guide.md`, `manual.md`, `specs.md` and the repository's `CLAUDE.md`: leave no promise the tests do not hold, "every element has a page" and "Not built at the end of each section" among them
 - [ ] T117 Write what was checked and what was not into the ruling's entry in `decisions.md`; write the changelog
 - [ ] T118 Count the package after, as T002, and report both
+- [ ] T118a [US6] The library's one sync, moved here from the token refinement by the author's word of 19 December 2026: the dry run through the wrapper, then the sync, once; count the variables made and the ones left behind; delete the leftovers on his word; write the counts into the token refinement's entry in `decisions.md`, as its status line
 - [ ] T119 Run `pnpm build`, `pnpm typecheck`, `pnpm test` and the quickstart's seven steps
 - [ ] T120 Report to the author. Commit nothing
 

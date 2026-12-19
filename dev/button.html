@@ -4,58 +4,199 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · button</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
+<link rel="stylesheet" href="page.css">
+<link rel="help" href="../src/components/button.md">
 <script type="module" src="../dist/components/icon.js"></script>
 <script type="module" src="../dist/components/tabs.js"></script>
-<style>
-  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-</style>
+<script type="module" src="page.js"></script>
 
-<h1>Buttons</h1>
+<section id="anatomy">
+  <p>The native <code>button</code>, outlined by default.</p>
+  <button data-sample><insufferable-icon name="mail"></insufferable-icon> Messages <data value="3">3</data></button>
+  <dl>
+    <dt>The face</dt>
+    <dd>Its ground, its edge and its corners, at the height of a control.</dd>
+    <dt>The label</dt>
+    <dd>The words, in the label style, on one line.</dd>
+    <dt>An icon</dt>
+    <dd>An <code>insufferable-icon</code> before the words, a gap apart.</dd>
+    <dt>A count</dt>
+    <dd>A <code>data</code> after the words.</dd>
+    <dt>The focus ring</dt>
+    <dd>Drawn outside the edge when the button is reached from the keyboard: press Tab to see it.</dd>
+  </dl>
+  <div class="row">
+    <div class="light">
+      <p>Light, whatever the page's scheme.</p>
+      <p class="row">
+        <button><insufferable-icon name="mail"></insufferable-icon> Messages <data value="3">3</data></button>
+        <button class="solid">Send</button>
+      </p>
+    </div>
+    <div class="dark">
+      <p>Dark, whatever the page's scheme.</p>
+      <p class="row">
+        <button><insufferable-icon name="mail"></insufferable-icon> Messages <data value="3">3</data></button>
+        <button class="solid">Send</button>
+      </p>
+    </div>
+  </div>
+</section>
 
-<h2>The variants</h2>
-<p class="row">
-  <button>Outlined</button>
-  <button class="solid">Solid</button>
-  <button class="plain">Plain</button>
-</p>
+<section id="variants">
+  <p>Outlined by default; <code>class="solid"</code> for the main action, <code>class="plain"</code> for a quiet one.</p>
+  <div class="stack">
+    <button data-sample>Outlined</button>
+    <button class="solid" data-sample>Solid</button>
+    <button class="plain" data-sample>Plain</button>
+  </div>
+  <p>An icon sits beside the words.</p>
+  <p class="row">
+    <button><insufferable-icon name="search"></insufferable-icon> Search</button>
+    <button class="solid"><insufferable-icon name="heart"></insufferable-icon> Favourite</button>
+    <button class="plain"><insufferable-icon name="printer"></insufferable-icon> Print</button>
+  </p>
+  <p>A button holding an icon and named by <code>aria-label</code> is the icon button: square.</p>
+  <div class="stack">
+    <button aria-label="Search" data-sample><insufferable-icon name="search"></insufferable-icon></button>
+  </div>
+  <p class="row">
+    <button class="solid" aria-label="Favourite"><insufferable-icon name="heart"></insufferable-icon></button>
+    <button class="plain" aria-label="Settings"><insufferable-icon name="settings"></insufferable-icon></button>
+    <button class="plain" aria-label="Close"><insufferable-icon name="x"></insufferable-icon></button>
+  </p>
+</section>
 
-<h2>Disabled</h2>
-<p class="row">
-  <button disabled>Outlined</button>
-  <button class="solid" disabled>Solid</button>
-  <button class="plain" aria-disabled="true">Plain</button>
-</p>
+<section id="states">
+  <p>Hover, press and focus are yours to try: point at a button, press it, reach it with Tab.</p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Variant</th>
+        <th scope="col">At rest</th>
+        <th scope="col"><code>disabled</code></th>
+        <th scope="col"><code>aria-disabled="true"</code></th>
+        <th scope="col"><code>aria-pressed="true"</code></th>
+        <th scope="col">Pressed and disabled</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Outlined</th>
+        <td><button>Save</button></td>
+        <td><button disabled>Save</button></td>
+        <td><button aria-disabled="true">Save</button></td>
+        <td><button aria-pressed="true">Save</button></td>
+        <td><button aria-pressed="true" disabled>Save</button></td>
+      </tr>
+      <tr>
+        <th scope="row"><code>solid</code></th>
+        <td><button class="solid">Save</button></td>
+        <td><button class="solid" disabled>Save</button></td>
+        <td><button class="solid" aria-disabled="true">Save</button></td>
+        <td><button class="solid" aria-pressed="true">Save</button></td>
+        <td><button class="solid" aria-pressed="true" disabled>Save</button></td>
+      </tr>
+      <tr>
+        <th scope="row"><code>plain</code></th>
+        <td><button class="plain">Save</button></td>
+        <td><button class="plain" disabled>Save</button></td>
+        <td><button class="plain" aria-disabled="true">Save</button></td>
+        <td><button class="plain" aria-pressed="true">Save</button></td>
+        <td><button class="plain" aria-pressed="true" disabled>Save</button></td>
+      </tr>
+      <tr>
+        <th scope="row">Icon, <code>plain</code></th>
+        <td><button class="plain" aria-label="Show help"><insufferable-icon name="help-circle"></insufferable-icon></button></td>
+        <td><button class="plain" aria-label="Show help" disabled><insufferable-icon name="help-circle"></insufferable-icon></button></td>
+        <td><button class="plain" aria-label="Show help" aria-disabled="true"><insufferable-icon name="help-circle"></insufferable-icon></button></td>
+        <td><button class="plain" aria-label="Show help" aria-pressed="true"><insufferable-icon name="help-circle"></insufferable-icon></button></td>
+        <td><button class="plain" aria-label="Show help" aria-pressed="true" disabled><insufferable-icon name="help-circle"></insufferable-icon></button></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
 
-<h2>With an icon</h2>
-<p class="row">
-  <button><insufferable-icon name="search"></insufferable-icon> Search</button>
-  <button class="solid"><insufferable-icon name="heart"></insufferable-icon> Favourite</button>
-  <button class="plain" aria-label="Close"><insufferable-icon name="x"></insufferable-icon></button>
-</p>
+<section id="long-text">
+  <p>A label stays on one line: in a narrow box it runs past the edge.</p>
+  <p class="row">
+    <button class="solid">Save the draft and send it to the whole kitchen</button>
+  </p>
+  <div class="narrow">
+    <button class="solid">Save the draft and send it to the whole kitchen</button>
+  </div>
+</section>
 
-<h2>Icon buttons</h2>
-<p>A button holding an icon and named by <code>aria-label</code> is square. Pressed, it takes the accent.</p>
-<p class="row">
-  <button aria-label="Search"><insufferable-icon name="search"></insufferable-icon></button>
-  <button class="solid" aria-label="Favourite"><insufferable-icon name="heart"></insufferable-icon></button>
-  <button class="plain" aria-label="Settings"><insufferable-icon name="settings"></insufferable-icon></button>
-  <button class="plain" aria-label="Show help" aria-pressed="true"><insufferable-icon name="help-circle"></insufferable-icon></button>
-  <button class="plain" aria-label="Home" disabled><insufferable-icon name="home"></insufferable-icon></button>
-</p>
+<section id="rtl">
+  <div class="row" dir="rtl" lang="ar">
+    <button><insufferable-icon name="search"></insufferable-icon> بحث</button>
+    <button class="solid">حفظ</button>
+    <button class="plain" aria-pressed="true">الرسائل <data value="3">٣</data></button>
+    <button aria-label="الإعدادات"><insufferable-icon name="settings"></insufferable-icon></button>
+  </div>
+</section>
 
-<h2>With a count</h2>
-<p class="row">
-  <button>Messages <data value="3">3</data></button>
-  <button class="solid">Print <data value="2">2</data></button>
-  <button class="plain" aria-pressed="true">Unread <data value="12">12</data></button>
-</p>
+<section id="composition">
+  <p>Beside a field, on one line, at the field's height.</p>
+  <form class="row" id="find" data-sample>
+    <input type="search" aria-label="Search the recipes" placeholder="Quince">
+    <button class="solid">Search</button>
+  </form>
+  <p>In a dialog's footer, the main action last.</p>
+  <p><button commandfor="discard" command="show-modal">Discard the draft</button></p>
+  <dialog id="discard" aria-labelledby="discard-title" data-sample>
+    <header><h2 id="discard-title">Discard the draft?</h2></header>
+    <p>The note you are writing will be lost.</p>
+    <form method="dialog">
+      <footer>
+        <button value="keep" class="plain">Keep it</button>
+        <button value="discard" class="solid">Discard</button>
+      </footer>
+    </form>
+  </dialog>
+  <p>With a count, after the words.</p>
+  <p class="row">
+    <button>Messages <data value="3">3</data></button>
+    <button class="solid">Print <data value="2">2</data></button>
+    <button class="plain" aria-pressed="true">Unread <data value="12">12</data></button>
+  </p>
+  <p>Beside a tab list, whose tabs are buttons that the button's rules do not reach.</p>
+  <insufferable-tabs aria-label="Fruit">
+    <button aria-controls="apple">Apple</button>
+    <button aria-controls="pear">Pear</button>
+  </insufferable-tabs>
+  <div id="apple">An apple.</div>
+  <div id="pear">A pear.</div>
+</section>
 
-<h2>Beside a tab list, untouched by it</h2>
-<insufferable-tabs aria-label="Fruit">
-  <button aria-controls="apple">Apple</button>
-  <button aria-controls="pear">Pear</button>
-</insufferable-tabs>
-<div id="apple">An apple.</div>
-<div id="pear">A pear.</div>
+<section id="events">
+  <p>A click is the platform's, and the page writes it to the log; a command, the frame writes. A button with <code>aria-disabled="true"</code> still hears the click and the app ignores it; a <code>disabled</code> one hears nothing. A toggle's <code>aria-pressed</code> is the app's to write.</p>
+  <p class="row">
+    <button class="solid">Send</button>
+    <button aria-disabled="true">Not now</button>
+    <button disabled>Never</button>
+    <button class="plain" aria-pressed="false">Unread</button>
+    <button commandfor="events" command="--refresh">Refresh</button>
+  </p>
+</section>
+
+<script type="module">
+  import { log } from './page.js';
+
+  // The app hears the clicks in this section, ignores a button that says it is disabled, and turns a toggle over.
+  document.getElementById('events').addEventListener('click', ({ target }) => {
+    const button = target.closest('button');
+    if (!button) return;
+    if (button.ariaDisabled === 'true') return log(`click on "${button.textContent}", ignored: aria-disabled`);
+    if (button.ariaPressed) button.ariaPressed = String(button.ariaPressed !== 'true');
+    log(`click on "${button.textContent}"${button.ariaPressed ? `, aria-pressed ${button.ariaPressed}` : ''}`);
+  });
+
+  // The search form stays on the page, and the dialog says how it was closed.
+  document.getElementById('find').addEventListener('submit', (event) => {
+    event.preventDefault();
+    log(`submit from "${event.submitter.textContent}"`);
+  });
+  document.getElementById('discard').addEventListener('close', (event) => log(`close with "${event.target.returnValue}"`));
+</script>
 </html>

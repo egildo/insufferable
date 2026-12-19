@@ -1209,3 +1209,24 @@ Figma itself; the TTF installed and typed in FigCraft for an app's font (the sys
   - **The library.** `figcraft/insufferable.figcraft` has not been synced with the renamed tokens: the dry run needs a wrapper round the current `figcraft-cli`. The count of variables made and of leftovers deleted is owed here.
   - **Colours not ruled:** whether the tracks read `sunk`, which would lighten them in light; whether `sunk` and `pasteboard` keep the desk's colour in dark.
 - **Not checked.** A real pointer and a screen reader; Firefox and Safari; right to left, of which no picture was taken before the round; the states a picture at rest does not show, pressed, hover, a drawer's slide; `dev/shell.html` at its two widths; any file outside this repository that binds a variable of the library.
+
+## An element's document, beside its code
+
+> **Ruled 18 December 2026:** "Yes, reverse it." An element's document is a file beside its code, `src/components/<element>.md`. This reverses the place set by [the FigCraft datasheets](#the-figcraft-datasheets), ruled 28 October 2026, and keeps that ruling's rule. The October entry is left as it was.
+
+- **The question.** In October the datasheets' prose was ruled to be "the element's section of specs.md. No `.md` per element: one source." The basic components are now each to be brought to one standard, by lanes that work at once, and later by the agents of the give-back. Where does an element's document live? The audit this began from said that the October ruling expected a file per element. It does not, and the question was put to the author again with the true premise.
+- **Considered and rejected.** The reasons and what was weighed are in [the feature's research](./specs/003-basic-components/research.md), its first two sections.
+  - The specification, as October ruled: the standard applied under each of its 41 headings. Lanes that write documents could not run at once, since they would write one file; they would become one lane, or the integrator's own pass, and so would every batch of the give-back.
+  - A `docs/` folder: it keeps the lanes apart, but puts the document away from the code it describes, and gains nothing over a file beside it.
+- **The ruling.**
+  - An element's document is a file beside its code, `src/components/<element>.md`, named as its stylesheet; where the specification's heading names the element otherwise, the document keeps the heading's words.
+  - "One source" stands. What it was against is two texts for one element, the section and a second file that repeats it. A section that moves to a file is still one text.
+  - The specification keeps each heading of its Elements chapter, with one line that says what the element is and a link to its document, so every anchor holds.
+  - Principle 10 says it: a datasheet's prose is "the element's own document, a file beside its code."
+- **What changed.** Principle 10 was reworded. The 41 sections of the Elements chapter moved, word for word, by a script, to 41 documents: one per section, with three exceptions. The shipped icons went into the icon's document, under a heading of their own. Motion is no element and has no stylesheet, and stayed in the specification whole. The section on progress, the spinner and the meter became three documents, split by its own sentences: a sentence that serves more than one stayed in the progress bar's, and the other two link to it; its three lines of markup became three blocks. Two links inside the moved text became links across files, to the building of an app's stylesheet and to the count. Nothing else was rewritten in the move.
+- **Checked,** by script, against the specification as committed, before the button's document was rewritten to the standard, which came after the move:
+  - every one of the 581 lines of the old chapter that are not blank is found unchanged, but for a link's target and a heading's level, in the document of its own section, or still in the specification; none is missing, and none is found more often than before, but for the two fences each that the split markup added;
+  - the lines added are the 40 lines with their links, one under each heading that moved, the progress bar's, the spinner's and the meter's headings, the two fences, and one line in each of the spinner's and the meter's documents that links to the progress bar's;
+  - every link with an anchor into the specification from a tracked Markdown file still resolves: 13 distinct, from the archive and the manual, since the guide, the readme, the changelog and the feature folders link none; so do the three anchors the specification linked to itself, and every link inside the new documents;
+  - no test and no script names `specs.md`, so none reads the chapter.
+- **Not checked.** The documents' links as a Markdown renderer other than the script's own reading of headings would resolve them; whether the package's packed size changes, which is measured at the integration.

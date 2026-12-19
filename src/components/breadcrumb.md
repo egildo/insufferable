@@ -1,0 +1,17 @@
+# Breadcrumb
+
+A trail of where the page sits: `<nav aria-label="Breadcrumb">` holding an `<ol class="breadcrumb">`, as the WAI-ARIA Authoring Practices describe it (https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/).
+
+```html
+<nav aria-label="Breadcrumb">
+  <ol class="breadcrumb">
+    <li><a href="/notebook">Notebook</a></li>
+    <li><a href="/notebook/recipes">Recipes</a></li>
+    <li><a href="#" aria-current="page">Quince paste</a></li>
+  </ol>
+</nav>
+```
+
+- **The page itself is last,** `aria-current="page"`, in the text colour and a medium weight (`ins.breadcrumb.page`), with no underline.
+- **The mark between two steps** is the tree's chevron (a glyph of the icon font, `ins.breadcrumbSeparator`), drawn by the stylesheet with empty alternative text so nobody hears it, and mirrored right to left. It sits at the end of its step, so a trail that wraps never starts a line with one.
+- **No script.**

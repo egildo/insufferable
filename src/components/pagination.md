@@ -1,0 +1,19 @@
+# Pagination
+
+Pages of a list: `<nav aria-label="Pagination">` holding a `<ul class="pagination">`, an item for each page.
+
+```html
+<nav aria-label="Pagination">
+  <ul class="pagination">
+    <li><a href="?p=1" aria-label="Previous page" aria-disabled="true"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
+    <li><a href="?p=1" aria-current="page">1</a></li>
+    <li><a href="?p=2">2</a></li>
+    <li><a href="?p=2" aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></a></li>
+  </ul>
+</nav>
+```
+
+- **A link or a button** per page: a link where each page is an address, a button where the app swaps the page itself. Both are drawn alike (`ins.paginationItem`), square at `control`, a wash under the pointer.
+- **The current page** has `aria-current="page"` and takes the accent, with the text on it 5.3:1 in light and 5.8:1 in dark. It is the app that says which page is current: the element keeps no state, and which pages to show, ellipsis included, is the app's.
+- **A page out of reach** is `aria-disabled="true"` and goes grey.
+- **Right to left.** The previous and next icons are the app's to choose; the stylesheet does not turn them.

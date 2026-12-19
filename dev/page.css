@@ -1,0 +1,108 @@
+/*
+ * The frame of every development page, read with `page.js`. A page holds only its sections; this sheet
+ * lays them out and draws what the script adds: the header, the markup under a sample and the event log.
+ * Every colour and size is a token of the kit, read from the built sheet, so the frame follows the scheme,
+ * the direction and the theme as an app's page would. The one exception is the theme itself, at the end.
+ */
+
+body {
+  max-inline-size: var(--ins-size-measure-4);
+  margin-block: var(--ins-space-5);
+  margin-inline: auto;
+  padding-inline: var(--ins-space-3);
+}
+
+/* Sections stand apart without the script too; with it, the space collapses into the heading's own. */
+body > section {
+  margin-block-start: var(--ins-space-5);
+}
+
+/* The header the script writes: the way back and the title at the start, the three switches at the end. */
+body > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--ins-space-3);
+  padding-block-end: var(--ins-space-3);
+  border-block-end: var(--ins-border-1) solid var(--ins-color-line);
+
+  & h1 {
+    margin: 0;
+  }
+}
+
+/* The classes a page may use: a row that wraps, a column, and a narrow box whose edge shows what overflows it. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ins-space-2);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--ins-space-2);
+}
+
+.row,
+.stack {
+  margin-block: var(--ins-space-3);
+}
+
+.narrow {
+  inline-size: var(--ins-size-measure-1);
+  padding: var(--ins-space-2);
+  outline: var(--ins-border-1) dashed var(--ins-color-line-strong);
+}
+
+/*
+ * A box in one scheme, whatever the page's. The tokens hold `light-dark()` and are not registered, so each use
+ * resolves against the scheme of the element it is used on: the box sets the scheme, and paints its own ground,
+ * edge and text from the tokens so that what it holds, inherited text among it, follows the box.
+ */
+.light,
+.dark {
+  padding: var(--ins-space-3);
+  border: var(--ins-border-1) solid var(--ins-color-line);
+  border-radius: var(--ins-radius-2);
+  background-color: var(--ins-color-surface);
+  color: var(--ins-color-text-1);
+}
+
+.light {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+/* The markup under a sample, and any code a page shows: on the sunk ground, scrolling rather than wrapping. */
+pre {
+  padding: var(--ins-space-2) var(--ins-space-3);
+  border-radius: var(--ins-radius-1);
+  background-color: var(--ins-color-sunk);
+  overflow-x: auto;
+}
+
+/* The event log is the kit's own log; a line has no status, so what happened takes the status's column too. */
+ol.log > li > span {
+  grid-column: 2 / -1;
+}
+
+/*
+ * The themed look, the block of the themed demo, set by the theme switch. It is the one place in `dev/` where a
+ * colour is a literal, because an app's theme is literal values, written after the kit's sheet and unlayered.
+ */
+:root[data-themed] {
+  --ins-color-accent: light-dark(#9a3d12, #f0a070);
+  --ins-color-accent-strong: light-dark(#7c2f0b, #f5b88f);
+  --ins-color-accent-deep: light-dark(#5f2308, #fad0b3);
+  --ins-color-accent-tint: light-dark(#fbeee6, #4a2412);
+  --ins-color-on-accent: light-dark(#ffffff, #1c1a18);
+  --ins-radius-1: 0;
+  --ins-radius-2: 0;
+}
