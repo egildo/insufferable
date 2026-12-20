@@ -1,9 +1,8 @@
 // LogLine: one line of a log, ol class=log: a time, a status and what happened. Source: ins.log in
 // tokens/log.tokens.json. The status is an instance of Status, ok by default.
-// The time is in the log's own style, the sans at the small size, in its own grey.
-// Not drawn: the time's monospace, {ins.log.time.font}, which the web sets, since FigCraft cannot load the stack it
-// names, "ui-monospace" and "monospace": the style would never be made, and the sync would stop. Nor the lines'
-// shared columns, a subgrid.
+// The time is in its own style, {ins.log.time.font}, the monospace at the small size, in its own grey, as the web
+// draws it.
+// Not drawn: the lines' shared columns, a subgrid.
 component LogLine tokens="{ins.log}"
 description "One line of a log: when, how it went, and what happened."
 
@@ -13,7 +12,7 @@ properties {
 }
 
 FRAME LogLine layoutMode=HORIZONTAL layoutSizingHorizontal=HUG layoutSizingVertical=HUG itemSpacing="{ins.log.columnGap}" counterAxisAlignItems=CENTER {
-    TEXT Time characters=(property)Time textStyle="{ins.log.font}" textAutoResize=WIDTH_AND_HEIGHT {
+    TEXT Time characters=(property)Time textStyle="{ins.log.time.font}" textAutoResize=WIDTH_AND_HEIGHT {
         fills "{ins.log.time.color}"
     }
     INSTANCE Status component=Status {

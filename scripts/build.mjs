@@ -28,21 +28,31 @@ const pkg = (name) => dirname(createRequire(import.meta.url).resolve(`${name}/pa
 const at = (...parts) => resolve(fileURLToPath(new URL('../', import.meta.url)), ...parts);
 
 /**
- * The house fonts, each with every axis it has, in normal and italic, from Fontsource's own face rules. Each
- * character set is its own file under a `unicode-range`, so a page downloads only what its text uses. The faces are
- * renamed to the families' own names, and their files are named as they will sit beside the stylesheet.
+ * The house fonts, in normal and italic, from Fontsource's own face rules. Each character set is its own file under
+ * a `unicode-range`, so a page downloads only what its text uses. The faces are renamed to the families' own names,
+ * and their files are named as they will sit beside the stylesheet. Archivo and Geist Mono are variable and ship
+ * whole, every weight in one file per style, so code takes the weight of the text around it. IBM Plex Serif is
+ * static, a file per weight, so it ships only the weight its text styles ask for: the display and the title, 500.
+ * ponytail: the serif's weight is named here by hand; a text style that sets it at another weight draws a face the
+ * browser synthesises until that weight's sheets are added to this list.
  */
 const HOUSE_FONTS = [
   { family: 'Archivo', dir: pkg('@fontsource-variable/archivo'), sheets: ['standard.css', 'standard-italic.css'] },
-  { family: 'Fraunces', dir: pkg('@fontsource-variable/fraunces'), sheets: ['full.css', 'full-italic.css'] },
+  { family: 'IBM Plex Serif', dir: pkg('@fontsource/ibm-plex-serif'), sheets: ['500.css', '500-italic.css'] },
+  { family: 'Geist Mono', dir: pkg('@fontsource-variable/geist-mono'), sheets: ['wght.css', 'wght-italic.css'] },
 ];
 
-/** The house fonts' face rules, and the files they name. */
+/**
+ * The house fonts' face rules, and the files they name. The serif's static sheets offer a woff file after each woff2
+ * for browsers that read no woff2; every browser the kit serves reads woff2, so the fallback is dropped and not
+ * shipped.
+ */
 function houseFonts() {
   const files = [];
   const css = HOUSE_FONTS.flatMap(({ family, dir, sheets }) =>
     sheets.map((sheet) =>
       readFileSync(at(dir, sheet), 'utf8')
+        .replace(/, url\([^)]+\.woff\) format\('woff'\)/g, '')
         .replace(/font-family: '[^']+'/g, `font-family: '${family}'`)
         .replace(/url\(\.\/files\/([^)]+)\)/g, (_, file) => {
           files.push(at(dir, 'files', file));

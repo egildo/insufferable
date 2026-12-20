@@ -62,10 +62,14 @@ test('an app gets every path of the layout', () => {
     'fonts/quince-icons.woff2',
     'fonts/quince-icons.ttf',
     'fonts/archivo-latin-standard-normal.woff2',
-    'fonts/fraunces-latin-full-normal.woff2',
+    'fonts/ibm-plex-serif-latin-500-normal.woff2',
+    'fonts/ibm-plex-serif-latin-500-italic.woff2',
+    'fonts/geist-mono-latin-wght-normal.woff2',
+    'fonts/geist-mono-latin-wght-italic.woff2',
     ...['color', 'commands', 'dates', 'elements', 'icons', 'keys', ...elements.map((name) => `components/${name}`)].flatMap((name) => [`${name}.js`, `${name}.d.ts`]),
   ];
   for (const path of expected) assert.ok(existsSync(join(quince, path)), `${path} was not written`);
+  assert.deepEqual(files(quince).filter((file) => file.endsWith('.woff')), [], 'a static face\'s woff fallback is shipped');
 });
 
 test('each script has its types, and both carry the app\'s prefix', () => {

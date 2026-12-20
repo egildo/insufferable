@@ -1,6 +1,6 @@
 {
   "name": "insufferable",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "A lean design system of UI elements: W3C tokens resolved by Toghen, ARIA states as selectors, Invoker commands out",
   "type": "module",
   "exports": {
@@ -146,17 +146,18 @@
   },
   "packageManager": "pnpm@10.29.3",
   "devDependencies": {
-    "@toghen/figma": "^0.1.16",
+    "@toghen/figma": "^0.1.22",
     "typescript": "^7.0.2"
   },
   "dependencies": {
     "@csstools/postcss-mixins": "^1.1.0",
     "@fontsource-variable/archivo": "^5.3.0",
-    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource/ibm-plex-serif": "^5.3.1",
     "@tabler/icons": "^3.50.0",
     "@tabler/icons-webfont": "^3.49.0",
     "@toghen/lib": "^0.2.2",
-    "@toghen/postcss": "^0.2.0",
+    "@toghen/postcss": "^0.2.1",
     "gosfuig": "^0.2.0",
     "opentype.js": "^2.0.0",
     "postcss": "^8.5.32",

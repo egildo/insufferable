@@ -325,24 +325,25 @@ A text style is a W3C `typography` token: font family, size, weight, letter spac
 | `ins.typography.small` | Archivo | 13 | 400 | 1.5 | small print and a caption (`small`, `figcaption`) |
 | `ins.typography.caps` | Archivo | 11 | 600 | 1.5 | a tag and a group's heading, in capitals, tracked 0.5px |
 | `ins.typography.caption` | Archivo | 11 | 500 | 1.2 | a word under an icon: a dock button |
-| `ins.typography.code` | ui-monospace | 13 | 400 | 1.5 | text in the monospace face that stands alone: a log's time |
+| `ins.typography.code` | Geist Mono | 13 | 400 | 1.5 | text in the monospace face that stands alone: a log's time, a property's name |
 | `ins.typography.heading` | Archivo | 21 | 600 | 1.2 | a heading within a section (`h3`) |
-| `ins.typography.title` | Fraunces | 29 | 500 | 1.2 | a section's heading (`h2`), a dialog's title |
-| `ins.typography.display` | Fraunces | 47 | 500 | 1.2 | the top heading (`h1`) |
+| `ins.typography.title` | IBM Plex Serif | 29 | 500 | 1.2 | a section's heading (`h2`), a dialog's title |
+| `ins.typography.display` | IBM Plex Serif | 47 | 500 | 1.2 | the top heading (`h1`) |
 | `ins.typography.icon` | insufferable-icons | 21 | 400 | 1 | an icon |
 
-The sizes are quanta, in pixels at the default size: `ins.font.size.xs` to `xxl` are 11, 13, 16, 18, 21 and 29, and `display` is 47. Body keeps 1rem, which is on no ladder: it is the browser's own ground, and the user's setting. The smallest is for a tag and a word under an icon; 18 is for a lead and is read by no style yet. `h4` to `h6` take no style of their own: the body style in bold (600). Code in running text takes `ins.font.family.mono`, the platform's `ui-monospace` then `monospace`, and keeps the size of the text around it: a W3C dimension cannot say "the size around it", so `code` has a family and no style. Text in the monospace face that stands alone takes `ins.typography.code`, the same face at 13.
+The sizes are quanta, in pixels at the default size: `ins.font.size.xs` to `xxl` are 11, 13, 16, 18, 21 and 29, and `display` is 47. Body keeps 1rem, which is on no ladder: it is the browser's own ground, and the user's setting. The smallest is for a tag and a word under an icon; 18 is for a lead and is read by no style yet. `h4` to `h6` take no style of their own: the body style in bold (600). Code in running text takes `ins.font.family.mono`, Geist Mono, and keeps the size and the weight of the text around it: a W3C dimension cannot say "the size around it", so `code` has a family and no style. Text in the monospace face that stands alone takes `ins.typography.code`, the same face at 13.
 
 ### The house fonts
 
-Two variable fonts, installed from npm as Fontsource packages (OFL), with every axis each has:
+Three fonts, installed from npm as Fontsource packages (OFL). Archivo and Geist Mono are variable and ship with every weight they have, so code inside bold text or a heading takes a true face of that weight. IBM Plex Serif is static, a file per weight, and ships only the weight its text styles set, so no face is shipped that nothing reads:
 
-| Family | Token | Axes | Falls back to |
+| Family | Token | Ships | Falls back to |
 |---|---|---|---|
 | Archivo | `ins.font.family.sans` | weight 100–900, width 62–125% | `system-ui`, `sans-serif` |
-| Fraunces | `ins.font.family.serif` | optical size, weight 100–900, softness, wonk | `ui-serif`, `serif` |
+| IBM Plex Serif | `ins.font.family.serif` | weight 500, for the display and the title | `ui-serif`, `serif` |
+| Geist Mono | `ins.font.family.mono` | weight 100–900, for code | `ui-monospace`, `monospace` |
 
-Each ships in normal and italic, split into three character sets (Latin, Latin Extended, Vietnamese), each its own file under a `unicode-range`: a page downloads only the sets its text uses. The build copies Fontsource's own face rules into the stylesheet, renamed to the families' own names, and the files into `dist/fonts/`. Fraunces' optical size follows the text size by itself, through the platform's `font-optical-sizing: auto`.
+Each ships in normal and italic, split by character set, each its own file under a `unicode-range`: a page downloads only the sets its text uses. Archivo has three (Latin, Latin Extended, Vietnamese); the serif and the monospace add Cyrillic and Cyrillic Extended, and the monospace a set of symbols. The build copies Fontsource's own face rules into the stylesheet, renamed to the families' own names and without the woff fallback no browser the kit serves needs, and the woff2 files into `dist/fonts/`. A text style that sets the serif at another weight gets a face the browser synthesises until the build ships that weight.
 
 The base layer sets, by element name:
 
@@ -542,4 +543,4 @@ A command is named after the ARIA state it sets, as a verb: `aria-selected` give
 ## Open questions
 
 - **Other icon sets.** The build reads any folder of stroke SVGs on the 24px grid, and the weight is a token, so Tabler's weights are no longer a question. Tabler's filled cut, or another set entirely, would be a folder named in the config in place of Tabler's outlines; nothing asks for it yet.
-- **The house fonts' other axes.** Archivo's width and Fraunces' softness and wonk are not tokens; the W3C typography type has no member for them.
+- **The house fonts' other axes.** Archivo's width is not a token; the W3C typography type has no member for it.

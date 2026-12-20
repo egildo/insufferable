@@ -94,7 +94,7 @@ fonts.css                     the faces alone, for the document of an app in a s
 fonts/
   quince-icons.woff2          the icon font, for the browser
   quince-icons.ttf            the icon font, to install
-  archivo-*.woff2, fraunces-*.woff2
+  archivo-*.woff2, ibm-plex-serif-*.woff2, geist-mono-*.woff2
 components/
   tabs.js, tabs.d.ts          every element, under your prefix
 color.js, commands.js, dates.js, elements.js, keys.js, each with its .d.ts

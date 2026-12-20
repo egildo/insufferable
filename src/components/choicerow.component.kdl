@@ -2,8 +2,9 @@
 // ins.choices.option in tokens/choices.tokens.json. Its axes come from its parts: selection (checked), pointer and
 // availability, read through its input.
 // The radio button is an instance of Checkbox, set to the row's own selection; the title and the count are in the
-// body style, the description in the small style, in the second grey.
-// Not drawn: the description in code, which takes the monospace in the stylesheet.
+// body style. The description is drawn in the code style, in the second grey: on the web it is a small that holds
+// code, and the code computes to the monospace at the small size, which is the code style.
+// Not drawn: a description in plain words, which the web sets in the small style.
 component ChoiceRow tokens="{ins.choices.option}"
 description "One choice drawn as a row: a radio button, a title, what it reaches and a count. Checked, the accent's tint."
 
@@ -19,7 +20,7 @@ FRAME ChoiceRow layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingV
     }
     FRAME Text layoutMode=VERTICAL layoutSizingHorizontal=FILL layoutSizingVertical=HUG {
         TEXT Title tokens="{ins.choices.option}" characters=(property)Title textAutoResize=HEIGHT layoutSizingHorizontal=FILL
-        TEXT Description characters=(property)Description textStyle="{ins.typography.small}" textAutoResize=HEIGHT layoutSizingHorizontal=FILL {
+        TEXT Description characters=(property)Description textStyle="{ins.typography.code}" textAutoResize=HEIGHT layoutSizingHorizontal=FILL {
             fills "{ins.choices.option.description.color}"
         }
     }

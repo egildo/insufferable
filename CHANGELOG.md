@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 — 2026-12-20
+
+- **The house serif is IBM Plex Serif, and code has a font of its own, Geist Mono.** The display and the title, `h1` and `h2`, are set in Plex Serif at 500 where they were set in Fraunces; code, `samp`, `pre`, a log's time and a property's name are set in Geist Mono where they took the platform's own monospace. An app that uses the kit's fonts sees a different serif and a real monospace. Its `fonts/` folder changes too: the `fraunces-*.woff2` files are gone, and `ibm-plex-serif-*.woff2`, at one weight, and `geist-mono-*.woff2`, variable, come, upright and italic, in five and six character sets. An app that names its own serif or monospace in its config keeps it.
+- **Code takes the weight of the text around it.** Geist Mono ships every weight from 100 to 900, so code in bold text or in a heading is drawn in a true face of that weight, not thickened by the browser.
+- **A property's name is in the code style.** `ins.properties.name` reads `ins.typography.code` where it set only the monospace over the label style, so the name is now regular, 400, where it was medium, 500, at the same 13 px, with the normal line, 1.5, where it had the snug one.
+- **A text style's letter spacing is read.** `@toghen/postcss` 0.2.1 writes it beside the `font` shorthand wherever an element reads a style, so the display and the title are tracked −0.5px, as their tokens always said, and the caps 0.5px. The test of what is declared and never read passes.
+- **The library's drawings follow the browser.** The log line's time, a property row's name and a choice row's description are drawn in the code style, and the display and the title in Plex Serif Medium, the weight the browser draws. `@toghen/figma` 0.1.22 starts `figcraft-cli` headless by itself, so `scripts/figcraft-cli.sh` is removed: given the same flags twice, `figcraft-cli` would not start. The tracked library, `figcraft/insufferable.figcraft`, is synced: three layers it held changed, the breadcrumb's current label and the toast's two members, are written from the drawings again, and a second plan asks for nothing.
+- **Smaller.** The package is about 928 000 bytes packed, where it was 1 228 272: the serif's one static weight weighs less than a variable font with every axis, and no woff fallback is shipped.
+
 ## 0.4.0 — 2026-12-19
 
 - **A key is a keycap.** `<kbd>` is drawn as a cap, by its own stylesheet and its own tokens, `ins.kbd`; a `<kbd>` that holds one `<kbd>` per key is a chord, and only the inner ones are drawn. No class, no script. It left the monospace of `code`, `samp` and `pre`, so a page that wrote a key in running text changes its look: the cap is `size.icon` (21 px) tall, taller than a line of small print.

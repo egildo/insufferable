@@ -14,9 +14,12 @@ importers:
       '@fontsource-variable/archivo':
         specifier: ^5.3.0
         version: 5.3.0
-      '@fontsource-variable/fraunces':
-        specifier: ^5.3.0
-        version: 5.3.0
+      '@fontsource-variable/geist-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/ibm-plex-serif':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@tabler/icons':
         specifier: ^3.50.0
         version: 3.50.0
@@ -27,8 +30,8 @@ importers:
         specifier: ^0.2.2
         version: 0.2.2
       '@toghen/postcss':
-        specifier: ^0.2.0
-        version: 0.2.0(@toghen/lib@0.2.2)(postcss@8.5.32)
+        specifier: ^0.2.1
+        version: 0.2.1(@toghen/lib@0.2.2)(postcss@8.5.32)
       gosfuig:
         specifier: ^0.2.0
         version: 0.2.0
@@ -46,8 +49,8 @@ importers:
         version: 1.0.0
     devDependencies:
       '@toghen/figma':
-        specifier: ^0.1.16
-        version: 0.1.16
+        specifier: ^0.1.22
+        version: 0.1.22
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -238,8 +241,11 @@ packages:
   '@fontsource-variable/archivo@5.3.0':
     resolution: {integrity: sha512-HogK8FJelrD1o7TlZlkIVtHgc20bO5PZRWE7mUeUTdMN055alznQV6/00J00IBeu8FQAH4s3zW9UJNvKExXf+g==}
 
-  '@fontsource-variable/fraunces@5.3.0':
-    resolution: {integrity: sha512-9BYGySn4AHEJdgp9Z28tQ3X+laJMEOITXkQarZXeloWQZDq5oOvXJ3kDA8c7MGIfpogIaZfjrQBqmda8POOCKA==}
+  '@fontsource-variable/geist-mono@5.3.1':
+    resolution: {integrity: sha512-v56FPkAweNYp/9XlfU2pTs+8nDAKDuP8VGyXty/95BDJjEuGftAY7sWQ58C7iQF2MXM4rL2zGlpzPDIEGJWebw==}
+
+  '@fontsource/ibm-plex-serif@5.3.1':
+    resolution: {integrity: sha512-UGev7zFbdSDtfmpi0AVDU4xFxPe1Z6UU5rwBqJzQ7LA5HyZmz7VAFez+AH0Vo7497cgzmXQlW4OCtHmhxyxJPA==}
 
   '@fontsource/jetbrains-mono@5.3.0':
     resolution: {integrity: sha512-fqDfB5I9f1p1TV486aUgB9t8zP84P0O1FtQR5Ol9vjwPy+S+EIGlVYm1cvj2W5shcZMTg2nZFdVMoH5wFu8a1A==}
@@ -276,21 +282,17 @@ packages:
   '@tabler/icons@3.50.0':
     resolution: {integrity: sha512-HflLxyrH1cqC7s7jzQGSjpsTAVIoaf7+/yHjbdM59rJQBMjliibp+LYhDPFxOMcwa1M8DNpOk6ENzQiWn9a1Dg==}
 
-  '@toghen/figma@0.1.16':
-    resolution: {integrity: sha512-pGEer/OvgGhjt0b2k4C4EvL5ais0m9zpkNAiCf8xl1dehPDM81eEYwQNjaIgrSVN4FP1bV9E3T12VEyT6hm9GQ==}
+  '@toghen/figma@0.1.22':
+    resolution: {integrity: sha512-K3GV1ertHttE/q4zB8l+gZ9EWp1X0sXauUJY1MevYlwCJ0yk+abUsMiP/JhO/PjrzW9WOWZekGuXbVvyfZ4XiA==}
     engines: {node: '>=24'}
     hasBin: true
-
-  '@toghen/lib@0.1.1':
-    resolution: {integrity: sha512-hlmAYMQ+edsT+J6bhU4i1AfbvV9vE3+17JswqZo5t2tNdboKKXZcFRIihUeA1EqWOLBNqxHZBcmG1XHwwroKBA==}
-    engines: {node: '>=24'}
 
   '@toghen/lib@0.2.2':
     resolution: {integrity: sha512-yFnM44VjAcvrTdswphNxEf3J+uuqAzhzuZ6I5PX6XKqUQnMKWJmDHZLrSyJnMJlBEvJNvta81GdEBw8z5OgzWg==}
     engines: {node: '>=24'}
 
-  '@toghen/postcss@0.2.0':
-    resolution: {integrity: sha512-9LwgK8zOe2upEJ8sMo1SnMHcO41bHWhSKDGl91YFt/ZI8EvD/262m83ipTjJ+v1xExgBMn6uVQwkGCd2yCE/lg==}
+  '@toghen/postcss@0.2.1':
+    resolution: {integrity: sha512-EPBlHQjZ89gCR/smnoCMJXkfDCbHV3oRj8AQ6IHISreKEw9rEuvoVBNkRRfogX65kEZhZRNYC1hi6YuDhD3DJw==}
     engines: {node: '>=24'}
     peerDependencies:
       '@toghen/lib': ^0.2.0
@@ -978,7 +980,9 @@ snapshots:
 
   '@fontsource-variable/archivo@5.3.0': {}
 
-  '@fontsource-variable/fraunces@5.3.0': {}
+  '@fontsource-variable/geist-mono@5.3.1': {}
+
+  '@fontsource/ibm-plex-serif@5.3.1': {}
 
   '@fontsource/jetbrains-mono@5.3.0': {}
 
@@ -1022,10 +1026,10 @@ snapshots:
 
   '@tabler/icons@3.50.0': {}
 
-  '@toghen/figma@0.1.16':
+  '@toghen/figma@0.1.22':
     dependencies:
       '@bgotink/kdl': 0.4.1
-      '@toghen/lib': 0.1.1
+      '@toghen/lib': 0.2.2
       kdlet: 0.1.1
       kdlet-guards: 0.1.1
       tsx: 4.23.15
@@ -1034,15 +1038,11 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@toghen/lib@0.1.1':
-    dependencies:
-      culori: 4.0.2
-
   '@toghen/lib@0.2.2':
     dependencies:
       culori: 4.0.2
 
-  '@toghen/postcss@0.2.0(@toghen/lib@0.2.2)(postcss@8.5.32)':
+  '@toghen/postcss@0.2.1(@toghen/lib@0.2.2)(postcss@8.5.32)':
     dependencies:
       '@toghen/lib': 0.2.2
       mdn-data: 2.37.2

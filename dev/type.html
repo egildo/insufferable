@@ -6,7 +6,8 @@
 <link rel="stylesheet" href="../dist/insufferable.css">
 <style>
   body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-  .serif { font-family: var(--ins-font-family-serif); }
+  .serif { font-family: var(--ins-font-family-serif); font-weight: 500; }
+  .mono { font-family: var(--ins-font-family-mono); }
   .specimen { display: grid; gap: 0.25rem; margin-block: 1rem; }
   .specimen > * { margin: 0; overflow-wrap: anywhere; }
   td > :is(h1, h2, h3, h4, p) { margin: 0; }
@@ -14,7 +15,7 @@
 </style>
 
 <h1>Type</h1>
-<p>Two house fonts, both variable: Archivo for text and Fraunces for titles. Code takes the platform's own monospace. The base layer sets every element below by its name; this page adds no type of its own beyond the specimens.</p>
+<p>Three house fonts: Archivo, variable, for text; IBM Plex Serif for titles; Geist Mono, variable, for code. The base layer sets every element below by its name; this page adds no type of its own beyond the specimens.</p>
 
 <h2>The text styles</h2>
 <table>
@@ -22,13 +23,13 @@
     <tr><th>Element</th><th>Sample</th><th>Style</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>h1</code></td><td><h1>Quinces</h1></td><td>display · Fraunces · 2rem · 600 · 1.25</td></tr>
-    <tr><td><code>h2</code></td><td><h2>Quince paste</h2></td><td>title · Fraunces · 1.5rem · 600 · 1.25</td></tr>
-    <tr><td><code>h3</code></td><td><h3>What you need</h3></td><td>heading · Archivo · 1.25rem · 600 · 1.25</td></tr>
+    <tr><td><code>h1</code></td><td><h1>Quinces</h1></td><td>display · IBM Plex Serif · 47 · 500 · 1.2, tracked −0.5px</td></tr>
+    <tr><td><code>h2</code></td><td><h2>Quince paste</h2></td><td>title · IBM Plex Serif · 29 · 500 · 1.2, tracked −0.5px</td></tr>
+    <tr><td><code>h3</code></td><td><h3>What you need</h3></td><td>heading · Archivo · 21 · 600 · 1.2</td></tr>
     <tr><td><code>h4</code>–<code>h6</code></td><td><h4>For the pan</h4></td><td>body, bold · Archivo · 1rem · 600 · 1.5</td></tr>
     <tr><td><code>p</code></td><td><p>A hard, fragrant fruit, eaten cooked.</p></td><td>body · Archivo · 1rem · 400 · 1.5</td></tr>
-    <tr><td><code>small</code></td><td><small>Keeps for a year, wrapped.</small></td><td>small · Archivo · 0.875rem · 400 · 1.5</td></tr>
-    <tr><td><code>code</code></td><td><code>font-optical-sizing: auto</code></td><td>the platform's monospace, at the text's size</td></tr>
+    <tr><td><code>small</code></td><td><small>Keeps for a year, wrapped.</small></td><td>small · Archivo · 13 · 400 · 1.5</td></tr>
+    <tr><td><code>code</code></td><td><code>sugar = purée × 0.8</code></td><td>Geist Mono, at the text's size and weight</td></tr>
   </tbody>
 </table>
 
@@ -64,37 +65,35 @@
   <p><em style="font-weight: 600">600 italic · A hard, fragrant fruit, eaten cooked</em></p>
 </div>
 
-<h2>Fraunces</h2>
-<p>The house serif, for the top two headings. Weight 100 to 900, optical size, softness and wonk, upright and italic.</p>
+<h2>IBM Plex Serif</h2>
+<p>The house serif, for the top two headings. It ships at the one weight they set, 500, upright and italic; any other weight would be the browser's own thickening of it.</p>
+
+<div class="specimen serif" style="font-size: 2rem; line-height: 1.25">
+  <p>500 · Quince paste, cooked long</p>
+  <p><em>500 italic · Quince paste, by hand</em></p>
+</div>
+
+<h2>Geist Mono</h2>
+<p>The house monospace, for code, a log's time and a property's name. It ships whole, every weight from 100 to 900 in one file per style, upright and italic, so code takes the weight of the text around it and the browser never thickens it. Its figures are all one width, so times line up figure under figure, its zero is slashed, and it joins no letters: <code>=&gt;</code> and <code>!=</code> are drawn as typed.</p>
 
 <h3>Weight</h3>
-<div class="specimen serif">
-  <p style="font-weight: 100">100 · Quince paste</p>
-  <p style="font-weight: 300">300 · Quince paste</p>
-  <p style="font-weight: 400">400 · Quince paste</p>
-  <p style="font-weight: 600">600 · Quince paste</p>
-  <p style="font-weight: 900">900 · Quince paste</p>
-</div>
-
-<h3>Optical size</h3>
-<p>Fraunces draws itself for the size it is set at: finer and tighter large, sturdier and looser small. The platform picks the cut by itself (<code>font-optical-sizing: auto</code>). Below, the same 2rem forced to the smallest cut and to the largest.</p>
-<div class="specimen serif" style="font-size: 2rem; line-height: 1.25">
-  <p style="font-variation-settings: 'opsz' 9">opsz 9 · Quince paste</p>
-  <p style="font-variation-settings: 'opsz' 144">opsz 144 · Quince paste</p>
-</div>
-
-<h3>Softness and wonk</h3>
-<div class="specimen serif" style="font-size: 1.5rem; line-height: 1.25">
-  <p style="font-variation-settings: 'SOFT' 0">Soft 0 · Quince paste</p>
-  <p style="font-variation-settings: 'SOFT' 100">Soft 100 · Quince paste</p>
-  <p style="font-variation-settings: 'WONK' 1"><em>Wonk 1, italic · Quince paste, by hand</em></p>
+<div class="specimen mono">
+  <p style="font-weight: 300">300 · 10:42 · 0O 1lI · sugar = purée × 0.8</p>
+  <p>400 · 10:42 · 0O 1lI · sugar = purée × 0.8</p>
+  <p style="font-weight: 500">500 · 10:42 · 0O 1lI · ratio =&gt; 0.8 != 1</p>
+  <p style="font-weight: 600">600 · 10:42 · 0O 1lI · ratio =&gt; 0.8 != 1</p>
+  <p style="font-weight: 700">700 · 10:42 · 0O 1lI · ratio =&gt; 0.8 != 1</p>
 </div>
 
 <h3>Italic</h3>
-<div class="specimen serif">
-  <p><em>400 italic · A hard, fragrant fruit, eaten cooked</em></p>
-  <p><em style="font-weight: 600">600 italic · A hard, fragrant fruit, eaten cooked</em></p>
+<div class="specimen mono">
+  <p><em>400 italic · // the ratio, for any weight of fruit</em></p>
+  <p><em style="font-weight: 600">600 italic · // the ratio, for any weight of fruit</em></p>
 </div>
+
+<h3>Inside other text</h3>
+<p>Code in running text, <code>sugar = purée × 0.8</code>, at the body's weight; <strong>in bold, <code>sugar = purée × 0.8</code>, at the bold's</strong>.</p>
+<h4>In a heading, <code>font-weight: 600</code></h4>
 
 <hr>
 
@@ -136,5 +135,6 @@
 <hr>
 
 <p>Ação, Ñandú, Łódź, Tiếng Việt: the other character sets, loaded only for these letters.</p>
-<p class="serif">Ação, Ñandú, Łódź, Tiếng Việt, in Fraunces.</p>
+<p class="serif">Ação, Ñandú, Łódź, Tiếng Việt, Айва, in IBM Plex Serif.</p>
+<p class="mono">Ação, Ñandú, Łódź, Tiếng Việt, Айва, in Geist Mono.</p>
 </html>

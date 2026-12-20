@@ -13,11 +13,11 @@
         },
         "serif": {
           "$value": [
-            "Fraunces",
+            "IBM Plex Serif",
             "ui-serif",
             "serif"
           ],
-          "$description": "The house serif: Fraunces, variable in optical size, weight, softness and wonk"
+          "$description": "The house serif: IBM Plex Serif, shipped at the one weight its text styles set, 500"
         },
         "icon": {
           "$value": [
@@ -27,10 +27,11 @@
         },
         "mono": {
           "$value": [
+            "Geist Mono",
             "ui-monospace",
             "monospace"
           ],
-          "$description": "Code: the platform's own monospace, with no font shipped"
+          "$description": "Code: Geist Mono, variable, every weight from 100 to 900, so code takes the weight of the text around it"
         }
       },
       "size": {

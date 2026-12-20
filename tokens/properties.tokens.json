@@ -21,12 +21,12 @@
         }
       },
       "name": {
-        "$description": "The property's name, a label in the monospace.",
+        "$description": "The property's name, a label in the code style, as a property is written.",
         "color": {
           "$value": "{ins.color.text.1}"
         },
-        "fontFamily": {
-          "$value": "{ins.font.family.mono}"
+        "font": {
+          "$value": "{ins.typography.code}"
         }
       },
       "mark": {

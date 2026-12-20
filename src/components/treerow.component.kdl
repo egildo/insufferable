@@ -3,10 +3,11 @@
 // token varies with it; selection, pointer and focus come from the row's parts. The root is the row, the span, whose
 // outline is drawn inside it as the button's is.
 // The chevron is a glyph of the icon font, Tabler's chevron-right when closed and chevron-down when open, as the
-// stylesheet turns it; an end node keeps its room empty. The kind is a Tag instance, exposed so an instance of the row sets its label; the class at the end is in the
-// small style, since no text style holds the monospace.
-// The count of the node's children shows while it is closed. Not drawn: the indent and its guide, which are the group's
-// and not the row's; right to left.
+// stylesheet turns it; an end node keeps its room empty. The kind is a Tag instance, exposed so an instance of the row
+// sets its label; the class at the end is in the small style.
+// The count of the node's children shows while it is closed. Not drawn: the class in the monospace, since the web
+// sets it at the row's size, 16, and the code style, the one text style in the monospace, is 13; the indent and its
+// guide, which are the group's and not the row's; right to left.
 component TreeRow tokens="{ins.tree.row}"
 description "One node of a tree: its chevron, its kind, its name and its class. Selected, the accent's tint."
 

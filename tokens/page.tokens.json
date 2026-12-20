@@ -52,7 +52,7 @@
       }
     },
     "code": {
-      "$description": "Code, in the platform's monospace at the size of the text around it.",
+      "$description": "Code, in the house monospace at the size of the text around it.",
       "fontFamily": {
         "$value": "{ins.font.family.mono}"
       }
