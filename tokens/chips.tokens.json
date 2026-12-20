@@ -70,12 +70,12 @@
             }
           },
           "active": {
-            "$description": "While it is pressed the remove button darkens one more step.",
+            "$description": "While it is pressed the remove button shows the deep fill under its icon, the ground a neutral control takes when pressed. It does not read the strong line's grey: that is an edge, and on it the focus ring of a button pressed from the keyboard falls to 1.47:1 in light and 1.20:1 in dark.",
             "color": {
               "$value": "{ins.color.text.1}"
             },
             "backgroundColor": {
-              "$value": "{ins.color.lineStrong}"
+              "$value": "{ins.color.fillDeep}"
             }
           },
           "focus": {

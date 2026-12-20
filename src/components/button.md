@@ -49,6 +49,7 @@ Outlined: the text colour, `color.text.1`, on the surface, `color.surface`, with
 - **Held down** (`:active`), a button goes one step deeper than under the pointer: the deep fill, `color.fillDeep`, where hover is the fill, the deep accent, `color.accentDeep`, where hover is the strong one. A menu item and a segment do the same; links, tabs, the disclosure and the listbox's options do not.
 - **A toggle button** has `aria-pressed`; pressed (`"true"`) it takes the accent's ground and the text on it, `color.accent` and `color.onAccent`, in any variant, the strong accent under the pointer and the deep one held down. The fill would be 1.06:1 against the page in light and 1.26:1 in dark, under the 3:1 a state's mark wants.
 - **Disabled,** by `disabled` or `aria-disabled="true"`, it keeps its shape and loses its contrast: the disabled text, `color.text.disabled`, and nothing changes under the pointer. The outlined button stays on the surface with a light edge, `color.line`; the solid one gives up the accent for the fill, edge and ground, so it no longer reads as the way forward; the plain one stays clear.
+- **Hidden,** by `hidden`, it is not drawn: the stylesheet says so itself, since the display it gives a button would outrank the platform's.
 - **Pressed and disabled,** it keeps a grey ground, the deep fill, with the light edge and the disabled text, so the state still shows while nothing answers the pointer.
 
 ## Keyboard

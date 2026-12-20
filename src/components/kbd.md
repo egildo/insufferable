@@ -2,6 +2,8 @@
 
 The native `<kbd>`, drawn as a keycap: a key the reader presses, named in running text, in a button, a tooltip or a list of shortcuts. A chord is written as HTML writes it, a `kbd` that holds one `kbd` per key with the signs between them; only the keys inside are drawn, and the outer one is text. No class, no attribute and no script are involved.
 
+Here a lone `kbd` is always drawn as a key, so text a reader types, a command or a search, which HTML also writes with `kbd`, is not written with it: it is set as plain words in quotation marks, or in `code` when it is code, and neither reads as a key.
+
 ```html
 <kbd>Esc</kbd>
 <kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd>
@@ -15,9 +17,9 @@ None. The stylesheet draws the key, and nothing sets an attribute or a property 
 
 ## Reads
 
-- **Whether it holds a `kbd`.** A `kbd` that holds none is a key and is drawn, `kbd:not(:has(kbd))`; one that holds keys is a chord, draws no cap and takes the font of the text around it, `font: inherit`, in place of the browser's monospace, so the plus signs between the keys read in the surrounding face.
+- **Whether it holds a `kbd`.** A `kbd` that holds none is a key and is drawn, `kbd:not(:has(kbd))`; one that holds keys is a chord, draws no cap and takes the font of the text around it, `font: inherit`, in place of the browser's monospace, so the plus signs between the keys read in the surrounding face. It lays its keys and signs in a row, `display: inline-flex`, on one baseline, and the row wraps between them where the line is too short, `flex-wrap: wrap`.
 - **No class.** A key has one shape, and no variant.
-- **The tokens:** the group `ins.kbd`, in `tokens/kbd.tokens.json`, and nothing outside it. Each of its tokens is an alias of a role or a scale.
+- **The tokens:** the group `ins.kbd`, in `tokens/kbd.tokens.json`, with the chord's own group `ins.kbd.chord` inside it, and nothing outside it. Each of its tokens is an alias of a role or a scale.
 
 ## Sends
 
@@ -25,7 +27,7 @@ Nothing. A key is text.
 
 ## Default
 
-A keycap: the text colour, `color.text.1`, on the fill, `color.fill`, inside an edge of the strong line, `color.lineStrong`, at `border.1` (1 px) on three sides and `border.2` (2 px) below, as the key's own side seen from above, with corners of `radius.1` (8 px). Its legend is in the caption style, `typography.caption`, the interface face at `font.size.xs` (11 px) and medium weight, not the monospace: a key's legend is set in a sans face on the keyboard itself. The legend is centred on one line, with `space.1` (5 px) along the line on either side, and the cap is `size.icon` (21 px) wide and tall at least, so a single letter sits in a square. It sits on the baseline of the text around it.
+A keycap: the text colour, `color.text.1`, on the fill, `color.fill`, inside an edge of the strong line, `color.lineStrong`, at `border.1` (1 px) on three sides and `border.2` (2 px) below, as the key's own side seen from above, with corners of `radius.1` (8 px). Its legend is in the caption style, `typography.caption`, the interface face at `font.size.xs` (11 px) and medium weight, not the monospace: a key's legend is set in a sans face on the keyboard itself. The legend is centred on one line, with `space.1` (5 px) along the line on either side, and the cap is `size.icon` (21 px) wide and tall at least, so a single letter sits in a square. It sits on the baseline of the text around it. In a chord each key stands `space.1` (5 px) from the sign beside it, by the chord's own token `kbd.chord.gap`, so a cap does not touch the plus; the room is a gap of the chord, not a margin of the key, so a lone key in running text gains none.
 
 ## States
 
@@ -41,7 +43,7 @@ None.
 
 ## Right to left
 
-Nothing of its own. Its padding and its edges are logical, the heavier edge is below in either direction, and a chord's keys follow the text's order.
+Nothing of its own. Its padding and its edges are logical, the heavier edge is below in either direction, and a chord's keys follow the text's order, its row and its gap following the text's direction.
 
 ## Contrast
 

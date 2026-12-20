@@ -47,7 +47,7 @@ Why never a state class: a class that says `.selected` beside an attribute that 
 
 **`data-*` is the app's.** The kit reads no data attribute and writes none, so an app may hang anything there: an id, a kind of its own, a hook for its own script.
 
-**What the element writes, and what the app writes.** Every custom element in the kit writes the attributes that are consequences: `role`, `commandfor`, the roving `tabindex`, `aria-labelledby`, `hidden` on the panel that is not selected. The app writes the attributes that are choices: which tab is selected, which node is open, which button is pressed. The element watches those with a `MutationObserver` and follows. The line between the two is the line between what the platform could derive and what only the app knows.
+**What the element writes, and what the app writes.** Every custom element in the kit writes the attributes that are consequences: `role`, `commandfor`, the roving `tabindex`, `aria-labelledby`, `hidden` on the panel that is not selected. A `commandfor` the app wrote stands: a button the app points elsewhere keeps its target. The app writes the attributes that are choices: which tab is selected, which node is open, which button is pressed. The element watches those with a `MutationObserver` and follows. The line between the two is the line between what the platform could derive and what only the app knows.
 
 ## 4. Hearing the elements
 

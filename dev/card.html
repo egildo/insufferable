@@ -8,16 +8,9 @@
 <link rel="help" href="../src/components/card.md">
 <script type="module" src="../dist/components/icon.js"></script>
 <script type="module" src="page.js"></script>
-<style>
-  /*
-   * What this page stacks is as wide as its container, and a bar's length is what it says: the frame's column,
-   * which keeps each item at its own width, would shrink it to its label. So here each item takes the column's.
-   */
-  .stack > * { align-self: stretch; }
-</style>
 
 <p><code>&lt;section class="card"&gt;</code>: a surface that holds its own content, the raised colour with a hairline. Its children are spaced by the card, and keep no margin of their own.</p>
-<div class="stack">
+<div class="stack fill">
   <article class="card" aria-labelledby="quince">
     <h2 id="quince">Quince paste</h2>
     <p>Quinces are hard and sour raw, and turn rose-red and fragrant when cooked long.</p>

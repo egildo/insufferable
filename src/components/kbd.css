@@ -5,7 +5,11 @@
  * one is text around the keys and is not drawn, so only a `kbd` that holds no
  * `kbd` is a cap. The outer one takes the font of the text around it, since
  * the browser would set it in its own monospace, and the signs between the
- * keys with it. A key's legend is set in the interface face, as on the
+ * keys with it. Its keys and signs are laid in a row with a small gap, so a
+ * cap does not touch the sign beside it, and the row wraps between them in a
+ * narrow place, as the text did; a gap, not a margin on the key, so a
+ * lone key in running text gains no room, and the row follows the text's
+ * direction. A key's legend is set in the interface face, as on the
  * keyboard itself, and a single letter is as wide as it is tall.
  */
 
@@ -19,5 +23,9 @@ kbd:not(:has(kbd)) {
 }
 
 kbd:has(kbd) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   font: inherit;
+  @apply --ins-kbd-chord;
 }

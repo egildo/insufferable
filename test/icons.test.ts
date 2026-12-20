@@ -54,3 +54,32 @@ test('an icon with no SVG, or a name a ligature cannot carry, fails the build, b
   assert.throws(() => buildIconFont([{ name: 'no-such-icon', code: 0xf0000 }], 1.5, [], FAMILY), /no-such-icon/);
   assert.throws(() => buildIconFont([{ name: 'Not_A_Name', code: 0xf0000 }], 1.5, [], FAMILY), /Not_A_Name/);
 });
+
+test('the icon element warns of a name it does not ship once, by name, however often it is connected', async () => {
+  // No DOM in node: the least of an element, enough for the icon's own calls, stands in for the platform's.
+  class Element {
+    #attributes = new Map<string, string>();
+    getAttribute = (name: string) => this.#attributes.get(name) ?? null;
+    hasAttribute = (name: string) => this.#attributes.has(name);
+    setAttribute = (name: string, value: string) => void this.#attributes.set(name, value);
+    removeAttribute = (name: string) => void this.#attributes.delete(name);
+  }
+  Object.assign(globalThis, { HTMLElement: Element, customElements: { get: () => undefined, define: () => {} } });
+  const { InsIcon } = await import('../src/components/icon.ts');
+  const warned: string[] = [];
+  const warn = console.warn;
+  console.warn = (message: string) => void warned.push(message);
+  try {
+    const icon = new InsIcon();
+    // As on upgrade: the platform reports the name, then connects the element; it is moved, and the name set again.
+    icon.attributeChangedCallback('name', null, 'no-such-icon');
+    icon.connectedCallback();
+    icon.connectedCallback();
+    icon.attributeChangedCallback('name', 'no-such-icon', 'no-such-icon');
+    icon.attributeChangedCallback('name', 'no-such-icon', 'home');
+  } finally {
+    console.warn = warn;
+  }
+  assert.equal(warned.length, 1);
+  assert.match(warned[0], /name="no-such-icon"/);
+});

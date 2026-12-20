@@ -3,7 +3,18 @@
     "listbox": {
       "$description": "A native select drawn as a list: size above 1, or multiple. The select is a field; its options are rows, the chosen ones in the accent.",
       "option": {
-        "$description": "One option. Chosen is the platform's :checked. No room above or below: the platform sizes the list from size and its own row height, and a taller row would show fewer than size. Where the platform lets an option take focus (the customizable select), it is ringed inside: in the accent, or on a chosen option in the text on the accent.",
+        "$description": "One option. Chosen is the platform's :checked. No room above or below: the platform sizes the list from size and its own row height, and a taller row would show fewer than size. Disabled is its own disabled or aria-disabled, or its list's: the platform disables the options of a disabled list, and a list disabled by aria-disabled disables them here. Where the platform lets an option take focus (the customizable select), it is ringed inside: in the accent, or on a chosen option in the text on the accent.",
+        "$extensions": {
+          "com.toghen": {
+            "css": {
+              "parts": {
+                "availability": {
+                  "disabled": ":is(:disabled, [aria-disabled=true], [aria-disabled=true] option)"
+                }
+              }
+            }
+          }
+        },
         "color": {
           "$value": "{ins.color.text.1}"
         },

@@ -31,6 +31,12 @@
       },
       "font": {
         "$value": "{ins.typography.caption}"
+      },
+      "chord": {
+        "$description": "A chord, a kbd that holds one kbd per key: the gap that sets each key off from the sign beside it, so a cap does not touch the plus.",
+        "gap": {
+          "$value": "{ins.space.1}"
+        }
       }
     }
   }

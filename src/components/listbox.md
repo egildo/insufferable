@@ -22,7 +22,7 @@ None. The platform keeps the choice; the stylesheet draws it.
 
 - **`size` above 1, or `multiple`,** `select:is([multiple], [size]:not([size='1']))`. No class.
 - **The select is a field,** drawn by the field's rule, and reads what a [field](./field.md) reads: `disabled`, `aria-disabled="true"`, `aria-invalid="true"` and `:user-invalid`.
-- **An option's states:** chosen, `:checked`, or `aria-selected="true"`; `disabled`, or `aria-disabled="true"`; the platform's `:hover` and `:focus-visible`.
+- **An option's states:** chosen, `:checked`, or `aria-selected="true"`; `disabled`, or `aria-disabled="true"`, its own or its list's; the platform's `:hover` and `:focus-visible`.
 - **The tokens:** the group `ins.listbox`, in `tokens/listbox.tokens.json`, beside the field's. Each of its tokens is an alias of a role or a scale.
 
 ## Sends
@@ -38,7 +38,7 @@ The list is a field: its ground, edge and corners. **Exactly `size` rows show.**
 - **Under the pointer** an option shows the fill, `color.fill`; a chosen one darkens to the strong accent, `color.accentStrong`.
 - **Chosen**, an option takes the accent's ground and the text on it, `color.accent` and `color.onAccent`, so a list of several chosen reads at a glance.
 - **Disabled**, an option keeps no ground and greys its words, `color.text.disabled`; one both chosen and disabled sits on the line's grey, `color.line`, so the choice still shows.
-- **The list itself**, disabled or invalid, is drawn as a field is. Disabled by `aria-disabled="true"`, only its ground and edge grey: its options keep their words in `color.text.1` and the chosen ones the accent, where `disabled` greys them all.
+- **The list itself**, disabled or invalid, is drawn as a field is. Disabled, by `disabled` or `aria-disabled="true"`, its options grey with it, as disabled options do: the platform disables the options of a list it disables, and the option's rule reads a list's `aria-disabled` as its own.
 
 ## Keyboard
 

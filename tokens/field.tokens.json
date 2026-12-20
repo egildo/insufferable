@@ -72,7 +72,7 @@
         }
       },
       "placeholder": {
-        "$description": "The hint inside an empty field. It is read as a hint, so it takes the secondary text and not the disabled one.",
+        "$description": "The hint inside an empty field. It is read as a hint, so it takes the secondary text and not the disabled one; in a disabled field it inherits the field's disabled text.",
         "color": {
           "$value": "{ins.color.text.2}"
         }

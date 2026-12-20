@@ -8,16 +8,9 @@
 <link rel="help" href="../src/components/slider.md">
 <script type="module" src="../dist/components/icon.js"></script>
 <script type="module" src="page.js"></script>
-<style>
-  /*
-   * What this page stacks is as wide as its container, and a bar's length is what it says: the frame's column,
-   * which keeps each item at its own width, would shrink it to its label. So here each item takes the column's.
-   */
-  .stack > * { align-self: stretch; }
-</style>
 
 <p>The native <code>&lt;input type="range"&gt;</code>: a track and a round thumb, its keyboard and value the platform's. Try the arrows.</p>
-<div class="stack">
+<div class="stack fill">
   <label>Volume <input type="range" min="0" max="100" value="40"></label>
   <label>Sugar, in grams <input type="range" min="0" max="1000" step="50" value="800" list="marks"></label>
   <datalist id="marks"><option value="0"></option><option value="500"></option><option value="1000"></option></datalist>

@@ -10,7 +10,8 @@
  * element shows that tab's panel and hides the others. `disabled` or
  * `aria-disabled="true"` takes a tab out of the choice.
  *
- * Commands out: each tab sends `--select` to the element. Unless the app
+ * Commands out: each tab sends `--select` to the element, unless it names
+ * another command, or another target with its own `commandfor`. Unless the app
  * cancels the command, the element selects the tab that sent it. The arrow
  * keys, Home and End move focus and select the tab they land on (automatic
  * activation), through the same command, so an app that owns the state owns the
@@ -29,6 +30,21 @@ function set(element: Element, name: string, value: string) {
   if (element.getAttribute(name) !== value) element.setAttribute(name, value);
 }
 
+/**
+ * The `commandfor` an element of this kind last wrote on each button. A value the app wrote
+ * stands; one an element wrote is its own, and is rewritten when the button moves into another
+ * element of this kind.
+ */
+const aimed = new WeakMap<Element, string>();
+
+/** Points a button at the element, unless the app pointed it somewhere of its own. */
+function aim(button: Element, id: string) {
+  const current = button.getAttribute('commandfor');
+  if (current !== null && current !== aimed.get(button)) return;
+  set(button, 'commandfor', id);
+  aimed.set(button, id);
+}
+
 const isEnabled = (tab: HTMLButtonElement) => !tab.disabled && tab.getAttribute('aria-disabled') !== 'true';
 
 export class InsTabs extends HTMLElement {
@@ -38,12 +54,12 @@ export class InsTabs extends HTMLElement {
     if (!this.id) this.id = `ins-tabs-${++count}`;
     this.addEventListener('command', this.#onCommand);
     this.addEventListener('keydown', this.#onKeydown);
-    // The app replaces tabs or writes `aria-selected`; the panels and the tab stop follow.
+    // The app replaces tabs, writes `aria-selected` or points a tab at another panel; the panels and the tab stop follow.
     this.#observer.observe(this, {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ['aria-selected', 'aria-disabled', 'disabled'],
+      attributeFilter: ['aria-selected', 'aria-controls', 'aria-disabled', 'disabled'],
     });
     this.#sync();
   }
@@ -75,7 +91,7 @@ export class InsTabs extends HTMLElement {
 
     tabs.forEach((tab, index) => {
       set(tab, 'role', 'tab');
-      set(tab, 'commandfor', this.id);
+      aim(tab, this.id);
       if (!tab.hasAttribute('command')) tab.setAttribute('command', commands.select);
       set(tab, 'aria-selected', String(index === selected));
       set(tab, 'tabindex', index === stop ? '0' : '-1');

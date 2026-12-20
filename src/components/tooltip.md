@@ -33,7 +33,7 @@ Nothing of its own. As a popover it sends the platform's `beforetoggle` and `tog
 
 ## Default
 
-Hidden. Shown, it is the inverse of the page: the text colour, `color.text.1`, for its ground and the page's, `color.surface`, for its words, so it keeps the page's contrast in either scheme and is never taken for part of it. It is small, in `typography.small`, its corners `radius.1` (8 px), padded `space.1` (5 px) above and below and `space.2` (8 px) along the line, its text at most `size.measure.1` (199 px) wide. It sits under its control, centred, `space.1` (5 px) apart, and flips above when there is no room. No transition: it appears at once.
+Hidden. Shown, it is the inverse of the page: the text colour, `color.text.1`, for its ground and the page's, `color.surface`, for its words, so it keeps the page's contrast in either scheme and is never taken for part of it. It is small, in `typography.small`, its corners `radius.1` (8 px), padded `space.1` (5 px) above and below and `space.2` (8 px) along the line, at most `size.measure.1` (199 px) wide, the whole box with its padding, so that its words run a little narrower. It sits under its control, centred, `space.1` (5 px) apart, and flips above when there is no room. No transition: it appears at once.
 
 ## States
 

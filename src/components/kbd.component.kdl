@@ -1,5 +1,6 @@
 // Key: the native kbd, drawn as a keycap. Source: ins.kbd in tokens/kbd.tokens.json.
-// One member, one key: a chord is keys side by side with the signs between them, which the design writes as text.
+// One member, one key: a chord is keys side by side with the signs between them, which the design writes as text,
+// each key {ins.kbd.chord.gap} from the sign beside it, as the stylesheet sets them; a lone key has no room around it.
 // The group binds the fill, the edge, the radius, the padding and the type; the heavier edge below and the least
 // size are logical keys, which a group does not bind, so the cap names them itself.
 component Key tokens="{ins.kbd}"

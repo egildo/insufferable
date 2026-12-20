@@ -16,7 +16,7 @@ Its page is [`dev/tabs.html`](../../dev/tabs.html), which links back here.
 ## Writes
 
 - **On itself:** `role="tablist"`, and an `id`, `ins-tabs-` and a number, when it has none, so that its tabs can name it.
-- **On each tab,** a button that is its direct child: `role="tab"`; `commandfor`, naming the element, always; `command="--select"` unless the tab names another command; `aria-selected`, `"true"` on the selected tab and `"false"` on the others; and the roving `tabindex`, `0` on the selected tab, or on the first enabled one when the selected tab cannot be chosen, and `-1` on the rest.
+- **On each tab,** a button that is its direct child: `role="tab"`; `commandfor`, naming the element, unless the tab names its own target; `command="--select"` unless the tab names another command; an attribute the app wrote stands, so a tab pointed elsewhere sends its command there, and the element's default does not run for it, while a `commandfor` a tab list wrote is its own, so a tab moved into another list is pointed at that one; `aria-selected`, `"true"` on the selected tab and `"false"` on the others; and the roving `tabindex`, `0` on the selected tab, or on the first enabled one when the selected tab cannot be chosen, and `-1` on the rest.
 - **On a tab whose panel is found,** an `id`, the element's id, `-tab-` and its index, when it has none.
 - **On each panel:** `role="tabpanel"`; `aria-labelledby`, naming its tab; `tabindex="0"` unless it has a `tabindex`; and `hidden` on every panel but the selected tab's, which it takes away from that one.
 
@@ -33,7 +33,7 @@ It writes these at once, again whenever the app adds or removes a tab or writes 
   </insufferable-tabs>
   ```
 
-- **On each tab:** `aria-selected`, which says which one is in front; `disabled` or `aria-disabled="true"`, which takes it out of the walk and the command's default; `aria-controls`, the id of its panel, looked up in the element's own tree, the document or the shadow root; and whether it has a `command`. It watches `aria-selected`, `disabled` and `aria-disabled` on the tabs, and the tabs coming and going, so an app that writes them is followed. A change to `aria-controls` alone is read at the next of those.
+- **On each tab:** `aria-selected`, which says which one is in front; `disabled` or `aria-disabled="true"`, which takes it out of the walk and the command's default; `aria-controls`, the id of its panel, looked up in the element's own tree, the document or the shadow root; and whether it has a `command`. It watches `aria-selected`, `aria-controls`, `disabled` and `aria-disabled` on the tabs, and the tabs coming and going, so an app that writes them is followed. A panel a tab no longer names is left as it stands.
 - **Its direction,** `:dir(rtl)`, for the arrows.
 - **A count** after a tab's name is a `<data>`: see [Count](./count.md).
 - **The platform's own states:** `:hover`, `:focus-visible` and `:disabled`.

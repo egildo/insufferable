@@ -5,7 +5,8 @@
  * Sorting. A column that sorts has `aria-sort="none"` on its header cell and a `<button>` holding
  * its title, as the WAI-ARIA Authoring Practices' sortable table has
  * (https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/). Each button sends
- * `--sort` to the element. Unless the app cancels the command, the element sets `aria-sort` on
+ * `--sort` to the element, unless it names another command, or another target with its own
+ * `commandfor`. Unless the app cancels the command, the element sets `aria-sort` on
  * that header, `ascending` and then `descending` at each press, `none` on the others, and puts
  * the rows of each `<tbody>` in that order. A cell is read as the `value` of a `<data>` or the
  * `datetime` of a `<time>` it holds, else as its text; numbers sort as numbers, and text in the
@@ -30,6 +31,21 @@ function set(element: Element, name: string, value: string) {
   if (element.getAttribute(name) !== value) element.setAttribute(name, value);
 }
 
+/**
+ * The `commandfor` an element of this kind last wrote on each button. A value the app wrote
+ * stands; one an element wrote is its own, and is rewritten when the button moves into another
+ * element of this kind.
+ */
+const aimed = new WeakMap<Element, string>();
+
+/** Points a button at the element, unless the app pointed it somewhere of its own. */
+function aim(button: Element, id: string) {
+  const current = button.getAttribute('commandfor');
+  if (current !== null && current !== aimed.get(button)) return;
+  set(button, 'commandfor', id);
+  aimed.set(button, id);
+}
+
 /** What a cell stands for when it is sorted: a typed value it holds, else its text. */
 function keyOf(cell: Element | undefined) {
   const typed = cell?.querySelector('data[value], time[datetime]');
@@ -45,8 +61,9 @@ export class InsTable extends HTMLElement {
     if (!this.id) this.id = `ins-table-${++count}`;
     this.addEventListener('command', this.#onCommand);
     this.addEventListener('change', this.#onChange);
-    // The app replaces rows or headers; the buttons and the header's box follow.
-    this.#observer.observe(this, { childList: true, subtree: true });
+    // The app replaces rows or headers, or writes a box's `checked` or `disabled`; the buttons and the header's box follow.
+    // A box checked by its property writes no attribute and sends no `change`: the platform tells no one, so neither can the element.
+    this.#observer.observe(this, { childList: true, subtree: true, attributes: true, attributeFilter: ['checked', 'disabled'] });
     this.#sync();
   }
 
@@ -73,7 +90,7 @@ export class InsTable extends HTMLElement {
     for (const header of this.#headers) {
       const button = header.querySelector('button');
       if (!button) continue;
-      set(button, 'commandfor', this.id);
+      aim(button, this.id);
       if (!button.hasAttribute('command')) button.setAttribute('command', commands.sort);
     }
     const all = this.#all;

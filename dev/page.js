@@ -5,16 +5,17 @@
 const root = document.documentElement;
 
 // The header, from the page's title: "insufferable · button" links the first part to the index and heads the
-// page with the rest. The three switches are native selects, so the frame is a use of the kit too. A page that
-// names its document with `<link rel="help">` gets a link to it here.
-const [kit, name = kit] = document.title.split(' · ');
+// page with the rest. The index's own title has no second part, and it is not linked to itself. The three switches
+// are native selects, so the frame is a use of the kit too. A page that names its document with `<link rel="help">`
+// gets a link to it here. The header is marked as the frame's, so that its rules leave a page's own header alone.
+const [kit, name] = document.title.split(' · ');
 const help = document.querySelector('link[rel=help]');
 const header = document.createElement('header');
+header.className = 'frame';
+const links = [name && `<a href="index.html">${kit}</a>`, help && `<a href="${help.getAttribute('href')}">its document</a>`].filter(Boolean);
 header.innerHTML = `
-  <div>
-    <a href="index.html">${kit}</a>${help ? ` · <a href="${help.getAttribute('href')}">its document</a>` : ''}
-    <h1>${name}</h1>
-  </div>
+  ${links.length ? `<div>${links.join(' · ')}</div>` : ''}
+  <h1>${name ?? kit}</h1>
   <div class="row">
     <label>Scheme <select name="scheme"><option value="">The system's</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
     <label>Direction <select name="dir"><option value="ltr">Left to right</option><option value="rtl">Right to left</option></select></label>
@@ -31,12 +32,36 @@ header.addEventListener('change', ({ target: { name, value } }) => {
 });
 
 // A heading for each section, from its id: "long-text" is "Long text". The one id that is an abbreviation is
-// spelled out.
-for (const section of document.querySelectorAll('body > section[id]')) {
+// spelled out. A section that has a name already is the page's own region, named by the page or by another element,
+// as a tab names its panel, and takes no heading from the frame.
+for (const section of document.querySelectorAll('body > section[id]:not([aria-label], [aria-labelledby])')) {
   const heading = document.createElement('h2');
   const words = section.id === 'rtl' ? 'right to left' : section.id.replaceAll('-', ' ');
   heading.textContent = words[0].toUpperCase() + words.slice(1);
+  heading.id = `${section.id}-heading`;
   section.prepend(heading);
+}
+
+// A state table wider than the page's column scrolls sideways in a box of its own, so that it never runs past the
+// page. While it is wider, the box is a region named by the section's heading and takes focus, so that a keyboard
+// scrolls it too (WCAG 2.1.1; Adrian Roselli's pattern of a scrolling table). A table that fits is left without the
+// role and the tab stop, since there is nothing to scroll. The kit's `<insufferable-table>` scrolls too, but gives
+// neither name nor focus, and stretches the table to the box's width.
+for (const table of document.querySelectorAll('body > section#states > table')) {
+  const box = document.createElement('div');
+  box.className = 'scroll';
+  table.before(box);
+  box.append(table);
+  // The box narrows with the window and the table widens with what it holds: either may make it wider than the box.
+  const observer = new ResizeObserver(() => {
+    const wide = box.scrollWidth > box.clientWidth;
+    for (const [attribute, value] of [['role', 'region'], ['aria-labelledby', 'states-heading'], ['tabindex', '0']]) {
+      if (wide) box.setAttribute(attribute, value);
+      else box.removeAttribute(attribute);
+    }
+  });
+  observer.observe(box);
+  observer.observe(table);
 }
 
 // The one event log, the kit's own, at the end of the events section, or of the page if it has none. A page

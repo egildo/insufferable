@@ -6,10 +6,12 @@
  * there is no room. The control's two delays, before showing and before
  * hiding, are tokens, written on every control that has a hint; the platform
  * reads them as `interest-delay`, and the element, where the platform has no
- * hints, reads the same values.
+ * hints, reads the same values. Its widest is the whole box's, padding
+ * included, so that it is the width its token names.
  */
 
 insufferable-tooltip {
+  box-sizing: border-box;
   margin: 0;
   border: 0;
   @apply --ins-tooltip;

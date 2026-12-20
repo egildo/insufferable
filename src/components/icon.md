@@ -14,7 +14,7 @@ Its page is [`dev/icon.html`](../../dev/icon.html), which links back here.
 - **With a label,** `aria-label` or `aria-labelledby`: `role="img"`, and it takes `aria-hidden` away, so it is an image with that name.
 - **Without one:** `aria-hidden="true"`, and it takes `role` away, so it is decoration, hidden from assistive technology.
 
-It writes these when it is connected and whenever `name`, `aria-label` or `aria-labelledby` changes. It writes nothing else; a name it does not ship draws an empty box, and the script warns in the console: `<insufferable-icon name="…">: not one of the icons insufferable ships (src/icons.ts)`.
+It writes these when it is connected and whenever `name`, `aria-label` or `aria-labelledby` changes. It writes nothing else; a name it does not ship draws an empty box, and the script warns in the console, once for each name it is given, not again when the icon is moved: `<insufferable-icon name="…">: not one of the icons insufferable ships (src/icons.ts)`.
 
 ## Reads
 

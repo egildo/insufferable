@@ -36,12 +36,12 @@ The native table: nothing; the stylesheet draws it.
 `<insufferable-table>`:
 
 - **On itself:** an `id`, `ins-table-` and a number, when it has none.
-- **On the sort button** of each header cell in a `thead` that has `aria-sort`, the first `<button>` in it: `commandfor`, naming the element, always; and `command="--sort"` unless the button names another command.
+- **On the sort button** of each header cell in a `thead` that has `aria-sort`, the first `<button>` in it: `commandfor`, naming the element, unless the button names its own target; and `command="--sort"` unless the button names another command. An attribute the app wrote stands, so a button pointed elsewhere sends its command there, and the element's default does not run for it. A `commandfor` a table wrote is its own: a header moved into another table is pointed at that one.
 - **On the header cells,** in the command's default: `aria-sort`, `ascending` and then `descending` at each press on the one that sent it, `none` on the other sortable ones.
 - **The rows,** in the command's default: the rows of each `<tbody>` of the table, put in the column's order, by moving them.
 - **On the checkbox in the `thead`:** its `checked`, when every enabled box in the bodies is checked, and its `indeterminate`, when some are and some are not. When it is changed, it sets `checked` on every enabled box in the bodies to its own.
 
-`aria-selected` is not written on a row, since it is not allowed on a row of a table; the checkbox says it. It writes the buttons and the header's box at once, and again whenever the app adds or removes rows or headers, and after each change of a box.
+`aria-selected` is not written on a row, since it is not allowed on a row of a table; the checkbox says it. It writes the buttons and the header's box at once, and again whenever the app adds or removes rows or headers, or writes a box's `checked` or `disabled` attribute, and after each change of a box.
 
 ## Reads
 
@@ -50,7 +50,7 @@ The native table: nothing; the stylesheet draws it.
 - **On a header cell in a `thead`:** `aria-sort`, which makes its column sortable and says its order, and the `<button>` inside it, which holds its title, as the [Authoring Practices' sortable table](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/) has it; whether the button has a `command`.
 - **A cell, when sorting:** the `value` of a `<data>` or the `datetime` of a `<time>` it holds, else its text. Two numbers sort as numbers; any other text in the language of the nearest `lang` around the element, or around the host of its shadow root, or the document's, with digits by value and in any case.
 - **The checkboxes:** the one in the `thead`, and those in the bodies that are not `disabled`, with their `checked`, and their `change`.
-- It watches the rows and the headers coming and going, not their attributes: a box checked by script, which sends no `change`, is read at the next change.
+- It watches the rows and the headers coming and going, and the `checked` and `disabled` attributes of the boxes. A box whose `checked` property is set by script writes no attribute and sends no `change`, so the platform tells no one and the header's box shows it at the next change; an app that checks boxes so sends their `change` itself.
 - **The platform's own states:** on a sort button `:hover` and `:focus-visible`; on a row `:has(input:checked)`.
 - **The tokens:** the group `ins.table`, in `tokens/table.tokens.json`, and nothing outside it; each of its tokens is an alias of a role or a scale, but the sort mark's face, `font.family.icon`, and its line, `font.lineHeight.tight`.
 

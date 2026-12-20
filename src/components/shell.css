@@ -47,7 +47,10 @@ insufferable-shell {
     display: none;
   }
 
+  /* The pane is a column that scrolls: a header left to shrink would fall
+   * below what wraps in it and lie over the content, so it keeps its height. */
   & > header {
+    flex: none;
     display: flex;
     flex-wrap: wrap;
     align-items: center;

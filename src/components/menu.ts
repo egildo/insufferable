@@ -8,7 +8,7 @@
  * `toggle-popover`. Without script the popover still opens and closes, and Tab
  * walks its buttons.
  *
- * Attributes in: `disabled` or `aria-disabled="true"` on an item takes it out
+ * Attributes in: `hidden`, `disabled` or `aria-disabled="true"` on an item takes it out
  * of the walk. Whether the menu is open is the platform's (`:popover-open`): an
  * app hears `toggle`, and cancels `beforetoggle` to refuse an opening.
  *
@@ -31,7 +31,9 @@ function set(element: Element, name: string, value: string) {
   if (element.getAttribute(name) !== value) element.setAttribute(name, value);
 }
 
-const isEnabled = (item: HTMLButtonElement) => !item.disabled && item.getAttribute('aria-disabled') !== 'true';
+/** A hidden item is not drawn and cannot take focus, so the walk passes over it as over a disabled one. */
+const isEnabled = (item: HTMLButtonElement) =>
+  !item.hidden && !item.disabled && item.getAttribute('aria-disabled') !== 'true';
 
 export class InsMenu extends HTMLElement {
   #observer = new MutationObserver(() => this.#sync());
@@ -89,6 +91,8 @@ export class InsMenu extends HTMLElement {
 
   #onToggle = (event: Event) => {
     if ((event as ToggleEvent).newState !== 'open') return;
+    // The opening button may have come or been renamed since the last item did: name the menu again before it shows.
+    this.#sync();
     const items = this.#items;
     const enabled = items.map(isEnabled);
     const at = this.#land === 'last' ? enabled.lastIndexOf(true) : enabled.indexOf(true);

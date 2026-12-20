@@ -40,20 +40,25 @@ contract", and this file is its draft.
 - **Composition**: the element among the neighbours it is used with.
 - **Events**: the controls whose events the log shows. The frame owns the log; a page calls `log(text)`, which the
   frame exports, and writes no log of its own.
-- **No style element and no style attribute** but for a layout the section itself is about. No colour is written
-  by hand: no hex, no `rgb()`, no `color-mix()`, no named colour.
+- **No style element** on a basic element's page. Any other page on the frame may hold one for a layout of its own,
+  and never a colour. **No style attribute** but for a layout the section itself is about, as the skeleton's three
+  widths. No colour is written by hand: no hex, no `rgb()`, no `color-mix()`, no named colour.
 - **A state that needs script to be reached**, an open menu, is opened by the element's own command.
 
 ## What the frame gives
 
 `dev/page.css` and `dev/page.js`, written once.
 
-- the header: the page's title, a link to the index, and three switches: scheme (light, dark, the system's),
-  direction, theme (the kit's, the themed one);
-- a heading for each section, from its id;
+- the header: the page's title, a link to the index (but on the index itself), and three switches under the title:
+  scheme (light, dark, the system's), direction, theme (the kit's, the themed one). It is marked `class="frame"`, and
+  the frame's rules reach only it, so a page's own header and sections stay the kit's;
+- a heading for each section, from its id, but for a section the page has named already, as a tab names its panel;
+- a box under a state table wider than the page, which scrolls sideways and, while it is wider, is a region named by
+  the section's heading that takes focus, so a keyboard scrolls it too;
 - the event log;
 - the markup under each sample;
-- the classes a page may use: `row`, `stack`, `light`, `dark`, `narrow`.
+- the classes a page may use: `row`, `stack`, `fill` with `stack` for a column whose items take its width, `light`,
+  `dark`, `narrow`.
 
 ## A document
 
@@ -82,7 +87,7 @@ A heading with nothing under it says "None." A figure with a unit follows its to
 
 1. Every stylesheet in `src/components` has a page of its name, and every basic element a document.
 2. Every basic element's document has the twelve headings, in order.
-3. No page holds a colour written by hand, or a style element outside the frame's allowance.
+3. No page on the frame holds a colour written by hand, and no basic element's page holds a style element.
 4. Every figure in a document follows a token and agrees with it.
 5. Every class variant of a basic element is a row of its page's state table.
 6. Every basic element's page has the seven written sections, in order.

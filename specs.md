@@ -90,20 +90,21 @@ An element's page is `dev/<element>.html`, named as its stylesheet. It links the
 - **Right to left** is the element in a box with `dir="rtl"`, its text in a right-to-left script.
 - **The composition** is the element among the neighbours it is used with.
 - **The events** are the controls whose events the log shows. The log is the frame's: a page calls `log(text)`, which the frame exports, and writes no log of its own.
-- **No colour by hand.** A page holds no style element and no style attribute, but for a layout that its section is about, and writes no colour: no hex, no `rgb()`, no `color-mix()`, no named colour. What a page shows is what the stylesheet draws.
+- **No colour by hand.** A basic element's page holds no style element. Any other page on the frame may hold one for a layout of its own, and never a colour. A page holds no style attribute but for a layout that its section is about, as the skeleton's three widths, and writes no colour: no hex, no `rgb()`, no `color-mix()`, no named colour. What a page shows is what the stylesheet draws.
 - **A state that only script reaches,** an open menu, is opened by the element's own command, as an app would open it.
 
 #### What the frame gives
 
 The frame is `dev/page.css` and `dev/page.js`, written once, so that a page is its sections and nothing else:
 
-- the header: the page's title, a link to the index, and three switches, for the scheme (light, dark, or the system's), the direction, and the theme (the kit's own, or the themed one);
-- a heading for each section, from its id;
+- the header: the page's title, a link to the index (but on the index itself), and three switches under the title, for the scheme (light, dark, or the system's), the direction, and the theme (the kit's own, or the themed one). It is marked `class="frame"`, and the frame's rules reach only it, so a page's own header and sections stay the kit's;
+- a heading for each section, from its id, but for a section the page has named already, as a tab names its panel;
+- a box under a state table wider than the page, which scrolls sideways and, while the table is wider, is a region named by the section's heading that takes focus, so that a keyboard scrolls it too;
 - the event log;
 - the markup under each sample;
-- the classes a page may use: `row`, `stack`, `light`, `dark` and `narrow`.
+- the classes a page may use: `row`, `stack`, `fill` with `stack` for a column whose items take its width, as a bar's must, `light`, `dark` and `narrow`. The space around a row or a column gives way to the kit's own rules, so a card or an empty state that holds one keeps its children's margins at nothing.
 
-Without its script a page still shows its sections; it loses the switches, the log and the markup.
+Without its script a page still shows its sections; it loses the header, the headings and the space they open between sections, the log and the markup.
 
 #### A document
 
@@ -124,7 +125,7 @@ An element's document is a file beside its code, `src/components/<element>.md`, 
 
 The eleven after the name are second-level headings. A heading with nothing under it says "None.", so that an absence is written and not forgotten. A figure with a unit follows the token it comes from, the value in brackets, as `size.control` (34 px): the token is the source, and the figure only saves the reader a lookup. The document links its page, and the page links back.
 
-Six tests hold the standard, in `test/standard.test.ts`, each failure naming the element and the file: every stylesheet has a page of its name and every basic element a document; every basic element's document has the twelve headings in order; no page holds a colour written by hand, or a style element outside the frame's allowance; every figure in a document follows a token and agrees with it; every class variant of a basic element is a row of its page's state table; every basic element's page has the seven written sections in order. The list of the basic elements is one array in that test, the only list kept by hand.
+Six tests hold the standard, in `test/standard.test.ts`, each failure naming the element and the file: every stylesheet has a page of its name and every basic element a document; every basic element's document has the twelve headings in order; no page on the frame holds a colour written by hand, and no basic element's page holds a style element; every figure in a document follows a token and agrees with it; every class variant of a basic element is a row of its page's state table; every basic element's page has the seven written sections in order. The list of the basic elements is one array in that test, the only list kept by hand.
 
 ## What it holds
 

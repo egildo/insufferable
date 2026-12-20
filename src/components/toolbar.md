@@ -15,7 +15,7 @@ Its page is [`dev/toolbar.html`](../../dev/toolbar.html), which links back here.
 ## Writes
 
 - **On itself:** `role="toolbar"`, and an `id`, `ins-toolbar-` and a number, when it has none.
-- **On each toggle button and each disclosure button,** a button that is its direct child: `commandfor`, naming the toolbar, always, even over one the button had; and `command`, `--press` for a toggle button and `--expand` for a disclosure button, unless the button names another command.
+- **On each toggle button and each disclosure button,** a button that is its direct child: `commandfor`, naming the toolbar, unless the button names its own target; and `command`, `--press` for a toggle button and `--expand` for a disclosure button, unless the button names its own command. An attribute the app wrote stands, so a button pointed elsewhere sends its command there, and the toolbar's default does not run for it. A `commandfor` a toolbar wrote is its own: a button moved into another toolbar is pointed at that one.
 - **On every button:** the roving `tabindex`, `0` on the button that holds the tab stop and `-1` on the others. The stop is the button last focused, or the first enabled one when that is gone or cannot be chosen.
 - **On the element a disclosure button names:** `hidden` while the button's `aria-expanded` is not `"true"`, taken away while it is. A popover is shown and hidden instead, by `showPopover()`, with the button as its source, and `hidePopover()`; its `hidden` is taken away.
 - **On the button, in its default:** `aria-pressed` or `aria-expanded`, turned over. When the platform closes a popover a disclosure button names, by Escape or a click outside, it writes `aria-expanded="false"` on every button of the toolbar that names it, and `"true"` when the popover opens.
@@ -29,12 +29,12 @@ It writes these at once, and again whenever the app adds or removes a button, wr
 - **On itself:** `aria-orientation`; `"vertical"` turns the walk to Up and Down. It changes the keys only: the stylesheet still lays the buttons in a row.
 - **On the element a disclosure button names:** whether it has `popover`, whether it is open (`:popover-open`), and the platform's `toggle` on it.
 - **Its direction,** `:dir(rtl)`, for the arrows.
-- It watches `aria-pressed`, `aria-expanded`, `disabled` and `aria-disabled` on its buttons, `aria-orientation` on itself, and the buttons coming and going. A change to `aria-controls` alone is read at the next of those.
+- It watches `aria-pressed`, `aria-expanded`, `aria-controls`, `disabled` and `aria-disabled` on its buttons, `aria-orientation` on itself, and the buttons coming and going. When a disclosure button names another element, the toolbar shows or hides that one, and leaves the one it named before as it stands.
 - **The tokens:** the group `ins.toolbar`, in `tokens/toolbar.tokens.json`: its gap, and nothing else.
 
 ## Sends
 
-`--press` from a toggle button and `--expand` from a disclosure button, to the toolbar, on a click, Enter or Space. The command is the platform's, sent by the button's `commandfor` and `command`, so an app hears it with one `command` listener at its root and cancels it to own the state. A button that names another command sends that one, and the toolbar leaves it alone.
+`--press` from a toggle button and `--expand` from a disclosure button, to the toolbar, on a click, Enter or Space. The command is the platform's, sent by the button's `commandfor` and `command`, so an app hears it with one `command` listener at its root and cancels it to own the state. A button that names another command sends that one, and a button that names another target sends its command there; the toolbar runs no default for either, though a disclosure button's `aria-expanded` still shows and hides what it names.
 
 ## Default
 

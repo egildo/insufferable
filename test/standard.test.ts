@@ -159,8 +159,8 @@ const handColours = ({ file, text }: Text) => {
   const out: string[] = [];
   const element = file.replace(/^dev\/|\.html$/g, '');
   const flag = (index: number, why: string) => out.push(failure(element, where(file, bare, index), RULE.colour, why));
-  // A basic element's page holds no style element at all. Another page on the frame may hold one, for a layout the
-  // page itself is about, the shell's window among them; what it may not hold is a colour, so its rules are read.
+  // A basic element's page holds no style element. Any other page on the frame may hold one for a layout of its own,
+  // the shell's window among them, and never a colour, so its rules are read.
   for (const { 1: sheet = '', index } of bare.matchAll(/<style\b[^>]*>(?:([\s\S]*?)<\/style>)?/gi)) {
     if (BASIC.includes(element)) out.push(failure(element, where(file, bare, index), RULE.style));
     else for (const declaration of declarations(sheet.replace(/\/\*[\s\S]*?\*\//g, '').replace(/[{}]/g, ';'))) flag(index, `${declaration} in a style element`);

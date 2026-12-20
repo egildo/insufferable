@@ -52,18 +52,21 @@ Nothing of its own. The bar is at the start, on the right, and the padding is lo
 
 ## Contrast
 
-The pairs it forms, in light and in dark, measured on the hex values of the built stylesheet with `contrast` from `src/color.ts`. Those marked as gated are in the contrast gate, `src/color.ts`, which refuses a theme that breaks them. Every text and link on a tint keeps 4.5:1.
+The pairs it forms, in light and in dark, measured on the hex values of the built stylesheet with `contrast` from `src/color.ts`. Those marked as gated are in the contrast gate, `src/color.ts`, which refuses a theme that breaks them; every pair here is. Every text and link on a tint keeps 4.5:1; the bar carries the kind, so it owes 3:1 as a mark that means something, and the accent's holds 4.5 since it is also the colour of a link.
 
 | Pair | Owes | Light | Dark | |
 |---|---|---|---|---|
 | `text.1` on `accentTint`, its text | 4.5 | 16.39 | 13.20 | gated |
 | `accent` on `accentTint`, a link and the bar | 4.5 | 4.99 | 5.16 | gated |
-| `text.1` on `warnTint` | 4.5 | 16.35 | 14.04 | not gated |
-| `accent` on `warnTint`, a link | 4.5 | 4.97 | 5.49 | not gated |
-| `warn` on `warnTint`, the bar | 3 | 4.91 | 6.03 | not gated |
+| `accentStrong` on `accentTint`, a link under the pointer | 4.5 | 7.45 | 6.71 | gated |
+| `text.1` on `warnTint` | 4.5 | 16.35 | 14.04 | gated |
+| `accent` on `warnTint`, a link | 4.5 | 4.97 | 5.49 | gated |
+| `accentStrong` on `warnTint`, a link under the pointer | 4.5 | 7.43 | 7.14 | gated |
+| `warn` on `warnTint`, the bar | 3 | 4.91 | 6.03 | gated |
 | `text.1` on `dangerTint` | 4.5 | 16.32 | 13.60 | gated |
-| `accent` on `dangerTint`, a link | 4.5 | 4.96 | 5.31 | not gated |
-| `danger` on `dangerTint`, the bar | 3 | 5.41 | 6.57 | not gated |
+| `accent` on `dangerTint`, a link | 4.5 | 4.96 | 5.31 | gated |
+| `accentStrong` on `dangerTint`, a link under the pointer | 4.5 | 7.41 | 6.91 | gated |
+| `danger` on `dangerTint`, the bar | 3 | 5.41 | 6.57 | gated |
 
 ## Without script
 

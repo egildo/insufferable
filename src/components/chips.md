@@ -38,7 +38,7 @@ The chips in a row that wraps, `space.1` (5 px) apart, with no bullets and no ma
 ## States
 
 - **Under the pointer** (`:hover`), the remove button shows the deep fill, `color.fillDeep`, under its icon, and the icon takes the primary text, `color.text.1`.
-- **Held down** (`:active`), the circle takes the strong line's grey, `color.lineStrong`, the same in both schemes: darker than the deep fill in light, lighter than it in dark.
+- **Held down** (`:active`), the circle keeps the deep fill, `color.fillDeep`, the ground a neutral control takes when pressed, so it looks as it does under the pointer. It does not take the strong line's grey, `color.lineStrong`: that is an edge, and on it the focus ring of a button pressed from the keyboard fell to 1.47:1 in light and 1.20:1 in dark.
 
 ## Keyboard
 
@@ -54,15 +54,15 @@ Nothing of its own. The padding is logical, so the button stays at the chip's en
 
 ## Contrast
 
-The pairs it forms, in light and in dark, measured on the hex values of the built stylesheet with `contrast` from `src/color.ts`. Those marked as gated are in the contrast gate, `src/color.ts`, which refuses a theme that breaks them.
+The pairs it forms, in light and in dark, measured on the hex values of the built stylesheet with `contrast` from `src/color.ts`. Those marked as gated are in the contrast gate, `src/color.ts`, which refuses a theme that breaks them; every pair here is.
 
 | Pair | Owes | Light | Dark | |
 |---|---|---|---|---|
 | `text.1` on `fill`, the value | 4.5 | 15.93 | 11.81 | gated |
 | `text.2` on `fill`, the remove icon | 3 | 4.67 | 5.34 | gated, at 4.5 |
-| `text.1` on `fillDeep`, the icon under the pointer | 3 | 13.17 | 8.85 | gated, at 4.5 |
-| `text.1` on `lineStrong`, the icon held down | 3 | 4.84 | 3.07 | not gated |
+| `text.1` on `fillDeep`, the icon under the pointer and held down | 3 | 13.17 | 8.85 | gated, at 4.5 |
 | `accent` on `fill`, the focus ring | 3 | 4.85 | 4.61 | gated, at 4.5 |
+| `accent` on `fillDeep`, the focus ring under the pointer and held down | 3 | 4.01 | 3.46 | gated |
 
 The chip's edge, `line` on `fill`, owes nothing: the fill, and the button's icon, say where the chip is.
 

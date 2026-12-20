@@ -1,7 +1,8 @@
 /**
  * Builds `figcraft/insufferable.figcraft`, the FigCraft library: the tokens as variables, the text styles, and a
  * component set per component file. Toghen's own sync writes it, headless, through figcraft-cli; the app need not
- * be open. A rebuild changes only the difference.
+ * be open. A rebuild changes only the difference. figcraft-cli is started through `scripts/figcraft-cli.sh`, which adds
+ * the flags a headless session needs, unless FIGCRAFT_CLI names another.
  *
  * The icon's component file is written here first, from `src/icons.ts`, since its variants are the shipped icons.
  *
@@ -49,6 +50,7 @@ const files = [
 const run = spawnSync(
   at('node_modules/.bin/toghen-figma'),
   ['sync', at('tokens/insufferable.resolver.json'), ...files, '--figcraft-file', at('figcraft/insufferable.figcraft'), ...process.argv.slice(2)],
-  { stdio: 'inherit' },
+  // ponytail: the wrapper goes when @toghen/figma passes --headless and the automation roots itself.
+  { stdio: 'inherit', env: { ...process.env, FIGCRAFT_CLI: process.env.FIGCRAFT_CLI || at('scripts/figcraft-cli.sh') } },
 );
 process.exit(run.status ?? 1);

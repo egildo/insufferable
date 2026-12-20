@@ -18,7 +18,8 @@
  * "vertical"` on the element turns the walk to Up and Down.
  *
  * Commands out: each toggle button sends `--press` to the element, each
- * disclosure button `--expand`, unless it names another command. Unless the
+ * disclosure button `--expand`, unless it names another command, or another
+ * target with its own `commandfor`. Unless the
  * app cancels it, the element turns the button's `aria-pressed` or
  * `aria-expanded` over.
  *
@@ -38,6 +39,21 @@ function set(element: Element, name: string, value: string) {
   if (element.getAttribute(name) !== value) element.setAttribute(name, value);
 }
 
+/**
+ * The `commandfor` an element of this kind last wrote on each button. A value the app wrote
+ * stands; one an element wrote is its own, and is rewritten when the button moves into another
+ * element of this kind.
+ */
+const aimed = new WeakMap<Element, string>();
+
+/** Points a button at the element, unless the app pointed it somewhere of its own. */
+function aim(button: Element, id: string) {
+  const current = button.getAttribute('commandfor');
+  if (current !== null && current !== aimed.get(button)) return;
+  set(button, 'commandfor', id);
+  aimed.set(button, id);
+}
+
 const isEnabled = (button: HTMLButtonElement) => !button.disabled && button.getAttribute('aria-disabled') !== 'true';
 
 export class InsToolbar extends HTMLElement {
@@ -54,7 +70,7 @@ export class InsToolbar extends HTMLElement {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ['aria-pressed', 'aria-expanded', 'aria-disabled', 'disabled', 'aria-orientation'],
+      attributeFilter: ['aria-pressed', 'aria-expanded', 'aria-controls', 'aria-disabled', 'disabled', 'aria-orientation'],
     });
     this.#sync();
   }
@@ -80,7 +96,7 @@ export class InsToolbar extends HTMLElement {
     for (const button of buttons) {
       const kind = this.#kindOf(button);
       if (kind) {
-        set(button, 'commandfor', this.id);
+        aim(button, this.id);
         if (!button.hasAttribute('command')) button.setAttribute('command', kind);
       }
       if (kind === commands.expand) this.#show(button);

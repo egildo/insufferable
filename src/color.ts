@@ -46,8 +46,9 @@ export function contrast(a: string, b: string): number {
 
 /**
  * The pairs of roles the elements actually use, with the ratio each owes: 4.5 for text and for a status mark that
- * is read as text, 3 for the edge of a control (WCAG 1.4.11). Disabled text and the quieter text on the desk, on
- * the sunk ground and on the pasteboard are not here: the first is exempt, and the second is not used there.
+ * is read as text, 3 for the edge of a control and for a mark that carries meaning, a callout's bar or the focus
+ * ring (WCAG 1.4.11). Disabled text and the quieter text on the desk, on the sunk ground and on the pasteboard are
+ * not here: the first is exempt, and the second is not used there.
  */
 export const pairs: { role: string; on: string; owes: number }[] = [
   { role: 'text.1', on: 'surface', owes: 4.5 },
@@ -64,12 +65,26 @@ export const pairs: { role: string; on: string; owes: number }[] = [
   { role: 'accent', on: 'fill', owes: 4.5 },
   { role: 'accentStrong', on: 'surface', owes: 4.5 },
   { role: 'onAccent', on: 'accent', owes: 4.5 },
+  // The focus ring, drawn inside a menu item on the raised menu, on the sunk ground while the item is under the
+  // pointer, and on the deep fill inside a menu item or a chip's remove button while it is pressed.
+  { role: 'accent', on: 'raised', owes: 3 },
+  { role: 'accent', on: 'sunk', owes: 3 },
+  { role: 'accent', on: 'fillDeep', owes: 3 },
   { role: 'text.1', on: 'accentTint', owes: 4.5 },
   { role: 'accent', on: 'accentTint', owes: 4.5 },
   { role: 'accentStrong', on: 'accentTint', owes: 4.5 },
   { role: 'danger', on: 'surface', owes: 4.5 },
   { role: 'danger', on: 'raised', owes: 4.5 },
+  // A callout of each kind: its text, a link in it at rest and under the pointer, and the bar at its start that
+  // carries its kind.
   { role: 'text.1', on: 'dangerTint', owes: 4.5 },
+  { role: 'accent', on: 'dangerTint', owes: 4.5 },
+  { role: 'accentStrong', on: 'dangerTint', owes: 4.5 },
+  { role: 'danger', on: 'dangerTint', owes: 3 },
+  { role: 'text.1', on: 'warnTint', owes: 4.5 },
+  { role: 'accent', on: 'warnTint', owes: 4.5 },
+  { role: 'accentStrong', on: 'warnTint', owes: 4.5 },
+  { role: 'warn', on: 'warnTint', owes: 3 },
   { role: 'text.1', on: 'okTint', owes: 4.5 },
   { role: 'accent', on: 'okTint', owes: 4.5 },
   { role: 'ok', on: 'surface', owes: 4.5 },

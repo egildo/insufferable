@@ -16,6 +16,7 @@ label:has(> input:is([type=checkbox], [type=radio])) {
 }
 
 input:is([type=checkbox], [type=radio]):not([role=switch]) {
+  flex: none;
   margin: 0;
   outline-style: solid;
   @apply --ins-checkbox;

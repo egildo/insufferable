@@ -24,6 +24,11 @@
     outline-style: solid;
     white-space: nowrap;
     @apply --ins-button;
+
+    /* The display above would outrank the browser's own [hidden]. */
+    &[hidden] {
+      display: none;
+    }
   }
 
   button[aria-label]:has(> insufferable-icon) {

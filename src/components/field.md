@@ -31,14 +31,14 @@ Nothing of its own. A field sends what the platform's sends: `input` as its valu
 
 ## Default
 
-The text colour, `color.text.1`, on the surface, `color.surface`, with an edge of `color.lineStrong` at `border.1` (1 px) and corners of `radius.1` (8 px). It is `size.control` (34 px) tall at least, as a button is, so the two sit on one line; its padding is `space.1` (5 px) across the line and `space.3` (13 px) along it, and its words are in the body style, `typography.body`. The placeholder is in the secondary text, `color.text.2`, read as a hint.
+The text colour, `color.text.1`, on the surface, `color.surface`, with an edge of `color.lineStrong` at `border.1` (1 px) and corners of `radius.1` (8 px). One line stands `size.control` (34 px) tall, as a button does, so the two sit on one line at one height: its padding is `space.1` (5 px) across the line and `space.3` (13 px) along it, both counted from the outer side of the edge, whose `border.1` (1 px) they take in, and its words are in the body style, `typography.body`. The placeholder is in the secondary text, `color.text.2`, read as a hint.
 
 **A label holding its field** stacks above it, `space.1` (5 px) apart, in the label style, `typography.label`, in `color.text.1`.
 
 ## States
 
 - **Invalid**, by `:user-invalid` or `aria-invalid="true"`: the edge turns `danger`, `color.danger`.
-- **Disabled**, by `disabled` or `aria-disabled="true"`: a grey fill, `color.fill`, grey text, `color.text.disabled`, and a light edge, `color.line`. `aria-disabled` only draws it: the field still takes typing, and the app refuses it. The placeholder is not greyed: its rule has no disabled branch, so an empty disabled field keeps its hint in `color.text.2`, brighter than a disabled value.
+- **Disabled**, by `disabled` or `aria-disabled="true"`: a grey fill, `color.fill`, grey text, `color.text.disabled`, and a light edge, `color.line`. `aria-disabled` only draws it: the field still takes typing, and the app refuses it. The placeholder greys with the value, `color.text.disabled`.
 
 ## Keyboard
 

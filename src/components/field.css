@@ -6,6 +6,14 @@
  *
  * A select takes the platform's customizable look where the browser has it
  * (`appearance: base-select`); elsewhere it stays the browser's own.
+ *
+ * The padding is counted from the edge's outer side, as the drawing's inside
+ * stroke counts it, so the edge comes out of it on both axes: one line and
+ * its padding then fill `size.control` exactly, and a field stands as tall as
+ * the button beside it, where the edge added to the padding would make it two
+ * pixels taller. A textarea's first line sits where an input's line does.
+ *
+ * A disabled field's placeholder greys with its value, which it inherits.
  */
 
 :where(input:not([type=checkbox], [type=radio], [type=range], [type=color], [type=file], [type=hidden], [type=button], [type=submit], [type=reset], [type=image])),
@@ -16,10 +24,16 @@ select {
   border-style: solid;
   outline-style: solid;
   @apply --ins-field;
+  padding-block: calc(t(insufferable.ins.field.paddingBlock) - t(insufferable.ins.field.borderWidth));
+  padding-inline: calc(t(insufferable.ins.field.paddingInline) - t(insufferable.ins.field.borderWidth));
 }
 
 ::placeholder {
   @apply --ins-field-placeholder;
+}
+
+:is(:disabled, [aria-disabled=true])::placeholder {
+  color: inherit;
 }
 
 @supports (appearance: base-select) {

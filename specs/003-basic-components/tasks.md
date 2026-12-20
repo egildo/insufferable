@@ -203,6 +203,25 @@ Lane G: T080–T082   two component files
 Lane H: T090–T093   dev/studio.html
 ```
 
+## Phase 9: The second pass, from the rulings of 19 December 2026
+
+Six rulings followed the integration: the library is synced once, the log line's time drawn in the sans; the version
+is 0.4.0; the keycap gains air round the sign of a chord, and nothing else of its look changes; a basic element's
+page holds no style element, and another page on the frame may hold one for a layout of its own, never a colour;
+the frame's five gaps are closed; the kit's faults are fixed and its additions wait for the give-back. Six lanes,
+each in its own worktree, each checked by an adversary and fixed once; no two touch one file.
+
+- [X] T121 [P] Lane frame: a scroll region for a state table wider than the measure; the column class `fill`, in place of the rule four pages repeat; the header under a long title; the frame's rules kept off a page's own header and sections; the index's title; the rule on the style element, in the contract and in `specs.md`
+- [X] T122 [P] Lane keycap: the gap round the sign of a chord, by a token of the keycap's own; the log line's drawing with its time in the sans; the wrapper that starts `figcraft-cli` headless; the sync's dry run to its end
+- [X] T123 [P] Lane forms: the checkbox and the radio beside a label that wraps; the field's height against the button's; the options of a list disabled by `aria-disabled`; a disabled field's placeholder
+- [X] T124 [P] Lane overlays: the menu item under the pointer in dark, and the menu's separator; what the menu misses when an item's attributes change; the tooltip's width against its token; a pane's header under what wraps; the icon's warning, once
+- [X] T125 [P] Lane scripts: `commandfor` as the app wrote it, in the toolbar, the tabs and the table; the toolbar's `aria-controls` when it changes; the table's box checked by script
+- [X] T126 [P] Lane gate: the callout's and the chips' pairs, and the menu item's ring, in `src/color.ts`
+- [X] T127 The integrator's pass: the lanes' files into the checkout, the pairs a lane asked of the gate, the three commands, every guardrail, the shadow proof
+- [X] T128 The version, 0.4.0, in `package.json` and the changelog; the record in `decisions.md`
+- [X] T129 The library's one sync, `pnpm figcraft --allow-breaking`, after everything else
+- [ ] T130 Report to the author. Commit nothing
+
 ## Implementation Strategy
 
 The standard on the button is the minimum, and the thing to get right: everything after it is a copy. Lanes A, B

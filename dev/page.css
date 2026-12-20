@@ -12,18 +12,13 @@ body {
   padding-inline: var(--ins-space-3);
 }
 
-/* Sections stand apart without the script too; with it, the space collapses into the heading's own. */
-body > section {
-  margin-block-start: var(--ins-space-5);
-}
-
-/* The header the script writes: the way back and the title at the start, the three switches at the end. */
-body > header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--ins-space-3);
+/*
+ * The header the script writes, marked as the frame's so that a page's own header stays the kit's: the way back,
+ * the title, and the three switches under it. The switches stand on a line of their own under any title, so a long
+ * title never pushes them to wrap beside it, and in a narrow window they wrap among themselves. The space between
+ * sections is the heading's own, which the script writes into each.
+ */
+body > header.frame {
   padding-block-end: var(--ins-space-3);
   border-block-end: var(--ins-border-1) solid var(--ins-color-line);
 
@@ -32,7 +27,10 @@ body > header {
   }
 }
 
-/* The classes a page may use: a row that wraps, a column, and a narrow box whose edge shows what overflows it. */
+/*
+ * The classes a page may use: a row that wraps; a column, whose items keep their own width, or take the column's
+ * with `fill`, as a bar must, whose length is what it says; and a narrow box whose edge shows what overflows it.
+ */
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -45,17 +43,41 @@ body > header {
   flex-direction: column;
   align-items: start;
   gap: var(--ins-space-2);
+
+  &.fill {
+    align-items: stretch;
+  }
 }
 
-.row,
-.stack {
-  margin-block: var(--ins-space-3);
+/*
+ * The space around a row or a column is a default that gives way to the kit: a card or an empty state keeps its
+ * children's margins at nothing, in the kit's layer, and an unlayered margin here would beat that. So it sits in a
+ * layer under the kit's base, where every rule of the kit outranks it and an app's page still does not.
+ */
+@layer ins.base.frame {
+  .row,
+  .stack {
+    margin-block: var(--ins-space-3);
+  }
 }
 
 .narrow {
   inline-size: var(--ins-size-measure-1);
   padding: var(--ins-space-2);
   outline: var(--ins-border-1) dashed var(--ins-color-line-strong);
+}
+
+/*
+ * The box the script puts a state table in: it scrolls sideways when the table is wider than the page's column,
+ * and then takes focus, which draws the kit's ring.
+ */
+.scroll {
+  overflow-x: auto;
+
+  &:focus-visible {
+    outline: var(--ins-ring-width) solid var(--ins-ring-color);
+    outline-offset: var(--ins-ring-outset);
+  }
 }
 
 /*

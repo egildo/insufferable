@@ -22,16 +22,17 @@ export class InsIcon extends HTMLElement {
     this.#sync();
   }
 
-  attributeChangedCallback() {
+  // The platform calls this for each attribute present at upgrade, and then on each change: the one place a name
+  // arrives, so it is warned of once, and not again when the element is connected or moved.
+  attributeChangedCallback(attribute: string, old: string | null, name: string | null) {
+    // The font holds only the shipped icons, so any other name draws an empty box.
+    if (attribute === 'name' && name && name !== old && !(icons as readonly string[]).includes(name)) {
+      console.warn(`<insufferable-icon name="${name}">: not one of the icons insufferable ships (src/icons.ts)`);
+    }
     this.#sync();
   }
 
   #sync() {
-    const name = this.getAttribute('name');
-    // The font holds only the shipped icons, so any other name draws an empty box.
-    if (name && !(icons as readonly string[]).includes(name)) {
-      console.warn(`<insufferable-icon name="${name}">: not one of the icons insufferable ships (src/icons.ts)`);
-    }
     if (LABELS.some((label) => this.hasAttribute(label))) {
       this.setAttribute('role', 'img');
       this.removeAttribute('aria-hidden');

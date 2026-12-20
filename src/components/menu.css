@@ -4,7 +4,9 @@
  * sits on a raised surface, under the button that opens it: anchor positioning
  * takes that button as its anchor, and flips the menu above when there is no
  * room below. Without anchor positioning it opens where the browser puts a
- * popover. An `hr` between items is the divider's line, with less room.
+ * popover. An `hr` between items is the divider's line, with less room. The
+ * browser centres an `hr` by auto margins along the line, which in the menu's
+ * grid shrink it to nothing: they are cleared, so the line runs across.
  */
 
 insufferable-menu {
@@ -35,8 +37,14 @@ insufferable-menu > button {
   text-align: start;
   white-space: nowrap;
   @apply --ins-menu-item;
+
+  /* The display above would outrank the browser's own [hidden]. */
+  &[hidden] {
+    display: none;
+  }
 }
 
 insufferable-menu > hr {
+  margin-inline: 0;
   @apply --ins-menu-separator;
 }

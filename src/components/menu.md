@@ -22,12 +22,12 @@ Its page is [`dev/menu.html`](../../dev/menu.html), which links back here.
 - **Its open state,** through the platform: `showPopover()`, with the opening button as its source, when Down or Up opens it; `hidePopover()` when Tab leaves it, when an item is chosen, and when focus lands outside it.
 - **Focus,** on its first enabled item when it opens, or its last when Up opened it.
 
-It writes the roles and the label at once, and again whenever the app adds or removes an item. The opening button is looked for at those times only.
+It writes the roles and the label at once, again whenever the app adds or removes an item, and again each time the menu opens, so an opening button added or renamed later names the menu before it shows. It watches its child list and nothing else: not an item's attributes, since it reads `hidden`, `disabled` and `aria-disabled` afresh at each key and each opening, so an item hidden, disabled or enabled later is passed over or reached at once; and not the page, since the opening button is looked for at each opening.
 
 ## Reads
 
 - **No class.** It has one look; an `hr` inside is the platform's separator, and an icon may sit before an item's words.
-- **On each item:** `disabled` or `aria-disabled="true"`, which take it out of the walk, out of the landing on opening, and out of the closing on a click. They are read when a key is pressed or the menu opens, not watched.
+- **On each item:** `hidden`, `disabled` or `aria-disabled="true"`, which take it out of the walk, out of the landing on opening, and out of the closing on a click. They are read when a key is pressed or the menu opens, not watched.
 - **Its opening button,** by its `commandfor`, and the keys pressed on it.
 - **Whether it is open,** the platform's `:popover-open`, and the platform's `toggle` on itself.
 - **Where focus goes** when it leaves the menu, from `focusout`.
@@ -44,13 +44,13 @@ Open is the platform's. The popover opens and closes on the platform's commands,
 
 Drawn, the menu is a column of items on the raised surface, `color.raised`, in `color.text.1`, with an edge of `color.line` at `border.1` (1 px), corners of `radius.1` (8 px), a padding of `space.1` (5 px), and the raised shadow, `shadow.raised`, which is clear in dark. It is placed by anchor positioning, `space.1` (5 px) under its button, at its start, and flips above when there is no room below; a popover takes the button that opened it as its anchor. Without anchor positioning it opens where the browser puts a popover.
 
-An item is a plain button across the menu, in the label style, `typography.label`, on one line, its words at the start: padded `space.2` (8 px) above and below and `space.3` (13 px) along the line, with corners of `radius.1` (8 px), and an icon `space.2` (8 px) before the words. A separator, `hr`, is the divider's line with `space.1` (5 px) above and below.
+An item is a plain button across the menu, in the label style, `typography.label`, on one line, its words at the start: padded `space.2` (8 px) above and below and `space.3` (13 px) along the line, with corners of `radius.1` (8 px), and an icon `space.2` (8 px) before the words. A separator, `hr`, is the divider's line with `space.1` (5 px) above and below, across the menu: the browser's auto margins along the line, which in the menu's grid would shrink it to nothing, are cleared.
 
 ## States
 
 - **Open** is `:popover-open`, the platform's, reached only by the opening button's command or the keys on it.
-- **An item under the pointer** (`:hover`) takes the fill, `color.fill`; **held down** (`:active`), the deep fill, `color.fillDeep`.
-- **A disabled item,** by `disabled` or `aria-disabled="true"`, is in the disabled text, `color.text.disabled`, with no fill under the pointer, so that it does not offer itself.
+- **An item under the pointer** (`:hover`) takes the sunk ground, `color.sunk`; **held down** (`:active`), the deep fill, `color.fillDeep`. Not the fill a control takes on the page, `color.fill`: in dark it is the raised surface itself, so the item would not change.
+- **A disabled item,** by `disabled` or `aria-disabled="true"`, is in the disabled text, `color.text.disabled`, with no ground under the pointer, so that it does not offer itself.
 
 ## Keyboard
 
@@ -79,12 +79,13 @@ The pairs it forms, in light and in dark, as measured on the hex values of the b
 | Pair | Owes | Light | Dark | |
 |---|---|---|---|---|
 | `text.1` on `raised`, an item at rest | 4.5 | 17.22 | 11.81 | gated |
-| `text.1` on `fill`, under the pointer | 4.5 | 15.93 | 11.81 | gated |
+| `text.1` on `sunk`, under the pointer | 4.5 | 14.88 | 16.54 | gated |
 | `text.1` on `fillDeep`, held down | 4.5 | 13.17 | 8.85 | gated |
-| `accent` on `raised`, the focus ring | 3 | 5.24 | 4.61 | not gated |
-| `accent` on `fill`, the focus ring under the pointer | 3 | 4.85 | 4.61 | gated, at 4.5 |
+| `accent` on `raised`, the focus ring | 3 | 5.24 | 4.61 | gated |
+| `accent` on `sunk`, the focus ring under the pointer | 3 | 4.53 | 6.46 | gated |
+| `accent` on `fillDeep`, the focus ring held down | 3 | 4.01 | 3.46 | gated |
 
-The fill alone is 1.08:1 against the menu in light and 1.00:1 in dark, which is why a focused item draws the ring and not the fill. The menu's edge, `line` on `surface`, is 1.28:1 in light and 1.68:1 in dark and owes nothing: the raised surface and the shadow set it apart. The separator, `line` on `raised`, is 1.31:1 in light and 1.33:1 in dark and owes nothing either, since the items say what they are without it; neither pair is gated. At that figure the separator is barely seen, and parts the groups by its room more than by its line. The disabled text owes nothing: WCAG exempts an inactive control.
+Under the pointer the sunk ground is 1.16:1 against the menu in light and 1.40:1 in dark; held down, the deep fill is 1.31:1 and 1.33:1 against the menu, and 1.13:1 and 1.87:1 against the sunk ground, darker in light and lighter in dark. Grounds that faint are why a focused item draws the ring and not a ground. The menu's edge, `line` on `surface`, is 1.28:1 in light and 1.68:1 in dark and owes nothing: the raised surface and the shadow set it apart. The separator, `line` on `raised`, is 1.31:1 in light and 1.33:1 in dark and owes nothing either, since the items say what they are without it; neither pair is gated. It is the divider's hairline, faint by design, and parts the groups by its room as much as by its line. The disabled text owes nothing: WCAG exempts an inactive control.
 
 ## Without script
 

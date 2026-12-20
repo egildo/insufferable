@@ -12,10 +12,12 @@
 <script type="module" src="page.js"></script>
 <style>
   /*
-   * The screen's own layout, which the frame does not hold: a tab's panel stands apart from its tabs, and the two
+   * The screen's own layout, which the frame does not hold: the app's bar has its title at the start and its actions
+   * at the end; a tab's panel stands apart from its tabs, and the two
    * panels that are sections lay their parts out in one column, each at its own width but the rule, which spans it.
    * The panels are not the frame's `stack`, because a display on them would override the `hidden` the tabs set.
    */
+  body > header:not(.frame) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ins-space-3); }
   [role='tabpanel'] { padding-block: var(--ins-space-3); }
   :is(#pantry, #notes):not([hidden]) { display: grid; gap: var(--ins-space-3); justify-items: start; }
   hr { inline-size: 100%; }

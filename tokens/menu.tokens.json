@@ -27,7 +27,7 @@
         "$value": "{ins.shadow.raised}"
       },
       "item": {
-        "$description": "One command: a plain button across the menu, padded as a combobox's option is, so that both lists read alike and give the pointer the same room; a listbox's option is denser, as the platform's own list is. Under the pointer it takes the fill, and pressed the deeper fill. Focus reaches an item, so it draws the ring, inside the item as a tab's is, since a ring outside would be cut off by the menu's edge or cover the next item.",
+        "$description": "One command: a plain button across the menu, padded as a combobox's option is, so that both lists read alike and give the pointer the same room; a listbox's option is denser, as the platform's own list is. Under the pointer it takes the sunk ground, and pressed the deeper fill. Focus reaches an item, so it draws the ring, inside the item as a tab's is, since a ring outside would be cut off by the menu's edge or cover the next item.",
         "color": {
           "$value": "{ins.color.text.1}"
         },
@@ -57,15 +57,15 @@
         },
         "hover": {
           "backgroundColor": {
-            "$value": "{ins.color.fill}"
+            "$value": "{ins.color.sunk}"
           },
-          "$description": "Under the pointer: the fill, the neutral tint a control takes there."
+          "$description": "Under the pointer: the sunk ground, a well in the menu. Not the fill a control takes on the page: the fill is the raised surface itself in dark, so under the pointer an item would not change."
         },
         "active": {
           "backgroundColor": {
             "$value": "{ins.color.fillDeep}"
           },
-          "$description": "Pressed: the deeper fill, one step past the pointer's, so that the press is felt."
+          "$description": "Pressed: the deeper fill, a step away from the pointer's ground in either scheme, so that the press is felt."
         },
         "focus": {
           "outlineColor": {
