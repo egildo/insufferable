@@ -1,6 +1,6 @@
 {
   "name": "insufferable",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "A lean design system of UI elements: W3C tokens resolved by Toghen, ARIA states as selectors, Invoker commands out",
   "type": "module",
   "exports": {
@@ -118,6 +118,7 @@
     "scripts/config.mjs",
     "scripts/icons.mjs",
     "scripts/init.mjs",
+    "scripts/palette.mjs",
     "scripts/theme.mjs"
   ],
   "scripts": {

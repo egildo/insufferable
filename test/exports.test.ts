@@ -24,3 +24,15 @@ test('every export points at a file that exists', () => {
     .map(({ name, target }) => `${name} -> ${target}`);
   assert.deepEqual(absent, [], `missing after pnpm build: ${absent.join(', ')}`);
 });
+
+test('every script a shipped script imports is shipped', () => {
+  const files: string[] = JSON.parse(readFileSync('package.json', 'utf8')).files;
+  const shipped = files.filter((file) => file.startsWith('scripts/'));
+  const unshipped = shipped.flatMap((file) =>
+    [...readFileSync(file, 'utf8').matchAll(/['"]\.\/([\w-]+\.mjs)['"]/g)]
+      .map(([, name]) => `scripts/${name}`)
+      .filter((imported) => !shipped.includes(imported))
+      .map((imported) => `${file} imports ${imported}`),
+  );
+  assert.deepEqual(unshipped, [], `not in package.json files: ${unshipped.join(', ')}`);
+});

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 — 2026-12-21
+
+- **`insufferable build` runs from the package again.** Since 0.3.0 the theme imports `scripts/palette.mjs`, and the package's `files` left it out, so 0.4.0 and 0.5.0 stopped on the first build with `ERR_MODULE_NOT_FOUND` in every app that installed them. It is shipped now, and a test holds that every script a shipped script imports is shipped too.
+
 ## 0.5.0 — 2026-12-20
 
 - **The house serif is IBM Plex Serif, and code has a font of its own, Geist Mono.** The display and the title, `h1` and `h2`, are set in Plex Serif at 500 where they were set in Fraunces; code, `samp`, `pre`, a log's time and a property's name are set in Geist Mono where they took the platform's own monospace. An app that uses the kit's fonts sees a different serif and a real monospace. Its `fonts/` folder changes too: the `fraunces-*.woff2` files are gone, and `ibm-plex-serif-*.woff2`, at one weight, and `geist-mono-*.woff2`, variable, come, upright and italic, in five and six character sets. An app that names its own serif or monospace in its config keeps it.
