@@ -3,7 +3,7 @@
  * content, opened by a button whose `command` is `toggle-popover` and whose `commandfor` names it.
  * Whether it is open is `:popover-open`, the platform's, and light dismiss and Escape are too.
  * It sits on a raised surface under the button that opens it: anchor positioning takes that button
- * as its anchor, and flips the panel above when there is no room below. Without anchor
+ * as its anchor, and flips the panel above when there is no room below, and to the other side of the button when there is none toward the end of the line. Without anchor
  * positioning it opens where the browser puts a popover. What it holds is laid out in one column,
  * its children spaced by its gap and keeping no margin of their own. An `<aside>` is left alone:
  * the shell makes its side panes popovers, and draws them itself.
@@ -28,7 +28,7 @@
   :is(div, section)[popover] {
     inset: auto;
     position-area: block-end span-inline-end;
-    position-try-fallbacks: flip-block;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
     margin-inline: 0;
   }
 }

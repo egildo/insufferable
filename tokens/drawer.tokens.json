@@ -1,7 +1,7 @@
 {
   "ins": {
     "drawer": {
-      "$description": "A native dialog pinned to the end edge of the window and as tall as it, for what sits beside the page rather than over it: filters, settings, a record's details. It has the dialog's raised surface and the menu's shadow, and only the edge that faces the page; its corners are square, since they meet the window's. It slides in from its edge on the shared curve. class=start pins it to the other edge.",
+      "$description": "A native dialog pinned to the end edge of the window and as tall as it, for what sits beside the page rather than over it: filters, settings, a record's details. It is on the same step of the elevation as a dialog: the raised surface, the same line, the same shade while it is modal, and the same shadow only while it is not; only the edge that faces the page is drawn, and its corners are square, since they meet the window's. Its title and actions stay in view when what it holds scrolls. It slides in from its edge on the shared curve. class=start pins it to the other edge.",
       "$extensions": {
         "com.toghen": {
           "css": {
@@ -36,9 +36,6 @@
       },
       "inlineSize": {
         "$value": "{ins.size.measure.2}"
-      },
-      "boxShadow": {
-        "$value": "{ins.shadow.raised}"
       },
       "transitionDuration": {
         "$value": "{ins.motion.slow}"

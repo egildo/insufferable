@@ -19,6 +19,16 @@ th {
   @apply --ins-table-header;
 }
 
+/*
+ * A column of numbers ends where its figures end. A cell that holds one `<data>` says it is a value, so it is
+ * drawn at the end, in tabular figures, and needs no class; a header cell has no such mark in its markup, so
+ * `class="numeric"` on the `th` (and on a cell whose number is bare text) says it. Text columns keep the start.
+ */
+:is(th, td):is(.numeric, :has(> data:only-child)) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
 caption {
   text-align: start;
   @apply --ins-table-caption;
@@ -30,7 +40,9 @@ caption {
  *
  * A column that sorts has `aria-sort` on its header cell, and a button holding its title. The mark
  * after the title shows the order: two chevrons while it is not sorted, an arrow up for ascending,
- * an arrow down for descending. A row with a checked checkbox takes the accent's tint.
+ * an arrow down for descending. A row whose first cell holds a checked checkbox, the row's own, takes the accent's tint and a bar of the accent at its
+ * start; the checkbox is the selection's own control, so the row does not take the full accent as a tree's does.
+ * In a numeric column the mark stands before the title, so the title ends at the figures' edge.
  */
 
 insufferable-table {
@@ -66,6 +78,10 @@ insufferable-table {
     }
   }
 
+  & th.numeric[aria-sort] > button {
+    flex-direction: row-reverse;
+  }
+
   & th[aria-sort=ascending] > button::after {
     content: '\ea25';
   }
@@ -76,5 +92,18 @@ insufferable-table {
 
   & tbody > tr {
     @apply --ins-table-row;
+  }
+
+  & tbody > tr:has(> :first-child input[type=checkbox]:checked) > :first-child {
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      border-inline-start-style: solid;
+      @apply --ins-table-marker;
+    }
   }
 }

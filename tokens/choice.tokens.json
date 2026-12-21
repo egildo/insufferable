@@ -49,6 +49,12 @@
       "outlineOffset": {
         "$value": "{ins.ring.outset}"
       },
+      "invalid": {
+        "$description": "A choice the form refuses, by the platform's :user-invalid or the app's aria-invalid: the platform draws the box and its mark, whose edge cannot be coloured, so a ring in the danger colour stands round it at rest, and the message beside it says why. Focus from the keyboard still takes the accent ring, so the place of the keyboard is not lost.",
+        "outlineColor": {
+          "$value": "{ins.color.danger}"
+        }
+      },
       "focus": {
         "$description": "From the keyboard the box is ringed outside its edge.",
         "outlineColor": {
@@ -95,6 +101,12 @@
         },
         "borderColor": {
           "$value": "{ins.color.accent}"
+        }
+      },
+      "invalid": {
+        "$description": "A switch the form refuses: its edge turns to the danger colour, as a field's does, and the message beside it says why.",
+        "borderColor": {
+          "$value": "{ins.color.danger}"
         }
       },
       "focus": {

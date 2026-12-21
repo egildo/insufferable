@@ -1,6 +1,6 @@
 # Tag
 
-A kind or a status beside a name: `<small class="tag">`. Small capitals on the fill.
+A kind or a status beside a name: `<small class="tag">`. Small capitals in an outline.
 
 ```html
 <code>cliente</code> <small class="tag">String</small>
@@ -25,7 +25,7 @@ None.
 
 ## Default
 
-Its words on the fill, `color.fill`, in the text colour, `color.text.1`, its ends round, `radius.round`, padded `space.2` (8 px) along the line. The words are in the tag's text style, `typography.caps`: `font.size.xs` (11 px), semibold, tracked `font.letterSpacing.wide` (0.5 px). The capitals are the stylesheet's, `text-transform`, so the text is written as it reads and is spoken as written. The W3C typography type has no member for the case, so it is not a token.
+Its words in the quieter text colour, `color.text.2`, in an outline and not on a fill: a hairline of `color.line` at `border.1` (1 px) on a clear ground, `color.clear`, so that a tag classifies the name beside it and does not ask to be read first, and, on any ground it is put, takes that ground. Its ends are round, `radius.round`, and it is padded `space.2` (8 px) along the line. The words are in the tag's text style, `typography.caps`: `font.size.xs` (11 px), semibold, tracked `font.letterSpacing.wide` (0.5 px). The capitals are the stylesheet's, `text-transform`, so the text is written as it reads and is spoken as written. The W3C typography type has no member for the case, so it is not a token.
 
 ## States
 
@@ -49,7 +49,10 @@ The pairs it forms, in light and in dark, measured on the hex values of the buil
 
 | Pair | Owes | Light | Dark | |
 |---|---|---|---|---|
-| `text.1` on `fill`, its words | 4.5 | 15.93 | 11.81 | gated |
+| `text.2` on `surface`, its words | 4.5 | 4.96 | 6.73 | gated |
+| `text.2` on `raised`, its words | 4.5 | 5.05 | 5.34 | gated |
+| `text.2` on `fill`, its words in a hovered row | 4.5 | 4.67 | 5.34 | gated |
+| `line` on `surface`, its outline | none | 1.28 | 1.68 | an ornament: the words carry the meaning |
 
 ## Without script
 

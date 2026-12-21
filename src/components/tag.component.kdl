@@ -1,7 +1,7 @@
 // Tag: a kind or a status beside a name, small class=tag. Source: ins.tag in tokens/tag.tokens.json.
 // The capitals are the text's case, as the stylesheet's text-transform makes them; the text is written as it reads.
 component Tag tokens="{ins.tag}"
-description "A kind or a status beside a name, in small capitals on the fill."
+description "A kind or a status beside a name, in small capitals in an outline."
 
 properties {
     TEXT Label default="String"

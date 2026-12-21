@@ -95,22 +95,22 @@
     <article class="light" aria-label="Page 2">
       <h3>Come si compone il totale</h3>
       <table>
-        <thead><tr><th scope="col">Voce</th><th scope="col">Importo</th></tr></thead>
+        <thead><tr><th scope="col">Voce</th><th scope="col" class="numeric">Importo</th></tr></thead>
         <tbody>
-          <tr><td>Spesa per la materia energia</td><td>74,98 €</td></tr>
-          <tr><td>Trasporto e gestione del contatore</td><td>19,80 €</td></tr>
-          <tr><td>Oneri di sistema</td><td>14,88 €</td></tr>
-          <tr><td>Imposte (accise)</td><td>9,18 €</td></tr>
-          <tr><td>IVA 10%</td><td>11,88 €</td></tr>
-          <tr><td>Totale fattura</td><td>130,72 €</td></tr>
+          <tr><td>Spesa per la materia energia</td><td><data value="74.98">74,98 €</data></td></tr>
+          <tr><td>Trasporto e gestione del contatore</td><td><data value="19.80">19,80 €</data></td></tr>
+          <tr><td>Oneri di sistema</td><td><data value="14.88">14,88 €</data></td></tr>
+          <tr><td>Imposte (accise)</td><td><data value="9.18">9,18 €</data></td></tr>
+          <tr><td>IVA 10%</td><td><data value="11.88">11,88 €</data></td></tr>
+          <tr><td>Totale fattura</td><td><data value="130.72">130,72 €</data></td></tr>
         </tbody>
       </table>
       <h3>Letture e consumi</h3>
       <table>
-        <thead><tr><th scope="col">Mese</th><th scope="col">Lettura</th><th scope="col">kWh</th></tr></thead>
+        <thead><tr><th scope="col">Mese</th><th scope="col" class="numeric">Lettura</th><th scope="col" class="numeric">kWh</th></tr></thead>
         <tbody>
-          <tr><td>Agosto 2026</td><td>14 602</td><td>182</td></tr>
-          <tr><td>Settembre 2026</td><td>14 761</td><td>159</td></tr>
+          <tr><td>Agosto 2026</td><td><data value="14602">14 602</data></td><td><data value="182">182</data></td></tr>
+          <tr><td>Settembre 2026</td><td><data value="14761">14 761</data></td><td><data value="159">159</data></td></tr>
         </tbody>
       </table>
     </article>
@@ -126,7 +126,7 @@
       <button class="plain" aria-label="Close Styles"><insufferable-icon name="x"></insufferable-icon></button>
     </header>
     <p><small>Stands for <code>&lt;amendments-pane&gt;</code> and <code>&lt;store-inspector&gt;</code>.</small></p>
-    <div id="rules">
+    <div id="rules" class="cards">
       <hgroup><h3>Rules</h3><p>3, in the sheet’s order</p></hgroup>
       <article class="card" aria-label="Rule #riepilogo p">
         <p><code>#riepilogo p</code> <small class="tag">By name</small></p>
@@ -230,7 +230,6 @@
   <hgroup><h3>Work for the give-back</h3><p>What the parts could not do</p></hgroup>
   <ul>
     <li>The shell has no height of its own in a page: the page's one sheet of its own makes the host the window and the shell its whole height, so that each pane scrolls by itself.</li>
-    <li>A table cannot end-align a column of amounts: the Importo column of the second page sits at the start, where the studio's document puts it at the end.</li>
     <li>The amount to pay has no large display size: it is drawn as strong text of the body's size.</li>
   </ul>
   <p>What answers: the pane toggles, one pane open per side; the splitters; the tree; the tabs; the conflict's two answers under importo; and the dark theme button, which sets <code>color-scheme</code> on the host.</p>
@@ -246,7 +245,8 @@
   const root = host.shadowRoot;
   // What the parts could not do, the layout alone: the host is the window, and the shell its whole height, so each pane scrolls on its own.
   const layout = new CSSStyleSheet();
-  layout.replaceSync(':host { position: fixed; inset: 0; overflow: auto; } insufferable-shell { block-size: 100%; }');
+  // The studio is a dense application: it opts into the compact density as an app would, a control 29px high and the text 13px, by the two overrides on its host. The rem stays the reader's, since the base sets the text style on the host and not above it.
+  layout.replaceSync(':host { position: fixed; inset: 0; overflow: auto; --ins-size-control: var(--ins-quanta-lu-29); --ins-font-size-md: var(--ins-quanta-fi-13); } insufferable-shell { block-size: 100%; }');
   root.adoptedStyleSheets = [kit, frame, layout];
   // The parts are defined only now, with the sheets in place, so that each splitter measures its pane as the kit draws it.
   await Promise.all(['icon', 'tabs', 'toolbar', 'tree', 'splitter', 'shell'].map((name) => import(`../dist/components/${name}.js`)));

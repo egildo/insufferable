@@ -119,7 +119,7 @@ const FAMILIES: Record<string, string[]> = {
   '^border\\w*Radius$': ['radius'],
   '^(border\\w*Width|textDecorationThickness|textUnderlineOffset)$': ['border'],
   '^outlineWidth$': ['ring.width'],
-  '^outlineOffset$': ['ring.inset', 'ring.outset'],
+  '^outlineOffset$': ['ring.inset', 'ring.edge', 'ring.outset'],
   '^(inlineSize|blockSize|(min|max)(Inline|Block)Size)$': ['size'],
   '^fontSize$': ['size.icon', 'size.iconLarge'],
   '^font$': ['typography'],

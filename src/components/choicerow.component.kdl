@@ -4,6 +4,8 @@
 // The radio button is an instance of Checkbox, set to the row's own selection; the title and the count are in the
 // body style. The description is drawn in the code style, in the second grey: on the web it is a small that holds
 // code, and the code computes to the monospace at the small size, which is the code style.
+// The radio button and the count are level with the title's first line, not with the middle of the row, as the stylesheet
+// has them; a drawing sets the radio button's offset by hand if the title wraps.
 // Not drawn: a description in plain words, which the web sets in the small style.
 component ChoiceRow tokens="{ins.choices.option}"
 description "One choice drawn as a row: a radio button, a title, what it reaches and a count. Checked, the accent's tint."
@@ -14,7 +16,7 @@ properties {
     TEXT Count default="1"
 }
 
-FRAME ChoiceRow layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width=(literal)480 itemSpacing="{ins.choices.option.columnGap}" counterAxisAlignItems=CENTER {
+FRAME ChoiceRow layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width=(literal)480 itemSpacing="{ins.choices.option.columnGap}" counterAxisAlignItems=MIN {
     INSTANCE Radio component=Checkbox {
         set type=radio selection=(input)selection
     }

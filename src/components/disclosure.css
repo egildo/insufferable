@@ -4,6 +4,14 @@
  * and closes the others of an exclusive group (`name`). Open is `[open]`. An app
  * that wants to know listens for the platform's `toggle` event.
  *
+ * The summary is a row: a chevron, drawn by the stylesheet from two edges of a small square
+ * turned to a corner, and the words. The platform's own marker is taken off, since it hangs
+ * in the line and sends a second line back under itself, and its size is the browser's: here the
+ * chevron is level with the first line and the words wrap in their own column, at the start of
+ * the first. It points along the line's end closed and down open, and the other way right to left.
+ * A details that follows another lies over its edge by the edge's thickness, so that two that touch
+ * show one rule.
+ *
  * The selectors are the element names, in the components layer, so an app's own
  * unlayered rules win over them.
  */
@@ -14,7 +22,46 @@ details {
   @apply --ins-disclosure;
 }
 
+/* One edge's thickness drawn over the other, so that two that touch show one rule. */
+details + details {
+  margin-block-start: calc(-1 * t(insufferable.ins.disclosure.borderWidth));
+}
+
 details > summary {
+  display: flex;
+  align-items: start;
+  list-style: none;
   outline-style: solid;
   @apply --ins-disclosure-summary;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::before {
+    content: '';
+    flex: none;
+    box-sizing: border-box;
+    border-style: solid;
+    border-width: 0;
+    border-inline-end-width: t(insufferable.ins.disclosure.summary.marker.borderWidth);
+    border-block-end-width: t(insufferable.ins.disclosure.summary.marker.borderWidth);
+    inline-size: t(insufferable.ins.disclosure.summary.marker.inlineSize);
+    block-size: t(insufferable.ins.disclosure.summary.marker.blockSize);
+    margin-block-start: calc((1lh - t(insufferable.ins.disclosure.summary.marker.blockSize)) / 2);
+    rotate: -45deg;
+  }
+}
+
+details[open] > summary::before {
+  rotate: 45deg;
+}
+
+/* Right to left the two edges are on the other side, so the same corner turns the other way. */
+details > summary:dir(rtl)::before {
+  rotate: 45deg;
+}
+
+details[open] > summary:dir(rtl)::before {
+  rotate: -45deg;
 }

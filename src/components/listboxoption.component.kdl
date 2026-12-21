@@ -1,11 +1,13 @@
 // ListboxOption: one option of a native select drawn as a list, in its states. Source: ins.listbox.option in
-// tokens/listbox.tokens.json. Its axes come from its parts: selection (:checked), pointer, focus and availability.
+// tokens/listbox.tokens.json. Its axes come from its parts: selection (:checked), whether the list has focus (holder), pointer, focus and availability.
 // The stylesheet's outline is drawn inside the option, so here it is the option's own stroke, as a menu item's is.
 // Its colour is a variable of its own when focused, which a group cannot bind on a stroke, so the focused members name
 // it: the guard is Toghen's, from the part key. Selection folds into its modes, so a chosen option's ring follows.
-// Not drawn: the tick the customizable select puts before a chosen option, which is the platform's.
+// Chosen, an option is the accent's tint while the list has no focus and the full accent while it has; the focus ring
+// is apart from both. Not drawn: the tick the customizable select puts before a chosen option, which is the platform's;
+// the bar at the start of a chosen option in a list without focus, a border of the stylesheet's.
 component ListboxOption tokens="{ins.listbox.option}"
-description "One option of a list: chosen, the accent's ground; focused, ringed inside."
+description "One option of a list: chosen, the accent's tint, or the full accent while the list has focus; focused, ringed inside."
 
 properties {
     TEXT Label default="Quince"

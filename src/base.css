@@ -9,11 +9,22 @@
  * does, so the platform draws its own controls and scrollbars in the one the
  * system prefers. The page is the root of the tree the app lives in: the
  * document's, or the host of the one shadow root an app gives itself.
+ *
+ * The colour and the ground stay on the root, so the canvas takes them; the text style is written on the body and on
+ * the host, not on the root. A text style on the root would make the rem itself the body's size, and an app that
+ * sets a smaller body size for density would shrink every dimension cut from the rem along with its text. On the
+ * body the rem stays the reader's, and the two density overrides give exactly the size they name.
  */
 
 :root, :host {
   color-scheme: light dark;
-  @apply --ins-page;
+  color: var(--ins-page-color);
+  background-color: var(--ins-page-background-color);
+}
+
+body, :host {
+  font: var(--ins-page-font);
+  letter-spacing: var(--ins-page-font-letter-spacing);
 }
 
 :is(h1, h2, h3, h4, h5, h6) {

@@ -1,7 +1,7 @@
 {
   "ins": {
     "divider": {
-      "$description": "A native hr: a line across, in the line colour, with room above and below.",
+      "$description": "A native hr: a line across, in the line colour, with room above and below. Two dividers in a row draw one line, not two.",
       "borderBlockStartColor": {
         "$value": "{ins.color.line}"
       },
@@ -10,6 +10,15 @@
       },
       "marginBlock": {
         "$value": "{ins.space.4}"
+      },
+      "adjoined": {
+        "$description": "A divider that follows another, with nothing between them: it draws no line and takes no room, so the two never make a double rule or a wide gap.",
+        "borderBlockStartWidth": {
+          "$value": "{ins.border.0}"
+        },
+        "marginBlockStart": {
+          "$value": "{ins.space.0}"
+        }
       }
     }
   }

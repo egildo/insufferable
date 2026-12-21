@@ -67,6 +67,8 @@ The pairs it forms, in light and in dark, measured on the hex values of the buil
 
 The same.
 
+A warning and a count of three digits on one line read without colour: the warning is a triangle and its word is beside it, the count is a figure.
+
 ## Not built
 
 A status whose word is shown inside it; a mark that pulses.

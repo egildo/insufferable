@@ -24,7 +24,7 @@
     <dt>The list</dt>
     <dd>A field's ground, edge and corners, exactly <code>size</code> rows tall.</dd>
     <dt>An option</dt>
-    <dd>One row; the chosen one on the accent's ground, a disabled one in grey words.</dd>
+    <dd>One row; the chosen one on the accent's tint with a bar at its start, and on the full accent while the list has focus; a disabled one in grey words.</dd>
     <dt>The focus ring</dt>
     <dd>Round the list when it takes focus whole, or inside an option where the platform lets an option take focus: press Tab to see it.</dd>
   </dl>
@@ -153,11 +153,11 @@
 </section>
 
 <section id="long-text">
-  <p>The list is as wide as its longest option; in a narrow box it runs past the edge.</p>
+  <p>The list is as wide as its longest option, and no wider than the box it stands in. An option is one line, cut short at the list's edge; the chosen one and the one with focus wrap, so that they can be read whole. Choose the first option below, or reach it with the keys.</p>
   <div class="stack">
     <label>The fruit that came in overnight, as the grower wrote it on the crate
       <select size="3">
-        <option>Cydonia oblonga, the common quince of the rose family, picked in October</option>
+        <option selected>Cydonia oblonga, the common quince of the rose family, picked in October</option>
         <option>Mespilus germanica, the medlar, left to blet</option>
         <option>Pear</option>
       </select>
@@ -166,7 +166,7 @@
   <div class="narrow">
     <label>The fruit that came in overnight
       <select size="3">
-        <option>Cydonia oblonga, the common quince of the rose family</option>
+        <option selected>Cydonia oblonga, the common quince of the rose family</option>
         <option>Pear</option>
         <option>Fig</option>
       </select>

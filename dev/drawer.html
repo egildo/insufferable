@@ -14,6 +14,7 @@
 <p class="row">
   <button commandfor="filters" command="show-modal">Filters</button>
   <button commandfor="notes" command="show-modal">Notes on the left</button>
+  <button commandfor="long" command="show-modal">A long one</button>
 </p>
 
 <dialog id="filters" class="drawer" aria-labelledby="filters-title">
@@ -35,6 +36,25 @@
     <button class="plain" aria-label="Close" commandfor="notes" command="close"><insufferable-icon name="x"></insufferable-icon></button>
   </header>
   <p>The other edge takes <code>class="start"</code>.</p>
+</dialog>
+
+<dialog id="long" class="drawer" aria-labelledby="long-title">
+  <header>
+    <h2 id="long-title">Everything about quinces</h2>
+    <button class="plain" aria-label="Close" commandfor="long" command="close"><insufferable-icon name="x"></insufferable-icon></button>
+  </header>
+  <p>When what a drawer holds is taller than the window it scrolls, and its title with the button that closes it, and its actions, stay in view.</p>
+  <p>Gather them, wipe off the down, and leave them on a cool shelf, apart, until their scent fills the room. A quince that fell early ripens off the tree as well as one picked.</p>
+  <p>Peel them, core them, and cook the pieces in a little water until soft. The next day, weigh the pulp and add the same weight of sugar.</p>
+  <p>Gather them, wipe off the down, and leave them on a cool shelf, apart, until their scent fills the room. A quince that fell early ripens off the tree as well as one picked.</p>
+  <p>Peel them, core them, and cook the pieces in a little water until soft. The next day, weigh the pulp and add the same weight of sugar.</p>
+  <p>Gather them, wipe off the down, and leave them on a cool shelf, apart, until their scent fills the room. A quince that fell early ripens off the tree as well as one picked.</p>
+  <p>Peel them, core them, and cook the pieces in a little water until soft. The next day, weigh the pulp and add the same weight of sugar.</p>
+  <label><input type="checkbox" name="last"> The last field, reached by the keyboard</label>
+  <footer>
+    <button class="plain" commandfor="long" command="close">Cancel</button>
+    <button class="solid" commandfor="long" command="close">Done</button>
+  </footer>
 </dialog>
 
 <h2>Right to left</h2>

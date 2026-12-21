@@ -10,9 +10,24 @@
 
 select:is([multiple], [size]:not([size='1'])) {
   box-sizing: content-box;
+  max-inline-size: 100%;
+  max-inline-size: stretch;
 }
 
 select:is([multiple], [size]:not([size='1'])) option {
   outline-style: solid;
+  white-space: nowrap;
+  overflow: hidden;
   @apply --ins-listbox-option;
+}
+
+select:is([multiple], [size]:not([size='1'])) option:is(:checked, [aria-selected=true]) {
+  /* The bar takes its width from the padding, so choosing an option moves nothing. */
+  padding-inline-start: calc(t(insufferable.ins.listbox.option.paddingInline) - t(insufferable.ins.listbox.option.borderInlineStartWidth));
+  border-inline-start-style: solid;
+}
+
+select:is([multiple], [size]:not([size='1'])) option:is(:checked, [aria-selected=true], :focus-visible) {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }

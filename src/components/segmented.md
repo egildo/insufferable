@@ -30,7 +30,7 @@ Nothing of its own. **The platform does the rest:** one choice, the arrows move 
 
 ## Default
 
-The group is one edge of `color.lineStrong` at `border.1` (1 px), with corners of `radius.1` (8 px), no padding and no gap: the segments touch, and the group clips them to its corners. A segment's words are in the label style, `typography.label`, in `color.text.1` on no ground, with `space.2` (8 px) across the line and `space.3` (13 px) along it. The group grows with its words; with no room, the segments narrow and their words wrap.
+The group is one edge of `color.lineStrong` at `border.1` (1 px), with corners of `radius.1` (8 px), no padding and no gap: the segments touch, and the group clips them to its corners. A segment's words are in the label style, `typography.label`, in `color.text.1` on no ground, with `space.2` (8 px) across the line and `space.3` (13 px) along it. The group grows with its words, up to the width of its box; with no room, the segments narrow and their words wrap, to three lines or more. The segments stay as tall as the tallest and their ground reaches the edge, so the checked one stays whole and the edges stay joined; the radio buttons keep their place, so the arrows still move the choice. The legend's containing block is the group, so that where a scrolling box holds it, the hidden legend does not widen the page.
 
 ## States
 
@@ -61,10 +61,10 @@ The pairs it forms, in light and in dark, measured with `contrast` from `src/col
 | `text.1` on `fill`, under the pointer | 4.5 | 15.93 | 11.81 | gated |
 | `text.1` on `fillDeep`, held down | 4.5 | 13.17 | 8.85 | gated |
 | `lineStrong` on `surface`, the group's edge | 3 | 3.49 | 4.84 | gated |
-| `onAccent` on `accent`, checked | 4.5 | 5.28 | 5.81 | gated |
-| `onAccent` on `accentStrong`, checked under the pointer | 4.5 | 7.88 | 7.57 | not gated |
-| `onAccent` on `accentDeep`, checked and held down | 4.5 | 11.50 | 9.53 | not gated |
-| `accent` on `surface`, the focus ring | 3 | 5.15 | 5.81 | gated, at 4.5 |
+| `onAccent` on `accent`, checked | 4.5 | 7.89 | 8.37 | gated |
+| `onAccent` on `accentStrong`, checked under the pointer | 4.5 | 10.71 | 10.80 | not gated |
+| `onAccent` on `accentDeep`, checked and held down | 4.5 | 13.67 | 13.41 | not gated |
+| `accent` on `surface`, the focus ring | 3 | 7.70 | 8.37 | gated, at 4.5 |
 
 The disabled text owes nothing: WCAG exempts an inactive control.
 
@@ -74,4 +74,4 @@ The same. The group, its choice and its keys are the platform's.
 
 ## Not built
 
-Sizes. A visible legend: the group's name is hidden, and a label shown beside it is the page's.
+Sizes. A visible legend: the group's name is hidden, and a label shown beside it is the page's. A single word longer than its segment: it is not broken, and the group clips it.

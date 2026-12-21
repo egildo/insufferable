@@ -1,7 +1,9 @@
 // TableCell: one cell of a native table, a td or a th. Source: ins.table in tokens/table.tokens.json.
 // Its axis, kind, is the cell's element, declared here: no token names it. Both kinds bind the cell's group for the
 // padding and the line's width; the line's colour, the text's colour and its style come from the kind's own group,
-// ins.table.cell or ins.table.header, through the axis.
+// ins.table.cell or ins.table.header, through the axis. Not drawn: the end alignment and tabular figures of a column of
+// figures, a cell holding one data or a header marked numeric, which are the stylesheet's; the bar at the start of a
+// selected row, ins.table.marker.
 component TableCell
 description "One cell of a native table: a data cell, or a header cell, quieter, over a stronger line."
 

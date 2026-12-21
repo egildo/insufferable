@@ -3,13 +3,16 @@
     "listbox": {
       "$description": "A native select drawn as a list: size above 1, or multiple. The select is a field; its options are rows, the chosen ones in the accent.",
       "option": {
-        "$description": "One option. Chosen is the platform's :checked. No room above or below: the platform sizes the list from size and its own row height, and a taller row would show fewer than size. Disabled is its own disabled or aria-disabled, or its list's: the platform disables the options of a disabled list, and a list disabled by aria-disabled disables them here. Where the platform lets an option take focus (the customizable select), it is ringed inside: in the accent, or on a chosen option in the text on the accent.",
+        "$description": "One option. Chosen is the platform's :checked. No room above or below: the platform sizes the list from size and its own row height, and a taller row would show fewer than size. Disabled is its own disabled or aria-disabled, or its list's: the platform disables the options of a disabled list, and a list disabled by aria-disabled disables them here. What is chosen reads in two ways, as the tree's selection does: a list with focus in it draws the chosen option on the full accent, and a list with focus elsewhere draws it on the accent's tint with a bar of the accent at its start, so the choice is found again whichever pane has focus. Where the platform lets an option take focus (the customizable select), it is ringed inside, apart from the choice: in the accent, or on a chosen option in the text on the accent.",
         "$extensions": {
           "com.toghen": {
             "css": {
               "parts": {
                 "availability": {
                   "disabled": ":is(:disabled, [aria-disabled=true], [aria-disabled=true] option)"
+                },
+                "holder": {
+                  "focused": ":is(select:focus-within option)"
                 }
               }
             }
@@ -30,6 +33,12 @@
         "borderRadius": {
           "$value": "{ins.radius.1}"
         },
+        "borderStartStartRadius": {
+          "$value": "{ins.radius.1}"
+        },
+        "borderEndStartRadius": {
+          "$value": "{ins.radius.1}"
+        },
         "outlineColor": {
           "$value": "{ins.color.clear}"
         },
@@ -46,23 +55,59 @@
           }
         },
         "selected": {
-          "$description": "A chosen option takes the accent's ground, so a list of several chosen reads at a glance.",
+          "$description": "A chosen option in a list that has no focus: the accent's tint with a bar of the accent at its start, the corners on the bar's side square, so that the choice stays findable while focus is in another pane, and does not shout beside the pane that has it.",
           "color": {
-            "$value": "{ins.color.onAccent}"
+            "$value": "{ins.color.text.1}"
           },
           "backgroundColor": {
-            "$value": "{ins.color.accent}"
+            "$value": "{ins.color.accentTint}"
           },
           "hover": {
-            "$description": "Under the pointer a chosen option darkens one step of the accent.",
+            "$description": "Under the pointer a chosen option in a list without focus keeps its tint: the fill would take away the mark of the choice.",
             "backgroundColor": {
-              "$value": "{ins.color.accentStrong}"
+              "$value": "{ins.color.accentTint}"
             }
           },
-          "focus": {
-            "$description": "On a chosen option the ring takes the text on the accent, since a ring in the accent would vanish into its ground.",
-            "outlineColor": {
+          "borderInlineStartColor": {
+            "$value": "{ins.color.accent}"
+          },
+          "focused": {
+            "$description": "A chosen option in the list that has focus: the full accent and the text on it, the choice that the next key moves from.",
+            "color": {
               "$value": "{ins.color.onAccent}"
+            },
+            "backgroundColor": {
+              "$value": "{ins.color.accent}"
+            },
+            "hover": {
+              "$description": "Under the pointer a chosen option in the list that has focus darkens one step of the accent.",
+              "backgroundColor": {
+                "$value": "{ins.color.accentStrong}"
+              }
+            },
+            "focus": {
+              "$description": "On a chosen option the ring takes the text on the accent, since a ring in the accent would vanish into its ground. The ring is the option that has focus; the full accent is the option chosen, and the two move apart.",
+              "outlineColor": {
+                "$value": "{ins.color.onAccent}"
+              }
+            },
+            "disabled": {
+              "$description": "A chosen option that cannot change keeps the neutral ground in the list that has focus as well, so that the full accent is the mark of a choice the next key can move, and not of one it cannot.",
+              "color": {
+                "$value": "{ins.color.text.disabled}"
+              },
+              "backgroundColor": {
+                "$value": "{ins.color.line}"
+              },
+              "borderInlineStartColor": {
+                "$value": "{ins.color.text.disabled}"
+              }
+            },
+            "borderStartStartRadius": {
+              "$value": "{ins.radius.1}"
+            },
+            "borderEndStartRadius": {
+              "$value": "{ins.radius.1}"
             }
           },
           "disabled": {
@@ -72,7 +117,16 @@
             },
             "backgroundColor": {
               "$value": "{ins.color.line}"
+            },
+            "borderInlineStartColor": {
+              "$value": "{ins.color.text.disabled}"
             }
+          },
+          "borderStartStartRadius": {
+            "$value": "{ins.radius.0}"
+          },
+          "borderEndStartRadius": {
+            "$value": "{ins.radius.0}"
           }
         },
         "focus": {
@@ -89,6 +143,12 @@
           "backgroundColor": {
             "$value": "{ins.color.clear}"
           }
+        },
+        "borderInlineStartColor": {
+          "$value": "{ins.color.clear}"
+        },
+        "borderInlineStartWidth": {
+          "$value": "{ins.border.2}"
         }
       }
     }

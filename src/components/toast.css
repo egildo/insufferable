@@ -5,7 +5,7 @@
  * is `role="alert"`. It is fixed to a corner of the window, its toasts one
  * above another, and lets the pointer through everywhere but on a toast.
  * A toast is a `<div class="toast">` holding its words and, where it can be
- * undone or closed, buttons; `class="danger"` is an error. The app puts
+ * undone or closed, buttons; `class="warn"` is a warning and `class="danger"` an error. The app puts
  * each toast in, and takes it out when its time is up, or when its close
  * button sends `--dismiss`: the stylesheet keeps no state, and a time-out must
  * stop while the pointer or the focus is on the toast. A toast comes in with a

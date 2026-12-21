@@ -27,13 +27,13 @@
     },
     {
       "name": "blue",
-      "hue": 250,
+      "hue": 276,
       "locks": {
-        "600": "#0a6fb8"
+        "600": "#403cc4"
       },
       "$extensions": {
         "insufferable": {
-          "description": "The accent: the selection, the focus ring, the link and the solid button, the one colour that says where the action is. An app's theme puts its brand in this place.",
+          "description": "The accent, an ultramarine: what is selected, the focus ring, the link and a control that is pressed, the one colour that says where you are. It is no longer the main action's, which is the ink's. An app's theme puts its brand in this place.",
           "steps": "A step is a place on the ramp from light to dark, 25 the lightest and 950 the darkest; only the colour roles read a step, never an element, so a step can move without an element knowing. The solid accent stands at 600 in light and at 400 in dark, its tint at the far light or dark end."
         }
       }

@@ -24,7 +24,7 @@ None.
 
 ## Default
 
-A line across in the line colour, `color.line`, at `border.1` (1 px), with `space.4` (21 px) above and below. The browser's inset border is cleared.
+A line across in the line colour, `color.line`, at `border.1` (1 px), with `space.4` (21 px) above and below. The browser's inset border is cleared. A divider that follows another with nothing between them draws no line and takes no room, so two in a row, as when what stood between them is gone, are one line.
 
 ## States
 

@@ -70,7 +70,7 @@
       },
       "accent": {
         "$value": "{palette.blue.600}",
-        "$description": "The brand's colour where it acts: a solid button, a link, what is selected, the focus ring"
+        "$description": "The brand's colour where it marks: what is selected, a toggle that is on, a link, the focus ring. The main action is the ink's, not the accent's"
       },
       "accentStrong": {
         "$value": "{palette.blue.700}",
@@ -95,6 +95,26 @@
           "hex": "#ffffff"
         },
         "$description": "Text on the accent"
+      },
+      "ink": {
+        "$value": "{palette.gray.950}",
+        "$description": "The main action's ground: the text colour turned into a fill, so the one solid button on a screen stands out without the accent, which marks what is selected. 3:1 on the page, as a control's boundary owes"
+      },
+      "inkStrong": {
+        "$value": "{palette.gray.800}",
+        "$description": "The ink under the pointer"
+      },
+      "onInk": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9922,
+            0.9882,
+            0.9804
+          ],
+          "hex": "#fdfcfa"
+        },
+        "$description": "Text on the ink"
       },
       "danger": {
         "$value": "{palette.red.600}",

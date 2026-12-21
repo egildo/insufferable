@@ -155,130 +155,130 @@
           "colorSpace": "oklch",
           "components": [
             0.98,
-            0.0098,
-            250
+            0.0094,
+            276
           ],
-          "hex": "#f4f9ff"
+          "hex": "#f6f8ff"
         }
       },
       "50": {
-        "$description": "Step 2 of 12 from the lightest, at lightness 0.926 in OKLCH.",
+        "$description": "Step 2 of 12 from the lightest, at lightness 0.9153 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.926,
-            0.0317,
-            249.78
+            0.9153,
+            0.0408,
+            275.99
           ],
-          "hex": "#d7e9fc"
+          "hex": "#dbe1ff"
         }
       },
       "100": {
-        "$description": "Step 3 of 12 from the lightest, at lightness 0.8687 in OKLCH.",
+        "$description": "Step 3 of 12 from the lightest, at lightness 0.8474 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.8687,
-            0.0498,
-            249.55
+            0.8474,
+            0.0679,
+            275.97
           ],
-          "hex": "#bcd7f4"
+          "hex": "#c0cafa"
         }
       },
       "200": {
-        "$description": "Step 4 of 12 from the lightest, at lightness 0.8066 in OKLCH.",
+        "$description": "Step 4 of 12 from the lightest, at lightness 0.7746 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.8066,
-            0.0753,
-            249.33
+            0.7746,
+            0.1024,
+            275.96
           ],
-          "hex": "#9bc4ef"
+          "hex": "#a4b0f7"
         }
       },
       "300": {
-        "$description": "Step 5 of 12 from the lightest, at lightness 0.74 in OKLCH.",
+        "$description": "Step 5 of 12 from the lightest, at lightness 0.6974 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.74,
-            0.1026,
-            249.1
+            0.6974,
+            0.1388,
+            275.94
           ],
-          "hex": "#76b0e9"
+          "hex": "#8794f3"
         }
       },
       "400": {
-        "$description": "Step 6 of 12 from the lightest, at lightness 0.6702 in OKLCH.",
+        "$description": "Step 6 of 12 from the lightest, at lightness 0.6169 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.6702,
-            0.1257,
-            248.88
+            0.6169,
+            0.1709,
+            275.93
           ],
-          "hex": "#519adf"
+          "hex": "#6c77ea"
         }
       },
       "500": {
-        "$description": "Step 7 of 12 from the lightest, at lightness 0.5993 in OKLCH.",
+        "$description": "Step 7 of 12 from the lightest, at lightness 0.5353 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.5993,
-            0.1396,
-            248.66
+            0.5353,
+            0.1939,
+            275.91
           ],
-          "hex": "#2d84cf"
+          "hex": "#5459da"
         }
       },
       "600": {
-        "$description": "Step 8 of 12 from the lightest, at lightness 0.5295 in OKLCH. A lock in the config holds it at #0a6fb8; the ramp does not place it.",
+        "$description": "Step 8 of 12 from the lightest, at lightness 0.4548 in OKLCH. A lock in the config holds it at #403cc4; the ramp does not place it.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.5295,
-            0.1404,
-            248.43
+            0.4548,
+            0.2037,
+            275.9
           ],
-          "hex": "#0a6fb8"
+          "hex": "#403cc4"
         }
       },
       "700": {
-        "$description": "Step 9 of 12 from the lightest, at lightness 0.4355 in OKLCH.",
+        "$description": "Step 9 of 12 from the lightest, at lightness 0.3795 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.4355,
-            0.1196,
-            248.82
+            0.3795,
+            0.1685,
+            275.92
           ],
-          "hex": "#00548f"
+          "hex": "#302d99"
         }
       },
       "800": {
-        "$description": "Step 10 of 12 from the lightest, at lightness 0.3461 in OKLCH.",
+        "$description": "Step 10 of 12 from the lightest, at lightness 0.3087 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.3461,
-            0.0897,
-            249.22
+            0.3087,
+            0.1214,
+            275.95
           ],
-          "hex": "#073b66"
+          "hex": "#23246b"
         }
       },
       "900": {
-        "$description": "Step 11 of 12 from the lightest, at lightness 0.2614 in OKLCH.",
+        "$description": "Step 11 of 12 from the lightest, at lightness 0.2427 in OKLCH.",
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.2614,
-            0.0615,
-            249.61
+            0.2427,
+            0.0774,
+            275.97
           ],
-          "hex": "#082641"
+          "hex": "#171a44"
         }
       },
       "950": {
@@ -288,12 +288,12 @@
           "components": [
             0.18,
             0.05,
-            250
+            276
           ],
-          "hex": "#001226"
+          "hex": "#0c0e27"
         }
       },
-      "$description": "The accent: the selection, the focus ring, the link and the solid button, the one colour that says where the action is. An app's theme puts its brand in this place. A step is a place on the ramp from light to dark, 25 the lightest and 950 the darkest; only the colour roles read a step, never an element, so a step can move without an element knowing. The solid accent stands at 600 in light and at 400 in dark, its tint at the far light or dark end.",
+      "$description": "The accent, an ultramarine: what is selected, the focus ring, the link and a control that is pressed, the one colour that says where you are. It is no longer the main action's, which is the ink's. An app's theme puts its brand in this place. A step is a place on the ramp from light to dark, 25 the lightest and 950 the darkest; only the colour roles read a step, never an element, so a step can move without an element knowing. The solid accent stands at 600 in light and at 400 in dark, its tint at the far light or dark end.",
       "$type": "color"
     },
     "red": {

@@ -51,7 +51,7 @@ It answers the platform's commands: `show-modal`, `close` and `request-close`. T
 
 ## Default
 
-Closed, nothing shows. Open, it lays out what it holds in one column, its children spaced by `space.3` (13 px) and keeping no margin of their own, on the raised surface, `color.raised`, in the text colour, `color.text.1`. Its edge is `color.line` at `border.1` (1 px), its corners `radius.2` (13 px), its padding `space.5` (34 px), and it is `size.measure.3` (521 px) wide unless the window is narrower; it scrolls when it is too tall. The header's title and close button are `space.3` (13 px) apart, the footer's buttons `space.2` (8 px), one step tighter, so that they read as one set of choices.
+Closed, nothing shows. Open, it lays out what it holds in one column, its children spaced by `space.3` (13 px) and keeping no margin of their own, on the raised surface, `color.raised`, in the text colour, `color.text.1`. Its edge is `color.line` at `border.1` (1 px), its corners `radius.2` (13 px), its padding `space.5` (34 px), and it is `size.measure.3` (521 px) wide unless the window is narrower; it scrolls when it is too tall, and then its header and its footer stay in view: each sticks to its edge of the dialog, takes the padding into its own box so that it covers what scrolls beneath, on the dialog's own ground, and what the keyboard reaches is scrolled clear of them by twice the padding. A form round the footer, or round the body and the footer, takes no box of its own. The header's title and close button are `space.3` (13 px) apart, the footer's buttons `space.2` (8 px), one step tighter, so that they read as one set of choices.
 
 ## States
 

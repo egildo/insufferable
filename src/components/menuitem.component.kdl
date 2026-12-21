@@ -1,5 +1,8 @@
 // MenuItem: one button of a menu, in its states. Source: ins.menu.item in tokens/menu.tokens.json.
 // Its axes come from the item's parts: pointer, focus and availability.
+// An item may begin with an icon, ins.menu.item.icon wide, and end with a shortcut, a Kbd, pushed to the end; an item
+// without an icon in a menu where another has one is padded by the icon's width and the gap, so its words keep the line.
+// Both are placed by the stylesheet; this drawing is the item alone.
 // The stylesheet's outline is drawn inside the item, as a tab's is, so here it is the item's own stroke: always there,
 // clear at rest, the accent when focused. The text binds the group too, for its colour and its style.
 component MenuItem tokens="{ins.menu.item}"

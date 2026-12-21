@@ -46,12 +46,13 @@ The native table: nothing; the stylesheet draws it.
 ## Reads
 
 - **The native table, by element name:** `table`, `th`, `td` and `caption`. A row's header, a `th` in the body, is drawn as a header too.
-- **No class.** `<insufferable-table>` is not a variant but the element that wraps the table.
+- **One class, `numeric`,** on the header cell of a column of figures. `<insufferable-table>` is not a variant but the element that wraps the table.
 - **On a header cell in a `thead`:** `aria-sort`, which makes its column sortable and says its order, and the `<button>` inside it, which holds its title, as the [Authoring Practices' sortable table](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/) has it; whether the button has a `command`.
 - **A cell, when sorting:** the `value` of a `<data>` or the `datetime` of a `<time>` it holds, else its text. Two numbers sort as numbers; any other text in the language of the nearest `lang` around the element, or around the host of its shadow root, or the document's, with digits by value and in any case.
 - **The checkboxes:** the one in the `thead`, and those in the bodies that are not `disabled`, with their `checked`, and their `change`.
 - It watches the rows and the headers coming and going, and the `checked` and `disabled` attributes of the boxes. A box whose `checked` property is set by script writes no attribute and sends no `change`, so the platform tells no one and the header's box shows it at the next change; an app that checks boxes so sends their `change` itself.
-- **The platform's own states:** on a sort button `:hover` and `:focus-visible`; on a row `:has(input:checked)`.
+- **A column of figures:** a cell holding one `<data>` as its only element, `:has(> data:only-child)`, needs no class; a header cell, which has nothing of the sort in its markup, takes `class="numeric"`, and so does a cell whose number is bare text. The one class the table reads.
+- **The platform's own states:** on a sort button `:hover` and `:focus-visible`; on a row `:has(> :first-child input[type=checkbox]:checked)`: the box in the first cell is the row's; a switch or a radio in another column does not select it.
 - **The tokens:** the group `ins.table`, in `tokens/table.tokens.json`, and nothing outside it; each of its tokens is an alias of a role or a scale, but the sort mark's face, `font.family.icon`, and its line, `font.lineHeight.tight`.
 
 ## Sends
@@ -62,7 +63,9 @@ The native table: nothing; the stylesheet draws it.
 
 Unless the app cancels `--sort`, the element sets `aria-sort` on the header that sent it, `ascending` then `descending` at each press, and `none` on the others, and puts the rows of each `<tbody>` in that order. The sort is stable: rows with the same key keep the order they had. An app that holds its rows elsewhere cancels the command, sorts, and writes `aria-sort` itself.
 
-Drawn, the borders collapse and the rows are divided by a line, `color.line` at `border.1` (1 px). A cell is in the body style, `typography.body`, in `color.text.1`, padded `space.2` (8 px) above and below and `space.3` (13 px) along the line; it starts where the text starts, in either direction, and sits at the top of its row. A header cell, `th`, is quieter, `color.text.2`, in the label style, `typography.label`, over a stronger line, `color.lineStrong`. The caption is quieter, `color.text.2`, in the label style, at the start, padded `space.2` (8 px) above and below.
+Drawn, the borders collapse and the rows are divided by a line, `color.line` at `border.1` (1 px). A cell is in the body style, `typography.body`, in `color.text.1`, padded `space.2` (8 px) above and below and `space.3` (13 px) along the line; it starts where the text starts, in either direction, and sits at the top of its row. A header cell, `th`, is quieter, `color.text.2`, in the label style, `typography.label`, over a stronger line, `color.lineStrong`.
+
+**A column of figures ends where its figures end.** A cell holding one `<data>`, and a header cell or a cell marked `numeric`, are aligned to the end, `text-align: end`, in tabular figures, `font-variant-numeric: tabular-nums`, so the digits of an amount line up whatever its value; both follow the direction, so in right to left the figures stand at the left. A text column keeps the start. In a sortable numeric column the mark stands before the title, the button reversed, so that the title ends at the figures' edge and the mark does not push it in. The caption is quieter, `color.text.2`, in the label style, at the start, padded `space.2` (8 px) above and below.
 
 `<insufferable-table>` is a box that scrolls sideways when the table is wider than it, and up when the app gives it a height; the table fills its width, and the header stays at the top of it (`position: sticky`), on the surface, `color.surface`, so the rows do not show through. A sortable column's title is a button as quiet as the header, with corners of `radius.1` (8 px) and a mark after it, `space.1` (5 px) away: a glyph of the icon font, two chevrons while unsorted, an arrow up for ascending, an arrow down for descending.
 
@@ -70,7 +73,7 @@ Drawn, the borders collapse and the rows are divided by a line, `color.line` at 
 
 - **Sorted** (`aria-sort="ascending"` or `"descending"`): the column's title is in the text colour, `color.text.1`, the others in the header's quieter one, and the mark is the order's arrow.
 - **A title under the pointer** (`:hover`) takes the first text colour, to show it can be pressed.
-- **A selected row,** whose box is checked, takes the accent's tint, `color.accentTint`.
+- **A selected row,** whose box is checked, takes the accent's tint, `color.accentTint`, and a bar of the accent, `color.accent`, `border.2` (2 px) wide at the start of its first cell. It keeps both whether or not the table has focus: the focus is on a checkbox, which draws its own ring, and a row on the full accent would swallow the checkbox, which is the accent too. The tree and the listbox, whose selection has no control of its own, take the full accent while they have focus. In forced colours the tint is dropped and the bar, a border, is kept.
 - **The header's box** is checked when every row is, and shows, as a checkbox does, that only some are (`indeterminate`).
 
 ## Keyboard
@@ -83,7 +86,7 @@ A sort button, reached from the keyboard (`:focus-visible`), draws the ring outs
 
 ## Right to left
 
-Cells start where the text starts, at the right, and the columns run from the right, as a table's do. The mark follows the title, to its left. Nothing is mirrored by the element.
+Cells start where the text starts, at the right, and the columns run from the right, as a table's do. The mark follows the title, to its left; in a numeric column it stands before it, to its right, and the figures end at the left. Nothing is mirrored by the element.
 
 ## Contrast
 
@@ -94,8 +97,9 @@ The pairs it forms, in light and in dark, as measured on the hex values of the b
 | `text.1` on `surface`, a cell, and a sorted or pointed title | 4.5 | 16.92 | 14.88 | gated |
 | `text.2` on `surface`, a header cell and the caption | 4.5 | 4.96 | 6.73 | gated |
 | `lineStrong` on `surface`, the line under the header | 3 | 3.49 | 4.84 | gated |
-| `text.1` on `accentTint`, a selected row | 4.5 | 16.39 | 13.20 | gated |
-| `accent` on `surface`, the focus ring | 3 | 5.15 | 5.81 | gated, at 4.5 |
+| `text.1` on `accentTint`, a selected row | 4.5 | 16.35 | 14.20 | gated |
+| `accent` on `accentTint`, the bar of a selected row | 3 | 7.44 | 7.99 | gated, at 4.5 |
+| `accent` on `surface`, the focus ring | 3 | 7.70 | 8.37 | gated, at 4.5 |
 
 The line between the rows, `line` on `surface`, 1.28:1 in light and 1.68:1 in dark, owes nothing: it parts rows that their text already tells apart.
 
@@ -105,4 +109,4 @@ The table is drawn the same. The sort buttons do nothing, the boxes check one by
 
 ## Not built
 
-Numbers aligned to the end; a row under the pointer; a grid in the Authoring Practices' sense, with the arrows moving from cell to cell and cells that are edited; a column that is resized, moved or hidden; sorting by more than one column; virtual scrolling. Whether any of them is a table or another element is open.
+A row under the pointer; a grid in the Authoring Practices' sense, with the arrows moving from cell to cell and cells that are edited; a column that is resized, moved or hidden; sorting by more than one column; virtual scrolling. Whether any of them is a table or another element is open.

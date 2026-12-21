@@ -4,18 +4,39 @@
  * action that fills the place, centred in a dashed hairline. Its children are spaced by its gap
  * and keep no margin of their own. A place that stands for a region of the page is named by its
  * heading, `aria-labelledby`.
+ *
+ * It measures its own width and, below 20rem, a pane's, sets a small icon, a heading and words of a pane's
+ * size; the same markup serves a page and a pane. Words wrap wherever they must and a button's label wraps
+ * within the box, so the icon and the action are never cut off by the edge.
  */
 
 :is(section, div).empty {
   display: grid;
   justify-items: center;
   box-sizing: border-box;
+  /* A container of its inline size has no width of its own, so it takes its parent's, and in a row it shares it. */
+  inline-size: 100%;
+  container-type: inline-size;
   border-style: dashed;
   text-align: center;
   @apply --ins-empty;
 
   & > * {
     margin: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  & :is(button, .button) {
+    max-inline-size: 100%;
+    white-space: normal;
+  }
+
+  & > :has(> button) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: inherit;
   }
 
   & > :is(h1, h2, h3, h4) {
@@ -24,5 +45,21 @@
 
   & > insufferable-icon {
     font-size: t(insufferable.ins.empty.icon.fontSize);
+  }
+}
+
+@container (inline-size < 20rem) {
+  :is(section, div).empty {
+    & > :is(h1, h2, h3, h4) {
+      @apply --ins-empty-narrow-heading;
+    }
+
+    & > p:not(:has(> button)) {
+      @apply --ins-empty-narrow-words;
+    }
+
+    & > insufferable-icon {
+      font-size: t(insufferable.ins.empty.narrow.icon.fontSize);
+    }
   }
 }

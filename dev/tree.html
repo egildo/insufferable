@@ -9,7 +9,7 @@
 <script type="module" src="../dist/components/tree.js"></script>
 <script type="module" src="page.js"></script>
 
-<p>A document's structure, <code>&lt;insufferable-tree&gt;</code> over nested lists. The arrows move, open and close; Enter or a click selects; typing finds a node. A click on a chevron opens or closes its node.</p>
+<p>A document's structure, <code>&lt;insufferable-tree&gt;</code> over nested lists. The arrows move, open and close; Enter or a click selects; typing finds a node. A click on a chevron opens or closes its node. The selected node is the accent's tint with a bar at its start; while the tree has focus it is the full accent, and the ring moves apart from it. Click or press Tab into the first tree to see it, then into the second to see the first let go.</p>
 
 <insufferable-tree aria-label="Structure">
   <ul>
@@ -42,6 +42,20 @@
       </ul>
     </li>
     <li><span><small class="tag">Section</small> <span>Informazioni utili</span> <code>#info</code></span></li>
+  </ul>
+</insufferable-tree>
+
+<p>A second tree beside it, with its own selection: whichever has no focus keeps the tint and the bar.</p>
+
+<insufferable-tree aria-label="Another structure">
+  <ul>
+    <li aria-expanded="true">
+      <span><small class="tag">Section</small> <span>Importo da pagare</span> <code>.amount</code></span>
+      <ul>
+        <li aria-selected="true"><span><small class="tag">Paragraph</small> <span>130,72 €</span></span></li>
+        <li><span><small class="tag">Paragraph</small> <span>Entro il 24/10/2026</span></span></li>
+      </ul>
+    </li>
   </ul>
 </insufferable-tree>
 

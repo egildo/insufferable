@@ -1,8 +1,9 @@
 /*
  * calendar: `<insufferable-calendar>`, a month of days. The element draws it: a heading with the
  * month's name between the buttons that change the month, and a table of weeks under the
- * weekdays, a day to a cell. The chosen day takes the accent, today has a ring in the accent, a
- * day out of range is quiet, and the day under the pointer has the fill. A day is a button the
+ * weekdays, a day to a cell. The chosen day takes the accent, today has a fine ring in the accent, a
+ * day out of range is quiet, and the day under the pointer has the fill. When today is also the chosen
+ * day, a second ring is drawn inside the fill, and a focus ring lies on the day's edge, over both. A day is a button the
  * size of a control; the table's own cell rules, the line under a row and the padding, are taken
  * off inside it.
  */
@@ -55,6 +56,25 @@ insufferable-calendar {
     outline-style: solid;
     font-variant-numeric: tabular-nums;
     cursor: default;
+    position: relative;
     @apply --ins-calendar-day;
+
+    /* The rows touch, so the focus ring on a day's edge lies over its neighbours' edges: the day in focus is drawn
+       above them, and no neighbour's ground covers its ring. */
+    &:focus-visible {
+      z-index: 1;
+    }
+
+    /* Today's ring is the border, which a chosen day's fill would cover to its edge. The chosen
+       day that is also today draws a second ring inside its fill, in the colour of its text, so
+       that the two marks are both seen and the fill keeps the size of the others. */
+    &[aria-current=date]:where([aria-selected=true] > *)::after {
+      content: '';
+      position: absolute;
+      inset: calc(2 * t(insufferable.ins.calendar.day.selected.today.borderWidth));
+      border: t(insufferable.ins.calendar.day.selected.today.borderWidth) solid currentColor;
+      border-radius: inherit;
+      pointer-events: none;
+    }
   }
 }

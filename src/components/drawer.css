@@ -27,6 +27,23 @@ dialog.drawer {
     margin-inline: 0 auto;
   }
 
+  /* The dialog's title and actions stick to the two edges, as in the dialog; here they take
+     the drawer's own padding, which an app may set apart from the dialog's. */
+  & > header {
+    inset-block-start: calc(-1 * t(insufferable.ins.drawer.padding));
+    margin-block-start: calc(-1 * t(insufferable.ins.drawer.padding));
+    padding-block-start: t(insufferable.ins.drawer.padding);
+  }
+
+  & > footer,
+  & > form > footer {
+    inset-block-end: calc(-1 * t(insufferable.ins.drawer.padding));
+    margin-block-end: calc(-1 * t(insufferable.ins.drawer.padding));
+    padding-block-end: t(insufferable.ins.drawer.padding);
+  }
+
+  scroll-padding-block: calc(2 * t(insufferable.ins.drawer.padding));
+
   &[open] {
     display: grid;
     align-content: start;

@@ -7,25 +7,12 @@
 <link rel="stylesheet" href="page.css">
 <link rel="help" href="../src/components/skeleton.md">
 <script type="module" src="page.js"></script>
-<style>
-  /* The skeleton's own composition: a round one beside two short bars, which grow to the card's width. */
-  .card .head { display: flex; gap: var(--ins-space-3); align-items: center; }
-  .card .lines { display: grid; gap: var(--ins-space-2); flex: 1; }
-</style>
-
 <p>What stands where content will be while it loads. It is decoration, hidden from assistive technology; the region that loads says so with <code>aria-busy</code>.</p>
 
 <p><button id="toggle" aria-pressed="false">Load the card</button></p>
 
 <article class="card" id="region" aria-busy="true" aria-labelledby="who">
-  <div class="head">
-    <div class="skeleton circle" aria-hidden="true"></div>
-    <div class="lines">
-      <div class="skeleton" aria-hidden="true" style="inline-size: 40%"></div>
-      <div class="skeleton" aria-hidden="true" style="inline-size: 25%"></div>
-    </div>
-  </div>
-  <div class="skeleton" aria-hidden="true"></div>
+  <div class="skeleton" aria-hidden="true" style="font: var(--ins-heading-h3-font); inline-size: 50%"></div>
   <div class="skeleton" aria-hidden="true"></div>
   <div class="skeleton" aria-hidden="true" style="inline-size: 70%"></div>
 </article>
@@ -39,7 +26,7 @@
     region.setAttribute('aria-busy', String(!loaded));
     toggle.textContent = loaded ? 'Show the skeleton' : 'Load the card';
     region.innerHTML = loaded
-      ? '<h2 id="who">Paola Esempio</h2><p>Keeps the notebook, and the quince paste.</p><p>Last edited today.</p>'
+      ? '<h3 id="who">Paola Esempio</h3><p>Keeps the notebook, and the quince paste.</p><p>Last edited today, at noon.</p>'
       : skeletons;
   };
 </script>

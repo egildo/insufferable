@@ -7,9 +7,11 @@
   text one step smaller. The index is read as it stands and written back with the overrides after its stylesheet, so
   there is no second copy of its markup to keep in step. Nothing else is changed.
 
-  What it shows, measured on 2026-12-18: the two compound. The page's text style is written on the root, so a smaller
-  `font.size.md` makes the rem itself 13px, and every dimension cut from the ladder shrinks with it: a button stands
-  23.6px high and not 29, and its label is 10.6px and not 13. The density is not settled by these two overrides.
+  What it shows, measured on 2026-12-21: the two no longer compound. The base writes the page's text style on the body
+  and not on the root, so the rem stays the reader's 16px whatever the body size becomes, and a smaller `font.size.md`
+  shrinks the text alone. A button stands 29px high with its label at 13px, an input and a select 29.5px, and the body
+  text is 13px while the root stays 16px. Density is an app's choice, made by these two overrides, and the default stays
+  34px with text at 1rem. The studio opts in the same way, on its host.
 -->
 <script type="module">
   const overrides = '<style>:root { --ins-size-control: var(--ins-quanta-lu-29); --ins-font-size-md: var(--ins-quanta-fi-13); }</style>';

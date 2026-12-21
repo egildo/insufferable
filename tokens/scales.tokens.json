@@ -420,6 +420,14 @@
         },
         "$description": "The ring drawn inside its element: a row, a tab, an option, where a ring outside would be clipped or cover a neighbour"
       },
+      "edge": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$description": "The ring drawn on its element's edge, neither inside nor out: a grid of cells that touch, where a ring outside would reach into the next row"
+      },
       "outset": {
         "$type": "dimension",
         "$value": {

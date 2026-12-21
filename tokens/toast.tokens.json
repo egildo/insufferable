@@ -1,7 +1,18 @@
 {
   "ins": {
     "toast": {
-      "$description": "A message that comes and goes without being asked for: the raised surface and its shadow, a bar at the start in the accent, the words and, when it can be undone or closed, buttons. It comes in with a short fade and rise on the shared curve, quick enough not to hold up what it reports. class=danger is an error.",
+      "$description": "A message that comes and goes without being asked for: the raised surface and its shadow, a bar at the start in the accent, the words and, when it can be undone or closed, buttons. It comes in with a short fade and rise on the shared curve, quick enough not to hold up what it reports. class=warn is a warning and class=danger an error.",
+      "$extensions": {
+        "com.toghen": {
+          "css": {
+            "parts": {
+              "variant": {
+                "warn": ".warn"
+              }
+            }
+          }
+        }
+      },
       "color": {
         "$value": "{ins.color.text.1}"
       },
@@ -43,6 +54,12 @@
           "$value": "{ins.color.danger}"
         },
         "$description": "class=danger, an error: the bar in the danger, so that it is told from a plain message before it is read."
+      },
+      "warn": {
+        "borderInlineStartColor": {
+          "$value": "{ins.color.warn}"
+        },
+        "$description": "class=warn, what should be heeded before going on, such as a value changed elsewhere: the bar in the warning, as the callout's is. The words carry the warning too, since a bar is colour alone."
       },
       "transitionTimingFunction": {
         "$value": "{ins.motion.ease}"

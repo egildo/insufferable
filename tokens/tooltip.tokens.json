@@ -23,6 +23,12 @@
       "maxInlineSize": {
         "$value": "{ins.size.measure.1}"
       },
+      "edge": {
+        "$description": "The room a hint keeps from the window's edge when its control is near it: the hint is kept inside the window, with this gap, and is no wider than the window less the two gaps, so that a long hint, or a chord of keys, is never cut off by the edge it nears.",
+        "marginInline": {
+          "$value": "{ins.space.2}"
+        }
+      },
       "font": {
         "$value": "{ins.typography.small}"
       },

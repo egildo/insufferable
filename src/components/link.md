@@ -50,10 +50,10 @@ The pairs it forms, in light and in dark, measured with `contrast` from `src/col
 
 | Pair | Owes | Light | Dark | |
 |---|---|---|---|---|
-| `accent` on `surface`, the link | 4.5 | 5.15 | 5.81 | gated |
-| `accentStrong` on `surface`, under the pointer | 4.5 | 7.69 | 7.57 | gated |
-| `accent` beside `text.1`, the colour alone | 3 | 3.29 | 2.56 | not gated: the underline sets the link apart |
-| `accent` on `surface`, the focus ring | 3 | 5.15 | 5.81 | gated, at 4.5 |
+| `accent` on `surface`, the link | 4.5 | 7.70 | 8.37 | gated |
+| `accentStrong` on `surface`, under the pointer | 4.5 | 10.44 | 10.80 | gated |
+| `accent` beside `text.1`, the colour alone | 3 | 2.20 | 1.78 | not gated: the underline sets the link apart |
+| `accent` on `surface`, the focus ring | 3 | 7.70 | 8.37 | gated, at 4.5 |
 
 ## Without script
 

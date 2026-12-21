@@ -1,11 +1,14 @@
 /*
  * tag: `<small class="tag">`, a kind or a status beside a name: "String",
- * "inherited". Small capitals on the fill. The capitals are the stylesheet's,
- * so the text is written as it reads and is spoken as written.
+ * "inherited". Small capitals in an outline, in the quieter text colour: a tag
+ * classifies a name and does not ask to be read first, so it carries no fill. The
+ * capitals are the stylesheet's, so the text is written as it reads and is
+ * spoken as written.
  */
 
 small.tag {
   display: inline-block;
+  border-style: solid;
   text-transform: uppercase;
   @apply --ins-tag;
 }

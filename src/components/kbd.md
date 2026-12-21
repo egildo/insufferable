@@ -55,7 +55,7 @@ The pairs it forms, in light and in dark, as measured on the hex values of the b
 | `lineStrong` on `surface`, the edge on the page | 3 | 3.49 | 4.84 | gated |
 | `lineStrong` on `fill`, the edge on the cap's own ground | 3 | 3.29 | 3.84 | not gated |
 
-A key keeps its own colours wherever it sits: on a solid button's accent and in a tooltip, whose ground is the inverse of the page's, it is a cap of the page's scheme on that ground.
+A key keeps its own colours wherever it sits: on a solid button's accent and in a tooltip, whose ground is the inverse of the page's, it is a cap of the page's scheme on that ground. A chord near the window's edge wraps between its keys, since its row wraps: in a tooltip, which is kept inside the window, a long chord falls to a second line and no key is cut. In a menu a key is at the end of its item, pulled in by the menu's own token so that it does not make the item taller.
 
 ## Without script
 

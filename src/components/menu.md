@@ -27,6 +27,7 @@ It writes the roles and the label at once, again whenever the app adds or remove
 ## Reads
 
 - **No class.** It has one look; an `hr` inside is the platform's separator, and an icon may sit before an item's words.
+- **A shortcut,** a `kbd` last in an item, and **the mark of a submenu,** the last icon of an item with `aria-haspopup`, which go to the end of the item. The element reads and writes nothing for them; the stylesheet places them.
 - **On each item:** `hidden`, `disabled` or `aria-disabled="true"`, which take it out of the walk, out of the landing on opening, and out of the closing on a click. They are read when a key is pressed or the menu opens, not watched.
 - **Its opening button,** by its `commandfor`, and the keys pressed on it.
 - **Whether it is open,** the platform's `:popover-open`, and the platform's `toggle` on itself.
@@ -44,7 +45,7 @@ Open is the platform's. The popover opens and closes on the platform's commands,
 
 Drawn, the menu is a column of items on the raised surface, `color.raised`, in `color.text.1`, with an edge of `color.line` at `border.1` (1 px), corners of `radius.1` (8 px), a padding of `space.1` (5 px), and the raised shadow, `shadow.raised`, which is clear in dark. It is placed by anchor positioning, `space.1` (5 px) under its button, at its start, and flips above when there is no room below; a popover takes the button that opened it as its anchor. Without anchor positioning it opens where the browser puts a popover.
 
-An item is a plain button across the menu, in the label style, `typography.label`, on one line, its words at the start: padded `space.2` (8 px) above and below and `space.3` (13 px) along the line, with corners of `radius.1` (8 px), and an icon `space.2` (8 px) before the words. A separator, `hr`, is the divider's line with `space.1` (5 px) above and below, across the menu: the browser's auto margins along the line, which in the menu's grid would shrink it to nothing, are cleared.
+An item is a plain button across the menu, in the label style, `typography.label`, on one line, its words at the start: padded `space.2` (8 px) above and below and `space.3` (13 px) along the line, as a combobox's option is, so that a menu and a list of options, both lists of choices in a layer, set their words at one inset; with corners of `radius.1` (8 px), and an icon `space.2` (8 px) before the words. An icon at the start, a shortcut or a submenu's mark at the end are on the same two insets in every item, since every item runs the width of the menu. In a menu where some items have an icon and others have none, the others are padded by the icon's width, `size.icon` (21 px), and the gap, so their words are on the same line; a menu in which no item has an icon has no such room. A shortcut's cap is pulled in by `space.1` (5 px) above and below, so a key does not make its item taller than the others. The mark of a submenu is mirrored right to left. The menu flips above when there is no room below, and to the other side of its button when there is none toward the end of the line. A separator, `hr`, is the divider's line with `space.1` (5 px) above and below, across the menu: the browser's auto margins along the line, which in the menu's grid would shrink it to nothing, are cleared.
 
 ## States
 

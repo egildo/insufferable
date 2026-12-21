@@ -13,6 +13,7 @@
 
 <p class="row">
   <button id="saved">Save the recipe</button>
+  <button id="warned">Save over a change</button>
   <button id="failed">Fail to save</button>
 </p>
 
@@ -22,11 +23,11 @@
   // The app: it owns the list and the time-out, and stops the time-out while the pointer or the focus is on the toast.
   const region = document.querySelector('.toasts');
   let count = 0;
-  function toast(text, { danger = false, undo = false } = {}) {
+  function toast(text, { danger = false, warn = false, undo = false } = {}) {
     const item = document.createElement('div');
-    item.className = danger ? 'toast danger' : 'toast';
+    item.className = danger ? 'toast danger' : warn ? 'toast warn' : 'toast';
     item.id = `toast-${++count}`;
-    if (danger) item.setAttribute('role', 'alert');
+    if (danger || warn) item.setAttribute('role', 'alert');
     item.innerHTML = `<p></p>${undo ? '<button class="plain">Undo</button>' : ''}<button class="plain" aria-label="Dismiss" commandfor="${item.id}" command="--dismiss"><insufferable-icon name="x"></insufferable-icon></button>`;
     item.querySelector('p').textContent = text;
     region.append(item);
@@ -40,6 +41,7 @@
     if (event.command === '--dismiss') event.source.closest('.toast').remove();
   }, { capture: true });
   saved.onclick = () => toast('Quince paste saved.', { undo: true });
+  warned.onclick = () => toast('Changed elsewhere to 131,04 €. The value was kept as it is here. Take theirs to change it.', { warn: true, undo: true });
   failed.onclick = () => toast('The recipe could not be saved. The notebook is full.', { danger: true });
 </script>
 </html>

@@ -36,7 +36,7 @@
         }
       },
       "day": {
-        "$description": "One day: a button the size of a control. Under the pointer the fill; the chosen day takes the accent; today has a ring in the accent; a day out of range is quiet.",
+        "$description": "One day: a button the size of a control. Under the pointer the fill; the chosen day takes the accent; today has a fine ring in the accent; a day out of range is quiet. All three marks can fall on one day: the ring, the fill inside it, and the focus ring on the day's edge.",
         "$extensions": {
           "com.toghen": {
             "css": {
@@ -79,7 +79,7 @@
           "$value": "{ins.ring.width}"
         },
         "outlineOffset": {
-          "$value": "{ins.ring.inset}"
+          "$value": "{ins.ring.edge}"
         },
         "font": {
           "$value": "{ins.typography.body}"
@@ -97,13 +97,13 @@
           }
         },
         "focus": {
-          "$description": "The focused day draws the ring inside its own box: the days touch, and a ring outside would cover the next one.",
+          "$description": "The focused day draws the ring outside its own box, with a gap, so that it reads apart from the fill and from today's ring, which both sit on the edge. The days of a row are wider apart than the ring is thick, so the ring covers no neighbour.",
           "outlineColor": {
             "$value": "{ins.ring.color}"
           }
         },
         "today": {
-          "$description": "Today is drawn by its border in the accent, not by its ground, so that it stays visible when it is also the chosen day.",
+          "$description": "Today is drawn by a fine ring: its border in the accent, not its ground, so that it stays visible when it is also the chosen day.",
           "borderColor": {
             "$value": "{ins.color.accent}"
           }
@@ -120,6 +120,12 @@
             "$description": "The chosen day under the pointer darkens its accent, as the fill does on the other days.",
             "backgroundColor": {
               "$value": "{ins.color.accentStrong}"
+            }
+          },
+          "today": {
+            "$description": "The chosen day that is also today keeps its ring and gains a second, inside the fill, in the colour of the text on it, so that both marks read; the fill is not made smaller to leave room, which would shrink it below its neighbours. Its thickness is this.",
+            "borderWidth": {
+              "$value": "{ins.border.1}"
             }
           }
         },

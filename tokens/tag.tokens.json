@@ -1,12 +1,12 @@
 {
   "ins": {
     "tag": {
-      "$description": "A tag: small class=tag, a kind or a status in small capitals on the fill.",
+      "$description": "A tag: small class=tag, a kind or a status in small capitals, drawn as an outline and not a fill, so that it classifies and does not call.",
       "color": {
-        "$value": "{ins.color.text.1}"
+        "$value": "{ins.color.text.2}"
       },
       "backgroundColor": {
-        "$value": "{ins.color.fill}"
+        "$value": "{ins.color.clear}"
       },
       "borderRadius": {
         "$value": "{ins.radius.round}"
@@ -16,6 +16,12 @@
       },
       "font": {
         "$value": "{ins.typography.caps}"
+      },
+      "borderColor": {
+        "$value": "{ins.color.line}"
+      },
+      "borderWidth": {
+        "$value": "{ins.border.1}"
       }
     }
   }

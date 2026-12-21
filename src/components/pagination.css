@@ -5,7 +5,9 @@
  * `aria-current="page"` and takes the accent; a page out of reach has
  * `aria-disabled="true"`. The previous and next items hold an icon and are named
  * by `aria-label`. The element keeps no state: it is the app that says which
- * page is current.
+ * page is current. The page numbers are tabular figures, so that every digit
+ * takes the same width and the row does not move as the current page changes;
+ * a three-digit page keeps its room and the row wraps at the page's edge.
  */
 
 ul.pagination {
@@ -27,6 +29,7 @@ ul.pagination {
     border: 0;
     outline-style: solid;
     font: inherit;
+    font-variant-numeric: tabular-nums;
     text-decoration: none;
     @apply --ins-pagination-item;
   }

@@ -66,6 +66,22 @@
     <button><insufferable-icon name="mail"></insufferable-icon> By mail</button>
     <button><insufferable-icon name="printer"></insufferable-icon> Print</button>
   </insufferable-menu>
+  <p>Icons, words, shortcuts and the marks of submenus keep one inset, whatever an item holds. A menu where only some items have an icon gives the others its room; a menu with none has no gutter.</p>
+  <p class="row">
+    <button commandfor="inset-mixed" command="toggle-popover">Mixed <insufferable-icon name="chevron-down"></insufferable-icon></button>
+    <button commandfor="inset-plain" command="toggle-popover">No icons <insufferable-icon name="chevron-down"></insufferable-icon></button>
+  </p>
+  <insufferable-menu id="inset-mixed" popover>
+    <button><insufferable-icon name="mail"></insufferable-icon> By mail <kbd>⌘M</kbd></button>
+    <button><insufferable-icon name="printer"></insufferable-icon> Print <kbd>⌘P</kbd></button>
+    <button>Copy the link <kbd>⌘L</kbd></button>
+    <button aria-haspopup="menu"><insufferable-icon name="mail"></insufferable-icon> Share with <insufferable-icon name="chevron-right"></insufferable-icon></button>
+  </insufferable-menu>
+  <insufferable-menu id="inset-plain" popover>
+    <button>Cut <kbd>⌘X</kbd></button>
+    <button>Copy <kbd>⌘C</kbd></button>
+    <button aria-haspopup="menu">Paste special <insufferable-icon name="chevron-right"></insufferable-icon></button>
+  </insufferable-menu>
 </section>
 
 <section id="states">

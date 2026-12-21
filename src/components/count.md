@@ -50,6 +50,8 @@ None of its own. It is drawn in its control's colour on its control's ground, an
 
 The same. A count is text drawn by a stylesheet.
 
+A count with three digits keeps its figures tabular, so a count that grows from 99 to 128 widens by one digit and moves nothing but its own end.
+
 ## Not built
 
 A badge: a count on a ground of its own, apart from its control's colour.

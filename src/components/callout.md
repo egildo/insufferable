@@ -7,6 +7,7 @@ A note set apart from the text around it, styled by its role. There is no native
 ```
 
 - **It holds any flow content,** paragraphs, lists, an icon, a link; its first and last child sit flush with its edges.
+- **The warning is drawn in three places,** and each says it in words and not in colour alone: the callout, whose bar is `color.warn` and whose words say what changed and to what; the toast, whose `class="warn"` bar is the same colour on the raised surface; and the log's line, whose status draws a triangle as well as the amber. The composition section of the page draws the three together. In grey the callout and the toast are told from a plain one by their words, and the log line by its triangle.
 
 Its page is [`dev/callout.html`](../../dev/callout.html), which links back here.
 
@@ -56,16 +57,16 @@ The pairs it forms, in light and in dark, measured on the hex values of the buil
 
 | Pair | Owes | Light | Dark | |
 |---|---|---|---|---|
-| `text.1` on `accentTint`, its text | 4.5 | 16.39 | 13.20 | gated |
-| `accent` on `accentTint`, a link and the bar | 4.5 | 4.99 | 5.16 | gated |
-| `accentStrong` on `accentTint`, a link under the pointer | 4.5 | 7.45 | 6.71 | gated |
+| `text.1` on `accentTint`, its text | 4.5 | 16.35 | 14.20 | gated |
+| `accent` on `accentTint`, a link and the bar | 4.5 | 7.44 | 7.99 | gated |
+| `accentStrong` on `accentTint`, a link under the pointer | 4.5 | 10.09 | 10.31 | gated |
 | `text.1` on `warnTint` | 4.5 | 16.35 | 14.04 | gated |
-| `accent` on `warnTint`, a link | 4.5 | 4.97 | 5.49 | gated |
-| `accentStrong` on `warnTint`, a link under the pointer | 4.5 | 7.43 | 7.14 | gated |
+| `accent` on `warnTint`, a link | 4.5 | 7.44 | 7.90 | gated |
+| `accentStrong` on `warnTint`, a link under the pointer | 4.5 | 10.09 | 10.19 | gated |
 | `warn` on `warnTint`, the bar | 3 | 4.91 | 6.03 | gated |
 | `text.1` on `dangerTint` | 4.5 | 16.32 | 13.60 | gated |
-| `accent` on `dangerTint`, a link | 4.5 | 4.96 | 5.31 | gated |
-| `accentStrong` on `dangerTint`, a link under the pointer | 4.5 | 7.41 | 6.91 | gated |
+| `accent` on `dangerTint`, a link | 4.5 | 7.42 | 7.65 | gated |
+| `accentStrong` on `dangerTint`, a link under the pointer | 4.5 | 10.07 | 9.87 | gated |
 | `danger` on `dangerTint`, the bar | 3 | 5.41 | 6.57 | gated |
 
 ## Without script

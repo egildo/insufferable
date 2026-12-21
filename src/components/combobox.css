@@ -16,15 +16,25 @@ insufferable-combobox {
 
 insufferable-combobox > ul[role=listbox] {
   box-sizing: border-box;
+  max-inline-size: 100%;
   margin: 0;
   list-style: none;
   overflow-y: auto;
   border-style: solid;
   @apply --ins-combobox;
 
+  /* An option is one line, cut short where the list ends; the active one wraps, so a key that reaches it shows it whole. */
   & > li {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
     cursor: default;
     @apply --ins-combobox-option;
+
+    &[aria-selected=true] {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
   }
 
   & > li.empty {

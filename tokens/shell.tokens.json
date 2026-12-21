@@ -63,6 +63,15 @@
           "font": {
             "$value": "{ins.typography.label}"
           }
+        },
+        "path": {
+          "$description": "A path or an address in the head, a code element beside the heading: in the code style at the small size, in the second grey, so that it stays under the heading it names and not above it, whatever the size of the text around it. It takes the room the heading and the buttons leave, and ellipsises.",
+          "color": {
+            "$value": "{ins.color.text.2}"
+          },
+          "font": {
+            "$value": "{ins.typography.code}"
+          }
         }
       },
       "group": {

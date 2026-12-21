@@ -16,6 +16,19 @@
   <label>Waiting for the server <progress></progress></label>
 </div>
 
+<h2>At 0, 50 and 100</h2>
+<div class="stack fill">
+  <label>Upload, 0% <progress value="0" max="100"></progress></label>
+  <label>Upload, 50% <progress value="50" max="100"></progress></label>
+  <label>Upload, 100% <progress value="100" max="100"></progress></label>
+</div>
+
+<h2>On a raised surface</h2>
+<section class="card" aria-label="Upload">
+  <label>Upload, 0% <progress value="0" max="100"></progress></label>
+  <label>Meter, 50 of 100 <meter min="0" max="100" low="60" high="85" optimum="0" value="50"></meter></label>
+</section>
+
 <h2>Spinner</h2>
 <p><code>&lt;progress class="spinner"&gt;</code>: the same element as a ring, for something with no end to show.</p>
 <p class="row"><progress class="spinner" aria-label="Loading"></progress> Loading the pantry</p>

@@ -1,7 +1,8 @@
 /*
  * skeleton: `<div class="skeleton" aria-hidden="true">`, what stands where content will be while
- * it loads. It is a quiet bar as wide as the space it is given and as tall as a line of text,
- * that pulses once in `ins.motion.sweep`; `class="circle"` is a round one the size of an avatar.
+ * it loads. It is a quiet bar as wide as the space it is given that stands in a line of text: its box is
+ * the height of the line it stands for, `1lh`, and the bar is drawn in the middle of it, so that a page of lines
+ * does not move when the words arrive. It pulses once in `ins.motion.sweep`; `class="circle"` is a round one the size of an avatar.
  * It is decoration: it is hidden from assistive technology, and the region that is loading says
  * so with `aria-busy="true"`, which the app takes off when the content is there. Where motion is
  * reduced it stands still.
@@ -15,8 +16,16 @@
   animation-iteration-count: infinite;
   @apply --ins-skeleton;
 
+  /* The box is a whole line; the bar is what the padding leaves, and only that is painted. */
+  block-size: 1lh;
+  padding-block: calc((1lh - t(insufferable.ins.skeleton.blockSize)) / 2);
+  background-clip: content-box;
+
   &.circle {
     flex: none;
+    block-size: t(insufferable.ins.skeleton.circle.blockSize);
+    padding-block: 0;
+    background-clip: border-box;
   }
 }
 

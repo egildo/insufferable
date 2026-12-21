@@ -1,7 +1,8 @@
 // Pane: a region of an application, aside class=pane or main class=pane, on the desk. Source: ins.pane in
 // tokens/shell.tokens.json. A rounded surface: its head on top, its name in the label style and an icon button at
 // the end, then a slot for what it holds.
-// Not drawn: the scrolling inside, and the head's tabs, which an instance puts in place of the name.
+// Not drawn: the scrolling inside, the head's tabs, which an instance puts in place of the name, and its path, a code
+// element in the second grey that takes the room the name and the buttons leave and ellipsises (ins.pane.head.path).
 component Pane tokens="{ins.pane}"
 description "A pane: a rounded surface on the desk with its head on top, holding a region of the application."
 

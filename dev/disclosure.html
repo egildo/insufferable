@@ -18,7 +18,7 @@
     <dt>The edge</dt>
     <dd>A light line all round, its corners rounded.</dd>
     <dt>The summary</dt>
-    <dd>The line that opens and closes it, in the label style, after the platform's marker.</dd>
+    <dd>The line that opens and closes it, in the label style, after its chevron, which is level with the first line.</dd>
     <dt>The content</dt>
     <dd>Whatever follows the summary, shown only while it is open.</dd>
     <dt>The room below</dt>
@@ -99,11 +99,38 @@
     <details open>
       <summary>ما هو السفرجل؟</summary>
       <p>فاكهة صلبة عطرة، تؤكل مطبوخة.</p>
+      <details>
+        <summary>أنواعه</summary>
+        <p>الشمبيون والفرانجة.</p>
+      </details>
     </details>
   </div>
 </section>
 
 <section id="composition">
+  <p>Disclosures that follow one another share one rule between them, and one that holds another keeps its own edge inside the padding of the first.</p>
+  <div>
+    <details open>
+      <summary>Quinces</summary>
+      <p>Hard fruit.</p>
+      <details>
+        <summary>Champion</summary>
+        <p>Large and mild.</p>
+      </details>
+      <details open>
+        <summary>Vranja</summary>
+        <p>Fragrant, and the first to ripen.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Medlars</summary>
+      <p>Eaten bletted.</p>
+    </details>
+    <details>
+      <summary>Service berries</summary>
+      <p>Small and sweet.</p>
+    </details>
+  </div>
   <p>Holding a field and a button: options a person seldom needs, out of the way until asked for.</p>
   <details data-sample>
     <summary>More options</summary>

@@ -3,7 +3,7 @@
  * `command="toggle-popover"`. Open is `:popover-open`, the platform's. The menu
  * sits on a raised surface, under the button that opens it: anchor positioning
  * takes that button as its anchor, and flips the menu above when there is no
- * room below. Without anchor positioning it opens where the browser puts a
+ * room below, and to the other side of the button when there is none toward the end of the line. Without anchor positioning it opens where the browser puts a
  * popover. An `hr` between items is the divider's line, with less room. The
  * browser centres an `hr` by auto margins along the line, which in the menu's
  * grid shrink it to nothing: they are cleared, so the line runs across.
@@ -23,7 +23,7 @@ insufferable-menu:popover-open {
   insufferable-menu {
     inset: auto;
     position-area: block-end span-inline-end;
-    position-try-fallbacks: flip-block;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
     margin-inline: 0;
   }
 }
@@ -42,6 +42,40 @@ insufferable-menu > button {
   &[hidden] {
     display: none;
   }
+}
+
+/*
+ * An icon at the start of an item, and a shortcut or the mark of a submenu at its end, line up
+ * from item to item: every item runs the whole width of the menu, so what ends an item ends on
+ * the one edge, and what begins it begins on the one inset. An item without an icon, in a menu
+ * where another has one, takes the icon's room before its words so that the words keep a line;
+ * a menu with no icons has no such room. An end is a `kbd`, or the last icon of an item that
+ * opens a submenu, `aria-haspopup`; the gap between the words and it is the item's own. An icon
+ * that is first and is not that last one is the leading icon. A key does not make its item
+ * taller than the others: its cap is as tall as the words and takes its extra room out of its margin.
+ */
+insufferable-menu:has(> button > insufferable-icon:first-child:not([aria-haspopup] > :last-child))
+  > button:not(:has(> insufferable-icon:first-child:not([aria-haspopup] > :last-child))) {
+  padding-inline-start: calc(t(insufferable.ins.menu.item.paddingInline) + t(insufferable.ins.menu.item.icon.inlineSize) + t(insufferable.ins.menu.item.gap));
+}
+
+insufferable-menu > button > insufferable-icon {
+  flex: none;
+}
+
+insufferable-menu > button > kbd {
+  min-block-size: 0;
+  margin-block: calc(-1 * t(insufferable.ins.menu.item.key.marginBlock));
+}
+
+insufferable-menu > button > kbd:last-child,
+insufferable-menu > button[aria-haspopup] > insufferable-icon:last-child {
+  margin-inline-start: auto;
+}
+
+/* The mark of a submenu points the way the submenu opens: mirrored right to left. */
+insufferable-menu > button[aria-haspopup] > insufferable-icon:last-child:dir(rtl) {
+  scale: -1 1;
 }
 
 insufferable-menu > hr {

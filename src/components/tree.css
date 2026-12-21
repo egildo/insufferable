@@ -38,6 +38,7 @@ insufferable-tree li[role=treeitem] {
   }
 
   & > span {
+    position: relative;
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -45,6 +46,16 @@ insufferable-tree li[role=treeitem] {
     outline-style: solid;
     cursor: default;
     @apply --ins-tree-row;
+  }
+
+  /* The bar of a selected row, at its start: a border of its own, so that it is kept where a ground is not. */
+  &[aria-selected=true] > span::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    border-inline-start-style: solid;
+    @apply --ins-tree-marker;
   }
 
   & > span::before {
@@ -57,6 +68,11 @@ insufferable-tree li[role=treeitem] {
 
   &[aria-expanded] > span::before {
     content: '\ea61';
+  }
+
+  /* The chevron of a selected row takes the row's ink, which is the text on the accent when the tree has focus. */
+  &[aria-selected=true] > span::before {
+    color: inherit;
   }
 
   &[aria-expanded=true] > span::before {
@@ -72,6 +88,15 @@ insufferable-tree li[role=treeitem] {
     min-inline-size: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  /* The tag and the code step back from the name. */
+  & > span > small.tag {
+    @apply --ins-tree-tag;
+  }
+
+  & > span > code {
+    @apply --ins-tree-code;
   }
 
   & > span > code:last-of-type {

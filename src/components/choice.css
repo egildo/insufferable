@@ -4,6 +4,12 @@
  * does not draw. Checked is `:checked`. A label holding one of them sits it
  * beside its words, and greys with it when it is disabled.
  *
+ * The mark is level with the label's first line, not with the middle of the whole label: when
+ * the words wrap, or a description follows, the mark stays at the head of them, and at
+ * either density it is centred on that line, the line's own height being read from the
+ * label's text style. The input takes the label's font for that, since the platform
+ * would give it a smaller size of its own, and a line height that is a ratio follows the size.
+ *
  * The switch is the input itself, with no extra markup: its track is the
  * background, its thumb a circle in the surface colour, at the start and, checked,
  * at the end. Right to left, it is mirrored.
@@ -11,13 +17,15 @@
 
 label:has(> input:is([type=checkbox], [type=radio])) {
   display: inline-flex;
-  align-items: center;
+  align-items: start;
   @apply --ins-choice;
 }
 
 input:is([type=checkbox], [type=radio]):not([role=switch]) {
   flex: none;
   margin: 0;
+  margin-block-start: max(0px, calc((1lh - t(insufferable.ins.checkbox.blockSize)) / 2));
+  font: inherit;
   outline-style: solid;
   @apply --ins-checkbox;
 }
@@ -26,6 +34,8 @@ input[type=checkbox][role=switch] {
   appearance: none;
   flex: none;
   margin: 0;
+  margin-block-start: max(0px, calc((1lh - t(insufferable.ins.switch.blockSize)) / 2));
+  font: inherit;
   border-style: solid;
   outline-style: solid;
   background-image: radial-gradient(circle closest-side, currentColor 75%, transparent calc(75% + 1px));

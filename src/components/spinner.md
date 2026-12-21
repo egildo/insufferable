@@ -8,4 +8,6 @@
 
 What it shares with the progress bar, how it is drawn without script and how it stands still where motion is reduced, is in [the progress bar's document](./progress.md).
 
+A button that waits does not hold a spinner of its own: `aria-busy="true"` on the button draws the ring, as [the button's document](./button.md) says.
+
 Not built: sizes.

@@ -1,7 +1,7 @@
 {
   "ins": {
     "tree": {
-      "$description": "A tree view: insufferable-tree holding nested lists, each node's row a span. A parent node's chevron points to its end when closed and down when open; the selected row sits on the accent's tint.",
+      "$description": "A tree view: insufferable-tree holding nested lists, each node's row a span. A parent node's chevron points to its end when closed and down when open. The selected row reads in two ways, as the options of a listbox do: the full accent while the tree has focus, and the accent's tint with a bar of the accent at its start while focus is elsewhere; the focus ring is the row that has focus, apart from both.",
       "indent": {
         "$description": "How far a group of child nodes sits in from the guide, and the guide: a hairline down the parent's chevron.",
         "paddingInlineStart": {
@@ -15,7 +15,7 @@
         }
       },
       "row": {
-        "$description": "A node's row, the span. Its states are its node's, read from the li it sits in; the pointer is its own.",
+        "$description": "A node's row, the span. Its states are its node's, read from the li it sits in, and from the tree, which says whether focus is in it; the pointer is its own. A row is as tall as a control, so that a dense app's rows follow its controls.",
         "$extensions": {
           "com.toghen": {
             "css": {
@@ -25,6 +25,9 @@
                 },
                 "focus": {
                   "focus": ":is(:focus-visible > *)"
+                },
+                "holder": {
+                  "focused": ":is(insufferable-tree:focus-within *)"
                 }
               }
             }
@@ -39,14 +42,20 @@
         "borderRadius": {
           "$value": "{ins.radius.1}"
         },
-        "paddingBlock": {
-          "$value": "{ins.space.1}"
+        "borderStartStartRadius": {
+          "$value": "{ins.radius.1}"
+        },
+        "borderEndStartRadius": {
+          "$value": "{ins.radius.1}"
+        },
+        "minBlockSize": {
+          "$value": "{ins.size.control}"
         },
         "paddingInline": {
           "$value": "{ins.space.2}"
         },
         "gap": {
-          "$value": "{ins.space.2}"
+          "$value": "{ins.space.1}"
         },
         "outlineColor": {
           "$value": "{ins.color.clear}"
@@ -67,7 +76,7 @@
           }
         },
         "selected": {
-          "$description": "The selected node's row sits on the accent's tint, as a selected option does elsewhere in the kit.",
+          "$description": "The selected node's row while focus is elsewhere: the accent's tint, with the bar of marker at its start, so that it stays found when another pane has focus and does not shout beside the pane that has it. The corners on the bar's side are square.",
           "backgroundColor": {
             "$value": "{ins.color.accentTint}"
           },
@@ -75,6 +84,39 @@
             "$description": "A selected row under the pointer keeps its tint: the fill would take away the mark of the selection.",
             "backgroundColor": {
               "$value": "{ins.color.accentTint}"
+            }
+          },
+          "borderStartStartRadius": {
+            "$value": "{ins.radius.0}"
+          },
+          "borderEndStartRadius": {
+            "$value": "{ins.radius.0}"
+          },
+          "focused": {
+            "$description": "The selected node's row while the tree has focus: the full accent and the text on it, and everything inside the row reads in that ink. The ring of the node that has focus is drawn apart from it, so focus can move without the selection moving.",
+            "color": {
+              "$value": "{ins.color.onAccent}"
+            },
+            "backgroundColor": {
+              "$value": "{ins.color.accent}"
+            },
+            "borderStartStartRadius": {
+              "$value": "{ins.radius.1}"
+            },
+            "borderEndStartRadius": {
+              "$value": "{ins.radius.1}"
+            },
+            "hover": {
+              "$description": "The selected row of the focused tree under the pointer darkens one step of the accent, so that the pointer still shows.",
+              "backgroundColor": {
+                "$value": "{ins.color.accentStrong}"
+              }
+            },
+            "focus": {
+              "$description": "On the selected row the ring takes the text on the accent, since a ring in the accent would vanish into its ground.",
+              "outlineColor": {
+                "$value": "{ins.color.onAccent}"
+              }
             }
           }
         },
@@ -95,6 +137,91 @@
         },
         "lineHeight": {
           "$value": "{ins.font.lineHeight.tight}"
+        }
+      },
+      "marker": {
+        "$description": "The bar at the start of a selected row, drawn as a border, which a forced-colours page keeps where it drops a ground. In the accent, it is the mark of the selection while focus is elsewhere; in the focused tree it lies on the full accent and is not seen.",
+        "borderInlineStartColor": {
+          "$value": "{ins.color.accent}"
+        },
+        "borderInlineStartWidth": {
+          "$value": "{ins.border.2}"
+        }
+      },
+      "tag": {
+        "$description": "The kind of a node, the tag at the start of its row: it steps back, in the second text colour and with no pill and no outline, so that the name is read first; on the selected row of the focused tree it takes the ink of the row.",
+        "$extensions": {
+          "com.toghen": {
+            "css": {
+              "parts": {
+                "selection": {
+                  "selected": ":is([aria-selected=true] > span > *)"
+                },
+                "holder": {
+                  "focused": ":is(insufferable-tree:focus-within *)"
+                }
+              }
+            }
+          }
+        },
+        "color": {
+          "$value": "{ins.color.text.2}"
+        },
+        "backgroundColor": {
+          "$value": "{ins.color.clear}"
+        },
+        "paddingInline": {
+          "$value": "{ins.space.0}"
+        },
+        "borderWidth": {
+          "$value": "{ins.border.0}"
+        },
+        "selected": {
+          "$description": "The tag of the selected row while focus is elsewhere, on the tint: the same second colour.",
+          "color": {
+            "$value": "{ins.color.text.2}"
+          },
+          "focused": {
+            "$description": "The tag on the full accent: the text on the accent, as the rest of the row.",
+            "color": {
+              "$value": "{ins.color.onAccent}"
+            }
+          }
+        }
+      },
+      "code": {
+        "$description": "The selector of a node, the code at the end of its row, in the code style and the second text colour, so that it steps back from the name; on the selected row of the focused tree it takes the ink of the row.",
+        "$extensions": {
+          "com.toghen": {
+            "css": {
+              "parts": {
+                "selection": {
+                  "selected": ":is([aria-selected=true] > span > *)"
+                },
+                "holder": {
+                  "focused": ":is(insufferable-tree:focus-within *)"
+                }
+              }
+            }
+          }
+        },
+        "color": {
+          "$value": "{ins.color.text.2}"
+        },
+        "font": {
+          "$value": "{ins.typography.code}"
+        },
+        "selected": {
+          "$description": "The code of the selected row while focus is elsewhere, on the tint: the same second colour.",
+          "color": {
+            "$value": "{ins.color.text.2}"
+          },
+          "focused": {
+            "$description": "The code on the full accent: the text on the accent, as the rest of the row.",
+            "color": {
+              "$value": "{ins.color.onAccent}"
+            }
+          }
         }
       }
     }

@@ -32,11 +32,13 @@ The platform's `toggle`, on the details, after each change. It does not bubble; 
 
 ## Default
 
-Closed, the summary alone, in an edge of `color.line` at `border.1` (1 px) with corners of `radius.1` (8 px), padded `space.3` (13 px) along the line and `space.0` (0 px) below. The summary is in the label style, `typography.label`, in the text colour, `color.text.1`, padded `space.2` (8 px) above and below, after the platform's marker.
+Closed, the summary alone, in an edge of `color.line` at `border.1` (1 px) with corners of `radius.1` (8 px), padded `space.3` (13 px) along the line and `space.0` (0 px) below. The summary is in the label style, `typography.label`, in the text colour, `color.text.1`, padded `space.2` (8 px) above and below. It is a row: a chevron, `size.dot` (8 px) square with edges of `border.2` (2 px), drawn by the stylesheet from two edges of a square turned to a corner, in the summary's own colour, and `space.2` (8 px) after it the words. The platform's marker is taken off: it hangs in the line and sends a wrapped second line back under itself, and its size is the browser's. The chevron is level with the first line of the summary, so a summary that wraps keeps its words in one column beside it.
 
 ## States
 
-- **Under the pointer** (`:hover`), the summary takes the accent, `color.accent`, as a link does, to show that it opens.
+- **Under the pointer** (`:hover`), the summary takes the accent, `color.accent`, as a link does, to show that it opens; the chevron takes it too.
+- **Grouped.** A details that follows another lies over its edge by `border.1` (1 px), by a negative margin, so that two that touch show one rule and not two; one that is set apart, by a gap or by anything between them, is not pulled out of its place by more than that pixel. A details inside another keeps its own edge, inside the outer one's padding, so no two rules meet. Opening one moves nothing sideways in itself: if the page then needs a scrollbar, the page's width changes by the bar's, and the app avoids that by reserving the gutter on the root, `scrollbar-gutter: stable`.
+- **Closed,** the chevron points at the line's end; **open,** down. Right to left the same square turns the other way, since its edges are on the other side, and the chevron points at the left.
 - **Open** (`[open]`), it shows what it holds and keeps `space.3` (13 px) below it, so that its edge does not touch the text.
 
 ## Keyboard
@@ -49,7 +51,7 @@ From the keyboard (`:focus-visible`) the ring is drawn inside the summary: an ou
 
 ## Right to left
 
-Nothing of its own. The padding is logical, and the platform puts the marker at the start of the line, on the right.
+Nothing of its own. The padding is logical, the chevron is at the start of the line, on the right, and points at the left when closed.
 
 ## Contrast
 
@@ -58,8 +60,8 @@ The pairs it forms, in light and in dark, measured on the hex values of the buil
 | Pair | Owes | Light | Dark | |
 |---|---|---|---|---|
 | `text.1` on `surface`, the summary and what it holds | 4.5 | 16.92 | 14.88 | gated |
-| `accent` on `surface`, the summary under the pointer | 4.5 | 5.15 | 5.81 | gated |
-| `accent` on `surface`, the focus ring | 3 | 5.15 | 5.81 | gated, at 4.5 |
+| `accent` on `surface`, the summary under the pointer | 4.5 | 7.70 | 8.37 | gated |
+| `accent` on `surface`, the focus ring | 3 | 7.70 | 8.37 | gated, at 4.5 |
 
 The edge, `line` on `surface` (1.28 in light, 1.68 in dark), owes nothing: the summary's words, and not the edge, say where the control is.
 

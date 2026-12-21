@@ -1,7 +1,9 @@
 // Drawer: the native dialog pinned to the end edge of the window, open. Source: ins.drawer in
 // tokens/drawer.tokens.json. Its axis, variant, is rest or start, the other edge, which only moves the border to the
 // other side. The group binds the fill, the padding and the gap; the border is drawn on the edge that faces the
-// page, the width is the side size and the height is the design's. Not drawn: the shade, and the slide.
+// page, the width is the side size and the height is the design's. It has no shadow of its own: it shares the dialog's
+// step of the elevation, the line while modal and the shadow only when it is not. Not drawn: the shade, the slide, and the
+// header and the footer staying in view while the body scrolls.
 component Drawer tokens="{ins.drawer}"
 description "A dialog pinned to the end edge of the window, as tall as it, on the raised surface."
 
@@ -13,7 +15,6 @@ properties {
 guard start { is (input)variant start }
 
 FRAME Drawer layoutMode=VERTICAL layoutSizingHorizontal=FIXED layoutSizingVertical=FIXED width="{ins.drawer.inlineSize}" height=(literal)480 strokeTopWeight="{ins.border.0}" strokeRightWeight="{ins.border.0}" strokeBottomWeight="{ins.border.0}" strokeLeftWeight="{ins.drawer.borderInlineStartWidth}" strokeAlign=INSIDE {
-    effects "{ins.shadow.raised}"
     strokes "{ins.drawer.borderColor}"
     when start strokeLeftWeight="{ins.drawer.start.borderInlineStartWidth}"
     when start strokeRightWeight="{ins.drawer.start.borderInlineEndWidth}"

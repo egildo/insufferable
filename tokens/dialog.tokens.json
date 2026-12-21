@@ -1,7 +1,7 @@
 {
   "ins": {
     "dialog": {
-      "$description": "A native dialog, for what must be read or answered before going on: a header, a body and a footer, on the raised surface. Its width is a readable line. Modal, it lays the shade over the page; not modal, it floats on the shadow. class=small and class=large are the other two widths; role=alertdialog is one that must be answered.",
+      "$description": "A native dialog, for what must be read or answered before going on: a header, a body and a footer, on the raised surface. Its width is a readable line. Modal, it lays the shade over the page; not modal, it floats on the shadow. When what it holds is taller than the window, the body scrolls between the header and the footer, which stay in view, as in a drawer: the two share one step of the elevation, the raised surface, the line, the shade and the shadow. class=small and class=large are the other two widths; role=alertdialog is one that must be answered.",
       "color": {
         "$value": "{ins.color.text.1}"
       },

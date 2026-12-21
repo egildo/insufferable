@@ -19,12 +19,12 @@
         <tr>
           <th scope="col"><input type="checkbox" aria-label="Select all"></th>
           <th scope="col" aria-sort="none"><button>Variety</button></th>
-          <th scope="col" aria-sort="ascending"><button>Kilograms</button></th>
+          <th scope="col" class="numeric" aria-sort="ascending"><button>Kilograms</button></th>
         </tr>
       </thead>
       <tbody>
-        <tr><td><input type="checkbox" aria-label="Select Vranja"></td><td>Vranja</td><td>8</td></tr>
-        <tr><td><input type="checkbox" aria-label="Select Champion" checked></td><td>Champion</td><td>12</td></tr>
+        <tr><td><input type="checkbox" aria-label="Select Vranja"></td><td>Vranja</td><td><data value="8">8</data></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select Champion" checked></td><td>Champion</td><td><data value="12">12</data></td></tr>
       </tbody>
     </table>
   </insufferable-table>
@@ -37,8 +37,10 @@
     <dd>A <code>td</code>, starting where the text starts and set at the top of its row, over a line that divides the rows.</dd>
     <dt>A sortable column's title</dt>
     <dd>A button in a header cell with <code>aria-sort</code>, with a mark after it: two chevrons while unsorted, an arrow up, an arrow down. The sorted column's title is in the text colour.</dd>
+    <dt>A column of figures</dt>
+    <dd>A cell that holds one <code>data</code>, and the header cell marked <code>numeric</code>, end at the end of the column in tabular figures; a sort mark then stands before the title, so the title ends where the figures do.</dd>
     <dt>A selected row</dt>
-    <dd>A row whose checkbox is checked, on the accent's tint. The checkbox in the header shows whether all, some or none are checked.</dd>
+    <dd>A row whose checkbox is checked, on the accent's tint with a bar of the accent at its start. The checkbox in the header shows whether all, some or none are checked.</dd>
     <dt>The focus ring</dt>
     <dd>Drawn round a column's title, outside it, when it is reached from the keyboard: press Tab to see it.</dd>
   </dl>
@@ -51,12 +53,12 @@
             <tr>
               <th scope="col"><input type="checkbox" aria-label="Select all"></th>
               <th scope="col" aria-sort="none"><button>Variety</button></th>
-              <th scope="col" aria-sort="ascending"><button>Kilograms</button></th>
+              <th scope="col" class="numeric" aria-sort="ascending"><button>Kilograms</button></th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><input type="checkbox" aria-label="Select Vranja"></td><td>Vranja</td><td>8</td></tr>
-            <tr><td><input type="checkbox" aria-label="Select Champion" checked></td><td>Champion</td><td>12</td></tr>
+            <tr><td><input type="checkbox" aria-label="Select Vranja"></td><td>Vranja</td><td><data value="8">8</data></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select Champion" checked></td><td>Champion</td><td><data value="12">12</data></td></tr>
           </tbody>
         </table>
       </insufferable-table>
@@ -69,12 +71,12 @@
             <tr>
               <th scope="col"><input type="checkbox" aria-label="Select all"></th>
               <th scope="col" aria-sort="none"><button>Variety</button></th>
-              <th scope="col" aria-sort="ascending"><button>Kilograms</button></th>
+              <th scope="col" class="numeric" aria-sort="ascending"><button>Kilograms</button></th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><input type="checkbox" aria-label="Select Vranja"></td><td>Vranja</td><td>8</td></tr>
-            <tr><td><input type="checkbox" aria-label="Select Champion" checked></td><td>Champion</td><td>12</td></tr>
+            <tr><td><input type="checkbox" aria-label="Select Vranja"></td><td>Vranja</td><td><data value="8">8</data></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select Champion" checked></td><td>Champion</td><td><data value="12">12</data></td></tr>
           </tbody>
         </table>
       </insufferable-table>
@@ -83,16 +85,25 @@
 </section>
 
 <section id="variants">
-  <p>The table reads no class. The native table alone is drawn by element name; <code>insufferable-table</code> around it adds sorting, selecting, a box that scrolls and a header that stays at its top.</p>
+  <p>The table reads no class but one: <code>numeric</code> on the header cell of a column of figures, which a header cannot say itself. A cell holding one <code>data</code> already says it is a value, and its column ends where its figures end, in tabular figures. The native table alone is drawn by element name; <code>insufferable-table</code> around it adds sorting, selecting, a box that scrolls and a header that stays at its top.</p>
   <div class="stack">
     <table data-sample>
       <caption>Quinces in store</caption>
       <thead>
-        <tr><th scope="col">Variety</th><th scope="col">Origin</th><th scope="col">Kilograms</th></tr>
+        <tr><th scope="col">Variety</th><th scope="col">Origin</th><th scope="col" class="numeric">Kilograms</th></tr>
       </thead>
       <tbody>
-        <tr><td>Champion</td><td>United States</td><td>12</td></tr>
-        <tr><td>Vranja</td><td>Serbia</td><td>8</td></tr>
+        <tr><td>Champion</td><td>United States</td><td><data value="12">12</data></td></tr>
+        <tr><td>Vranja</td><td>Serbia</td><td><data value="8">8</data></td></tr>
+      </tbody>
+    </table>
+    <table>
+      <caption>An invoice, amounts at the end</caption>
+      <thead><tr><th scope="col">Item</th><th scope="col" class="numeric">Amount</th></tr></thead>
+      <tbody>
+        <tr><td>Energy</td><td><data value="74.98">74,98 €</data></td></tr>
+        <tr><td>Transport</td><td><data value="19.80">19,80 €</data></td></tr>
+        <tr><td>Total</td><td><data value="94.78">94,78 €</data></td></tr>
       </tbody>
     </table>
   </div>
@@ -116,28 +127,58 @@
         <td>
           <insufferable-table><table>
             <thead><tr><th scope="col" aria-sort="none"><button>Kg</button></th></tr></thead>
-            <tbody><tr><td>12</td></tr><tr><td>8</td></tr></tbody>
+            <tbody><tr><td><data value="12">12</data></td></tr><tr><td><data value="8">8</data></td></tr></tbody>
           </table></insufferable-table>
         </td>
         <td>
           <insufferable-table><table>
             <thead><tr><th scope="col" aria-sort="ascending"><button>Kg</button></th></tr></thead>
-            <tbody><tr><td>8</td></tr><tr><td>12</td></tr></tbody>
+            <tbody><tr><td><data value="8">8</data></td></tr><tr><td><data value="12">12</data></td></tr></tbody>
           </table></insufferable-table>
         </td>
         <td>
           <insufferable-table><table>
             <thead><tr><th scope="col" aria-sort="descending"><button>Kg</button></th></tr></thead>
-            <tbody><tr><td>12</td></tr><tr><td>8</td></tr></tbody>
+            <tbody><tr><td><data value="12">12</data></td></tr><tr><td><data value="8">8</data></td></tr></tbody>
           </table></insufferable-table>
         </td>
         <td>
           <insufferable-table><table>
             <thead><tr><th scope="col"><input type="checkbox" aria-label="Select all"></th><th scope="col">Kg</th></tr></thead>
             <tbody>
-              <tr><td><input type="checkbox" aria-label="Select 12" checked></td><td>12</td></tr>
-              <tr><td><input type="checkbox" aria-label="Select 8"></td><td>8</td></tr>
+              <tr><td><input type="checkbox" aria-label="Select 12" checked></td><td><data value="12">12</data></td></tr>
+              <tr><td><input type="checkbox" aria-label="Select 8"></td><td><data value="8">8</data></td></tr>
             </tbody>
+          </table></insufferable-table>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row"><code>numeric</code></th>
+        <!-- The end tags of the nested rows are left out, which HTML allows, so that this row is read as one. -->
+        <td>
+          <insufferable-table><table>
+            <thead><tr><th scope="col" class="numeric" aria-sort="none"><button>Kg</button></th>
+            <tbody><tr><td><data value="12">12</data><tr><td><data value="8">8</data>
+          </table></insufferable-table>
+        </td>
+        <td>
+          <insufferable-table><table>
+            <thead><tr><th scope="col" class="numeric" aria-sort="ascending"><button>Kg</button></th>
+            <tbody><tr><td><data value="8">8</data><tr><td><data value="12">12</data>
+          </table></insufferable-table>
+        </td>
+        <td>
+          <insufferable-table><table>
+            <thead><tr><th scope="col" class="numeric" aria-sort="descending"><button>Kg</button></th>
+            <tbody><tr><td><data value="12">12</data><tr><td><data value="8">8</data>
+          </table></insufferable-table>
+        </td>
+        <td>
+          <insufferable-table><table>
+            <thead><tr><th scope="col"><input type="checkbox" aria-label="Select all"></th><th scope="col" class="numeric">Kg</th>
+            <tbody>
+              <tr><td><input type="checkbox" aria-label="Select 12" checked><td><data value="12">12</data>
+              <tr><td><input type="checkbox" aria-label="Select 8"><td><data value="8">8</data>
           </table></insufferable-table>
         </td>
       </tr>
@@ -150,15 +191,15 @@
   <div class="narrow">
     <insufferable-table>
       <table>
-        <thead><tr><th scope="col" aria-sort="none"><button>Variety, as the grower names it in the ledger</button></th><th scope="col" aria-sort="none"><button>Kilograms</button></th></tr></thead>
-        <tbody><tr><td>Champion, picked late in the season from the old orchard by the river</td><td>12</td></tr></tbody>
+        <thead><tr><th scope="col" aria-sort="none"><button>Variety, as the grower names it in the ledger</button></th><th scope="col" class="numeric" aria-sort="none"><button>Kilograms</button></th></tr></thead>
+        <tbody><tr><td>Champion, picked late in the season from the old orchard by the river</td><td><data value="12">12</data></td></tr></tbody>
       </table>
     </insufferable-table>
   </div>
   <div class="narrow">
     <table>
-      <thead><tr><th scope="col">Variety</th><th scope="col">Origin</th><th scope="col">Kilograms</th></tr></thead>
-      <tbody><tr><td>Champion</td><td>United States of America</td><td>12</td></tr></tbody>
+      <thead><tr><th scope="col">Variety</th><th scope="col">Origin</th><th scope="col" class="numeric">Kilograms</th></tr></thead>
+      <tbody><tr><td>Champion</td><td>United States of America</td><td><data value="12">12</data></td></tr></tbody>
     </table>
   </div>
 </section>
@@ -172,7 +213,7 @@
           <tr>
             <th scope="col"><input type="checkbox" aria-label="تحديد الكل"></th>
             <th scope="col" aria-sort="none"><button>الصنف</button></th>
-            <th scope="col" aria-sort="none"><button>الكمية</button></th>
+            <th scope="col" class="numeric" aria-sort="none"><button>الكمية</button></th>
           </tr>
         </thead>
         <tbody>
@@ -194,7 +235,7 @@
         <tr>
           <th scope="col"><input type="checkbox" aria-label="Select all"></th>
           <th scope="col" aria-sort="none"><button>Variety</button></th>
-          <th scope="col" aria-sort="none"><button>Kilograms</button></th>
+          <th scope="col" class="numeric" aria-sort="none"><button>Kilograms</button></th>
           <th scope="col" aria-sort="none"><button>Picked</button></th>
         </tr>
       </thead>
@@ -216,24 +257,24 @@
           <th scope="col"><input type="checkbox" aria-label="Select all"></th>
           <th scope="col" aria-sort="none"><button>Variety</button></th>
           <th scope="col" aria-sort="none"><button>Origin</button></th>
-          <th scope="col" aria-sort="none"><button>Kilograms</button></th>
+          <th scope="col" class="numeric" aria-sort="none"><button>Kilograms</button></th>
         </tr>
       </thead>
       <tbody>
-        <tr><td><input type="checkbox" aria-label="Select Champion"></td><td>Champion</td><td>United States</td><td>12</td></tr>
-        <tr><td><input type="checkbox" aria-label="Select Vranja"></td><td>Vranja</td><td>Serbia</td><td>8</td></tr>
-        <tr><td><input type="checkbox" aria-label="Select Portugal"></td><td>Portugal</td><td>Portugal</td><td>105</td></tr>
-        <tr><td><input type="checkbox" aria-label="Select Bereczki"></td><td>Bereczki</td><td>Hungary</td><td>9</td></tr>
+        <tr><td><input type="checkbox" aria-label="Select Champion"></td><td>Champion</td><td>United States</td><td><data value="12">12</data></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select Vranja"></td><td>Vranja</td><td>Serbia</td><td><data value="8">8</data></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select Portugal"></td><td>Portugal</td><td>Portugal</td><td><data value="105">105</data></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select Bereczki"></td><td>Bereczki</td><td>Hungary</td><td><data value="9">9</data></td></tr>
       </tbody>
     </table>
   </insufferable-table>
   <p>In the second the app holds its rows elsewhere: it cancels the command, writes <code>aria-sort</code> itself, and leaves the rows as they are.</p>
   <insufferable-table id="ledger" lang="en">
     <table>
-      <thead><tr><th scope="col" aria-sort="none"><button>Variety</button></th><th scope="col">Kilograms</th></tr></thead>
+      <thead><tr><th scope="col" aria-sort="none"><button>Variety</button></th><th scope="col" class="numeric">Kilograms</th></tr></thead>
       <tbody>
-        <tr><td>Champion</td><td>12</td></tr>
-        <tr><td>Vranja</td><td>8</td></tr>
+        <tr><td>Champion</td><td><data value="12">12</data></td></tr>
+        <tr><td>Vranja</td><td><data value="8">8</data></td></tr>
       </tbody>
     </table>
   </insufferable-table>

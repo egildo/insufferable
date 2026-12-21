@@ -100,10 +100,15 @@
   <p class="row">
     <label><input type="checkbox" id="some"> Some of the fruit is ripe</label>
   </p>
+  <p class="row">
+    <label><input type="checkbox" aria-invalid="true"> Ripe, <code>aria-invalid="true"</code></label>
+    <label><input type="radio" name="state-invalid" aria-invalid="true"> Baked</label>
+    <label><input type="checkbox" role="switch" aria-invalid="true"> Sound</label>
+  </p>
 </section>
 
 <section id="long-text">
-  <p>Long words wrap beside the box, which keeps its size.</p>
+  <p>Long words wrap beside the box, which keeps its size and stays level with the first line, never with the middle of them.</p>
   <div class="stack">
     <label><input type="checkbox"> Send me a note each morning with the fruit that came in overnight and what the kitchen did with it</label>
     <label><input type="checkbox" role="switch"> Tell the whole kitchen whenever a crate of quinces arrives at the back door</label>
@@ -111,6 +116,11 @@
   <div class="narrow">
     <label><input type="radio" name="long"> Baked slowly with honey and a little lemon</label>
     <label><input type="checkbox" role="switch" checked> Tell the whole kitchen when a crate arrives</label>
+  </div>
+  <div class="narrow">
+    <label><input type="checkbox" aria-invalid="true" aria-describedby="long-error"> Mi avvisi ogni mattina con la frutta arrivata durante la notte, e con quello che la cucina ne ha fatto</label>
+    <label><input type="checkbox" role="switch" aria-invalid="true" aria-describedby="long-error"> Avvisa tutta la cucina quando arriva una cassa di mele cotogne alla porta di servizio</label>
+    <small id="long-error">Choose at least one way to be told.</small>
   </div>
 </section>
 

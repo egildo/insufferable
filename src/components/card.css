@@ -4,6 +4,14 @@
  * shadow, since the shadow belongs to what floats. Its children are spaced by
  * the card's gap and keep no margin of their own. A card that stands for a
  * region of the page is named by its heading, `aria-labelledby`.
+ *
+ * Cards in a list that asks for it, `class="cards"` on their parent, join: a
+ * card that directly follows another shares one rule with it, the second laid
+ * over the first's lower edge and the corners where they meet squared, so the
+ * list reads as one list and not as a doubled line. Elsewhere, in a grid or a
+ * row with a gap, every card keeps all its edges.
+ * A heading that comes after a card keeps a gap from it, since a card's
+ * children carry no margin to leave one.
  */
 
 :is(section, article, aside, div).card {
@@ -15,4 +23,19 @@
   & > * {
     margin: 0;
   }
+
+  .cards > &:has(+ :is(section, article, aside, div).card) {
+    border-end-start-radius: t(insufferable.ins.card.adjoining.borderRadius);
+    border-end-end-radius: t(insufferable.ins.card.adjoining.borderRadius);
+  }
+
+  .cards > :is(section, article, aside, div).card + & {
+    margin-block-start: calc(-1 * t(insufferable.ins.card.borderWidth));
+    border-start-start-radius: t(insufferable.ins.card.adjoining.borderRadius);
+    border-start-end-radius: t(insufferable.ins.card.adjoining.borderRadius);
+  }
+}
+
+:is(section, article, aside, div).card + :is(hgroup, h1, h2, h3, h4, h5, h6) {
+  margin-block-start: t(insufferable.ins.card.followed.marginBlockStart);
 }

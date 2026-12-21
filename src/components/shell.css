@@ -8,7 +8,11 @@
  * `main.pane` in the centre, each a rounded surface that scrolls inside.
  *
  * A pane's `<header>` is its head: tabs or a title, then its buttons, pushed to
- * the end. Its heading, at whatever level, is in the label style. An `<hgroup>` in a pane heads a group within it: the heading in
+ * the end. Its heading, at whatever level, is in the label style. The head is
+ * a line of items in which the path (`<code>`) takes the room that is left and
+ * ellipsises when it is not enough, so the notes (`<small>`) and the buttons
+ * never shrink and never wrap down: a close or a theme control is always
+ * where the pointer expects it. An `<hgroup>` in a pane heads a group within it: the heading in
  * small capitals, a `<p>` at the end in small grey. Outside a pane, an
  * `hgroup` is the document's and is left alone.
  *
@@ -55,6 +59,22 @@ insufferable-shell {
     flex-wrap: wrap;
     align-items: center;
     @apply --ins-pane-head;
+  }
+
+  /* The path's width in the line is nothing before it grows, so that however
+   * long it is, it never makes the line break; it then takes what the
+   * heading, the notes and the buttons leave, and ellipsises. */
+  & > header > code {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    @apply --ins-pane-head-path;
+  }
+
+  & > header > :is(small, button) {
+    flex: none;
   }
 
   & > header > :is(h1, h2, h3, h4, h5, h6) {
@@ -109,7 +129,8 @@ insufferable-toolbar.dock {
  * splitter: `<insufferable-splitter>` between two panes, in the desk's gap, which it
  * takes over: its negative margins give the gap back, so two panes with a
  * splitter between them sit as far apart as two without. The whole gap,
- * top to bottom, answers the pointer; the grip, its ::before, is a short line
+ * top to bottom, answers the pointer, whatever the pane's width and however
+ * short the grip; the grip, its ::before, is a short line
  * at its middle, longer under the pointer and in the accent while held or
  * focused.
  */
@@ -125,12 +146,14 @@ insufferable-splitter {
   touch-action: none;
   @apply --ins-splitter;
 
+  /* Centred by auto margins in the box, not by a shift of half its own size
+   * from an inline start edge, which in right to left would sit the grip off
+   * the line by its own width. */
   &::before {
     content: '';
     position: absolute;
-    inset-block-start: 50%;
-    inset-inline-start: 50%;
-    translate: -50% -50%;
+    inset: 0;
+    margin: auto;
     background-color: currentColor;
     @apply --ins-splitter-grip;
   }

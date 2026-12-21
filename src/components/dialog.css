@@ -43,6 +43,36 @@ dialog {
     justify-content: end;
     @apply --ins-dialog-footer;
   }
+
+  /*
+   * A dialog taller than the window scrolls whole, and the title with its close button and the
+   * actions must not go with it: they stick to the two edges. A sticky box keeps inside the
+   * padding, so each one takes the padding into its own box, pulled out by a negative margin
+   * and an equal offset, and covers what scrolls behind it. The ground is the dialog's own. A
+   * field the keyboard reaches is scrolled clear of the two, by twice the padding, which is the room the title row or the action row takes.
+   */
+  & > header,
+  & > footer,
+  & > form > footer {
+    position: sticky;
+    z-index: 1;
+    background-color: inherit;
+  }
+
+  & > header {
+    inset-block-start: calc(-1 * t(insufferable.ins.dialog.padding));
+    margin-block-start: calc(-1 * t(insufferable.ins.dialog.padding));
+    padding-block-start: t(insufferable.ins.dialog.padding);
+  }
+
+  & > footer,
+  & > form > footer {
+    inset-block-end: calc(-1 * t(insufferable.ins.dialog.padding));
+    margin-block-end: calc(-1 * t(insufferable.ins.dialog.padding));
+    padding-block-end: t(insufferable.ins.dialog.padding);
+  }
+
+  scroll-padding-block: calc(2 * t(insufferable.ins.dialog.padding));
 }
 
 dialog.small {
@@ -65,9 +95,10 @@ dialog[open] {
   display: grid;
 }
 
+/* A form round the footer, or round the body and the footer, takes no box of its own, so that
+   the footer sticks to the dialog and not to a form no taller than itself. */
 dialog > form {
-  display: grid;
-  gap: inherit;
+  display: contents;
 }
 
 dialog::backdrop {

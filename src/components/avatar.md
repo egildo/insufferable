@@ -14,4 +14,6 @@ A person or a thing, as a picture or as its initials: `<img class="avatar">`, or
 - **A group** is a list, `ul.avatars`: each avatar overlaps the one before by `space.2` (8 px) (`ins.avatar.stack`) and is set off by a ring (`ins.avatar.stacked`), in the page's colour. On a card or any other surface the app sets the ring's colour to that surface. A count of the ones left out, `+2`, is an avatar with `aria-hidden`, and the list's `aria-label` names them all.
 - **One size.** A smaller or a larger avatar is a size the app asks for; the kit has one control height.
 
+Checked at the default and the compact density: the initials' ink is centred on the circle within half a pixel upward and the picture fills it; a picture that fails to load shows the browser's own broken-image mark and its `alt` text clipped to the circle, a platform limit that CSS cannot replace with initials, so an app whose pictures may fail swaps in the initials itself.
+
 Not built: sizes; the stack's ring in the colour of a surface other than the page, which is the app's to set.

@@ -8,6 +8,10 @@
  * square, as wide as it is tall. Pressed, it takes the accent as any button
  * does, since a wash would fall under the 3:1 a state's mark wants.
  *
+ * `aria-busy="true"` is a button that waits: its content keeps its place and its width but is not drawn, and a
+ * ring turns over the middle, so the button neither grows nor moves when the work starts or ends. A ring that
+ * stands still, an arc on a track, is the cue where motion is reduced.
+ *
  * A tab, a menu item, a sortable column's title and a calendar's day are buttons too, styled by
  * their own element: `@scope … to (…)` keeps these rules out of all of them, so none has to undo
  * the others. The scope starts at the root of the app's tree: the document's, or its shadow root's host.
@@ -33,5 +37,40 @@
 
   button[aria-label]:has(> insufferable-icon) {
     @apply --ins-button-icon;
+  }
+
+  button[aria-busy='true'] {
+    position: relative;
+    @apply --ins-button-busy;
+
+    & > * {
+      visibility: hidden;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      box-sizing: border-box;
+      border-style: solid;
+      animation: ins-spin linear infinite;
+      @apply --ins-spinner;
+      @apply --ins-button-busy-ring;
+    }
+
+    &.solid::after {
+      @apply --ins-button-busy-ring-solid;
+    }
+
+    &[aria-pressed='true']::after {
+      @apply --ins-button-busy-ring-pressed;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button[aria-busy='true']::after {
+      animation: none;
+    }
   }
 }

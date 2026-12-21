@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.5.5 — 2026-12-21
+
+- **A brand colours selection, not the main action.** The accent is ultramarine, `blue.600` pinned at `#403cc4`, hue 276 where it was 250 and `#0a6fb8`. In dark it is the pale step, `blue.200` (`#a4b0f7`): `accent`, `accentStrong` and `accentDeep` are re-pointed from 400, 300 and 200 to 200, 100 and 50. The solid button is drawn in three new roles, `--ins-color-ink`, `--ins-color-ink-strong` and `--ins-color-on-ink`, near-black in light and pale in dark, and the gate measures them. The button's solid properties (`--ins-button-solid-color`, `-background-color`, `-border-color` and their `hover` and `active` twins) now read the ink; a pressed toggle keeps the accent.
+- **Density is the app's, and no longer compounds.** The page's text style is written on `body` and the host, not the root, so `--ins-font-size-md` no longer moves the rem. `--ins-size-control: var(--ins-quanta-lu-29)` with `--ins-font-size-md: var(--ins-quanta-fi-13)` gives a 29px control and 13px text; the default stays 34px. The studio opts in.
+- **Selection tells focus apart.** A selected tree row or list box option is the full accent while its tree or list holds focus, and the tint with an accent bar otherwise; a table's selected row, the one whose first cell holds a checked checkbox, takes the tint and the bar. Re-pointed: `--ins-listbox-option-selected-color`, `-background-color` and `-hover-background-color`, from the accent to the tint; the accent moved to `selected-focused`, and `selected-focus` to `selected-focused-focus`. Removed: `--ins-tree-row-padding-block`; a row is at least `size.control` high.
+- **The tree's tag and code step back:** no pill, no outline, the second grey, the code at the code style's 13px; on the focused selection they take its ink.
+- **Tags are outlines,** in the second grey with a hairline and no fill: `--ins-tag-color` and `--ins-tag-background-color` re-pointed, `--ins-tag-border-color` and `-border-width` added.
+- **Amounts end-align.** A table cell that holds one `<data>` aligns at the end in tabular figures; a header takes `class="numeric"`, which a cell with a bare number may take too.
+- **Nothing runs past a phone's width.** A tab strip scrolls inside itself, and `tabs.ts` brings a focused tab wholly into view; a breadcrumb's names wrap within themselves; pagination's figures are tabular; a segmented group's hidden legend no longer widens a page; long list box and combobox options stay in their box, and the chosen one wraps; an empty state takes its parent's width and shrinks its icon and words below 20rem.
+- **The pane's head.** A long path ends in an ellipsis before the head's controls give way, in the code style and the second grey (`--ins-pane-head-path-color`, `-font`). The splitter's grip is centred in right-to-left.
+- **Properties.** A value with no unit spans the unit's column, so every reset stands in one column.
+- **Cards in a list share one rule,** when their parent asks for it with `class="cards"`; elsewhere, in a grid or a row with a gap, every card keeps its edges. A heading after a card keeps a gap (`--ins-card-adjoining-border-radius`, `--ins-card-followed-margin-block-start`).
+- **The warning.** The toast has `class="warn"` (`--ins-toast-warn-border-inline-start-color`).
+- **Busy and loading keep their size.** A button with `aria-busy="true"` keeps its width and shows a ring, still under reduced motion, and on a pressed toggle in the colours of the accent (`--ins-button-busy-*`). A skeleton bar sits in a full line box, so a loading card is as tall as the loaded one.
+- **Marks on the first line.** A checkbox, a radio or a switch is centred on its label's first line, and a disclosure's marker is a drawn chevron there, mirrored in right-to-left, no longer the browser's triangle. A checkbox and a switch show `:user-invalid` in the danger colour.
+- **Layers.** A dialog's and a drawer's header and footer stay in view while the body scrolls. A modal drawer has no shadow, as a modal dialog: `--ins-drawer-box-shadow` is removed. A menu's shortcuts and submenu marks share one edge, and an icon-less item aligns with its neighbours' words. Menus and popovers flip both ways. A tooltip keeps 8px from the viewport's edge.
+- **The calendar.** The focus ring lies on the day's edge, a new step of the ring, `--ins-ring-edge` (0px), and the day in focus is drawn above its neighbours, so the ring is never covered; a chosen day that is also today keeps both marks.
+- **One rule, not two:** details after details, and hr after hr.
+
 ## 0.5.1 — 2026-12-21
 
 - **`insufferable build` runs from the package again.** Since 0.3.0 the theme imports `scripts/palette.mjs`, and the package's `files` left it out, so 0.4.0 and 0.5.0 stopped on the first build with `ERR_MODULE_NOT_FOUND` in every app that installed them. It is shipped now, and a test holds that every script a shipped script imports is shipped too.

@@ -4,6 +4,10 @@
  * description in a `<small>` and, at the end, a count. The platform keeps one
  * checked, moves it with the arrows and gives the group one tab stop; the
  * checked row sits on the accent's tint. The legend names the group.
+ *
+ * The mark and the count are level with the title's first line, as a choice's mark is with its
+ * label's, and the description sits under the title, in the same column, so that a wrapped one
+ * is indented to the title and not to the mark. The mark takes its offset from choice.css.
  */
 
 fieldset.choices {
@@ -17,7 +21,7 @@ fieldset.choices {
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-areas: 'mark title count' 'mark description count';
-    align-items: center;
+    align-items: start;
     @apply --ins-choices-option;
   }
 

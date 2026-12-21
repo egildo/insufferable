@@ -5,13 +5,20 @@
  * the arrows, and gives the group one tab stop. Each label is a segment and its
  * circle is hidden, kept focusable; the checked segment takes the accent. The
  * group's focus is drawn around it, while the checked segment says which; the
- * group clips the segments to its rounded corners. The
- * legend names the group and is hidden: a fieldset's border breaks around a
- * visible one.
+ * group clips the segments to its rounded corners. The legend names the group
+ * and is hidden: a fieldset's border breaks around a visible one. The group is
+ * the legend's containing block, since a hidden legend placed against the page
+ * would lie past a scrolling box that holds the group and widen the page. A
+ * segment's words wrap, and the segments stay as tall as the tallest, their
+ * ground to the edge, so the joined edges and the checked mark hold at three
+ * lines as at one.
  */
 
 fieldset.segmented {
+  position: relative;
   display: inline-flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   margin: 0;
   overflow: clip;
   border-style: solid;

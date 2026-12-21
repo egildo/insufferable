@@ -65,6 +65,11 @@ export const pairs: { role: string; on: string; owes: number }[] = [
   { role: 'accent', on: 'fill', owes: 4.5 },
   { role: 'accentStrong', on: 'surface', owes: 4.5 },
   { role: 'onAccent', on: 'accent', owes: 4.5 },
+  // The main action: the ink is its ground, the text on it, and the ink under the pointer; the ink is also a control's
+  // boundary against the page.
+  { role: 'onInk', on: 'ink', owes: 4.5 },
+  { role: 'onInk', on: 'inkStrong', owes: 4.5 },
+  { role: 'ink', on: 'surface', owes: 3 },
   // The focus ring, drawn inside a menu item on the raised menu, on the sunk ground while the item is under the
   // pointer, and on the deep fill inside a menu item or a chip's remove button while it is pressed.
   { role: 'accent', on: 'raised', owes: 3 },

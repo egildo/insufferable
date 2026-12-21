@@ -61,15 +61,15 @@
         "$description": "The edge of a control: at least 3:1 against the surface, as WCAG asks of a control's boundary"
       },
       "accent": {
-        "$value": "{palette.blue.400}",
-        "$description": "The brand's colour where it acts: a solid button, a link, what is selected, the focus ring"
+        "$value": "{palette.blue.200}",
+        "$description": "The brand's colour where it marks: what is selected, a toggle that is on, a link, the focus ring. The main action is the ink's, not the accent's"
       },
       "accentStrong": {
-        "$value": "{palette.blue.300}",
+        "$value": "{palette.blue.100}",
         "$description": "The accent under the pointer"
       },
       "accentDeep": {
-        "$value": "{palette.blue.200}",
+        "$value": "{palette.blue.50}",
         "$description": "The accent while it is pressed"
       },
       "accentTint": {
@@ -79,6 +79,18 @@
       "onAccent": {
         "$value": "{palette.gray.950}",
         "$description": "Text on the accent"
+      },
+      "ink": {
+        "$value": "{palette.gray.50}",
+        "$description": "The main action's ground: the text colour turned into a fill, so the one solid button on a screen stands out without the accent, which marks what is selected. 3:1 on the page, as a control's boundary owes"
+      },
+      "inkStrong": {
+        "$value": "{palette.gray.200}",
+        "$description": "The ink under the pointer"
+      },
+      "onInk": {
+        "$value": "{palette.gray.950}",
+        "$description": "Text on the ink"
       },
       "danger": {
         "$value": "{palette.red.300}",

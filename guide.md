@@ -137,9 +137,11 @@ The build then reads your W3C Resolver document as it is, composes nothing and g
 - **The icons themselves,** by name, Tabler's or your own SVGs.
 - **The prefix of the elements,** and with it the name of the icon font.
 - **Tokens of your own,** in a group of your own.
+- **The density,** by two custom properties on your root or your shadow root's host: `--ins-size-control: var(--ins-quanta-lu-29)` and `--ins-font-size-md: var(--ins-quanta-fi-13)` give controls 29px high and text at 13px. The page's text style is written on `body` and the host, not on the root, so the rem stays the reader's and nothing else shrinks with the text. The default stays 34px and 16px.
+- **The ink,** `ink`, `inkStrong` and `onInk`: the ground of the main action, the solid button, and the text on it. The accent is for what is selected, focused, pressed and linked, so a brand colours the selection, not the main action.
 
 What you should keep: a role with its companions (the accent with its strong, deep and tint, and the text on it), since they are named apart so that each pair can be measured, and the names of tokens, for the FigCraft files.
 
 ## Not yet
 
-A density mode; a FigCraft library built from an app's own tokens; an app's own stylesheets passed through the build.
+A FigCraft library built from an app's own tokens; an app's own stylesheets passed through the build.

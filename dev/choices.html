@@ -21,4 +21,14 @@
     <label><input type="radio" name="scope" value="document"> <span>The whole document</span> <small><code>body</code></small> <data value="2">2</data></label>
   </fieldset>
 </form>
+
+<p>In a narrow box a long title and a description wrap in their own column, and the radio button and the count stay level with the first line of the title.</p>
+
+<form class="narrow">
+  <fieldset class="choices">
+    <legend>Un emendamento</legend>
+    <label><input type="radio" name="narrow" value="a" checked> <span>Tutti i paragrafi di questa sottosezione, per nome e per posizione</span> <small><code>#riepilogo &gt; section:nth-of-type(1) p, #appendice &gt; section p</code></small> <data value="12">12</data></label>
+    <label><input type="radio" name="narrow" value="b"> <span>Solo questo</span> <small><code>#riepilogo-s1-p2</code></small> <data value="1">1</data></label>
+  </fieldset>
+</form>
 </html>

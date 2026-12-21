@@ -53,14 +53,37 @@
         </div>
       </div>
     </div>
+    <div class="property">
+      <input type="checkbox" aria-label="Declare saldo" checked>
+      <label for="balance">saldo</label>
+      <input id="balance" inputmode="decimal" value="1.234.567,89 € (IVA inclusa, saldo al 31 dicembre 2026)">
+      <button type="button" class="plain" aria-label="Reset saldo"><insufferable-icon name="restore"></insufferable-icon></button>
+    </div>
+    <div class="property">
+      <input type="checkbox" aria-label="Declare letter-spacing" checked>
+      <label for="spacing">letter-spacing</label>
+      <input id="spacing" inputmode="decimal" value="-0.5" aria-describedby="spacing-conflict">
+      <select aria-label="Unit of letter-spacing"><option>pt</option><option>px</option></select>
+      <button type="button" class="plain" aria-label="Reset letter-spacing"><insufferable-icon name="restore"></insufferable-icon></button>
+      <div role="alert" class="warn" id="spacing-conflict">
+        <p>Changed elsewhere to <data value="-0.25">-0.25 pt</data></p>
+        <div>
+          <button type="button" class="plain" commandfor="spacing" command="--accept">Take theirs</button>
+          <button type="button" class="plain" commandfor="spacing" command="--dismiss">Keep mine</button>
+        </div>
+      </div>
+    </div>
   </fieldset>
 </form>
 <script>
-  // The app owns the value: a notice's buttons only ask.
+  // The app owns the value: a notice's buttons only ask. It takes the other value, or keeps its own, and removes the notice.
   document.addEventListener('command', (event) => {
-    if (event.target.id !== 'amount') return;
-    const notice = document.getElementById('amount-conflict');
-    if (event.command === '--accept') event.target.value = notice.querySelector('data').textContent;
+    const notice = document.getElementById(event.target.getAttribute('aria-describedby'));
+    if (!notice?.matches('[role=alert]')) return;
+    if (event.command === '--accept') {
+      const data = notice.querySelector('data');
+      event.target.value = event.target.id === 'amount' ? data.textContent : data.value;
+    }
     if (event.command === '--accept' || event.command === '--dismiss') {
       event.target.removeAttribute('aria-describedby');
       notice.remove();

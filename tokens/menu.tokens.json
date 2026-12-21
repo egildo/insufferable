@@ -1,7 +1,7 @@
 {
   "ins": {
     "menu": {
-      "$description": "A menu of commands under the button that opens it: a popover of buttons on the raised surface, with the shadow, since it floats over the page. It is padded less than a popover, so that its items reach nearly to its edge.",
+      "$description": "A menu of commands under the button that opens it: a popover of buttons on the raised surface, with the shadow, since it floats over the page. It is padded less than a popover, so that its items reach nearly to its edge; the text of an item sits as far from the edge as a popover's content does.",
       "color": {
         "$value": "{ins.color.text.1}"
       },
@@ -27,7 +27,7 @@
         "$value": "{ins.shadow.raised}"
       },
       "item": {
-        "$description": "One command: a plain button across the menu, padded as a combobox's option is, so that both lists read alike and give the pointer the same room; a listbox's option is denser, as the platform's own list is. Under the pointer it takes the sunk ground, and pressed the deeper fill. Focus reaches an item, so it draws the ring, inside the item as a tab's is, since a ring outside would be cut off by the menu's edge or cover the next item.",
+        "$description": "One command: a plain button across the menu, padded so that its words sit at the same inset from the menu's edge as the content of a popover sits from its own: the menu's padding and the item's, together, are the popover's padding. Under the pointer it takes the sunk ground, and pressed the deeper fill. Focus reaches an item, so it draws the ring, inside the item as a tab's is, since a ring outside would be cut off by the menu's edge or cover the next item.",
         "color": {
           "$value": "{ins.color.text.1}"
         },
@@ -84,6 +84,18 @@
         },
         "font": {
           "$value": "{ins.typography.label}"
+        },
+        "icon": {
+          "$description": "The icon at the start of an item: its width is the room an item without an icon, in a menu where another has one, leaves before its words, so that the words of every item keep one line.",
+          "inlineSize": {
+            "$value": "{ins.size.icon}"
+          }
+        },
+        "key": {
+          "$description": "A shortcut at the end of an item, a kbd: its cap is as tall as the words, so a key never makes its item taller than the others; the cap's own height beyond the line is taken out of its margin, pulled in by this much above and below.",
+          "marginBlock": {
+            "$value": "{ins.space.1}"
+          }
         }
       },
       "separator": {

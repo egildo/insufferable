@@ -22,6 +22,18 @@
       },
       "gap": {
         "$value": "{ins.space.2}"
+      },
+      "followed": {
+        "$description": "What follows a card: a heading, or the heading group of a pane, keeps this gap from the card's lower edge, since the card's own children carry no margin to leave one.",
+        "marginBlockStart": {
+          "$value": "{ins.space.3}"
+        }
+      },
+      "adjoining": {
+        "$description": "Where one card directly follows another the two share one rule: the corners where they meet are square, and the second lies over the first's lower edge by its own border width.",
+        "borderRadius": {
+          "$value": "{ins.radius.0}"
+        }
       }
     }
   }

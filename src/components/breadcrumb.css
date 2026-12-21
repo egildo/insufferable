@@ -5,7 +5,9 @@
  * (https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/). The mark between
  * two steps is a chevron of the icon font, drawn by the stylesheet and spoken
  * by nobody, turned for right to left. It sits at the end of its step, so a
- * trail that wraps never starts a line with one.
+ * trail that wraps never starts a line with one. A name longer than the line
+ * wraps within itself, at any letter if it has no space, so that a path or a
+ * long title never carries the trail past the page.
  */
 
 ol.breadcrumb {
@@ -21,6 +23,12 @@ ol.breadcrumb {
     display: inline-flex;
     align-items: center;
     gap: inherit;
+    max-inline-size: 100%;
+  }
+
+  & > li > :is(a, span) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
 
   & > li:not(:last-child)::after {

@@ -11,7 +11,8 @@ A list of removable values: `<ul class="chips">`, each item its text and a butto
 ```
 
 - **It is a list,** so it is announced with its count, and each value with its place.
-- **Each button is named by what it removes,** in `aria-label`, since every one draws the same ×.
+- **Each button is named by what it removes,** in `aria-label`, since every one draws the same ×. The removal is said by the button, its shape and its name, and not by colour: in grey it still reads as a cross in a circle at the chip's end, and a screen reader hears "Remove hyphens: none". Its target is the circle of `size.icon` (21 px), clear of every other target in the list, which meets the target-size success criterion of WCAG 2.2 (2.5.8) by its spacing.
+- **A chip that does not fit wraps within the list,** between chips, and a list in a card or a pane wraps above the card's lower rule, since the card pads it (`ins.card`).
 - **No default and no script.** A list that removed its own items would hold state the app owns, and nothing in it needs a keyboard of its own: the buttons are in the tab order.
 
 Its page is [`dev/chips.html`](../../dev/chips.html), which links back here.
@@ -61,8 +62,8 @@ The pairs it forms, in light and in dark, measured on the hex values of the buil
 | `text.1` on `fill`, the value | 4.5 | 15.93 | 11.81 | gated |
 | `text.2` on `fill`, the remove icon | 3 | 4.67 | 5.34 | gated, at 4.5 |
 | `text.1` on `fillDeep`, the icon under the pointer and held down | 3 | 13.17 | 8.85 | gated, at 4.5 |
-| `accent` on `fill`, the focus ring | 3 | 4.85 | 4.61 | gated, at 4.5 |
-| `accent` on `fillDeep`, the focus ring under the pointer and held down | 3 | 4.01 | 3.46 | gated |
+| `accent` on `fill`, the focus ring | 3 | 7.25 | 6.64 | gated, at 4.5 |
+| `accent` on `fillDeep`, the focus ring under the pointer and held down | 3 | 5.99 | 4.98 | gated |
 
 The chip's edge, `line` on `fill`, owes nothing: the fill, and the button's icon, say where the chip is.
 

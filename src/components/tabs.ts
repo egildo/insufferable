@@ -54,6 +54,7 @@ export class InsTabs extends HTMLElement {
     if (!this.id) this.id = `ins-tabs-${++count}`;
     this.addEventListener('command', this.#onCommand);
     this.addEventListener('keydown', this.#onKeydown);
+    this.addEventListener('focusin', this.#onFocusin);
     // The app replaces tabs, writes `aria-selected` or points a tab at another panel; the panels and the tab stop follow.
     this.#observer.observe(this, {
       childList: true,
@@ -67,6 +68,7 @@ export class InsTabs extends HTMLElement {
   disconnectedCallback() {
     this.removeEventListener('command', this.#onCommand);
     this.removeEventListener('keydown', this.#onKeydown);
+    this.removeEventListener('focusin', this.#onFocusin);
     this.#observer.disconnect();
   }
 
@@ -113,6 +115,20 @@ export class InsTabs extends HTMLElement {
     if (!(source instanceof HTMLButtonElement) || !tabs.includes(source) || !isEnabled(source)) return;
     for (const tab of tabs) set(tab, 'aria-selected', String(tab === source));
     this.#sync();
+  };
+
+  /**
+   * A strip that scrolls keeps a tab that is only partly in view where it is, since the browser brings a focused
+   * element in only when none of it shows, and the ring would be cut: so the tab in focus is brought wholly in.
+   * Only the strip scrolls, and only sideways: `scrollIntoView` would move the page as well.
+   */
+  #onFocusin = (event: FocusEvent) => {
+    const tab = event.target as HTMLButtonElement;
+    if (!this.#tabs.includes(tab)) return;
+    const strip = this.getBoundingClientRect();
+    const box = tab.getBoundingClientRect();
+    if (box.left < strip.left) this.scrollLeft -= strip.left - box.left;
+    else if (box.right > strip.right) this.scrollLeft += box.right - strip.right;
   };
 
   #onKeydown = (event: KeyboardEvent) => {

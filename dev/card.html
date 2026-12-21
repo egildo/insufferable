@@ -23,4 +23,34 @@
     <small>14 of 20 kilograms</small>
   </section>
 </div>
+<p>In a list that asks for it, <code>class="cards"</code>, cards that follow one another share one rule; above, in a stack with a gap, each keeps its edges. A list of rules, each with its chips, which wrap inside the card and so above its lower rule:</p>
+<div class="cards">
+  <article class="card" aria-label="Rule #riepilogo p">
+    <p><code>#riepilogo p</code></p>
+    <ul class="chips" id="rule-1" aria-label="Declarations of #riepilogo p">
+      <li><code>hyphens: none</code> <button commandfor="rule-1" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
+      <li><code>letter-spacing: -0.5pt</code> <button commandfor="rule-1" command="--remove" value="spacing" aria-label="Remove letter-spacing: -0.5pt"><insufferable-icon name="x"></insufferable-icon></button></li>
+      <li><code>font-feature-settings: "liga" 1</code> <button commandfor="rule-1" command="--remove" value="features" aria-label="Remove font-feature-settings: liga"><insufferable-icon name="x"></insufferable-icon></button></li>
+    </ul>
+  </article>
+  <article class="card" aria-label="Rule .envelope .name">
+    <p><code>.envelope .name</code></p>
+    <ul class="chips" id="rule-2" aria-label="Declarations of .envelope .name">
+      <li><code>font-weight: 700</code> <button commandfor="rule-2" command="--remove" value="weight" aria-label="Remove font-weight: 700"><insufferable-icon name="x"></insufferable-icon></button></li>
+    </ul>
+  </article>
+  <article class="card" aria-label="Rule .amount">
+    <p><code>.amount</code></p>
+    <ul class="chips" id="rule-3" aria-label="Declarations of .amount">
+      <li><code>text-align: end</code> <button commandfor="rule-3" command="--remove" value="align" aria-label="Remove text-align: end"><insufferable-icon name="x"></insufferable-icon></button></li>
+    </ul>
+  </article>
+</div>
+<h2>Below the list</h2>
+<script type="module">
+  // The app removes the value a command names.
+  document.addEventListener('command', ({ command, source }) => {
+    if (command === '--remove') source.closest('li').remove();
+  }, { capture: true });
+</script>
 </html>

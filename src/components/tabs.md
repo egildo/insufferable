@@ -47,7 +47,7 @@ It writes these at once, again whenever the app adds or removes a tab or writes 
 
 Unless the app cancels `--select`, the element selects the tab that sent it, provided it is one of its tabs and can be chosen: `aria-selected="true"` on it, `"false"` on the others, and its panel shown. A list that marks no tab selects its first enabled one, as a native list box shows its first option.
 
-On a strip: the strip is a line of `color.line` at `border.1` (1 px) under the tabs, which sit `space.1` (5 px) apart. A tab is quiet, `color.text.2` on no ground, in the label style, `typography.label`, padded `space.2` (8 px) above and below and `space.3` (13 px) along the line, on one line; under it a clear line of `border.2` (2 px), drawn over the strip's.
+On a strip: the strip is a line of `color.line` at `border.1` (1 px) under the tabs, drawn as the strip's inset shadow and not its border, since a scrolling box cuts at its padding edge the border the selected tab would lend its line from, which sit `space.1` (5 px) apart. A tab is quiet, `color.text.2` on no ground, in the label style, `typography.label`, padded `space.2` (8 px) above and below and `space.3` (13 px) along the line, on one line; under it a clear line of `border.2` (2 px), drawn over the strip's.
 
 Pill tabs: no strip, the pills `space.1` (5 px) apart; a pill is round, `radius.round`, padded `space.1` (5 px) above and below and `space.3` (13 px) along the line, in `color.text.2`, with no line under it.
 
@@ -74,6 +74,8 @@ Up and Down do nothing.
 
 One tab stop, held by the selected tab. From the keyboard (`:focus-visible`) the ring is drawn inside the tab, since the strip would cut one outside: an outline of `ring.width` (2 px) in `ring.color`, the accent, at `ring.inset` (-2 px). The outline is always there and clear at rest, so focus changes only its colour. Each panel takes focus too, by its `tabindex="0"`, and draws no ring of the element's.
 
+**A strip too narrow for its tabs scrolls along itself,** since a tab keeps to one line: the page never moves sideways (checked at phone widths, down to the narrowest). The browser brings a focused tab in view only when none of it shows, and a tab half in view would keep its ring cut, so on focus the element scrolls the tab wholly in, `scrollIntoView` with `inline: 'nearest'`: the one thing here that CSS cannot do. The strip's scrollbar is thin, and its overscroll stays inside it.
+
 ## Right to left
 
 The tabs run from the right, since the strip is a flex row, and the arrows follow the reading direction: Left moves to the next tab. The element reads the direction where it stands, so a list in a right-to-left box of a left-to-right page turns its arrows too.
@@ -86,16 +88,16 @@ The pairs it forms, in light and in dark, as measured on the hex values of the b
 |---|---|---|---|---|
 | `text.2` on `surface`, a tab at rest | 4.5 | 4.96 | 6.73 | gated |
 | `text.1` on `surface`, selected and under the pointer | 4.5 | 16.92 | 14.88 | gated |
-| `accent` on `surface`, the selected tab's line and the focus ring | 3 | 5.15 | 5.81 | gated, at 4.5 |
+| `accent` on `surface`, the selected tab's line and the focus ring | 3 | 7.70 | 8.37 | gated, at 4.5 |
 | `text.2` on `fill`, a pill under the pointer | 4.5 | 4.67 | 5.34 | gated |
-| `accent` on `accentTint`, the selected pill | 4.5 | 4.99 | 5.16 | gated |
+| `accent` on `accentTint`, the selected pill | 4.5 | 7.44 | 7.99 | gated |
 
 The strip's own line, `line` on `surface`, is 1.28:1 in light and 1.68:1 in dark and owes nothing: the selected tab's accent line carries the selection. The disabled text owes nothing: WCAG exempts an inactive control.
 
 ## Without script
 
-Every panel shows and the buttons do nothing. The tabs are drawn as tabs, and nothing marks one as selected.
+Every panel shows and the buttons do nothing. The tabs are drawn as tabs, and nothing marks one as selected. The strip still scrolls, but a tab half in view stays so.
 
 ## Not built
 
-Manual activation, a vertical tab list, a strip that scrolls when its tabs do not fit.
+Manual activation, a vertical tab list.

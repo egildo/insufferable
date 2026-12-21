@@ -6,8 +6,8 @@
  * The palette is gosfuig's, the system's own families with the neutral's hue and chroma changed and a `brand`
  * family added, described by the same lines as the system's own (`palette.mjs`), the brand in the blue's words. The
  * roles are not a second table: they are the system's own theme files with every reference to the blue family
- * pointed at the brand, so a change to the system's roles reaches every generated theme. Three
- * roles are written values tied to the neutral, the paper, the raised surface and the dark desk, and are computed.
+ * pointed at the brand, so a change to the system's roles reaches every generated theme. Four
+ * roles are written values tied to the neutral, the paper, the raised surface, the text on the ink (the paper again) and the dark desk, and are computed.
  * The gate then measures every pair the elements use, in both themes. A solid brand role that falls short moves
  * along the ramp until it holds, and the generator says so; a theme that cannot hold is refused, and nothing is written.
  */
@@ -85,7 +85,7 @@ export function generateTheme(configOrPath, out = resolve(dirname(configOrPath),
     // The roles: the system's theme files, the blue's references pointed at the brand, and the three computed values.
     const { hue, chroma } = config.neutral;
     const computed = {
-      light: { surface: oklchToHex(0.988, chroma * 0.5, hue), raised: oklchToHex(0.995, chroma * 0.3, hue) },
+      light: { surface: oklchToHex(0.988, chroma * 0.5, hue), raised: oklchToHex(0.995, chroma * 0.3, hue), onInk: oklchToHex(0.988, chroma * 0.5, hue) },
       dark: { desk: oklchToHex(0.165, chroma, hue) },
     };
     // A solid brand role that falls short moves along the ramp, darker in light and lighter in dark, until its

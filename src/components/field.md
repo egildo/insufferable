@@ -62,7 +62,7 @@ The pairs it forms, in light and in dark, measured with `contrast` from `src/col
 | `text.2` on `surface`, the placeholder | 4.5 | 4.96 | 6.73 | gated |
 | `lineStrong` on `surface`, the edge | 3 | 3.49 | 4.84 | gated |
 | `danger` on `surface`, the invalid edge | 3 | 5.61 | 7.19 | gated, at 4.5 |
-| `accent` on `surface`, the focus ring | 3 | 5.15 | 5.81 | gated, at 4.5 |
+| `accent` on `surface`, the focus ring | 3 | 7.70 | 8.37 | gated, at 4.5 |
 
 The disabled text owes nothing: WCAG exempts an inactive control.
 

@@ -1,7 +1,7 @@
 {
   "ins": {
     "empty": {
-      "$description": "A place that has nothing in it yet: an icon, a heading, a line of words and the action that fills it, centred, in a dashed hairline.",
+      "$description": "A place that has nothing in it yet: an icon, a heading, a line of words and the action that fills it, centred, in a dashed hairline. It measures its own width, and below 20rem it takes the narrow group, so one empty state serves a pane and a page.",
       "color": {
         "$value": "{ins.color.text.2}"
       },
@@ -30,6 +30,27 @@
         "$description": "The icon at the head of an empty state: large, because it is the only picture the place has.",
         "fontSize": {
           "$value": "{ins.size.iconLarge}"
+        }
+      },
+      "narrow": {
+        "$description": "The empty state in a box narrower than 20rem, such as a 280px pane: a small icon, the heading and the words in the sizes of a pane, so that the action stays in view.",
+        "icon": {
+          "fontSize": {
+            "$value": "{ins.size.icon}"
+          },
+          "$description": "The icon in a narrow box: the icon's own size, in place of the large one of a page."
+        },
+        "heading": {
+          "font": {
+            "$value": "{ins.typography.heading}"
+          },
+          "$description": "The heading in a narrow box: the size of a heading within a section, in place of the page's title."
+        },
+        "words": {
+          "font": {
+            "$value": "{ins.typography.small}"
+          },
+          "$description": "The words in a narrow box: small print, in place of running text."
         }
       }
     }

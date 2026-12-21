@@ -7,13 +7,16 @@
  * hiding, are tokens, written on every control that has a hint; the platform
  * reads them as `interest-delay`, and the element, where the platform has no
  * hints, reads the same values. Its widest is the whole box's, padding
- * included, so that it is the width its token names.
+ * included, so that it is the width its token names. Near the window's edge it stays inside
+ * with a gap and is never wider than the window, and an unbroken word breaks rather than runs
+ * out of it.
  */
 
 insufferable-tooltip {
   box-sizing: border-box;
   margin: 0;
   border: 0;
+  overflow-wrap: anywhere;
   @apply --ins-tooltip;
 }
 
@@ -22,7 +25,8 @@ insufferable-tooltip {
     inset: auto;
     position-area: block-end;
     position-try-fallbacks: flip-block;
-    margin-inline: 0;
+    @apply --ins-tooltip-edge;
+    max-inline-size: min(t(insufferable.ins.tooltip.maxInlineSize), calc(100% - 2 * t(insufferable.ins.tooltip.edge.marginInline)));
   }
 }
 

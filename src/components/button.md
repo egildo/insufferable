@@ -17,7 +17,7 @@ None. The stylesheet draws the button, and nothing sets an attribute or a proper
 
 ## Reads
 
-- **The variant, as its class:** outlined by default, `solid` for the main action, `plain` for a quiet one.
+- **The variant, as its class:** outlined by default, `solid` for the main action, drawn in the ink, `color.ink`, with `color.onInk` on it: near-black with a light label in light, the reverse in dark. The accent marks what is selected, and a pressed toggle, not the main action. `plain` is for a quiet one.
 
   ```html
   <button class="solid">Discard</button>
@@ -45,12 +45,14 @@ Outlined: the text colour, `color.text.1`, on the surface, `color.surface`, with
 
 ## States
 
-- **Under the pointer** (`:hover`), the outlined and the plain button take the fill, `color.fill`; the solid one, and a pressed one, the strong accent, `color.accentStrong`. The outlined button keeps its edge; the plain one shows none.
-- **Held down** (`:active`), a button goes one step deeper than under the pointer: the deep fill, `color.fillDeep`, where hover is the fill, the deep accent, `color.accentDeep`, where hover is the strong one. A menu item and a segment do the same; links, tabs, the disclosure and the listbox's options do not.
+- **Under the pointer** (`:hover`), the outlined and the plain button take the fill, `color.fill`; the solid one takes the strong ink, `color.inkStrong`, a step toward the page, and a pressed one the strong accent, `color.accentStrong`. The outlined button keeps its edge; the plain one shows none.
+- **Held down** (`:active`), a button goes one step on from under the pointer: the outlined and the plain one to the deep fill, `color.fillDeep`, where hover is the fill; the solid one back to the ink, `color.ink`, where hover is the strong ink; a pressed one to the deep accent, `color.accentDeep`, where hover is the strong one. A menu item and a segment do the same; links, tabs, the disclosure and the listbox's options do not.
 - **A toggle button** has `aria-pressed`; pressed (`"true"`) it takes the accent's ground and the text on it, `color.accent` and `color.onAccent`, in any variant, the strong accent under the pointer and the deep one held down. The fill would be 1.06:1 against the page in light and 1.26:1 in dark, under the 3:1 a state's mark wants.
-- **Disabled,** by `disabled` or `aria-disabled="true"`, it keeps its shape and loses its contrast: the disabled text, `color.text.disabled`, and nothing changes under the pointer. The outlined button stays on the surface with a light edge, `color.line`; the solid one gives up the accent for the fill, edge and ground, so it no longer reads as the way forward; the plain one stays clear.
+- **Disabled,** by `disabled` or `aria-disabled="true"`, it keeps its shape and loses its contrast: the disabled text, `color.text.disabled`, and nothing changes under the pointer. The outlined button stays on the surface with a light edge, `color.line`; the solid one gives up the ink for the fill, edge and ground, so it no longer reads as the way forward; the plain one stays clear.
 - **Hidden,** by `hidden`, it is not drawn: the stylesheet says so itself, since the display it gives a button would outrank the platform's.
 - **Pressed and disabled,** it keeps a grey ground, the deep fill, with the light edge and the disabled text, so the state still shows while nothing answers the pointer.
+
+- **Busy** (`aria-busy="true"`): the button keeps its words, its icon and its width, and does not draw them; a ring, the spinner's own size and turn, stands over the middle (`ins.button.busy`, `ins.button.busy.ring`, the solid button's own in `ins.button.busy.ring.solid`, and a pressed toggle's in `ins.button.busy.ring.pressed`, the arc in the text on the accent). The width is the same before, during and after the work, and the words come back where they were. Where motion is reduced the ring stands still, an arc on a track. The attribute is the platform's `aria-busy`; the app sets it and takes it off, and a button that should not be pressed twice is also `aria-disabled`: busy alone does not stop a click. Words written bare in the button are hidden by their colour, which forced colours set, so there they show under the ring; words in a `span` are hidden in every mode.
 
 ## Keyboard
 
@@ -74,10 +76,16 @@ The pairs it forms, in light and in dark, as measured on the hex values of the b
 | `text.1` on `fill`, under the pointer | 4.5 | 15.93 | 11.81 | gated |
 | `text.1` on `fillDeep`, held down | 4.5 | 13.17 | 8.85 | gated |
 | `lineStrong` on `surface`, the outlined edge | 3 | 3.49 | 4.84 | gated |
-| `onAccent` on `accent`, solid and pressed | 4.5 | 5.28 | 5.81 | gated |
-| `onAccent` on `accentStrong`, under the pointer | 4.5 | 7.88 | 7.57 | not gated |
-| `onAccent` on `accentDeep`, held down | 4.5 | 11.50 | 9.53 | not gated |
-| `accent` on `surface`, the focus ring | 3 | 5.15 | 5.81 | gated, at 4.5 |
+| `onInk` on `ink`, the solid button | 4.5 | 16.92 | 14.88 | gated |
+| `onInk` on `inkStrong`, the solid button under the pointer | 4.5 | 10.07 | 11.05 | gated |
+| `ink` on `surface`, the solid button's boundary | 3 | 16.92 | 14.88 | gated |
+| `onAccent` on `accent`, pressed | 4.5 | 7.89 | 8.37 | gated |
+| `onAccent` on `accentStrong`, pressed, under the pointer | 4.5 | 10.71 | 10.80 | not gated |
+| `onAccent` on `accentDeep`, pressed, held down | 4.5 | 13.67 | 13.41 | not gated |
+| `text.1` on `surface`, the busy ring's arc | 3 | 16.92 | 14.88 | gated |
+| `onInk` on `ink`, the solid button's busy arc | 3 | 16.92 | 14.88 | gated |
+| `onAccent` on `accent`, a pressed toggle's busy arc | 3 | 7.89 | 8.37 | gated |
+| `accent` on `surface`, the focus ring | 3 | 7.70 | 8.37 | gated, at 4.5 |
 
 The disabled text owes nothing: WCAG exempts an inactive control.
 

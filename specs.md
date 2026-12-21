@@ -188,7 +188,7 @@ A state is a part: a subgroup named after its value, such as `ins.tabs.tab.selec
 
 A later axis wins over an earlier one, so a disabled tab stays grey under the pointer. Within an axis a later value wins where both match: a control held down is under the pointer too, and `active` comes after `hover`. A variant comes first, and its own states nest under it, as `ins.button.solid.hover`.
 
-A group may spell a value its own way, in its own `com.toghen` extension: a label holding a checkbox is disabled when its input is, `:has(> input:is(:disabled, [aria-disabled='true']))`. An element may declare a variant of its own there too: the skeleton's `circle`, the drawer's `start`.
+A group may spell a value its own way, in its own `com.toghen` extension: a label holding a checkbox is disabled when its input is, `:has(> input:is(:disabled, [aria-disabled='true']))`. An element may declare a variant of its own there too: the skeleton's `circle`, the drawer's `start`. It may declare an axis of its own: the tree and the list box declare `holder`, whose one value, `focused`, is the tree or the list holding focus, so that `selected.focused` is the full accent and `selected` alone the tint with a bar.
 
 A nested group named a word of the vocabulary is read as a state, so a sub-element is never named one: the last page of a breadcrumb is `ins.breadcrumb.page`, not `current`. A state re-points keys its element has at rest, so each of its tokens has a twin there; a variant is another shape of the element and may add what the plain shape lacks.
 
@@ -213,7 +213,7 @@ The raised shadow is two layers, offsets 2 and 8 with blurs 5 and 21.
 
 ### Colours
 
-The colours are in two tiers. **The palette**, `palette` in `tokens/palette.tokens.json`, is five families of twelve steps, `25` to `950`, written by [gosfuig](https://codeberg.org/Toghen/gosfuig) from `tokens/palette.config.json` with `pnpm palette`, in OKLCH with a hex fallback. It is never edited by hand: change the config and run the command. The grey is warm, chroma 0.005 at hue 80, a trace that turns white into paper and black into a deep umber, and its curve is tuned to land on the greys below; the blue and the red are pinned at `600` to the accent and the danger; the green and the amber, for the statuses, are the generator's own.
+The colours are in two tiers. **The palette**, `palette` in `tokens/palette.tokens.json`, is five families of twelve steps, `25` to `950`, written by [gosfuig](https://codeberg.org/Toghen/gosfuig) from `tokens/palette.config.json` with `pnpm palette`, in OKLCH with a hex fallback. It is never edited by hand: change the config and run the command. The grey is warm, chroma 0.005 at hue 80, a trace that turns white into paper and black into a deep umber, and its curve is tuned to land on the greys below; the blue, an ultramarine at hue 276, and the red are pinned at `600`, to `#403cc4` for the accent and to the danger; the green and the amber, for the statuses, are the generator's own.
 
 **The roles**, `ins.color`, are what the elements read. They live in the `theme` modifier, one whole file per context: `tokens/theme.light.tokens.json`, the default, and `tokens/theme.dark.tokens.json`. Each role refers to a step in both:
 
@@ -226,9 +226,11 @@ The colours are in two tiers. **The palette**, `palette` in `tokens/palette.toke
 | `ins.color.fillDeep` | `gray.100` | `gray.800` | A neutral control's ground while it is pressed: the fill, a step deeper |
 | `ins.color.line` | `gray.100` | `gray.800` | A divider, a disabled edge |
 | `ins.color.lineStrong` | `gray.500` | `gray.500` | A control's edge: at least 3:1 on the surface, as WCAG asks of a control's boundary |
-| `ins.color.accent` · `accentStrong` · `accentDeep` | `blue.600` · `700` · `800` | `blue.400` · `300` · `200` | The accent, under the pointer, and pressed |
+| `ins.color.accent` · `accentStrong` · `accentDeep` | `blue.600` · `700` · `800` | `blue.200` · `100` · `50` | The accent, under the pointer, and pressed: what is selected, a toggle that is on, a link, the focus ring |
 | `ins.color.accentTint` | `blue.25` | `blue.900` | A ground tinted with the accent: a callout |
 | `ins.color.onAccent` | white | `gray.950` | Text on the accent |
+| `ins.color.ink` · `inkStrong` | `gray.950` · `800` | `gray.50` · `200` | The main action's ground, and under the pointer: the solid button |
+| `ins.color.onInk` | the paper | `gray.950` | Text on the ink |
 | `ins.color.danger` | `red.600` | `red.300` | An invalid field |
 | `ins.color.dangerTint` | `red.25` | `red.900` | A ground tinted with the danger: a callout that warns |
 | `ins.color.desk` | `gray.50` | `#0f0e0d` | The ground an application's panes sit on |
@@ -241,9 +243,9 @@ The colours are in two tiers. **The palette**, `palette` in `tokens/palette.toke
 | `ins.color.shade` | black at 40% | black at 60% | What a modal dialog lays over the page |
 | `ins.color.clear` | nothing | nothing | A colour that is not there |
 
-Paper, white, the dark desk and nothing are written as values: none is a step of a family, and a reference cannot change a colour's opacity. In dark the accent is lighter and the text on it dark, so the accent also reads as text on the dark page.
+Paper, white, the dark desk and nothing are written as values: none is a step of a family, and a reference cannot change a colour's opacity. In dark the accent is lighter and the text on it dark, so the accent also reads as text on the dark page. The accent does not fill the main action: that is the ink, the text colour turned into a ground, so a brand colours what is selected and not the solid button.
 
-**The focus ring** is a role of its own, `ins.ring`: its colour, the accent; its width, `ins.border.2`; and two offsets, `inset` (−2px) for an element that fills its row and `outset` (2px) for one that stands free. Every outline reads it, so an app changes the ring in one place. The selected option's ring alone stays on a colour role.
+**The focus ring** is a role of its own, `ins.ring`: its colour, the accent; its width, `ins.border.2`; and three offsets, `inset` (−2px) for an element that fills its row, `edge` (0px) for a cell of a grid whose cells touch, the calendar's day, and `outset` (2px) for one that stands free. Every outline reads it, so an app changes the ring in one place. The selected option's ring alone stays on a colour role.
 
 ### Themes
 
@@ -310,9 +312,9 @@ An app need not write its palette and roles. The config's `theme` key generates 
 
 The brand is a hue, and optionally a colour pinned to the `600` step, as the system pins its own blue. The neutral is the hue and chroma of the grey. The fonts are family names, each with the system's fallbacks after it; the app loads the faces. On every build, four files are written into `theme/` beside the config, which the generated resolver lists: `palette.tokens.json`, `fonts.tokens.json`, and `light.tokens.json` and `dark.tokens.json`, the partial role files. Generating is deterministic and takes well under a second, so there is no cache to go stale.
 
-The palette is gosfuig's: the system's own families with the neutral changed and a `brand` family in place of the blue. The roles are not a second table. They are the system's own theme files with every reference to the blue pointed at the brand, so a change to the system's roles reaches every generated theme. Three roles are written values tied to the neutral, and are computed from it in OKLCH: the paper and the raised surface in light, and the desk in dark.
+The palette is gosfuig's: the system's own families with the neutral changed and a `brand` family in place of the blue. The roles are not a second table. They are the system's own theme files with every reference to the blue pointed at the brand, so a change to the system's roles reaches every generated theme. Four roles are written values tied to the neutral, and are computed from it in OKLCH: the paper, the raised surface and the text on the ink in light, and the desk in dark.
 
-**The gate.** The generator measures every pair of roles the elements use, in both themes: text on surface, raised and fill; the edge of a control, 3:1; the accent on surface, fill and its tint; the text on the accent; danger, ok and warn. The pairs and the ratios they owe are in `src/color.ts`. A brand role that falls short moves along the ramp, darker in light and lighter in dark, a step at a time, and the generator says how far; a theme that cannot hold is refused, with every pair named, nothing is written, and the build stops. The stock system passes unmoved.
+**The gate.** The generator measures every pair of roles the elements use, in both themes: text on surface, raised and fill; the edge of a control, 3:1; the accent on surface, fill and its tint; the text on the accent; the ink, and the text on it, under the pointer too; danger, ok and warn. The pairs and the ratios they owe are in `src/color.ts`. A brand role that falls short moves along the ramp, darker in light and lighter in dark, a step at a time, and the generator says how far; a theme that cannot hold is refused, with every pair named, nothing is written, and the build stops. The stock system passes unmoved.
 
 ### Typography
 
@@ -320,7 +322,7 @@ A text style is a W3C `typography` token: font family, size, weight, letter spac
 
 | Style | Family | Size | Weight | Line height | Read by |
 |---|---|---|---|---|---|
-| `ins.typography.body` | Archivo | 1rem | 400 | 1.5 | the page (the root: `html`, or a shadow root's host) |
+| `ins.typography.body` | Archivo | 1rem | 400 | 1.5 | the page (`body`, or a shadow root's host; the root keeps the reader's rem) |
 | `ins.typography.label` | Archivo | 13 | 500 | 1.2 | a tab, a summary, a button, a field's label |
 | `ins.typography.small` | Archivo | 13 | 400 | 1.5 | small print and a caption (`small`, `figcaption`) |
 | `ins.typography.caps` | Archivo | 11 | 600 | 1.5 | a tag and a group's heading, in capitals, tracked 0.5px |
@@ -332,6 +334,8 @@ A text style is a W3C `typography` token: font family, size, weight, letter spac
 | `ins.typography.icon` | insufferable-icons | 21 | 400 | 1 | an icon |
 
 The sizes are quanta, in pixels at the default size: `ins.font.size.xs` to `xxl` are 11, 13, 16, 18, 21 and 29, and `display` is 47. Body keeps 1rem, which is on no ladder: it is the browser's own ground, and the user's setting. The smallest is for a tag and a word under an icon; 18 is for a lead and is read by no style yet. `h4` to `h6` take no style of their own: the body style in bold (600). Code in running text takes `ins.font.family.mono`, Geist Mono, and keeps the size and the weight of the text around it: a W3C dimension cannot say "the size around it", so `code` has a family and no style. Text in the monospace face that stands alone takes `ins.typography.code`, the same face at 13.
+
+The three faces have three jobs. Archivo is the application's: its headings, labels and controls, and the figures of amounts, which take its tabular figures (`font-variant-numeric: tabular-nums`) before any change of family. IBM Plex Serif is for what an author titles: a document's display and title, never a pane's heading. Geist Mono is for characters that must be exact: selectors, paths, key names and values. Code inside a label or a pane's head stays under the words it serves: it reads the code style, in the second grey, and never the size of the page around it (`ins.pane.head.path`, `ins.tree.code`).
 
 ### The house fonts
 

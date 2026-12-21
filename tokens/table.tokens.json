@@ -122,7 +122,7 @@
             "css": {
               "parts": {
                 "selection": {
-                  "selected": ":has(input:checked)"
+                  "selected": ":has(> :first-child input[type=checkbox]:checked)"
                 }
               }
             }
@@ -132,10 +132,19 @@
           "$value": "{ins.color.clear}"
         },
         "selected": {
-          "$description": "A row whose box is checked sits on the accent's tint, the kit's mark for what is selected.",
+          "$description": "A row whose box is checked sits on the accent's tint, the kit's mark for what is selected; the bar of marker marks it too, and the row keeps both whether or not the table has focus, since the focus is on a checkbox and not on the row.",
           "backgroundColor": {
             "$value": "{ins.color.accentTint}"
           }
+        }
+      },
+      "marker": {
+        "$description": "The bar at the start of a selected row, drawn at the first cell's edge: the accent, so that the selection is found by more than its faint tint, and drawn as a border, which a forced-colours page keeps where it drops a ground.",
+        "borderInlineStartColor": {
+          "$value": "{ins.color.accent}"
+        },
+        "borderInlineStartWidth": {
+          "$value": "{ins.border.2}"
         }
       }
     }

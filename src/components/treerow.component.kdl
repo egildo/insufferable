@@ -1,15 +1,17 @@
 // TreeRow: one node's row of a tree, insufferable-tree. Source: ins.tree.row in tokens/tree.tokens.json.
 // Its axes: the node, closed, open or an end node, declared here, since the element writes aria-expanded and no
-// token varies with it; selection, pointer and focus come from the row's parts. The root is the row, the span, whose
-// outline is drawn inside it as the button's is.
+// token varies with it; selection, whether the tree has focus (holder), pointer and focus come from the row's parts.
+// The root is the row, the span, whose outline is drawn inside it as the button's is. Selected, it is the accent's tint
+// while focus is elsewhere and the full accent while the tree has it, the ring on top of either.
 // The chevron is a glyph of the icon font, Tabler's chevron-right when closed and chevron-down when open, as the
 // stylesheet turns it; an end node keeps its room empty. The kind is a Tag instance, exposed so an instance of the row
-// sets its label; the class at the end is in the small style.
-// The count of the node's children shows while it is closed. Not drawn: the class in the monospace, since the web
-// sets it at the row's size, 16, and the code style, the one text style in the monospace, is 13; the indent and its
-// guide, which are the group's and not the row's; right to left.
+// sets its label; the class at the end is in the code style, 13, as the web draws it.
+// The count of the node's children shows while it is closed. Not drawn: the tag's quiet dress in the row (no pill, the
+// second text colour, ins.tree.tag), since the instance keeps the Tag's own; the bar at the start of a selected row,
+// ins.tree.marker, a border of the stylesheet's; the indent and its guide, which are the group's and not the row's;
+// right to left.
 component TreeRow tokens="{ins.tree.row}"
-description "One node of a tree: its chevron, its kind, its name and its class. Selected, the accent's tint."
+description "One node of a tree: its chevron, its kind, its name and its class. Selected, the accent's tint, or the full accent while the tree has focus."
 
 properties {
     VARIANT node closed open end
@@ -35,8 +37,8 @@ FRAME TreeRow layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVer
         set Label="Paragraph"
     }
     TEXT Name tokens="{ins.tree.row}" characters=(property)Name textAutoResize=HEIGHT layoutSizingHorizontal=FILL
-    TEXT Class characters=(property)Class textStyle="{ins.typography.small}" textAutoResize=WIDTH_AND_HEIGHT {
-        fills "{ins.tree.row.color}"
+    TEXT Class characters=(property)Class textStyle="{ins.tree.code.font}" textAutoResize=WIDTH_AND_HEIGHT {
+        fills "{ins.tree.code.color}"
     }
     TEXT Count characters=(property)Count textStyle="{ins.typography.small}" textAutoResize=WIDTH_AND_HEIGHT {
         fills "{ins.tree.row.color}"

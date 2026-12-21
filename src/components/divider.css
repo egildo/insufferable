@@ -1,10 +1,16 @@
 /*
  * divider: the native `<hr>`, a thematic break. A line across in the line
- * colour, with room above and below; the browser's inset border is cleared.
+ * colour, with room above and below; the browser's inset border is cleared. A divider straight
+ * after another draws no line and takes no room, so that two of them, one after a conditional
+ * part has gone, read as one.
  */
 
 hr {
   border: 0;
   border-block-start-style: solid;
   @apply --ins-divider;
+}
+
+hr + hr {
+  @apply --ins-divider-adjoined;
 }

@@ -36,7 +36,7 @@ What the platform's popover sends: `beforetoggle` and `toggle`, with the `newSta
 
 Closed, nothing shows. Open, the surface is the menu's, wider and padded: the raised ground, `color.raised`, in the text colour, `color.text.1`, an edge of `color.line` at `border.1` (1 px), corners of `radius.2` (13 px), padding of `space.3` (13 px) and the raised shadow, `shadow.raised`, at most `size.measure.3` (521 px) wide. What it holds is laid out in one column, spaced by `space.2` (8 px), its children with no margin of their own.
 
-It is placed by anchor positioning under the button that opens it, at its start, `space.1` (5 px) apart, and flips above when there is no room below, as the menu does. Without anchor positioning it opens where the browser puts a popover.
+It is placed by anchor positioning under the button that opens it, at its start, `space.1` (5 px) apart, and flips above when there is no room below, as the menu does, and to the other side of the button when there is none toward the end of the line, so that near the window's edge it opens inward. The content of a popover is `space.3` (13 px) from its edge. Without anchor positioning it opens where the browser puts a popover.
 
 ## States
 

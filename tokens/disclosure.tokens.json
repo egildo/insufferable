@@ -24,11 +24,14 @@
         }
       },
       "summary": {
-        "$description": "The summary, the line that opens and closes the details, in the label style. Its ring is drawn inside, since the details' edge would cut one outside.",
+        "$description": "The summary, the line that opens and closes the details, in the label style, with a chevron before its words. The chevron is level with the first line, so that a summary that wraps keeps its words in one column beside it. Its ring is drawn inside, since the details' edge would cut one outside.",
         "color": {
           "$value": "{ins.color.text.1}"
         },
         "paddingBlock": {
+          "$value": "{ins.space.2}"
+        },
+        "gap": {
           "$value": "{ins.space.2}"
         },
         "outlineColor": {
@@ -54,6 +57,18 @@
         },
         "font": {
           "$value": "{ins.typography.label}"
+        },
+        "marker": {
+          "$description": "The chevron that says the line opens: a square corner of two edges, turned to point at the words' end when closed and down when open, in the summary's own colour, so that it takes the accent with the words under the pointer.",
+          "inlineSize": {
+            "$value": "{ins.size.dot}"
+          },
+          "blockSize": {
+            "$value": "{ins.size.dot}"
+          },
+          "borderWidth": {
+            "$value": "{ins.border.2}"
+          }
         }
       }
     }

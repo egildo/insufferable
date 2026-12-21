@@ -1,7 +1,8 @@
 // CalendarDay: one day of a calendar, a button the size of a control, in its states. Source: ins.calendar.day in
 // tokens/calendar.tokens.json. Its axes come from the day's parts: pointer, focus, the chosen day, today and
 // availability. The focus ring is the day's own stroke, as a tab's is: clear at rest, the accent when focused.
-// Not drawn: today's ring, which the stylesheet draws as a border in the accent and the library has no second stroke for.
+// Not drawn: today's ring, which the stylesheet draws as a border in the accent and the library has no second stroke for,
+// the second ring inside the fill of a chosen day that is also today, and the focus ring, which stands outside the day.
 component CalendarDay tokens="{ins.calendar.day}"
 description "One day of a calendar: the chosen one sits on the accent, a day out of range is quiet."
 

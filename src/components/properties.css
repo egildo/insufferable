@@ -55,6 +55,11 @@ fieldset.properties {
     min-inline-size: 0;
   }
 
+  /* A value with no unit after it takes the unit's column too, which the other rows fill: its words would otherwise be cut short in a column narrower than the rows with a unit, with the reset kept at the one place. The value is the control that follows the name, so a unit, which also precedes the reset, keeps its own column. */
+  & > div.property > label + :is(input, select):not([type=checkbox]):has(+ button) {
+    grid-column: 3 / -2;
+  }
+
   & > div.property > button {
     grid-column: -2;
   }

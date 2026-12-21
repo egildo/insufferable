@@ -71,6 +71,8 @@ None of its own. Its colour is the text colour around it, so it owes what that t
 
 The same drawing: the stylesheet draws the icon. It is not marked as decoration or as an image, and a name not shipped draws an empty box with no warning.
 
+Checked at the default and at the compact density: the close, restore, chevron, selector and search glyphs sit within half a pixel of the centre of an icon button, so the glyph's own drawing is the optical centre, and a button's hit area is the control's, unchanged. The glyph is the same size at both densities, so at the compact one it fills more of the control; the type tokens are not this element's to change.
+
 ## Not built
 
 Sizes other than the icon style's, a filled style beside the outline, a colour of its own, icons that mirror right to left.
