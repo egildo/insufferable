@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quince notebook</title>
+<!-- Design study for plan 005. The controls come from the local build. -->
+<link rel="stylesheet" href="../../dist/insufferable.css">
+<script type="module" src="../../dist/components/icon.js"></script>
+<script type="module" src="../../dist/components/table.js"></script>
+<script type="module" src="../../dist/components/tabs.js"></script>
+<style>
+body { margin: 0; }
+main { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; color: var(--ins-color-text-1); font: var(--ins-typography-body); }
+.notebook { background:var(--ins-color-surface); padding:var(--ins-space-4); }
+.masthead, .line { display:flex; align-items:center; justify-content:space-between; gap:var(--ins-space-2); }
+.masthead { margin-block-end:var(--ins-space-4); }
+.masthead svg { inline-size:30%; flex:none; color:var(--ins-color-accent); }
+.masthead p { margin:0; display:flex; align-items:center; gap:var(--ins-space-2); font:var(--ins-typography-caps); letter-spacing:var(--ins-font-letter-spacing-wide); text-transform:uppercase; }
+.masthead p::before { content:""; inline-size:var(--ins-size-control); border-block-start:var(--ins-border-1) solid; }
+h1 { margin:var(--ins-space-2) 0 0; text-wrap:balance; }
+.line { flex-wrap:wrap; }
+nav { align-items:end; border-block-end:var(--ins-border-1) solid var(--ins-color-line); }
+nav > insufferable-tabs { margin-block-end:calc(-1 * var(--ins-border-1)); box-shadow:none; }
+nav > button { margin-block-end:var(--ins-space-2); }
+#pantry { padding-block-start:var(--ins-space-4); }
+table { inline-size:100%; }
+:is(td,th):first-child { inline-size:var(--ins-size-box); }
+td, th { vertical-align:middle; }
+td:nth-child(2) { font-weight:var(--ins-font-weight-medium); overflow-wrap:anywhere; }
+td time, td small:not(.status) { font:var(--ins-typography-small); white-space:nowrap; }
+td time { font-variant-numeric:tabular-nums; }
+td.numeric { white-space:nowrap; }
+td small.status { margin-inline-end:var(--ins-space-1); vertical-align:baseline; }
+#selection { margin-block-start:var(--ins-space-3); font:var(--ins-typography-small); }
+#scale:dir(rtl) insufferable-icon { scale:-1 1; }
+#selection output { font-variant-numeric:tabular-nums; }
+#capacity { display:grid; gap:var(--ins-space-2); margin-block-start:var(--ins-space-5); }
+#capacity .line { font:var(--ins-typography-label); }
+#capacity span + span, #notes small, #room { color:var(--ins-color-text-2); }
+#notes textarea, dialog input { min-inline-size:0; inline-size:100%; }
+#notes label, dialog label { min-inline-size:0; grid-template-columns:minmax(0, 1fr); }
+#notes textarea { resize:vertical; }
+#recipe ol { padding-inline-start:var(--ins-space-4); }
+#recipe li + li { margin-block-start:var(--ins-space-2); }
+#recipe p, #recipe li { text-wrap:pretty; }
+dialog { max-inline-size:calc(100% - var(--ins-space-5)); grid-template-columns:minmax(0, 1fr); }
+dialog :is(label, input, select) { max-inline-size:100%; }
+#room { margin-block-start:calc(-1 * var(--ins-space-2)); }
+label:has(:user-invalid) + #room { color:var(--ins-color-danger); }
+#report:not(:empty) { display:block; font:var(--ins-typography-small); margin-block-start:var(--ins-space-3); }
+@media (width < 36rem) {
+  h1 { font:var(--ins-typography-title); }
+  .notebook { padding:var(--ins-space-3); }
+  dialog { --ins-dialog-padding:var(--ins-space-4); }
+  insufferable-tabs > button, td, th { padding-inline:var(--ins-space-2); }
+  .masthead svg { inline-size:32%; }
+  nav > button { margin-inline-start:auto; }
+  td { font:var(--ins-typography-small); }
+  td small:not(.status) { white-space:normal; }
+}
+@media (width < 30rem) {
+  :is(td,th):nth-child(3) { display:none; }
+  td:nth-child(2) small { display:block; }
+  :is(th,td) { padding-inline:var(--ins-space-1); }
+  nav { gap:var(--ins-space-1); }
+  insufferable-tabs > button { padding-inline:var(--ins-space-1); }
+}
+@media (width >= 30rem) { td:nth-child(2) small { display:none; } }
+</style>
+<main>
+<div class="notebook">
+<header class="masthead">
+  <hgroup>
+    <p>Autumn 2026</p>
+    <h1>Quince notebook</h1>
+  </hgroup>
+  <svg aria-hidden="true" viewBox="0 0 276 182"><use href="quince.svg#quince"></use></svg>
+</header>
+<nav class="line" aria-label="Notebook">
+  <insufferable-tabs aria-label="Notebook">
+    <button aria-controls="pantry">Pantry <data value="4">4</data></button>
+    <button aria-controls="recipe">Recipe</button>
+    <button aria-controls="notes">Notes</button>
+  </insufferable-tabs>
+  <button class="solid" commandfor="batch" command="show-modal">Add fruit</button>
+</nav>
+<section id="pantry">
+  <insufferable-table>
+    <table aria-label="Quinces in storage">
+      <thead><tr>
+        <th scope="col"><input type="checkbox" aria-label="Select all batches"></th>
+        <th scope="col" aria-sort="none"><button>Variety</button></th>
+        <th scope="col" aria-sort="none"><button>Picked</button></th>
+        <th scope="col">Condition</th>
+        <th scope="col" class="numeric" aria-sort="none"><button>Weight</button></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><input type="checkbox" aria-label="Select Champion" checked></td>
+          <td><bdi>Champion</bdi> <small>6 Oct</small></td>
+          <td><time datetime="2026-10-06">6 Oct</time></td>
+          <td><small><small class="status ok" aria-hidden="true"></small> Ready</small></td>
+          <td class="numeric"><data value="3">3 kg</data></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" aria-label="Select Vranja"></td>
+          <td><bdi>Vranja</bdi> <small>12 Oct</small></td>
+          <td><time datetime="2026-10-12">12 Oct</time></td>
+          <td><small><small class="status warn" aria-hidden="true"></small> Ripening</small></td>
+          <td class="numeric"><data value="4.5">4.5 kg</data></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" aria-label="Select Bereczki" checked></td>
+          <td><bdi>Bereczki</bdi> <small>17 Oct</small></td>
+          <td><time datetime="2026-10-17">17 Oct</time></td>
+          <td><small><small class="status ok" aria-hidden="true"></small> Ready</small></td>
+          <td class="numeric"><data value="2">2 kg</data></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" aria-label="Select Portugal"></td>
+          <td><bdi>Portugal</bdi> <small>23 Oct</small></td>
+          <td><time datetime="2026-10-23">23 Oct</time></td>
+          <td><small><small class="status warn" aria-hidden="true"></small> Ripening</small></td>
+          <td class="numeric"><data value="2.5">2.5 kg</data></td>
+        </tr>
+      </tbody>
+    </table>
+  </insufferable-table>
+  <div class="line" id="selection">
+    <output id="summary">2 selected · 5 kg</output>
+    <button id="scale">Scale recipe <insufferable-icon name="chevron-right"></insufferable-icon></button>
+  </div>
+  <label id="capacity">
+    <span class="line"><span id="used">12 of 20 kg in storage</span><span id="free">8 kg free</span></span>
+    <meter min="0" max="20" value="12" low="14" high="18" optimum="0"></meter>
+  </label>
+  <output id="report"></output>
+</section>
+<article id="recipe">
+  <h2>Poached quinces</h2>
+  <p id="picked"></p>
+  <ol>
+    <li>Peel and quarter the quinces. Cut out the cores.</li>
+    <li>Dissolve the sugar in the water over low heat. Add the fruit and enough water to cover it.</li>
+    <li>Simmer gently until the quarters turn rose pink and a knife slides through the flesh. Let them cool in the syrup.</li>
+  </ol>
+  <button class="plain" id="back">Choose fruit</button>
+</article>
+<section id="notes">
+  <h2>Kitchen notes</h2>
+  <label>For the next batch
+    <textarea rows="5" aria-describedby="hint">The Vranja softened first. Try a stick of cinnamon in the water next time.</textarea>
+  </label>
+  <small id="hint">Notes stay here until you reload the page.</small>
+</section>
+<dialog id="batch" aria-labelledby="heading">
+  <header>
+    <h2 id="heading">Add fruit</h2>
+    <button class="plain" aria-label="Close" commandfor="batch" command="close"><insufferable-icon name="x"></insufferable-icon></button>
+  </header>
+  <form method="dialog">
+    <label>Variety <input name="variety" required autofocus maxlength="50" pattern=".*\S.*" placeholder="Portugal"></label>
+    <label>Picked on <input required name="date" type="date" min="2026-09-01" max="2026-12-21" value="2026-10-28"></label>
+    <label>Weight in kilograms <input type="number" name="weight" min="0.1" max="8" step="0.1" required aria-describedby="room" placeholder="1.5"></label>
+    <small id="room">Up to 8 kg will fit.</small>
+    <label>Condition <select name="stage"><option>Ready</option><option>Ripening</option></select></label>
+    <footer>
+      <button type="button" class="plain" commandfor="batch" command="close">Cancel</button>
+      <button value="added" class="solid">Add to pantry</button>
+    </footer>
+  </form>
+</dialog>
+</div>
+</main>
+<script type="module">
+const get = id => document.getElementById(id);
+const table = document.querySelector('table');
+const body = table.tBodies[0];
+const form = get('batch').querySelector('form');
+const amount = form.elements.weight;
+const add = document.querySelector('nav > button');
+const count = document.querySelector('nav data');
+const kg = n => Number(n.toFixed(1)) + ' kg';
+const sum = rows => rows.reduce((total,row) => total + Number(row.querySelector('data').value),0);
+function recalculate() {
+  const rows = [...body.rows];
+  const selected = rows.filter(row => row.querySelector('input').checked);
+  const total = sum(rows);
+  const available = Number((20 - total).toFixed(1));
+  const fruit = sum(selected);
+  count.value = count.textContent = rows.length;
+  get('summary').textContent = selected.length ? selected.length+' selected · '+kg(fruit) : 'Select fruit to plan a batch.';
+  get('scale').disabled = !selected.length;
+  get('picked').textContent = selected.length ? 'For '+kg(fruit)+' of quinces, start with '+Math.round(fruit*500)+' ml of water and '+Math.round(fruit*200)+' g of sugar.' : 'For 1 kg of quinces, start with 500 ml of water and 200 g of sugar.';
+  get('used').textContent = Number(total.toFixed(1))+' of 20 kg in storage';
+  get('free').textContent = kg(available)+' free';
+  document.querySelector('meter').value = total;
+  amount.max = available;
+  get('room').textContent = 'Enter 0.1 to '+kg(available)+' in steps of 0.1 kg.';
+  add.disabled = !available;
+}
+function show(id) {
+  const tab = document.querySelector('[aria-controls="'+id+'"]');
+  tab.click();
+  tab.focus();
+}
+get('scale').onclick = () => show('recipe');
+get('back').onclick = () => show('pantry');
+// Read the rows after the table applies the header checkbox to them.
+document.querySelector('insufferable-table').addEventListener('change', recalculate);
+form.addEventListener('submit',()=>{
+  const values = new FormData(form);
+  const row = body.rows[0].cloneNode(true);
+  const name = values.get('variety').trim();
+  const date = values.get('date');
+  const stage = values.get('stage');
+  const box = row.querySelector('input');
+  box.defaultChecked = box.checked = false;
+  box.setAttribute('aria-label','Select '+name+' picked '+date);
+  row.querySelector('bdi').textContent = name;
+  row.querySelectorAll('time, td:nth-child(2) small').forEach(t=>{
+    if (t.matches('time')) t.dateTime = date;
+    t.textContent = new Date(date+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  });
+  row.querySelector('.status').className = 'status '+(stage==='Ready'?'ok':'warn');
+  row.querySelector('.status').nextSibling.textContent = ' '+stage;
+  const weight = row.querySelector('data');
+  weight.value = values.get('weight');
+  weight.textContent = kg(Number(weight.value));
+  body.append(row);
+  table.querySelectorAll('th[aria-sort]').forEach(th=>th.ariaSort='none');
+  recalculate();
+  get('report').textContent = 'Added '+weight.textContent+' of '+name+'.';
+});
+get('batch').addEventListener('close',()=>{
+  form.reset();
+  if (get('batch').returnValue === 'added') show('pantry');
+  get('batch').returnValue = '';
+});
+recalculate();
+</script>
+</html>
