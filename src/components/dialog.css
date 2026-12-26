@@ -48,7 +48,7 @@ dialog {
    * A dialog taller than the window scrolls whole, and the title with its close button and the
    * actions must not go with it: they stick to the two edges. A sticky box keeps inside the
    * padding, so each one takes the padding into its own box, pulled out by a negative margin
-   * and an equal offset, and covers what scrolls behind it. The ground is the dialog's own. A
+   * and an equal offset, and covers what scrolls behind it, a field's focus ring at the sides too. The ground is the dialog's own. A
    * field the keyboard reaches is scrolled clear of the two, by twice the padding, which is the room the title row or the action row takes.
    */
   & > header,
@@ -56,6 +56,8 @@ dialog {
   & > form > footer {
     position: sticky;
     z-index: 1;
+    margin-inline: calc(-1 * t(insufferable.ins.dialog.padding));
+    padding-inline: t(insufferable.ins.dialog.padding);
     background-color: inherit;
   }
 
@@ -96,9 +98,12 @@ dialog[open] {
 }
 
 /* A form round the footer, or round the body and the footer, takes no box of its own, so that
-   the footer sticks to the dialog and not to a form no taller than itself. */
+   the footer sticks to the dialog and not to a form no taller than itself. It still hands the
+   dialog's ground on, which the footer inherits: a form of its own ground, clear, would let the
+   fields show through. */
 dialog > form {
   display: contents;
+  background-color: inherit;
 }
 
 dialog::backdrop {

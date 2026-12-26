@@ -27,6 +27,20 @@ To sort and select:
 </insufferable-table>
 ```
 
+To work down the rows from the keyboard, ticking some and opening others, add `grid`:
+
+```html
+<insufferable-table grid>
+  <table>
+    <caption>Orders to deal with</caption>
+    <thead><tr><th scope="col"><input type="checkbox" aria-label="Select all"></th><th scope="col">Order</th></tr></thead>
+    <tbody><tr><td><input type="checkbox" aria-label="Select order 41"></td><td><a href="/41">Order 41</a></td></tr></tbody>
+  </table>
+</insufferable-table>
+```
+
+The table is then a [grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) in the Authoring Practices' sense, without editing. A table that is read, or sorted now and then, does without it: a screen reader has its own keys for reading a table, and a grid takes them over. A grid needs a name: a `<caption>`, or `aria-label` on the `<table>`.
+
 Its page is [`dev/table.html`](../../dev/table.html), which links back here.
 
 ## Writes
@@ -41,23 +55,31 @@ The native table: nothing; the stylesheet draws it.
 - **The rows,** in the command's default: the rows of each `<tbody>` of the table, put in the column's order, by moving them.
 - **On the checkbox in the `thead`:** its `checked`, when every enabled box in the bodies is checked, and its `indeterminate`, when some are and some are not. When it is changed, it sets `checked` on every enabled box in the bodies to its own.
 
-`aria-selected` is not written on a row, since it is not allowed on a row of a table; the checkbox says it. It writes the buttons and the header's box at once, and again whenever the app adds or removes rows or headers, or writes a box's `checked` or `disabled` attribute, and after each change of a box.
+With `grid`, also:
+
+- **On the `<table>`:** `role="grid"`. The element writes it and the page does not, since the role promises a keyboard that only the script gives.
+- **On what takes the focus in each cell,** the cell or its one control: `tabindex`, `0` on the tab stop and `-1` on the others. Taking `grid` away takes back the role and each `tabindex` it wrote.
+- **The focus,** when the row, the cell or the control that had it goes: to the same column of the row that took its place, or of the last row.
+
+`aria-selected` is not written on a row: it is not allowed on a row of a table, and in a grid, where it is, the checkbox already says it, and a screen reader might say both. It writes the buttons and the header's box at once, and again whenever the app adds or removes rows or headers, or writes a box's `checked` or `disabled` attribute, and after each change of a box.
 
 ## Reads
 
 - **The native table, by element name:** `table`, `th`, `td` and `caption`. A row's header, a `th` in the body, is drawn as a header too.
 - **One class, `numeric`,** on the header cell of a column of figures. `<insufferable-table>` is not a variant but the element that wraps the table.
+- **On itself, `grid`:** whether the table is worked with the arrows. It may come and go.
+- **In a grid,** which rows and cells show, passing over the others; and the controls in a cell, those that are enabled and not in a menu, a popover or a dialog of the cell.
 - **On a header cell in a `thead`:** `aria-sort`, which makes its column sortable and says its order, and the `<button>` inside it, which holds its title, as the [Authoring Practices' sortable table](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/) has it; whether the button has a `command`.
 - **A cell, when sorting:** the `value` of a `<data>` or the `datetime` of a `<time>` it holds, else its text. Two numbers sort as numbers; any other text in the language of the nearest `lang` around the element, or around the host of its shadow root, or the document's, with digits by value and in any case.
 - **The checkboxes:** the one in the `thead`, and those in the bodies that are not `disabled`, with their `checked`, and their `change`.
-- It watches the rows and the headers coming and going, and the `checked` and `disabled` attributes of the boxes. A box whose `checked` property is set by script writes no attribute and sends no `change`, so the platform tells no one and the header's box shows it at the next change; an app that checks boxes so sends their `change` itself.
+- It watches the rows and the headers coming and going, and the `checked`, `disabled` and `hidden` attributes in it. A box whose `checked` property is set by script writes no attribute and sends no `change`, so the platform tells no one and the header's box shows it at the next change; an app that checks boxes so sends their `change` itself.
 - **A column of figures:** a cell holding one `<data>` as its only element, `:has(> data:only-child)`, needs no class; a header cell, which has nothing of the sort in its markup, takes `class="numeric"`, and so does a cell whose number is bare text. The one class the table reads.
 - **The platform's own states:** on a sort button `:hover` and `:focus-visible`; on a row `:has(> :first-child input[type=checkbox]:checked)`: the box in the first cell is the row's; a switch or a radio in another column does not select it.
 - **The tokens:** the group `ins.table`, in `tokens/table.tokens.json`, and nothing outside it; each of its tokens is an alias of a role or a scale, but the sort mark's face, `font.family.icon`, and its line, `font.lineHeight.tight`.
 
 ## Sends
 
-`--sort`, from a column's sort button, to the element, on a click, Enter or Space. The command is the platform's, sent by the button's `commandfor` and `command`, so an app hears it with one `command` listener at its root and cancels it to own the order. The element sends nothing when a box is checked: the checkboxes' own `change` is the platform's, and the app reads which are checked.
+`--sort`, from a column's sort button, to the element, on a click, Enter or Space. The command is the platform's, sent by the button's `commandfor` and `command`, so an app hears it with one `command` listener at its root and cancels it to own the order. The element sends nothing when a box is checked: the checkboxes' own `change` is the platform's, and the app reads which are checked. Moving in a grid sends nothing either: moving is not choosing.
 
 ## Default
 
@@ -78,15 +100,29 @@ Drawn, the borders collapse and the rows are divided by a line, `color.line` at 
 
 ## Keyboard
 
-None of its own. A sort button is a button: Tab reaches it, and Enter or Space presses it. A checkbox is a checkbox: Tab reaches it, and Space checks it. The arrows do not move from cell to cell.
+Without `grid`, none of its own. A sort button is a button: Tab reaches it, and Enter or Space presses it. A checkbox is a checkbox: Tab reaches it, and Space checks it. The arrows do not move from cell to cell.
+
+With `grid`, Tab reaches the grid once, at the cell that last had the focus, or the first. Then, with the header as the first row:
+
+| Key | Moves to |
+|---|---|
+| Down, Up | the same column, a row on or back |
+| Right, Left | the next cell, the one before; the other way round in right to left |
+| Home, End | the first cell of the row, the last |
+| Control with Home, End | the first cell of the grid, the last |
+| Page Down, Page Up | the same column, as many rows on or back as show at once |
+
+At an edge the focus stays. Enter and Space are the control's own: they open a link, press a button, tick a box. With Alt, Shift or Command held, a key is the browser's.
 
 ## Focus
 
 A sort button, reached from the keyboard (`:focus-visible`), draws the ring outside itself, since the cell around it has room: an outline of `ring.width` (2 px) in `ring.color`, the accent, `ring.outset` (2 px) away. The outline is always there and clear at rest. A checkbox draws its own: see [Checkbox, radio, switch](./choice.md).
 
+In a grid the focus lands on the control of a cell that holds just one, a link, a button or a checkbox, so nothing stands between the arrow and the press. A cell with no control, with several, or with one that needs the arrows for itself, a text field, a select, a radio, takes the focus itself; its controls stay in the Tab order and keep their own keys. A focused cell draws the ring inside its edges, `ring.inset` (-2 px), since the cells touch. A row the focus reaches is scrolled clear of the header.
+
 ## Right to left
 
-Cells start where the text starts, at the right, and the columns run from the right, as a table's do. The mark follows the title, to its left; in a numeric column it stands before it, to its right, and the figures end at the left. Nothing is mirrored by the element.
+Cells start where the text starts, at the right, and the columns run from the right, as a table's do. The mark follows the title, to its left; in a numeric column it stands before it, to its right, and the figures end at the left. In a grid the left arrow goes to the next cell and the right arrow back. Nothing is mirrored by the element.
 
 ## Contrast
 
@@ -105,8 +141,8 @@ The line between the rows, `line` on `surface`, 1.28:1 in light and 1.68:1 in da
 
 ## Without script
 
-The table is drawn the same. The sort buttons do nothing, the boxes check one by one, and the header's box neither checks the others nor shows that some are checked; a checked row still takes the tint, which is the stylesheet's.
+The table is drawn the same. The sort buttons do nothing, the boxes check one by one, and the header's box neither checks the others nor shows that some are checked; a checked row still takes the tint, which is the stylesheet's. With `grid` it is still a table: no role is written, and every link, button and box is a stop for Tab.
 
 ## Not built
 
-A row under the pointer; a grid in the Authoring Practices' sense, with the arrows moving from cell to cell and cells that are edited; a column that is resized, moved or hidden; sorting by more than one column; virtual scrolling. Whether any of them is a table or another element is open.
+A row under the pointer; in a grid, cells that are edited, the selecting of cells or columns, Enter to go into a cell of several controls and Escape to come out, and a cell that spans columns, which counts as one and shifts those after it; a column that is resized, moved or hidden; sorting by more than one column; virtual scrolling. Whether any of them is a table or another element is open.

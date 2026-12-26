@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { comboboxAction, matches, nextIndex, splitterValue, treeAction, typeAhead } from '../src/keys.ts';
+import { comboboxAction, gridMove, matches, nextIndex, splitterValue, treeAction, typeAhead } from '../src/keys.ts';
 
 const all = [true, true, true];
 
@@ -136,4 +136,39 @@ test('typing narrows the options, in any case and without accents', () => {
   assert.deepEqual(matches('an', texts), [3]);
   assert.deepEqual(matches('  ', texts), [0, 1, 2, 3]);
   assert.deepEqual(matches('zz', texts), []);
+});
+
+// A header of three cells, two rows of three, and a last one of a single cell.
+const widths = [3, 3, 3, 1];
+
+test('a grid moves by one cell and stays at its edges', () => {
+  assert.deepEqual(gridMove('ArrowDown', false, { row: 0, column: 1 }, widths, 2), { row: 1, column: 1 });
+  assert.deepEqual(gridMove('ArrowUp', false, { row: 0, column: 1 }, widths, 2), { row: 0, column: 1 });
+  assert.deepEqual(gridMove('ArrowRight', false, { row: 1, column: 2 }, widths, 2), { row: 1, column: 2 });
+  assert.deepEqual(gridMove('ArrowLeft', false, { row: 1, column: 0 }, widths, 2), { row: 1, column: 0 });
+  assert.deepEqual(gridMove('ArrowDown', false, { row: 3, column: 0 }, widths, 2), { row: 3, column: 0 });
+});
+
+test('a grid follows the reading direction', () => {
+  assert.deepEqual(gridMove('ArrowLeft', false, { row: 1, column: 0 }, widths, 2, true), { row: 1, column: 1 });
+  assert.deepEqual(gridMove('ArrowRight', false, { row: 1, column: 0 }, widths, 2, true), { row: 1, column: 0 });
+});
+
+test('Home and End go to the ends of a row, and with Control to those of the grid', () => {
+  assert.deepEqual(gridMove('Home', false, { row: 2, column: 1 }, widths, 2), { row: 2, column: 0 });
+  assert.deepEqual(gridMove('End', false, { row: 2, column: 1 }, widths, 2), { row: 2, column: 2 });
+  assert.deepEqual(gridMove('Home', true, { row: 2, column: 1 }, widths, 2), { row: 0, column: 0 });
+  assert.deepEqual(gridMove('End', true, { row: 1, column: 1 }, widths, 2), { row: 3, column: 0 });
+});
+
+test('a page moves by its rows and stops at the ends, and a shorter row takes its last cell', () => {
+  assert.deepEqual(gridMove('PageDown', false, { row: 0, column: 2 }, widths, 2), { row: 2, column: 2 });
+  assert.deepEqual(gridMove('PageDown', false, { row: 2, column: 2 }, widths, 2), { row: 3, column: 0 });
+  assert.deepEqual(gridMove('PageUp', false, { row: 1, column: 2 }, widths, 2), { row: 0, column: 2 });
+});
+
+test('a key that is not the grid\'s, or a grid with no rows, moves nowhere', () => {
+  for (const key of ['a', 'Enter', ' ', 'Tab']) assert.equal(gridMove(key, false, { row: 1, column: 1 }, widths, 2), null);
+  assert.equal(gridMove('ArrowDown', true, { row: 1, column: 1 }, widths, 2), null);
+  assert.equal(gridMove('ArrowDown', false, { row: 0, column: 0 }, [], 2), null);
 });

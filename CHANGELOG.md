@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **A table can be worked from the keyboard.** `<insufferable-table grid>` is a grid in the Authoring Practices' sense, without editing: one Tab stop, the arrows, Home, End, Page Up and Page Down from cell to cell, the header among them, and a focus that moves to the next row when its own goes. A table without the attribute is as it was. New: `gridMove` in `keys.js`, and the properties `--ins-table-gridcell-*` for a focused cell's ring.
+- **A dialog's footer covers what scrolls beneath it, in a form too.** A footer in a form had no ground, and the fields showed through; the form now hands the dialog's ground on. The header and the footer of a dialog and of a drawer reach its sides, so a field's focus ring does not show beside them.
+
 ## 0.5.5 — 2026-12-21
 
 - **A brand colours selection, not the main action.** The accent is ultramarine, `blue.600` pinned at `#403cc4`, hue 276 where it was 250 and `#0a6fb8`. In dark it is the pale step, `blue.200` (`#a4b0f7`): `accent`, `accentStrong` and `accentDeep` are re-pointed from 400, 300 and 200 to 200, 100 and 50. The solid button is drawn in three new roles, `--ins-color-ink`, `--ins-color-ink-strong` and `--ins-color-on-ink`, near-black in light and pale in dark, and the gate measures them. The button's solid properties (`--ins-button-solid-color`, `-background-color`, `-border-color` and their `hover` and `active` twins) now read the ink; a pressed toggle keeps the accent.

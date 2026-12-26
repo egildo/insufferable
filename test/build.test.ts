@@ -153,3 +153,10 @@ test('the system loads with @toghen/lib\'s own result beside its fields', async 
   assert.equal(name, 'insufferable');
   assert.ok(load.origins instanceof Map);
 });
+
+test('a form in a dialog hands the dialog\'s ground on to its footer, which sticks over what scrolls', () => {
+  // The footer inherits its ground from its parent, so a form between the two that kept its own, clear, would let the fields show through.
+  const sheet = readFileSync('src/components/dialog.css', 'utf8');
+  assert.match(sheet, /& > form > footer \{\s*position: sticky;[^}]*background-color: inherit;/);
+  assert.match(sheet, /\ndialog > form \{[^}]*background-color: inherit;/);
+});

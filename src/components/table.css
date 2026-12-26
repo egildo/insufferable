@@ -106,4 +106,14 @@ insufferable-table {
       @apply --ins-table-marker;
     }
   }
+
+  /* A table that is worked, with `grid`: the arrows reach every cell, and one with no control of its
+     own, or with several, takes the focus itself. The ring is inside, since the cells touch. */
+  &[grid] :is(th, td) {
+    @apply --ins-table-gridcell;
+
+    &:focus-visible {
+      outline-style: solid;
+    }
+  }
 }

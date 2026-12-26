@@ -90,6 +90,48 @@ export function treeAction(key: string, current: number, rows: TreeRow[]): TreeA
   }
 }
 
+/** A place in a grid: a row, and a cell in it, both from 0. */
+export interface GridPlace {
+  row: number;
+  column: number;
+}
+
+/**
+ * Where a key moves in a grid, or `null` for a key that is not the grid's. A grid follows the WAI-ARIA Authoring
+ * Practices (https://www.w3.org/WAI/ARIA/apg/patterns/grid/): the arrows move by one cell, and nothing wraps, so at
+ * an edge the place returned is the one it was given.
+ *
+ * ponytail: a column is a cell's index in its row, so a cell that spans columns shifts the ones after it; count the
+ * spans when a table that is worked has them.
+ *
+ * @param key a `KeyboardEvent.key`
+ * @param control whether Control is held, which takes Home and End to the ends of the grid
+ * @param at the place that has focus
+ * @param widths for each row, how many cells it has; a header is a row like any other
+ * @param page how many rows Page Up and Page Down move by
+ * @param rtl whether the grid reads right to left
+ */
+export function gridMove(key: string, control: boolean, at: GridPlace, widths: number[], page: number, rtl = false): GridPlace | null {
+  const last = widths.length - 1;
+  if (last < 0) return null;
+  // Control goes with Home and End alone: with any other key it is the browser's.
+  if (control && key !== 'Home' && key !== 'End') return null;
+  let { row, column } = at;
+  switch (key) {
+    case 'ArrowDown': row += 1; break;
+    case 'ArrowUp': row -= 1; break;
+    case 'PageDown': row += page; break;
+    case 'PageUp': row -= page; break;
+    case 'ArrowRight': column += rtl ? -1 : 1; break;
+    case 'ArrowLeft': column += rtl ? 1 : -1; break;
+    case 'Home': column = 0; if (control) row = 0; break;
+    case 'End': column = Infinity; if (control) row = last; break;
+    default: return null;
+  }
+  row = Math.min(last, Math.max(0, row));
+  return { row, column: Math.max(0, Math.min(widths[row] - 1, column)) };
+}
+
 /**
  * Type-ahead: the next row after the focused one whose name starts with what was typed, wrapping, or -1.
  *

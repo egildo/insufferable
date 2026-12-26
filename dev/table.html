@@ -205,10 +205,10 @@
 </section>
 
 <section id="rtl">
-  <p>Cells start where the text starts, at the right; the mark follows the title, to its left.</p>
+  <p>Cells start where the text starts, at the right; the mark follows the title, to its left. This one has <code>grid</code>: the left arrow goes to the next cell, the right arrow back.</p>
   <div dir="rtl" lang="ar">
-    <insufferable-table>
-      <table>
+    <insufferable-table grid>
+      <table aria-label="السفرجل في المخزن">
         <thead>
           <tr>
             <th scope="col"><input type="checkbox" aria-label="تحديد الكل"></th>
@@ -243,6 +243,27 @@
         <tr><td><input type="checkbox" aria-label="Select Champion"></td><td>Champion</td><td><data value="12">12</data></td><td><time datetime="2026-10-04">4 Oct</time></td></tr>
         <tr><td><input type="checkbox" aria-label="Select Vranja"></td><td>Vranja</td><td><data value="8">8</data></td><td><time datetime="2026-09-28">28 Sep</time></td></tr>
         <tr><td><input type="checkbox" aria-label="Select Portugal"></td><td>Portugal</td><td><data value="105">105</data></td><td><time datetime="2026-10-12">12 Oct</time></td></tr>
+      </tbody>
+    </table>
+  </insufferable-table>
+  <p>A list that is worked, with <code>grid</code>: one Tab stop, the arrows, Home, End, Page Up and Page Down from cell to cell, Enter on a link and Space on a box. Press Done on a row and it goes; the focus moves to the row that takes its place.</p>
+  <insufferable-table id="worked" grid lang="en" data-sample>
+    <table>
+      <caption>Orders to deal with</caption>
+      <thead>
+        <tr>
+          <th scope="col"><input type="checkbox" aria-label="Select all"></th>
+          <th scope="col" aria-sort="none"><button>Order</button></th>
+          <th scope="col">Buyer</th>
+          <th scope="col" class="numeric" aria-sort="none"><button>Kilograms</button></th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><input type="checkbox" aria-label="Select order 41"></td><td><a href="#worked">Order 41</a></td><td>The jam maker</td><td><data value="12">12</data></td><td><button class="plain" aria-label="Done, order 41">Done</button></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select order 42"></td><td><a href="#worked">Order 42</a></td><td>The market</td><td><data value="8">8</data></td><td><button class="plain" aria-label="Done, order 42">Done</button></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select order 43"></td><td><a href="#worked">Order 43</a></td><td>The school kitchen</td><td><data value="105">105</data></td><td><button class="plain" aria-label="Done, order 43">Done</button></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select order 44"></td><td><a href="#worked">Order 44</a></td><td>The jam maker</td><td><data value="9">9</data></td><td><button class="plain" aria-label="Done, order 44">Done</button></td></tr>
       </tbody>
     </table>
   </insufferable-table>
@@ -289,6 +310,14 @@
     const boxes = stock.querySelectorAll('tbody input[type=checkbox]');
     const checked = [...boxes].filter((box) => box.checked).length;
     log(`change: ${checked} of ${boxes.length} rows checked`);
+  });
+
+  // The app takes a row away once it is dealt with; the element finds the focus a place.
+  document.getElementById('worked').addEventListener('click', ({ target }) => {
+    const row = target.closest('tbody button')?.closest('tr');
+    if (!row) return;
+    log(`the app removes ${row.querySelector('a').textContent}`);
+    row.remove();
   });
 
   // The second table's order is the app's: it cancels the command and only turns the header over.

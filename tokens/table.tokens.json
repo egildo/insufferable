@@ -146,6 +146,24 @@
         "borderInlineStartWidth": {
           "$value": "{ins.border.2}"
         }
+      },
+      "gridcell": {
+        "$description": "A cell of a table that is worked, in insufferable-table with grid, where the arrows bring the focus to a cell that has no single control to take it.",
+        "outlineColor": {
+          "$value": "{ins.color.clear}"
+        },
+        "outlineWidth": {
+          "$value": "{ins.ring.width}"
+        },
+        "outlineOffset": {
+          "$value": "{ins.ring.inset}"
+        },
+        "focus": {
+          "$description": "The cell that has focus shows the ring, inside its edges, since the cells touch.",
+          "outlineColor": {
+            "$value": "{ins.ring.color}"
+          }
+        }
       }
     }
   }

@@ -19,10 +19,18 @@
  * element writes no event of its own: the checkboxes' `change` is the platform's, and the app
  * reads which are checked.
  *
+ * Working. With the attribute `grid`, the table is one that is worked and not only read: a grid, as
+ * the Authoring Practices describe it (https://www.w3.org/WAI/ARIA/apg/patterns/grid/), without
+ * editing. The element writes `role="grid"` on the table and keeps one tab stop, and the arrows,
+ * Home, End, Page Up and Page Down move it from cell to cell, the header's among them. The focus
+ * lands on the control of a cell that holds just one, else on the cell. When the row that has it
+ * goes, it moves to the row that took its place. Moving sends no command: it is not choosing.
+ *
  * Light DOM: `commandfor` finds its target by id in the same tree.
  */
 
 import { commands } from '../commands.ts';
+import { gridMove } from '../keys.ts';
 
 let count = 0;
 
@@ -54,23 +62,43 @@ function keyOf(cell: Element | undefined) {
 
 const isNumber = (key: string) => key !== '' && Number.isFinite(Number(key));
 
+/** What can take focus in a cell. */
+const CONTROLS = 'a[href], button, input, select, textarea, summary, [contenteditable], [tabindex]';
+
+/** The controls that need the arrows, or the typing, for themselves: the grid leaves them their keys. */
+const KEEPS_KEYS = 'select, textarea, [contenteditable], input:not([type=checkbox], [type=button], [type=submit], [type=reset], [type=image], [type=file])';
+
 export class InsTable extends HTMLElement {
   #observer = new MutationObserver(() => this.#sync());
+  /** The grid's cell that holds the tab stop, and where it was when last seen, for when it goes. */
+  #cell: HTMLTableCellElement | null = null;
+  #at = { row: 0, column: 0 };
+  /** Whether the focus is in the grid, or was until what had it went. */
+  #held = false;
+  /** What the element wrote a `tabindex` on, so that it takes back only its own. */
+  #stops = new Set<HTMLElement>();
 
   connectedCallback() {
     if (!this.id) this.id = `ins-table-${++count}`;
     this.addEventListener('command', this.#onCommand);
     this.addEventListener('change', this.#onChange);
+    this.addEventListener('keydown', this.#onKeydown);
+    this.addEventListener('focusin', this.#onFocusin);
+    this.addEventListener('focusout', this.#onFocusout);
     // The app replaces rows or headers, or writes a box's `checked` or `disabled`; the buttons and the header's box follow.
     // A box checked by its property writes no attribute and sends no `change`: the platform tells no one, so neither can the element.
-    this.#observer.observe(this, { childList: true, subtree: true, attributes: true, attributeFilter: ['checked', 'disabled'] });
+    this.#observer.observe(this, { childList: true, subtree: true, attributes: true, attributeFilter: ['checked', 'disabled', 'hidden', 'grid'] });
     this.#sync();
   }
 
   disconnectedCallback() {
     this.removeEventListener('command', this.#onCommand);
     this.removeEventListener('change', this.#onChange);
+    this.removeEventListener('keydown', this.#onKeydown);
+    this.removeEventListener('focusin', this.#onFocusin);
+    this.removeEventListener('focusout', this.#onFocusout);
     this.#observer.disconnect();
+    this.#held = false;
   }
 
   get #headers() {
@@ -85,8 +113,9 @@ export class InsTable extends HTMLElement {
     return [...this.querySelectorAll<HTMLInputElement>('tbody input[type=checkbox]:not(:disabled)')];
   }
 
-  /** Wires each sort button to the element, and shows in the header's box how many rows are checked. */
+  /** Wires each sort button to the element, shows in the header's box how many rows are checked, and keeps the grid. */
   #sync() {
+    this.#syncGrid();
     for (const header of this.#headers) {
       const button = header.querySelector('button');
       if (!button) continue;
@@ -129,6 +158,118 @@ export class InsTable extends HTMLElement {
     if (!(box instanceof HTMLInputElement) || box.type !== 'checkbox') return;
     if (box.closest('thead')) for (const row of this.#boxes) row.checked = box.checked;
     this.#sync();
+  };
+
+  /** The grid's cells, row by row, the header's first: those that show, or, while the whole table does not, those not `hidden`. */
+  get #grid() {
+    const shows = this.checkVisibility() ? (each: HTMLElement) => each.checkVisibility() : (each: HTMLElement) => !each.hidden;
+    return [...(this.querySelector('table')?.rows ?? [])]
+      .filter(shows)
+      .map((row) => [...row.cells].filter(shows))
+      .filter((cells) => cells.length > 0);
+  }
+
+  /** What takes the focus in a cell: its control, when it holds just one that leaves the arrows alone, else the cell. */
+  #targetOf(cell: HTMLTableCellElement): HTMLElement {
+    const controls = [...cell.querySelectorAll<HTMLElement>(CONTROLS)].filter((control) => {
+      // What waits in a closed menu or dialog is not in the cell yet.
+      const away = control.closest('[hidden], [popover], dialog');
+      return !control.matches(':disabled, input[type=hidden]') && !(away && cell.contains(away));
+    });
+    return controls.length === 1 && !controls[0].matches(KEEPS_KEYS) ? controls[0] : cell;
+  }
+
+  /** Writes the role and the one tab stop, and brings back a focus whose row, cell or control went. */
+  #syncGrid() {
+    const table = this.querySelector('table');
+    if (!table || !this.hasAttribute('grid')) {
+      if (this.#stops.size === 0) return;
+      table?.removeAttribute('role');
+      for (const stop of this.#stops) stop.removeAttribute('tabindex');
+      this.#stops.clear();
+      this.#cell = null;
+      return;
+    }
+    set(table, 'role', 'grid');
+
+    const grid = this.#grid;
+    const row = grid.findIndex((cells) => cells.includes(this.#cell!));
+    if (row >= 0) this.#at = { row, column: grid[row].indexOf(this.#cell!) };
+    else {
+      // The cell went: the one in its place now, in the row that took its row's place, or in the last.
+      const cells = grid[Math.min(this.#at.row, grid.length - 1)];
+      this.#cell = cells?.[Math.min(this.#at.column, cells.length - 1)] ?? null;
+    }
+
+    const targets = new Set(grid.flat().map((cell) => this.#targetOf(cell)));
+    for (const stop of this.#stops) {
+      if (targets.has(stop)) continue;
+      stop.removeAttribute('tabindex');
+      this.#stops.delete(stop);
+    }
+    const stop = this.#cell && this.#targetOf(this.#cell);
+    for (const target of targets) {
+      this.#stops.add(target);
+      set(target, 'tabindex', target === stop ? '0' : '-1');
+    }
+
+    // The focus fell to the page, or sits on what no longer takes it. Where the app has put it elsewhere, it stays.
+    if (!this.#held) return;
+    const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
+    const fell = !active || active === document.body;
+    if (this.#cell && (fell || (this.contains(active) && (!active.checkVisibility() || active.matches(':disabled'))))) this.#focus(this.#cell);
+  }
+
+  /** Focuses a cell, or its control, and scrolls it clear of the header, which stays at the top over the rows. */
+  #focus(cell: HTMLTableCellElement) {
+    this.#targetOf(cell).focus();
+    const head = this.querySelector('thead th');
+    if (!head || cell.closest('thead')) return;
+    const under = head.getBoundingClientRect().bottom - cell.getBoundingClientRect().top;
+    if (under > 0) this.scrollTop -= under;
+  }
+
+  #onKeydown = (event: KeyboardEvent) => {
+    // A key pressed in one of several controls, or in a text field, is that control's.
+    if (!this.#cell || event.target !== this.#targetOf(this.#cell) || !this.hasAttribute('grid')) return;
+    if (event.defaultPrevented || event.altKey || event.metaKey || event.shiftKey) return;
+    const grid = this.#grid;
+    const row = grid.findIndex((cells) => cells.includes(this.#cell!));
+    if (row < 0) return;
+    const at = { row, column: grid[row].indexOf(this.#cell) };
+    const next = gridMove(event.key, event.ctrlKey, at, grid.map((cells) => cells.length), this.#page(), this.matches(':dir(rtl)'));
+    if (!next) return;
+    // At an edge too: the key is the grid's, and does not scroll the page.
+    event.preventDefault();
+    if (next.row !== at.row || next.column !== at.column) this.#focus(grid[next.row][next.column]);
+  };
+
+  /** How many rows show at once under the header: what Page Up and Page Down move by. */
+  #page() {
+    const row = this.#cell!.parentElement!.offsetHeight;
+    const head = this.querySelector('table')!.tHead?.offsetHeight ?? 0;
+    return Math.max(1, Math.floor((Math.min(this.clientHeight, window.innerHeight) - head) / row));
+  }
+
+  #onFocusin = (event: FocusEvent) => {
+    if (!this.hasAttribute('grid')) return;
+    this.#held = true;
+    const grid = this.#grid;
+    const row = grid.findIndex((cells) => cells.some((cell) => cell.contains(event.target as Node)));
+    if (row < 0) return;
+    const column = grid[row].findIndex((cell) => cell.contains(event.target as Node));
+    if (this.#cell) set(this.#targetOf(this.#cell), 'tabindex', '-1');
+    this.#cell = grid[row][column];
+    this.#at = { row, column };
+    set(this.#targetOf(this.#cell), 'tabindex', '0');
+  };
+
+  #onFocusout = () => {
+    // Some browsers send this as they remove what had the focus, some send nothing. Asked a task later, after the
+    // observer has brought the focus back, the question has one answer everywhere.
+    setTimeout(() => {
+      this.#held = this.contains((this.getRootNode() as Document | ShadowRoot).activeElement);
+    });
   };
 }
 
