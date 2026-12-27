@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Quince batches</title>
+<!-- Built from recipes/which-of-these.md alone. The form and its script are the recipe's, unchanged. Parts marked "added" are guesses: the recipe's table names these controls and gives no markup. -->
+<main>
+  <article>
+    <h1>This year's quinces</h1>
+    <p>Note how each batch is cooked, so next autumn we know what worked.</p>
+    <ul id="past">
+      <li>12 October: Vranja, baked with lemon.</li>
+      <li>3 October: Champion, stewed with sugar.</li>
+    </ul>
+    <!-- added: switch, outside the form, acts at once -->
+    <p><label><input type="checkbox" role="switch" id="notes" checked onchange="document.getElementById('past').hidden = !this.checked"> Show past batches</label></p>
+    <h2>New batch</h2>
+    <!-- added: a command that stays down -->
+    <p><button type="button" id="bold" aria-pressed="false" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') !== 'true')">Bold</button></p>
+<form action="/batches">
+  <fieldset>
+    <legend>How will you cook it?</legend>
+    <p><label><input type="radio" name="cook" value="bake" required aria-describedby="bake-why"> Bake</label>
+      <span id="bake-why">Two hours, unattended. Holds its shape.</span></p>
+    <p><label><input type="radio" name="cook" value="stew" aria-describedby="stew-why"> Stew</label>
+      <span id="stew-why">Forty minutes, stirred. Turns soft.</span></p>
+  </fieldset>
+
+  <p><label>Season <select name="season">
+    <option>Autumn</option><option>Spring</option><option>Summer</option><option>Winter</option>
+  </select></label></p>
+  <p><label>Variety <select name="variety" required>
+    <option value="">Choose a variety</option>
+    <option data-in="Autumn">Champion</option>
+    <option data-in="Autumn Summer Winter">Vranja</option>
+    <option data-in="Autumn">Bramley</option>
+    <option data-in="Spring">Pink Lady</option>
+    <option data-in="Winter">Belle</option>
+  </select></label> <span id="gone" role="status"></span></p>
+
+  <fieldset>
+    <legend>What goes in?</legend>
+    <label><input type="checkbox" name="add" value="sugar" checked> Sugar</label>
+    <label><input type="checkbox" name="add" value="lemon"> Lemon</label>
+  </fieldset>
+  <button>Save</button>
+</form>
+
+<script>
+const { season, variety } = document.forms[0].elements, gone = document.getElementById('gone')
+const [none, ...all] = variety.options
+let wanted = '' // what the person last chose; a rewrite must not overwrite it
+function offer() {
+  variety.replaceChildren(none, ...all.filter((o) => o.dataset.in.split(' ').includes(season.value)))
+  variety.value = wanted
+  const lost = variety.value !== wanted
+  if (lost) variety.value = ''
+  gone.textContent = lost ? `No ${wanted} in ${season.value.toLowerCase()}. Choose another.` : ''
+}
+variety.addEventListener('change', () => { wanted = variety.value; gone.textContent = '' })
+season.addEventListener('change', offer)
+// Not before: after Back the browser restores both answers, and needs the whole list to do it.
+addEventListener('pageshow', () => { wanted = variety.value || wanted; offer() })
+</script>
+  </article>
+</main>
+</html>

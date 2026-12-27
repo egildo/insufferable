@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Receiving, built from the recipe</title>
+<!-- The recipe writes node_modules/insufferable/dist/; this is the same folder in the repository. Serve from its root. -->
+<link rel="stylesheet" href="../../../../dist/insufferable.css">
+<script type="module" src="../../../../dist/components/combobox.js"></script>
+<style>.unseen { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%) }</style>
+
+<main>
+<h1>Receiving, Saturday</h1>
+<p>The crates on the bench, one batch each. A variety we have never stocked is welcome.</p>
+<ul>
+  <li>Champion, 40 kg, from Monti</li>
+  <li>Vranja, 12 kg, from Alberi</li>
+</ul>
+
+<h2>Add a batch</h2>
+<form id="add" method="post" action="/batches">
+  <insufferable-combobox results="{n} results">
+    <label>Variety <input name="variety" list="stock" aria-describedby="free" required></label>
+    <datalist id="stock">
+      <option value="Champion"><option value="Vranja"><option value="Pèsca"><option value="Mela cotogna">
+    </datalist>
+  </insufferable-combobox>
+  <small id="free">A name we have never stocked is welcome.</small>
+  <button>Add the batch</button>
+</form>
+
+<p><button type="button" id="opener">Add a batch from the big catalogue</button></p>
+<dialog id="catalogue" aria-label="Add a batch from the catalogue">
+  <form id="late" method="post" action="/batches">
+    <insufferable-combobox filter="none" results="{n} results">
+      <label>Variety <input id="variety" name="variety" list="found" required></label>
+      <datalist id="found"></datalist>
+    </insufferable-combobox>
+    <p id="said" role="status" class="unseen"></p>
+    <button>Add the batch</button>
+    <button type="button" onclick="this.closest('dialog').close()">Close</button>
+  </form>
+</dialog>
+
+<h2>Several varieties in one crate</h2>
+<form id="batch" method="post" action="/batches">
+  <div id="several">
+    <label for="lines">Varieties</label>
+    <textarea id="lines" name="variety" rows="4" aria-describedby="lines-hint"></textarea>
+    <small id="lines-hint">One to a line.</small>
+  </div>
+  <template id="as-chips">
+    <ul class="chips" aria-label="Varieties in this batch"></ul>
+    <insufferable-combobox results="{n} results">
+      <label>Add a variety <input name="variety" list="stock-several" aria-describedby="chips-hint"></label>
+      <datalist id="stock-several"><!-- the recipe says "stock"; this page already has one -->
+        <option value="Champion"><option value="Vranja"><option value="Pèsca"><option value="Mela cotogna">
+      </datalist>
+    </insufferable-combobox>
+    <small id="chips-hint">Press Enter after each one. A name we have never stocked is welcome.</small>
+    <p id="chips-said" role="status"></p>
+  </template>
+  <button>Add the batch</button>
+</form>
+
+<h2>Log a delivery</h2>
+<form id="delivery" method="post" action="/deliveries">
+  <insufferable-combobox results="{n} results">
+    <label>Grower <input id="grower" name="grower" list="growers" aria-describedby="exact" required></label>
+    <datalist id="growers"><option value="Alberi"><option value="F.lli Neri (Alba)"><option value="Monti"></datalist>
+  </insufferable-combobox>
+  <small id="exact">Write the name exactly as listed.</small>
+  <button>Save</button>
+</form>
+
+<h2>Find a file</h2>
+<form role="search" action="/files">
+  <label>Find a file <input type="search" name="q" value="insp"></label>
+  <button>Find</button>
+</form>
+<h3>2 files for “insp”</h3>
+<ul id="hits">
+  <li><a href="/files/src/inspect/app.js">src/inspect/app.js</a></li>
+  <li><a href="/files/src/inspect/find.js">src/inspect/find.js</a></li>
+</ul>
+</main>
+
+<script>
+  // Until the element leaves these keys alone: those of an input method, and Escape once the list is closed.
+  document.addEventListener('keydown', (event) => {
+    if (!event.target.closest('insufferable-combobox')) return
+    const composing = event.isComposing || event.keyCode === 229
+    const shut = event.key === 'Escape' && event.target.getAttribute('aria-expanded') === 'false'
+    if (composing || shut) event.stopPropagation()
+  }, true)
+
+  // The recipe's "search(text) // yours". The probe slows single answers through `delays`.
+  const STOCK = ['Champion', 'Chino', 'Vranja', 'Pèsca', 'Mela cotogna']
+  window.delays = {}
+  window.search = (text) => new Promise((done) => setTimeout(
+    () => done(STOCK.filter((name) => name.toLowerCase().includes(text.toLowerCase()))),
+    window.delays[text] ?? 100))
+  document.getElementById('opener').addEventListener('click', () => document.getElementById('catalogue').showModal())
+</script>
+
+<script type="module">
+  const field = document.getElementById('variety')
+  const list = document.getElementById('found')
+  const said = document.getElementById('said')
+  let turn = 0
+  function show(words, found = []) {
+    field.closest('insufferable-combobox').setAttribute('empty', words)
+    said.textContent = found.length ? '' : words // the element says the count aloud, and nothing else
+    list.replaceChildren(...found.map((value) => new Option(value)))
+    list.dataset.turn = turn // an empty list that stays empty is not redrawn without this
+  }
+  field.addEventListener('input', async (event) => {
+    const mine = ++turn
+    if (!event.isTrusted) return // a choice, not typing
+    const text = field.value.trim()
+    show(text && 'Still looking')
+    if (!text) return
+    try {
+      const found = await search(text) // yours: gives an array of names, or fails
+      if (mine === turn) show('Not in our list. It is kept as you typed it.', found)
+    } catch {
+      if (mine === turn) show('The search did not answer. Your word is kept.')
+    }
+  })
+</script>
+
+<script type="module">
+  // Runs `done` when the person takes a suggestion or presses Enter, and never when they only leave the field.
+  function onCommit(field, done) {
+    field.addEventListener('change', (event) => { if (!event.isTrusted) done() })
+    field.closest('form, dialog').addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' || event.target !== field || event.defaultPrevented) return
+      if (event.isComposing || event.keyCode === 229) return
+      event.preventDefault()
+      done()
+    })
+  }
+
+  const form = document.getElementById('batch')
+  document.getElementById('several').replaceWith(document.getElementById('as-chips').content)
+  const chips = form.querySelector('.chips')
+  const field = form.querySelector('input[name=variety]')
+  const said = document.getElementById('chips-said')
+
+  onCommit(field, () => {
+    const word = field.value.trim()
+    field.value = '' // first of all: otherwise leaving the field tells the same choice again
+    if (!word) return
+    if ([...chips.querySelectorAll('input')].some((input) => input.value === word)) {
+      said.textContent = `${word} is already there.`
+      return
+    }
+    const item = document.createElement('li')
+    const sent = Object.assign(document.createElement('input'), { type: 'hidden', name: 'variety', value: word })
+    const remove = Object.assign(document.createElement('button'), { type: 'button', textContent: '×' })
+    remove.setAttribute('aria-label', `Remove ${word}`)
+    remove.addEventListener('click', () => {
+      const near = item.nextElementSibling ?? item.previousElementSibling
+      item.remove()
+      ;(near?.querySelector('button') ?? field).focus()
+    })
+    item.append(word, sent, remove)
+    chips.append(item)
+    said.textContent = `${word} added.`
+  })
+</script>
+
+<script type="module">
+  const grower = document.getElementById('grower')
+  const growers = document.getElementById('growers')
+  const judge = () => {
+    const listed = [...growers.options].some((option) => option.value === grower.value)
+    grower.setCustomValidity(!grower.value || listed ? '' : 'Choose a grower from the list.')
+  }
+  grower.addEventListener('input', judge)
+  addEventListener('pageshow', judge) // the browser may have restored a word
+</script>

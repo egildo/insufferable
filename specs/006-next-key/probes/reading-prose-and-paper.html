@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quince paste</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<hgroup>
+<h1>Quince paste</h1>
+<p>Membrillo, cooked slowly and kept for a year</p>
+</hgroup>
+
+<p>Quinces are hard and sour raw, and turn rose-red and fragrant when cooked long. In Spain the paste is <dfn>membrillo</dfn>, eaten with Manchego; in Italy it is <i lang="it">cotognata</i>, cut into squares and rolled in sugar. Last revised on <time datetime="2026-11-03">3 November</time>. Pectin<sup>1</sup> does the setting, so ripe but firm fruit is best, and a little underripe fruit in the pan helps more than a longer boil, which only darkens the paste and dulls the smell that made you buy quinces in the first place.</p>
+
+<h2>What you need</h2>
+<ul>
+<li>Fruit
+<ul>
+<li><data value="1000">1 kg</data> of quinces, yellow all over</li>
+<li>One lemon
+<ul><li>its juice</li><li>two strips of peel</li></ul>
+</li>
+</ul>
+</li>
+<li>Sugar, about 800 g, weighed after the fruit is sieved</li>
+</ul>
+
+<h3>In the pantry</h3>
+<ul>
+<li><small class="status ok">In stock</small> Sugar</li>
+<li><small class="status warn">Running low</small> Baking paper</li>
+<li><small class="status danger">None left</small> Lemons</li>
+<li><small class="status off">Not needed this time</small> Pectin</li>
+<li><small class="status new">Added this week</small> Vanilla</li>
+</ul>
+
+<h3>Words used here</h3>
+<dl>
+<dt>Purée</dt>
+<dd>The cooked fruit, pushed through a sieve.</dd>
+<dt>Set point</dt>
+<dd>When a spoon drawn across the pan leaves a path that stays open.</dd>
+<dt><abbr title="high-methoxyl">HM</abbr> pectin</dt>
+<dd>The kind that sets with sugar and acid, the kind a quince holds.</dd>
+</dl>
+
+<figure>
+<table>
+<thead><tr><th>Purée</th><th>Sugar</th><th>Time on the heat</th></tr></thead>
+<tbody>
+<tr><td>500 g</td><td>400 g</td><td>50 minutes</td></tr>
+<tr><td>750 g</td><td>600 g</td><td>65 minutes</td></tr>
+<tr><td>1 kg</td><td>800 g</td><td>80 minutes, stirring almost without a break at the end</td></tr>
+</tbody>
+</table>
+<figcaption>Sugar is four fifths of the weight of the purée.</figcaption>
+</figure>
+
+<hr>
+
+<h2>The method</h2>
+<h3>Cook the fruit</h3>
+<p>Wipe the down off the quinces, quarter them and cut out the cores. Cover with water and simmer until soft, about forty minutes. My aunt said <q>the pan tells you, not the clock</q>, which she had from <cite>The Preserving Pan</cite>.</p>
+
+<div role="note"><p>Quince is very hard. Steady the fruit on a cloth and cut away from your hand.</p></div>
+
+<h3>Make the paste</h3>
+<ol>
+<li>Drain the fruit and sieve it.</li>
+<li>Weigh the purée and add the sugar. In the notebook's script this is <code>sugar = purée * 0.8</code>.</li>
+<li>Cook on a low heat, stirring, until it <mark>pulls away from the sides of the pan</mark>.</li>
+<li>Press it into a lined tin and leave it two days.</li>
+</ol>
+
+<h4>Scaling by script</h4>
+<pre><code>node scale-recipe.mjs --fruit 1750 --sugar-ratio 0.8 --lemon 2 --tin 20x30 --print-shopping-list --out ~/kitchen/quince.txt</code></pre>
+<p>Run it, then press <kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd> to print the recipe.</p>
+
+<h2>Where it comes from</h2>
+<blockquote cite="https://example.org/preserving-pan/quince">
+<p>The quince is the most fragrant of fruits, and the least willing to be eaten raw.</p>
+</blockquote>
+<p>Anne Cook, <cite><a href="https://example.org/preserving-pan/quince">The Preserving Pan</a></cite>, chapter four.</p>
+
+<p>The longer version is at <a href="https://example.org/notebooks/autumn/preserves/quince-paste-membrillo-cotognata-long-notes-with-every-batch-since-2019">https://example.org/notebooks/autumn/preserves/quince-paste-membrillo-cotognata-long-notes-with-every-batch-since-2019</a>.</p>
+
+<p><small>1. Pectin is the gel in fruit cell walls. Wrapped in baking paper, the paste keeps for a year.</small></p>
+</html>

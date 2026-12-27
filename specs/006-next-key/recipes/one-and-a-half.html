@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>A batch of quinces</title>
+
+<h1>A batch of quinces</h1>
+
+<form id="quinces" method="post" action="/batches">
+  <p>
+    <label for="kg">Fruit, kg</label>
+    <input id="kg" name="kg" inputmode="decimal" required
+           pattern="[0-9]+([.,][0-9]{1,2})?" title="Digits, and at most two decimals"
+           aria-describedby="kg-hint">
+    <small id="kg-hint">From 0.1 to 20, with at most two decimals: 1.5 or 1,5.</small>
+  </p>
+
+  <p><label>Jars <input name="jars" type="number" min="1" max="99" required></label></p>
+
+  <p>
+    <label for="sweet">Sweetness, %</label>
+    <input id="sweet" name="sweet" type="range" min="0" max="100" step="5" value="50">
+    <output id="sweetval" for="sweet"></output>
+  </p>
+
+  <fieldset>
+    <legend>Shelf width (optional)</legend>
+    <label>From, mm <input name="from" inputmode="numeric" pattern="[0-9]+" title="Digits only" aria-describedby="mm-hint"></label>
+    <label>To, mm <input name="to" inputmode="numeric" pattern="[0-9]+" title="Digits only" aria-describedby="mm-hint"></label>
+    <small id="mm-hint">Digits only, such as 1200.</small>
+  </fieldset>
+
+  <button>Add</button> <button type="reset">Clear</button>
+</form>
+
+<script>
+{
+  const form = document.getElementById('quinces'), { kg, sweet, sweetval } = form.elements
+  const bound = () => {
+    const n = kg.value && !kg.validity.patternMismatch ? Number(kg.value.replace(',', '.')) : NaN // NaN is neither above nor below
+    kg.setCustomValidity(n > 20 ? 'At most 20 kg.' : n < 0.1 ? 'At least 0.1 kg.' : '')
+  }
+  const show = () => { sweetval.value = sweet.value }
+  kg.addEventListener('input', bound)
+  sweet.addEventListener('input', show)
+  form.addEventListener('reset', () => setTimeout(() => { bound(); show() })) // reset sends no input event
+  addEventListener('pageshow', () => { bound(); show() }) // the browser may have restored a value
+}
+</script>
+</html>

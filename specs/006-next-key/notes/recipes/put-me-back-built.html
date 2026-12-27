@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Standing orders</title>
+<style>:focus { outline: 2px solid; }</style>
+<article>
+  <h1>The Saturday stall</h1>
+  <p>What we ask the growers to set aside each week.</p>
+  <p id="said" role="status"></p>
+
+  <h2 id="orders" tabindex="-1">Standing orders</h2>
+  <p><label>Filter <input id="filter" type="search"></label></p>
+  <form id="list" action="/orders" method="post">
+    <ul aria-labelledby="orders">
+      <li id="bread"><a href="/orders/bread">Bread</a>, 2 loaves
+        <button type="button" command="toggle-popover" commandfor="more-bread" aria-label="More for Bread">⋯</button>
+        <div popover id="more-bread"><button type="button" command="show-modal" commandfor="rename">Rename…</button></div>
+        <button name="remove" value="Bread" aria-label="Delete Bread">Delete</button></li>
+      <li id="cheese"><a href="/orders/cheese">Cheese</a>, 1 round
+        <button type="button" command="toggle-popover" commandfor="more-cheese" aria-label="More for Cheese">⋯</button>
+        <div popover id="more-cheese"><button type="button" command="show-modal" commandfor="rename">Rename…</button></div>
+        <button name="remove" value="Cheese" aria-label="Delete Cheese">Delete</button></li>
+      <li id="eggs"><a href="/orders/eggs">Eggs</a>, 3 dozen
+        <button type="button" command="toggle-popover" commandfor="more-eggs" aria-label="More for Eggs">⋯</button>
+        <div popover id="more-eggs"><button type="button" command="show-modal" commandfor="rename">Rename…</button></div>
+        <button name="remove" value="Eggs" aria-label="Delete Eggs">Delete</button></li>
+    </ul>
+  </form>
+
+  <h2>Tags</h2>
+  <form action="/labels" method="post">
+    <label>New tag <input id="label" name="add" required></label> <button>Add</button>
+  </form>
+  <form id="labels" action="/labels" method="post">
+    <ul aria-label="Tags">
+      <li>weekly <button name="remove" value="weekly" aria-label="Remove weekly">×</button></li>
+      <li>cold <button name="remove" value="cold" aria-label="Remove cold">×</button></li>
+      <li>fragile <button name="remove" value="fragile" aria-label="Remove fragile">×</button></li>
+    </ul>
+  </form>
+  <p><button type="button" id="undo" aria-disabled="true">Undo</button></p>
+
+  <p><label>Note for the driver<br><textarea id="note" rows="4"></textarea></label></p>
+</article>
+
+<dialog id="ask" role="alertdialog" aria-labelledby="ask-title">
+  <h2 id="ask-title">Delete this order?</h2>
+  <form method="dialog"><button value="cancel">Cancel</button> <button value="delete">Delete</button></form>
+</dialog>
+<dialog id="rename" aria-labelledby="rename-title">
+  <h2 id="rename-title">Rename</h2>
+  <form method="dialog"><label>Name <input></label> <button value="cancel">Cancel</button> <button value="save">Save</button></form>
+</dialog>
+
+<script type="module">
+  const $ = (id) => document.getElementById(id)
+  const [said, heading, list, label, labels, ask, title, filter, undo] =
+    ['said', 'orders', 'list', 'label', 'labels', 'ask', 'ask-title', 'filter', 'undo'].map($)
+  const items = list.querySelector('ul')
+  const off = new URLSearchParams(location.search) // ?noguard, ?nomenu: the probe's control cases
+
+  function take(item, last, from = document.activeElement) {
+    const near = item.nextElementSibling ?? item.previousElementSibling
+    const place = near?.querySelector(`[name="${from.name}"]`) ?? near?.querySelector('a, button') ?? last
+    const inside = item.contains(from)
+    item.remove()
+    if (inside) place.focus({ preventScroll: true })
+  }
+  const send = (form, value) => fetch(form.action, { method: 'POST', body: new URLSearchParams({ remove: value }) })
+    .then((answer) => answer.ok, () => false)
+
+  let opener
+  list.addEventListener('submit', (event) => {
+    event.preventDefault()
+    opener = event.submitter
+    title.textContent = `Delete ${opener.value}?`
+    ask.returnValue = ''
+    ask.showModal()
+  })
+  ask.addEventListener('close', async () => {
+    const button = opener
+    button.focus()
+    if (ask.returnValue !== 'delete') return
+    const done = await send(list, button.value)
+    if (done) take(button.closest('li'), heading)
+    said.textContent = done ? `Deleted ${button.value}.` : `${button.value} could not be deleted. It is still here.`
+  })
+
+  const gone = []
+  labels.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const item = event.submitter.closest('li')
+    gone.push([item, item.parentElement, item.nextElementSibling])
+    send(labels, event.submitter.value)
+    take(item, label, event.submitter)
+    undo.removeAttribute('aria-disabled')
+  })
+  undo.addEventListener('click', () => {
+    if (undo.getAttribute('aria-disabled') === 'true') return
+    const [item, parent, next] = gone.pop()
+    parent.insertBefore(item, next?.isConnected ? next : null)
+    if (!gone.length) undo.setAttribute('aria-disabled', 'true')
+  })
+
+  filter.addEventListener('input', () => {
+    for (const item of items.children) item.hidden = !item.querySelector('a').textContent.toLowerCase().includes(filter.value.toLowerCase())
+  })
+
+  // Somebody else changed the list. The recipe's redraw is for table rows; this is the same for list items.
+  window.redraw = (html) => {
+    const item = document.activeElement.closest('#list li')
+    const id = item?.id, index = item ? [...items.children].indexOf(item) : -1
+    const { name } = document.activeElement
+    items.innerHTML = html
+    if (!id) return
+    const same = $(id)?.querySelector(name ? `[name="${name}"]` : 'a')
+    const near = items.children[Math.min(index, items.children.length - 1)]?.querySelector('a')
+    ;(same ?? near ?? heading).focus({ preventScroll: true })
+  }
+
+  if (!off.has('nomenu')) {
+    const openers = new WeakMap()
+    addEventListener('command', ({ command, source, target }) => {
+      if (command !== 'show-modal') return
+      const menu = source.closest('[popover]')
+      openers.set(target, menu ? document.querySelector(`[commandfor="${menu.id}"]`) : source)
+    }, true)
+    addEventListener('close', ({ target }) => openers.get(target)?.focus(), true)
+  }
+  if (!off.has('noguard')) document.addEventListener('keydown', (event) => {
+    if (event.repeat && event.key === 'Enter') event.preventDefault()
+  })
+</script>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fruit orders</title>
+<nav><ul><li><a href="?elsewhere">Growers</a></li></ul></nav>
+<main>
+<article>
+<h1>Fruit orders</h1>
+<p id="filter" hidden><label>Find <input id="find" type="search"></label>
+  <label><input id="unpaid" type="checkbox"> Unpaid only</label></p>
+
+<form id="orders" action="/orders" method="post">
+  <table>
+    <caption>Orders 41 to 46, the first page of 40</caption>
+    <thead>
+      <tr>
+        <th scope="col"><input type="checkbox" id="all" aria-label="Select all orders shown" hidden></th>
+        <th scope="col">Order</th><th scope="col">Quinces</th><th scope="col">Paid</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><input type="checkbox" name="order" value="41" aria-label="Select order 41"></td>
+        <th scope="row">41</th><td>Champion, 12 kg</td>
+        <td><input type="checkbox" name="paid" value="41" aria-label="Order 41 is paid"></td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" name="order" value="42" aria-label="Select order 42"></td>
+        <th scope="row">42</th><td>Vranja, 30 kg</td>
+        <td><input type="checkbox" name="paid" value="42" aria-label="Order 42 is paid" checked></td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" name="order" value="43" aria-label="Select order 43"></td>
+        <th scope="row">43</th><td>Vranja, 8 kg</td>
+        <td><input type="checkbox" name="paid" value="43" aria-label="Order 43 is paid" checked></td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" name="order" value="44" aria-label="Select order 44"></td>
+        <th scope="row">44</th><td>Vranja, 5 kg</td>
+        <td><input type="checkbox" name="paid" value="44" aria-label="Order 44 is paid"></td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" name="order" value="45" aria-label="Select order 45"></td>
+        <th scope="row">45</th><td>Champion, 3 kg</td>
+        <td><input type="checkbox" name="paid" value="45" aria-label="Order 45 is paid"></td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" name="order" value="46" aria-label="Select order 46"></td>
+        <th scope="row">46</th><td>Meech, 20 kg</td>
+        <td><input type="checkbox" name="paid" value="46" aria-label="Order 46 is paid"></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    <output name="count"></output>
+    <button name="do" value="print">Print</button>
+    <button name="do" value="delete">Delete</button>
+    <button name="do" value="print-all">Print all 40 orders</button>
+    <button type="button" id="every" hidden>Select all 40 orders</button>
+    <input type="hidden" name="scope" value="all-40" disabled>
+  </p>
+</form>
+<p>Orders are picked on Friday.</p>
+</article>
+
+<section>
+<h2>Change 5 trees</h2>
+<form action="/trees" method="post">
+  <input type="hidden" name="tree" value="3">
+  <input type="hidden" name="tree" value="5">
+  <input type="hidden" name="tree" value="8">
+  <input type="hidden" name="tree" value="9">
+  <input type="hidden" name="tree" value="12">
+  <p><label>Ripe
+    <select name="ripe">
+      <option value="">Leave as they are: 2 ripe, 3 not</option>
+      <option value="yes">Ripe</option>
+      <option value="no">Not ripe</option>
+    </select></label></p>
+  <p>
+    <label for="note">New note</label>
+    <input id="note" name="note" aria-describedby="note-hint">
+    <small id="note-hint">Left empty, each tree keeps the note it has.</small><br>
+    <label><input type="checkbox" name="clear" value="note"> Remove the notes from all 5</label>
+  </p>
+  <button>Change 5 trees</button>
+</form>
+</section>
+</main>
+
+<script>
+  const form = document.getElementById('orders')
+  const find = document.getElementById('find')
+  const all = document.getElementById('all')
+  const unpaid = document.getElementById('unpaid')
+  const every = document.getElementById('every')
+  const scope = form.elements.scope
+  const rows = () => [...form.querySelectorAll('tbody tr')]
+  const box = (row) => row.querySelector('[name=order]') // the box that speaks for the row
+
+  // The header's box reports the rows that show.
+  function header() {
+    const shown = rows().filter((row) => !row.hidden)
+    const ticked = shown.filter((row) => box(row).checked).length
+    all.disabled = shown.length === 0
+    all.checked = ticked > 0 && ticked === shown.length
+    all.indeterminate = ticked > 0 && ticked < shown.length
+  }
+
+  // The words report what the form will send, and what it will not.
+  function count() {
+    const ticked = rows().filter((row) => box(row).checked)
+    const chosen = ticked.filter((row) => !box(row).disabled)
+    const unseen = chosen.filter((row) => row.hidden).length
+    const aside = ticked.length - chosen.length
+    if (!scope.disabled) return void (form.elements.count.value = 'All 40 orders chosen')
+    form.elements.count.value = (chosen.length ? `${chosen.length} chosen` : 'None chosen')
+      + (unseen ? `, ${unseen} of them not shown` : '')
+      + (aside ? `. ${aside} more ticked, set aside by the filter` : '')
+  }
+
+  function filter() {
+    scope.disabled = true
+    const word = find.value.trim().toLowerCase()
+    for (const row of rows()) {
+      row.hidden = !row.textContent.toLowerCase().includes(word)
+        || (unpaid.checked && row.querySelector('[name=paid]').checked)
+      box(row).disabled = row.hidden // without this line, the filter narrows only the view
+    }
+    header()
+    count()
+  }
+
+  form.addEventListener('change', (event) => {
+    scope.disabled = true
+    if (event.target === all) for (const row of rows()) if (!row.hidden) box(row).checked = all.checked
+    header()
+    count()
+  })
+  find.addEventListener('input', filter)
+  unpaid.addEventListener('change', filter)
+  every.addEventListener('click', () => { scope.disabled = false; count() })
+  addEventListener('pageshow', filter) // Back may bring back ticks, and a word in the field
+
+  document.getElementById('filter').hidden = all.hidden = every.hidden = false
+  filter()
+</script>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>The day I know, or the day I am looking for</title>
+
+<h1>Quince</h1>
+
+<h2>I have the date</h2>
+<form id="known" action="">
+  <label>Picked on <input type="date" name="picked" min="2026-09-01" max="2026-12-31" required></label>
+  <button>Save</button>
+</form>
+
+<h2>I am looking for a Saturday</h2>
+<form id="find" action="">
+<fieldset>
+  <legend>Saturdays in November 2026</legend>
+  <p><label><input type="radio" name="day" value="2026-11-07" required disabled> <time datetime="2026-11-07">7 November</time>, taken</label></p>
+  <p><label><input type="radio" name="day" value="2026-11-14" required> <time datetime="2026-11-14">14 November</time>, free</label></p>
+  <p><label><input type="radio" name="day" value="2026-11-21" required> <time datetime="2026-11-21">21 November</time>, free, mornings only</label></p>
+  <p><label><input type="radio" name="day" value="2026-11-28" required disabled> <time datetime="2026-11-28">28 November</time>, taken</label></p>
+</fieldset>
+<fieldset>
+  <legend>Saturdays in December 2026</legend>
+  <p><label><input type="radio" name="day" value="2026-12-05" required> <time datetime="2026-12-05">5 December</time>, free</label></p>
+  <p><label><input type="radio" name="day" value="2026-12-12" required disabled> <time datetime="2026-12-12">12 December</time>, taken</label></p>
+  <p><label><input type="radio" name="day" value="2026-12-19" required> <time datetime="2026-12-19">19 December</time>, free, last picking</label></p>
+</fieldset>
+<button>Ask for this day</button>
+</form>
+
+<h2>Other way: a Saturday field, which cannot know what is taken</h2>
+<form id="rule" action="">
+  <label>A Saturday <input type="date" name="day" min="2026-11-07" max="2026-12-19" step="7" required></label>
+  <button>Ask for this day</button>
+</form>
+
+<h2>Where it stops: a month to walk by weeks</h2>
+<form id="month" action="">
+<table>
+  <caption>November 2026</caption>
+  <thead><tr><th scope="col" abbr="Monday">Mon</th><th scope="col" abbr="Tuesday">Tue</th><th scope="col" abbr="Wednesday">Wed</th><th scope="col" abbr="Thursday">Thu</th><th scope="col" abbr="Friday">Fri</th><th scope="col" abbr="Saturday">Sat</th><th scope="col" abbr="Sunday">Sun</th></tr></thead>
+  <tbody>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td><label><input type="radio" name="any" value="2026-11-01"> 1</label></td></tr>
+    <tr><td><label><input type="radio" name="any" value="2026-11-02"> 2</label></td><td><label><input type="radio" name="any" value="2026-11-03"> 3</label></td><td><label><input type="radio" name="any" value="2026-11-04"> 4</label></td><td><label><input type="radio" name="any" value="2026-11-05"> 5</label></td><td><label><input type="radio" name="any" value="2026-11-06"> 6</label></td><td><label><input type="radio" name="any" value="2026-11-07"> 7</label></td><td><label><input type="radio" name="any" value="2026-11-08"> 8</label></td></tr>
+    <tr><td><label><input type="radio" name="any" value="2026-11-09"> 9</label></td><td><label><input type="radio" name="any" value="2026-11-10"> 10</label></td><td><label><input type="radio" name="any" value="2026-11-11"> 11</label></td><td><label><input type="radio" name="any" value="2026-11-12"> 12</label></td><td><label><input type="radio" name="any" value="2026-11-13"> 13</label></td><td><label><input type="radio" name="any" value="2026-11-14"> 14</label></td><td><label><input type="radio" name="any" value="2026-11-15"> 15</label></td></tr>
+    <tr><td><label><input type="radio" name="any" value="2026-11-16"> 16</label></td><td><label><input type="radio" name="any" value="2026-11-17"> 17</label></td><td><label><input type="radio" name="any" value="2026-11-18"> 18</label></td><td><label><input type="radio" name="any" value="2026-11-19"> 19</label></td><td><label><input type="radio" name="any" value="2026-11-20"> 20</label></td><td><label><input type="radio" name="any" value="2026-11-21"> 21</label></td><td><label><input type="radio" name="any" value="2026-11-22"> 22</label></td></tr>
+    <tr><td><label><input type="radio" name="any" value="2026-11-23"> 23</label></td><td><label><input type="radio" name="any" value="2026-11-24"> 24</label></td><td><label><input type="radio" name="any" value="2026-11-25"> 25</label></td><td><label><input type="radio" name="any" value="2026-11-26"> 26</label></td><td><label><input type="radio" name="any" value="2026-11-27"> 27</label></td><td><label><input type="radio" name="any" value="2026-11-28"> 28</label></td><td><label><input type="radio" name="any" value="2026-11-29"> 29</label></td></tr>
+    <tr><td><label><input type="radio" name="any" value="2026-11-30"> 30</label></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+</form>

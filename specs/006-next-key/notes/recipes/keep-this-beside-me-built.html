@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quince stocktake</title>
+<style>
+  body { margin: 1rem; }
+  .desk { display: grid; gap: 1rem; align-items: start; }
+  #panel { box-sizing: border-box; padding: 1rem; }
+  #panel textarea { box-sizing: border-box; inline-size: 100%; }
+  @media (width >= 48rem) {
+    .desk { grid-template-columns: 1fr auto; }
+    #panel { inline-size: 20rem; position: sticky; top: 1rem; max-block-size: calc(100vh - 2rem); overflow: auto; }
+  }
+  /* guess: the recipe gives the filter's checkbox and no way to apply it */
+  form:has(#ripe:checked) #list li:not([data-ripe]) { display: none; }
+</style>
+
+<article>
+<h1>Quince stocktake</h1>
+<p>Count the cellar, note what is turning, and sign the sheet.</p>
+<form action="" method="get">
+  <p><label>Counted by <input name="who"></label></p>
+  <p data-js hidden><label>Find a batch <input id="find" type="search"></label></p>
+  <p><button type="button" commandfor="filters" command="show-modal">Filters</button></p>
+  <dialog id="filters" class="drawer" aria-labelledby="filters-title">
+    <header>
+      <h2 id="filters-title">Filters</h2>
+      <button type="button" class="plain" commandfor="filters" command="close">Close</button>
+    </header>
+    <label><input type="checkbox" id="ripe"> Only ripe batches</label>
+  </dialog>
+
+  <div class="desk">
+    <ul id="list">
+      <li data-weight="8 kg" data-store="Cellar, shelf 1" data-ripe><a href="/batches/1">Batch 1, Vranja</a>, 3 October <button type="button" aria-label="Show batch 1" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="15 kg" data-store="Cold store"><a href="/batches/2">Batch 2, Champion</a>, 4 October <button type="button" aria-label="Show batch 2" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="22 kg" data-store="Cellar, shelf 2" data-ripe><a href="/batches/3">Batch 3, Meech</a>, 5 October <button type="button" aria-label="Show batch 3" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="8 kg" data-store="Cellar, shelf 1"><a href="/batches/4">Batch 4, Vranja</a>, 6 October <button type="button" aria-label="Show batch 4" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="15 kg" data-store="Cold store" data-ripe><a href="/batches/5">Batch 5, Champion</a>, 7 October <button type="button" aria-label="Show batch 5" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="22 kg" data-store="Cellar, shelf 2"><a href="/batches/6">Batch 6, Meech</a>, 8 October <button type="button" aria-label="Show batch 6" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="8 kg" data-store="Cellar, shelf 1" data-ripe><a href="/batches/7">Batch 7, Vranja</a>, 9 October <button type="button" aria-label="Show batch 7" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="15 kg" data-store="Cold store"><a href="/batches/8">Batch 8, Champion</a>, 10 October <button type="button" aria-label="Show batch 8" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="22 kg" data-store="Cellar, shelf 2" data-ripe><a href="/batches/9">Batch 9, Meech</a>, 11 October <button type="button" aria-label="Show batch 9" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="8 kg" data-store="Cellar, shelf 1"><a href="/batches/10">Batch 10, Vranja</a>, 12 October <button type="button" aria-label="Show batch 10" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="15 kg" data-store="Cold store" data-ripe><a href="/batches/11">Batch 11, Champion</a>, 13 October <button type="button" aria-label="Show batch 11" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="22 kg" data-store="Cellar, shelf 2"><a href="/batches/12">Batch 12, Meech</a>, 14 October <button type="button" aria-label="Show batch 12" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="8 kg" data-store="Cellar, shelf 1" data-ripe><a href="/batches/13">Batch 13, Vranja</a>, 15 October <button type="button" aria-label="Show batch 13" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="15 kg" data-store="Cold store"><a href="/batches/14">Batch 14, Champion</a>, 16 October <button type="button" aria-label="Show batch 14" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="22 kg" data-store="Cellar, shelf 2" data-ripe><a href="/batches/15">Batch 15, Meech</a>, 17 October <button type="button" aria-label="Show batch 15" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="8 kg" data-store="Cellar, shelf 1"><a href="/batches/16">Batch 16, Vranja</a>, 18 October <button type="button" aria-label="Show batch 16" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="15 kg" data-store="Cold store" data-ripe><a href="/batches/17">Batch 17, Champion</a>, 19 October <button type="button" aria-label="Show batch 17" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="22 kg" data-store="Cellar, shelf 2"><a href="/batches/18">Batch 18, Meech</a>, 20 October <button type="button" aria-label="Show batch 18" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="8 kg" data-store="Cellar, shelf 1" data-ripe><a href="/batches/19">Batch 19, Vranja</a>, 21 October <button type="button" aria-label="Show batch 19" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="15 kg" data-store="Cold store"><a href="/batches/20">Batch 20, Champion</a>, 22 October <button type="button" aria-label="Show batch 20" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="22 kg" data-store="Cellar, shelf 2" data-ripe><a href="/batches/21">Batch 21, Meech</a>, 23 October <button type="button" aria-label="Show batch 21" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="8 kg" data-store="Cellar, shelf 1"><a href="/batches/22">Batch 22, Vranja</a>, 24 October <button type="button" aria-label="Show batch 22" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="15 kg" data-store="Cold store" data-ripe><a href="/batches/23">Batch 23, Champion</a>, 25 October <button type="button" aria-label="Show batch 23" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="22 kg" data-store="Cellar, shelf 2"><a href="/batches/24">Batch 24, Meech</a>, 26 October <button type="button" aria-label="Show batch 24" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+      <li data-weight="8 kg" data-store="Cellar, shelf 1" data-ripe><a href="/batches/25">Batch 25, Vranja</a>, 27 October <button type="button" aria-label="Show batch 25" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    </ul>
+
+    <aside id="panel" aria-labelledby="panel-title" hidden>
+      <h2 id="panel-title" tabindex="-1">Batch</h2>
+      <p><button type="button" id="close">Close</button></p>
+      <dl>
+        <dt>Weight</dt><dd id="weight"></dd>
+        <dt>Kept in</dt><dd id="store"></dd>
+      </dl>
+      <p><label>Note <textarea id="note" rows="3"></textarea></label></p>
+    </aside>
+  </div>
+  <p><button>Save the count</button></p>
+</form>
+<p>Sheets are kept until the last batch is pressed.</p>
+</article>
+
+<script type="module">
+  const [list, find, panel, title, note] =
+    ['list', 'find', 'panel', 'panel-title', 'note'].map((id) => document.getElementById(id))
+  let opener // the button whose batch is on show
+
+  // Can the person see that the panel is there?
+  const seen = () => {
+    const { top, bottom } = title.getBoundingClientRect()
+    return !panel.hidden && top >= 0 && bottom <= innerHeight
+  }
+
+  function show(button) {
+    opener?.setAttribute('aria-expanded', 'false')
+    opener = button
+    const row = button.closest('li')
+    title.textContent = row.querySelector('a').textContent
+    document.getElementById('weight').textContent = row.dataset.weight
+    document.getElementById('store').textContent = row.dataset.store
+    note.value = row.dataset.note ?? ''
+    panel.hidden = false
+    button.setAttribute('aria-expanded', 'true')
+    // Beside the list, the person stays where they are. Out of sight below it, they are taken there.
+    if (!seen()) title.focus()
+  }
+
+  function putAway() {
+    panel.hidden = true
+    opener.setAttribute('aria-expanded', 'false')
+    const place = opener.closest('li').hidden ? find : opener
+    place.focus() // Safari did not focus the button when it was clicked
+    place.scrollIntoView({ block: 'nearest' })
+  }
+
+  list.addEventListener('click', ({ target }) => {
+    const button = target.closest('button')
+    if (button) button === opener && seen() ? putAway() : show(button)
+  })
+  document.getElementById('close').addEventListener('click', putAway)
+  note.addEventListener('input', () => { opener.closest('li').dataset.note = note.value })
+
+  find.addEventListener('input', () => {
+    for (const row of list.children) row.hidden = !row.textContent.toLowerCase().includes(find.value.toLowerCase())
+  })
+
+  for (const part of document.querySelectorAll('[data-js]')) part.hidden = false
+</script>
+</html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whose value</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<script type="module" src="../../../dist/components/icon.js"></script>
+<style>
+  /* The source of a value, on a line of its own under the value. */
+  div.property > small { grid-column: 3 / -1; }
+  /* The words that stand where the colour input would. */
+  div.property > .stands { grid-column: 3 / -2; }
+  /* A row with no mark keeps the name's column. */
+  div.property > label:first-child { grid-column: 2; }
+  div.property:has(> [type=checkbox]:checked) > .stands,
+  div.property:has(> [type=checkbox]:not(:checked)) > [type=color] { display: none; }
+</style>
+
+<h1>Whose value</h1>
+<p>The addressee’s line: what is written here, what comes from elsewhere, and what nobody has said.</p>
+
+<h2>Only read</h2>
+<dl>
+  <dt>Element</dt><dd><code>p.name</code></dd>
+  <dt>Page</dt><dd>Bolletta della luce, page 1</dd>
+  <dt>Blocks the rule dresses</dt><dd>1</dd>
+</dl>
+
+<form autocomplete="off">
+  <fieldset class="properties">
+    <legend>This line</legend>
+    <div class="property">
+      <input type="checkbox" name="declare" value="font-weight" aria-label="Declare font-weight">
+      <label for="weight">font-weight</label>
+      <select id="weight" name="font-weight" aria-describedby="weight-source"><option>400</option><option selected>700</option></select>
+      <button type="button" class="plain" aria-label="Reset font-weight" disabled><insufferable-icon name="restore"></insufferable-icon></button>
+      <small id="weight-source">unticked: 700 from <code>.name</code></small>
+    </div>
+    <div class="property">
+      <input type="checkbox" name="declare" value="font-size" aria-label="Declare font-size" checked>
+      <label for="size">font-size</label>
+      <input id="size" name="font-size" inputmode="decimal" pattern=".*\S.*" required value="11" aria-describedby="size-source">
+      <select name="font-size-unit" aria-label="Unit of font-size"><option selected>pt</option><option>px</option><option>rem</option></select>
+      <button type="button" class="plain" aria-label="Reset font-size" disabled><insufferable-icon name="restore"></insufferable-icon></button>
+      <small id="size-source">unticked: 9 pt from <code>body</code></small>
+    </div>
+    <div class="property">
+      <input type="checkbox" name="declare" value="color" aria-label="Declare color" aria-describedby="color-stands color-source">
+      <label for="color">color</label>
+      <span class="stands" id="color-stands">black</span>
+      <input type="color" id="color" name="color" value="#000000" aria-describedby="color-source">
+      <button type="button" class="plain" aria-label="Reset color" disabled><insufferable-icon name="restore"></insufferable-icon></button>
+      <small id="color-source">unticked: black from <code>body</code></small>
+    </div>
+    <div class="property">
+      <input type="checkbox" name="declare" value="alt" aria-label="Declare alt">
+      <label for="alt">alt</label>
+      <input id="alt" name="alt" aria-describedby="alt-source">
+      <button type="button" class="plain" aria-label="Reset alt" disabled><insufferable-icon name="restore"></insufferable-icon></button>
+      <small id="alt-source">ticked and empty: decorative; unticked: nobody has said</small>
+    </div>
+    <div class="property">
+      <label for="amount">amount</label>
+      <input id="amount" name="amount" inputmode="decimal" value="130,72 €">
+      <button type="button" class="plain" aria-label="Reset amount" disabled><insufferable-icon name="restore"></insufferable-icon></button>
+    </div>
+  </fieldset>
+  <p><button>Save</button> <button type="reset">Load again</button></p>
+</form>
+
+<h2>Selector</h2>
+<p><code id="selector">section.envelope &gt; p.name</code> <button type="button" id="copy" hidden>Copy</button> <output id="copied"></output></p>
+
+<h2>The document it would write</h2>
+<pre></pre>
+
+<script>
+  const form = document.querySelector('form'), amount = form.elements.amount
+  // What is in force when this rule says nothing, and who says it.
+  const inForce = { 'font-weight': ['700', '.name'], 'font-size': ['9pt', 'body'], color: ['#000000', 'body'], alt: [''] }
+  const names = Object.keys(inForce)
+  const mark = (name) => form.querySelector(`[name=declare][value="${name}"]`)
+  const row = (name) => (name === 'amount' ? amount : mark(name)).closest('.property')
+  let written = amount.value
+
+  // What this row puts in the document: undefined is no declaration, '' is an empty one.
+  function here(name) {
+    if (name === 'amount') return written
+    if (!mark(name).checked) return undefined
+    const value = form.elements[name].value
+    if (name !== 'font-size') return value
+    return value.trim() && value.trim() + form.elements['font-size-unit'].value
+  }
+  const read = () => Object.fromEntries([...names, 'amount'].map((n) => [n, here(n)]).filter(([, v]) => v !== undefined))
+  let saved = read()
+
+  function show(name, value) {
+    if (name !== 'font-size') { form.elements[name].value = value; return }
+    const [, number, unit] = /^(.*?)(pt|px|rem)$/.exec(value)
+    form.elements[name].value = number
+    form.elements['font-size-unit'].value = unit
+  }
+
+  // The page is served with words that are true ticked or not. Here they are shortened to the state at hand.
+  function words(name) {
+    const declared = mark(name).checked, value = here(name)
+    if (name === 'alt') return !declared ? 'absent: nobody has said' : value === '' ? 'empty: decorative' : 'written here'
+    if (declared && value === '') return 'empty is not a size: clear the mark to take the declaration off'
+    const [other, source] = inForce[name]
+    const from = `from <code>${source}</code>`
+    if (!declared) return from
+    return `${value === other ? 'the same as' : 'instead of'} ${name === 'color' ? 'black' : other.replace(/(pt|px|rem)$/, ' $1')} ${from}`
+  }
+
+  function redraw() {
+    for (const name of names) {
+      const line = row(name).querySelector('small'), text = words(name)
+      if (line.innerHTML !== text) line.innerHTML = text
+      row(name).querySelector('button').disabled = here(name) === saved[name]
+    }
+    mark('color').setAttribute('aria-describedby', mark('color').checked ? 'color-source' : 'color-stands color-source')
+    form.elements['font-size'].required = mark('font-size').checked
+    row('amount').querySelector('button').disabled = amount.readOnly || (written === saved.amount && amount.value === saved.amount)
+    const doc = read()
+    const rules = ['font-weight', 'font-size', 'color'].filter((n) => doc[n]).map((n) => `  ${n}: ${doc[n]};\n`).join('')
+    const alt = doc.alt === undefined ? '' : ` alt="${doc.alt.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}"`
+    document.querySelector('pre').textContent = `section.envelope > p.name {\n${rules}}\n\n<img src="seal.svg"${alt}>\n\namount: ${doc.amount}`
+  }
+
+  // A row drawn from the saved document.
+  function draw(name) {
+    if (name === 'amount') { written = amount.value = saved.amount; return }
+    mark(name).checked = name in saved
+    byTyping.delete(name)
+    show(name, saved[name] ?? inForce[name][0])
+  }
+
+  const byTyping = new Set() // marks the person did not tick by hand
+  form.addEventListener('input', ({ target }) => {
+    if (target.name === 'declare') {
+      byTyping.delete(target.value)
+      if (!target.checked) show(target.value, inForce[target.value][0])
+    } else if (target !== amount) {
+      const box = target.closest('.property').querySelector('[name=declare]'), name = box.value
+      if (!box.checked) { box.checked = true; byTyping.add(name) }
+      // Typed and taken back where nobody had said anything: still nobody has.
+      else if (byTyping.has(name) && target.value === '' && inForce[name][0] === '') { box.checked = false; byTyping.delete(name) }
+    }
+    redraw()
+  })
+
+  for (const name of [...names, 'amount']) {
+    row(name).querySelector('button').addEventListener('click', () => {
+      draw(name)
+      redraw()
+      // The button has just disabled itself: the focus goes to what it put back.
+      const value = name === 'amount' ? amount : form.elements[name]
+      ;(value.checkVisibility() ? value : mark(name)).focus()
+    })
+  }
+
+  function answer(yes) {
+    if (yes) written = amount.value
+    else amount.value = written
+    amount.readOnly = false
+    amount.removeAttribute('aria-describedby')
+    document.getElementById('held').remove()
+    redraw()
+  }
+
+  function ask() {
+    if (amount.readOnly || amount.value === written) return
+    amount.readOnly = true
+    amount.setAttribute('aria-describedby', 'held')
+    row('amount').insertAdjacentHTML('beforeend', '<div role="alert" class="warn" id="held"><p></p><div><button type="button" class="plain">Go on</button><button type="button" class="plain">No</button></div></div>')
+    document.querySelector('#held p').textContent = `Three pages show this amount. Write ${amount.value} on all three?`
+    const [yes, no] = document.querySelectorAll('#held button')
+    yes.onclick = () => { answer(true); amount.focus() }
+    no.onclick = () => { answer(false); amount.focus() }
+    redraw()
+  }
+
+  amount.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return
+    event.preventDefault() // Enter would otherwise press Save.
+    ask()
+  })
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    if (amount.value !== written) { ask(); amount.focus(); return } // a figure on show is saved or asked about, never dropped
+    saved = read()
+    byTyping.clear() // what was saved is written here, however it was ticked
+    redraw()
+  })
+  form.addEventListener('reset', (event) => {
+    event.preventDefault()
+    if (amount.readOnly) answer(false)
+    for (const name of [...names, 'amount']) draw(name)
+    redraw()
+  })
+
+  const copy = document.getElementById('copy')
+  copy.hidden = false
+  copy.addEventListener('click', async () => {
+    const said = document.getElementById('copied')
+    try {
+      await navigator.clipboard.writeText(document.getElementById('selector').textContent)
+      said.value = 'Copied'
+    } catch {
+      said.value = 'Not copied'
+    }
+  })
+
+  redraw()
+</script>
+</html>

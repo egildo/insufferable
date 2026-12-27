@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Put me back where I was</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<script type="module" src="../../../dist/components/menu.js"></script>
+<script type="module" src="../../../dist/components/toolbar.js"></script>
+
+<main>
+<h1>Put me back where I was</h1>
+<p>My batches of fruit. Delete one, change your mind, take a label off, undo, refresh. After each act, press the next key and see where you are.</p>
+<noscript><p>Without script the menus and the question still open, and Cancel closes it. Nothing is deleted, undone, refreshed or relabelled.</p></noscript>
+
+<h2>History</h2>
+<insufferable-toolbar aria-label="History">
+  <button type="button" id="undo" aria-disabled="true">Undo</button>
+  <button type="button" id="redo" aria-disabled="true">Redo</button>
+</insufferable-toolbar>
+
+<h2 id="batches" tabindex="-1">Batches</h2>
+<p><button type="button" id="refresh">Refresh the list</button></p>
+<p>With the focus in the list: <kbd>R</kbd> refreshes it, <kbd>S</kbd> refreshes it after someone else has sold the batch you are on, <kbd>Delete</kbd> asks about that batch.</p>
+<table aria-labelledby="batches">
+  <thead><tr><th scope="col">Batch</th><th scope="col">Weight</th><th scope="col">Actions</th></tr></thead>
+  <tbody id="rows">
+    <tr data-id="quince"><th scope="row">Quince</th><td>2 kg</td><td>
+      <button type="button" data-do="delete" commandfor="ask" command="show-modal" aria-label="Delete Quince">Delete</button>
+      <button type="button" data-do="more" commandfor="m-quince" command="toggle-popover" aria-label="More for Quince">More</button>
+      <insufferable-menu id="m-quince" popover><button type="button" commandfor="ask" command="show-modal">Delete…</button></insufferable-menu></td></tr>
+    <tr data-id="medlar"><th scope="row">Medlar</th><td>1 kg</td><td>
+      <button type="button" data-do="delete" commandfor="ask" command="show-modal" aria-label="Delete Medlar">Delete</button>
+      <button type="button" data-do="more" commandfor="m-medlar" command="toggle-popover" aria-label="More for Medlar">More</button>
+      <insufferable-menu id="m-medlar" popover><button type="button" commandfor="ask" command="show-modal">Delete…</button></insufferable-menu></td></tr>
+    <tr data-id="rowan"><th scope="row">Rowan</th><td>3 kg</td><td>
+      <button type="button" data-do="delete" commandfor="ask" command="show-modal" aria-label="Delete Rowan">Delete</button>
+      <button type="button" data-do="more" commandfor="m-rowan" command="toggle-popover" aria-label="More for Rowan">More</button>
+      <insufferable-menu id="m-rowan" popover><button type="button" commandfor="ask" command="show-modal">Delete…</button></insufferable-menu></td></tr>
+    <tr data-id="sloe"><th scope="row">Sloe</th><td>500 g</td><td>
+      <button type="button" data-do="delete" commandfor="ask" command="show-modal" aria-label="Delete Sloe">Delete</button>
+      <button type="button" data-do="more" commandfor="m-sloe" command="toggle-popover" aria-label="More for Sloe">More</button>
+      <insufferable-menu id="m-sloe" popover><button type="button" commandfor="ask" command="show-modal">Delete…</button></insufferable-menu></td></tr>
+    <tr data-id="damson"><th scope="row">Damson</th><td>4 kg</td><td>
+      <button type="button" data-do="delete" commandfor="ask" command="show-modal" aria-label="Delete Damson">Delete</button>
+      <button type="button" data-do="more" commandfor="m-damson" command="toggle-popover" aria-label="More for Damson">More</button>
+      <insufferable-menu id="m-damson" popover><button type="button" commandfor="ask" command="show-modal">Delete…</button></insufferable-menu></td></tr>
+  </tbody>
+</table>
+
+<h2>Labels</h2>
+<form id="add">
+  <label>New label <input name="label" id="field" autocomplete="off"></label>
+  <button>Add</button>
+</form>
+<ul class="chips" id="labels" aria-label="Labels">
+  <li>for jelly <button type="button" commandfor="labels" command="--remove" aria-label="Remove for jelly">×</button></li>
+  <li>windfall <button type="button" commandfor="labels" command="--remove" aria-label="Remove windfall">×</button></li>
+  <li>ripe <button type="button" commandfor="labels" command="--remove" aria-label="Remove ripe">×</button></li>
+</ul>
+
+<dialog id="ask" class="small" role="alertdialog" aria-labelledby="ask-title" aria-describedby="ask-text">
+  <header><h2 id="ask-title">Delete this batch?</h2></header>
+  <p id="ask-text">The batch leaves the list.</p>
+  <form method="dialog">
+    <footer>
+      <button value="cancel" class="plain" autofocus>Cancel</button>
+      <button value="delete" class="solid">Delete</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- For the reader of the specimen only: it shows what has the focus, and is kept out of the accessibility tree. -->
+<p id="where" aria-hidden="true"></p>
+</main>
+
+<script>
+  // Variants to compare, in the address: ?return=close|before|bare|none  &place=none  &redraw=place|none  &undo=disabled
+  const q = new URLSearchParams(location.search)
+  const how = q.get('return') ?? 'close'
+  const redraw = q.get('redraw') ?? 'record'
+
+  // THE ORDER OF PLACES, and the only statement of it: the same control of the items after, then of the items before, then the fallback.
+  // Ask before removing the item.
+  const nextPlaces = (item, control, fallback) => {
+    const items = [...item.parentElement.children], at = items.indexOf(item)
+    return [...[...items.slice(at + 1), ...items.slice(0, at).reverse()].map((other) => other.querySelector(control)), fallback]
+  }
+  // Tries them in turn. One that is hidden, disabled or gone refuses the focus.
+  const land = (places) => places.some((place) => { place?.focus(); return place && place === document.activeElement })
+
+  // The button that stands for a source: itself, or for a menu's item the button that opened the menu.
+  const standsFor = (source) => {
+    const menu = source.closest('[popover]')
+    return menu ? document.querySelector(`[commandfor="${menu.id}"]`) : source
+  }
+
+  // --- The question ---
+  let asked
+  const about = (button) => {
+    asked = { row: button.closest('tr'), button }
+    document.getElementById('ask-title').textContent = `Delete ${asked.row.cells[0].textContent}?`
+    ask.returnValue = '' // else Escape keeps the last "delete"
+  }
+  document.addEventListener('command', (event) => {
+    const { command, source } = event
+    if (command !== 'show-modal') return
+    about(standsFor(source))
+    // Candidate (b): focus the button before the dialog opens, so that the platform remembers it.
+    if (how === 'before' || how === 'bare') {
+      source.closest('[popover]')?.hidePopover()
+      if (how === 'before') asked.button.focus()
+      else source.focus() // bare: no thought for menus beyond closing them
+    }
+    // "asis": focus the source and nothing else.
+    if (how === 'asis') source.focus()
+  }, { capture: true })
+
+  ask.addEventListener('close', () => {
+    const { row, button } = asked
+    if (ask.returnValue !== 'delete') {
+      if (how === 'close') button.focus() // Candidate (a)
+      return
+    }
+    const next = nextPlaces(row, `[data-do="${button.dataset.do}"]`, batches)
+    past.push({ row, index: row.sectionRowIndex })
+    future.length = 0
+    row.remove()
+    history_()
+    if (q.get('place') !== 'none') land(next)
+  })
+
+  // --- Undo and Redo ---
+  const past = [], future = []
+  const history_ = () => {
+    for (const [button, stack] of [[undo, past], [redo, future]]) {
+      if (q.get('undo') === 'disabled') { button.removeAttribute('aria-disabled'); button.disabled = !stack.length }
+      else button.setAttribute('aria-disabled', String(!stack.length))
+    }
+  }
+  history_()
+  undo.addEventListener('click', () => {
+    const step = past.pop()
+    if (!step) return // aria-disabled stops nothing: the handler does
+    rows.insertBefore(step.row, rows.rows[step.index] ?? null)
+    future.push(step)
+    history_()
+  })
+  redo.addEventListener('click', () => {
+    const step = future.pop()
+    if (!step) return
+    step.index = step.row.sectionRowIndex
+    step.row.remove()
+    past.push(step)
+    history_()
+  })
+
+  // --- The list drawn again: every row a new node, in another order ---
+  const draw = (sold) => {
+    const active = document.activeElement
+    const at = rows.contains(active) ? active.closest('tr') : null
+    const id = at?.dataset.id, index = at?.sectionRowIndex, control = standsFor(active).dataset?.do
+    const fresh = [...rows.rows].filter((row) => !(sold && row === at)).map((row) => row.cloneNode(true))
+    rows.replaceChildren(...fresh.slice(2), ...fresh.slice(0, 2))
+    if (!at || redraw === 'none') return
+    const row = (redraw === 'record' && rows.querySelector(`tr[data-id="${id}"]`)) || rows.rows[Math.min(index, rows.rows.length - 1)]
+    ;(row?.querySelector(`[data-do="${control}"]`) ?? batches).focus()
+  }
+  refresh.addEventListener('click', () => draw())
+  rows.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return
+    const key = event.key.toLowerCase()
+    if (key === 'r' || key === 's') { event.preventDefault(); draw(key === 's') }
+    // Opened by script: no command is sent, so the app remembers the button itself.
+    if (key === 'delete') { event.preventDefault(); about(standsFor(event.target)); ask.showModal() }
+  })
+
+  // --- Labels ---
+  document.addEventListener('command', ({ command, source }) => {
+    if (command !== '--remove') return
+    const chip = source.closest('li')
+    const next = nextPlaces(chip, 'button', field)
+    chip.remove()
+    if (q.get('place') !== 'none') land(next)
+  }, { capture: true })
+  add.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const word = field.value.trim()
+    if (!word) return
+    const chip = document.createElement('li')
+    chip.innerHTML = '<button type="button" commandfor="labels" command="--remove">×</button>'
+    chip.prepend(`${word} `)
+    chip.lastChild.setAttribute('aria-label', `Remove ${word}`)
+    labels.append(chip)
+    field.value = ''
+  })
+
+  // A held Enter goes on pressing, and by now it is over the next button. One press, one removal.
+  document.addEventListener('keydown', (event) => {
+    if (event.repeat && event.key === 'Enter' && event.target.matches('button, input')) event.preventDefault()
+  })
+
+  // For the reader of the specimen.
+  setInterval(() => {
+    const a = document.activeElement
+    const name = a === document.body ? 'nothing (the page itself)' : a.getAttribute('aria-label') || a.textContent.trim().slice(0, 40) || a.id || a.localName
+    where.textContent = `Focus: ${name}${a !== document.body && a.matches(':focus-visible') ? ', ring drawn' : ''}`
+  }, 100)
+</script>
+</html>

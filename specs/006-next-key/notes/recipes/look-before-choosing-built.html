@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Jam notebook</title>
+<style>
+  /* guesses: the recipe shows no look for either mark */
+  [aria-current] { font-weight: bold }
+  [aria-selected="true"] > span { text-decoration: underline }
+  article p { min-height: 60vh }
+</style>
+
+<!-- first half: the recipe's markup and script, unchanged -->
+<nav aria-label="Recipe parts">
+  <ul>
+    <li><a href="#fruit">Fruit</a></li>
+    <li>
+      <details>
+        <summary>Storing</summary>
+        <ul>
+          <li><a href="#jars">Jars</a></li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+</nav>
+<article>
+  <h2 id="fruit">Fruit</h2>
+  <p>Pick it just under ripe.</p>
+  <h2 id="jars">Jars</h2>
+  <p>Boil them first.</p>
+
+  <!-- second half: choosing acts on something else (where a note is filed). Every line of this is guessed. -->
+  <form id="note">
+    <label>Note <input name="note" value="Quince, second batch"></label>
+    <label>Find a folder <input type="search" id="find"></label>
+    <span id="where">File under</span>
+    <ul role="tree" aria-labelledby="where" id="tree"></ul>
+    <input type="hidden" name="folder" value="drafts">
+    <p role="status" id="why" style="min-height:0"></p>
+    <button>Save</button>
+  </form>
+  <p>The end.</p>
+</article>
+
+<script type="module">
+  const mark = () => {
+    for (const link of document.querySelectorAll('nav a')) {
+      link.removeAttribute('aria-current')
+      if (link.hash !== location.hash) continue
+      link.setAttribute('aria-current', 'location')
+      const branch = link.closest('details')
+      if (branch) branch.open = true
+    }
+  }
+  addEventListener('hashchange', mark)
+  mark()
+</script>
+
+<script type="module">
+  const data = [
+    { key: 'drafts', name: 'Drafts' },
+    { key: 'jam', name: 'Jam', in: [{ key: 'quince', name: 'Quince paste' }, { key: 'plum', name: 'Plum' }] },
+    { key: 'archive', name: 'Archive', locked: true },
+  ]
+  const tree = document.getElementById('tree')
+  const form = document.getElementById('note')
+  const why = document.getElementById('why')
+  const find = document.getElementById('find')
+  const open = new Set()
+  let at = 'drafts'
+
+  const row = (node) => {
+    const li = document.createElement('li')
+    li.role = 'treeitem'
+    li.dataset.key = node.key
+    li.tabIndex = node.key === at ? 0 : -1
+    li.ariaSelected = String(node.key === form.folder.value)
+    li.append(Object.assign(document.createElement('span'), { textContent: node.name }))
+    if (node.in) {
+      li.ariaExpanded = String(open.has(node.key))
+      const group = document.createElement('ul')
+      group.role = 'group'
+      group.hidden = !open.has(node.key)
+      group.append(...node.in.map(row))
+      li.append(group)
+    }
+    return li
+  }
+  const shown = () => [...tree.querySelectorAll('[role=treeitem]')].filter((li) => !li.closest('[hidden]'))
+  const item = (key) => tree.querySelector(`[data-key="${key}"]`)
+  const look = (li) => {
+    for (const other of tree.querySelectorAll('[role=treeitem]')) other.tabIndex = -1
+    li.tabIndex = 0
+    at = li.dataset.key
+    li.focus()
+  }
+  // "new rows lose the focus. The app remembers the row by its own key"
+  const draw = () => {
+    const had = tree.contains(document.activeElement)
+    tree.replaceChildren(...data.map(row))
+    if (had) item(at)?.focus()
+  }
+  const choose = (li) => {
+    const node = data.flatMap((n) => [n, ...(n.in ?? [])]).find((n) => n.key === li.dataset.key)
+    why.textContent = node.locked ? `${node.name} is locked. The note stays where it was.` : ''
+    if (node.locked) return
+    form.folder.value = node.key
+    for (const other of tree.querySelectorAll('[role=treeitem]')) other.ariaSelected = String(other === li)
+  }
+  const toggle = (li, to) => {
+    to ? open.add(li.dataset.key) : open.delete(li.dataset.key)
+    li.ariaExpanded = String(to)
+    li.querySelector('[role=group]').hidden = !to
+  }
+
+  let typed = '', timer
+  tree.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return
+    const li = event.target.closest('[role=treeitem]')
+    const rows = shown(), i = rows.indexOf(li), expanded = li.ariaExpanded
+    if (event.key === 'ArrowDown') rows[i + 1] && look(rows[i + 1])
+    else if (event.key === 'ArrowUp') rows[i - 1] && look(rows[i - 1])
+    else if (event.key === 'Home') look(rows[0])
+    else if (event.key === 'End') look(rows.at(-1))
+    else if (event.key === 'ArrowRight') expanded === 'false' ? toggle(li, true) : expanded && look(rows[i + 1])
+    else if (event.key === 'ArrowLeft') expanded === 'true' ? toggle(li, false) : li.parentElement.role === 'group' && look(li.parentElement.parentElement)
+    else if (event.key === 'Enter') choose(li)
+    else if (event.key.length === 1) {
+      typed += event.key.toLowerCase()
+      clearTimeout(timer)
+      timer = setTimeout(() => { typed = '' }, 500)
+      const from = typed.length === 1 ? i + 1 : i
+      const hit = [...rows.slice(from), ...rows.slice(0, from)].find((r) => r.firstChild.textContent.toLowerCase().startsWith(typed))
+      if (hit) look(hit)
+    } else return
+    event.preventDefault() // also at either end and for Space, so the page stays put
+  })
+  tree.addEventListener('click', (event) => {
+    const li = event.target.closest('[role=treeitem]')
+    if (!li) return
+    look(li)
+    if (li.ariaExpanded) toggle(li, li.ariaExpanded === 'false')
+    choose(li)
+  })
+  // search: Enter only looks (opens the way and focuses the first match), it does not choose or submit
+  find.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return
+    event.preventDefault()
+    const q = find.value.trim().toLowerCase()
+    if (!q) return
+    for (const node of data) {
+      const hit = [node, ...(node.in ?? [])].find((n) => n.name.toLowerCase().includes(q))
+      if (!hit) continue
+      if (hit !== node) open.add(node.key)
+      at = hit.key
+      draw()
+      return look(item(at))
+    }
+    why.textContent = 'No folder by that name.'
+  })
+  form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    why.textContent = `Saved under ${form.folder.value}.`
+  })
+  window.redraw = draw
+  draw()
+</script>

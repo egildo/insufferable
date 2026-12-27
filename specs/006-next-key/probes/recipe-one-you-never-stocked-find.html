@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Find a file: two candidates</title>
+<link rel="stylesheet" href="/dist/insufferable.css">
+<!-- ?c=A links, ?c=B combobox told by isTrusted, ?c=value combobox told by the value, ?c=C commands in a dialog. -->
+<main>
+<section id="A" hidden>
+  <h1>A. A search whose results are links</h1>
+  <form role="search" method="get" action="">
+    <input type="hidden" name="c" value="A">
+    <label>Find a file <input type="search" name="q"></label>
+    <button>Find</button>
+  </form>
+  <ul id="results"></ul>
+</section>
+
+<section id="B" hidden>
+  <h1>B. A field with suggestions, where a choice is a departure</h1>
+  <insufferable-combobox filter="none" results="{n} files" empty="No file of that name">
+    <label>Find a file <input id="find" list="hits"></label>
+    <datalist id="hits"></datalist>
+  </insufferable-combobox>
+  <button type="button">Next control</button>
+</section>
+
+<section id="C" hidden>
+  <h1>C. Commands in a dialog</h1>
+  <button type="button" command="show-modal" commandfor="d">Commands</button>
+  <dialog id="d" aria-label="Commands">
+    <form method="dialog">
+      <insufferable-combobox results="{n} commands" empty="No command">
+        <label>Command <input id="cmd" list="cmds"></label>
+        <datalist id="cmds"><option value="Print"><option value="Export"><option value="Rename"></datalist>
+      </insufferable-combobox>
+      <button id="close">Close</button>
+    </form>
+  </dialog>
+</section>
+
+<div id="files"></div>
+</main>
+<script>
+  const files = ['README.md', 'specs.md', 'docs/guide.md', 'docs/manual.md', 'src/keys.ts', 'src/inspect/app.js', 'src/inspect/find.js', 'src/components/chips.md', 'src/components/combobox.ts']
+  const slug = (path) => path.replace(/\W+/g, '-')
+  const query = new URLSearchParams(location.search), candidate = query.get('c') ?? 'A'
+  const found = (text) => text.trim() ? files.filter((f) => f.toLowerCase().includes(text.trim().toLowerCase())) : []
+  document.getElementById(candidate === 'value' ? 'B' : candidate).hidden = false
+  document.getElementById('files').innerHTML = files.map((f) => `<section id="${slug(f)}" tabindex="-1"><h2>${f}</h2></section>`).join('')
+  window.heard = []
+  document.addEventListener('change', (e) => heard.push([e.isTrusted, e.target.value]), true)
+
+  if (candidate === 'A') {
+    const input = document.querySelector('[name=q]')
+    const fill = () => { document.getElementById('results').innerHTML = found(input.value).map((f) => `<li><a href="#${slug(f)}">${f}</a></li>`).join('') }
+    input.value ||= query.get('q') ?? ''
+    fill()
+    input.addEventListener('input', fill)
+  }
+
+  if (candidate === 'B' || candidate === 'value') {
+    const input = document.getElementById('find'), list = document.getElementById('hits')
+    const fill = () => list.replaceChildren(...found(input.value).map((f) => new Option(f, f)))
+    input.addEventListener('input', fill)
+    input.addEventListener('change', (e) => {
+      if (candidate === 'B' ? e.isTrusted : !files.includes(input.value)) return
+      const path = input.value
+      input.value = ''
+      fill()
+      location.hash = slug(path)
+    })
+  }
+
+  if (candidate === 'C') {
+    window.runs = []
+    const input = document.getElementById('cmd'), how = query.get('how') ?? 'isTrusted'
+    if (query.has('nobutton')) document.getElementById('close').remove()
+    input.addEventListener('change', (e) => {
+      if (how === 'isTrusted' && e.isTrusted) return
+      if (!['Print', 'Export', 'Rename'].includes(input.value)) return
+      runs.push(input.value)
+      if (how === 'empty') input.value = ''
+      document.getElementById('d').close()
+    })
+  }
+</script>
+<script type="module" src="/dist/components/combobox.js"></script>

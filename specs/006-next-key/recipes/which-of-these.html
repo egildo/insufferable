@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Cook a batch</title>
+<main>
+<h1>Cook a batch</h1>
+
+<!-- The recipe posts. This page has no server, so it sends itself the answers in the address. -->
+<form id="cooking" action="which-of-these.html">
+  <!-- One, compared: the words that decide are on the page. -->
+  <fieldset role="radiogroup">
+    <legend>How will you cook it?</legend>
+    <p><label><input type="radio" name="cook" value="bake" required aria-describedby="bake-why"> Bake</label>
+      <span id="bake-why">Two hours, unattended. Holds its shape.</span></p>
+    <p><label><input type="radio" name="cook" value="stew" aria-describedby="stew-why"> Stew</label>
+      <span id="stew-why">Forty minutes, stirred. Turns soft.</span></p>
+  </fieldset>
+
+  <!-- One, known by name. Every variety is served; the script leaves the season's. -->
+  <p><label>Season <select name="season">
+    <option>Autumn</option><option>Spring</option><option>Summer</option><option>Winter</option>
+  </select></label></p>
+  <p><label>Variety <select name="variety" required aria-describedby="gone">
+    <option value="">Choose a variety</option>
+    <option data-in="Autumn">Champion</option>
+    <option data-in="Autumn Summer Winter">Vranja</option>
+    <option data-in="Autumn">Bramley</option>
+    <option data-in="Spring">Pink Lady</option>
+    <option data-in="Winter">Belle</option>
+  </select></label> <span id="gone" role="status"></span></p>
+
+  <!-- Several: each box keeps its own answer. -->
+  <fieldset>
+    <legend>What goes in?</legend>
+    <label><input type="checkbox" name="add" value="sugar" checked> Sugar</label>
+    <label><input type="checkbox" name="add" value="lemon"> Lemon</label>
+    <label><input type="checkbox" name="add" value="clove"> Clove</label>
+  </fieldset>
+
+  <!-- Yes or no, taken on Save: a checkbox, not a switch. -->
+  <p><label><input type="checkbox" name="remind"> Remind me to turn them</label></p>
+
+  <button>Save</button>
+</form>
+
+<!-- Takes effect at once, is not sent: a switch, outside the form. -->
+<p><label><input type="checkbox" role="switch" id="pounds" autocomplete="off"> Weigh in pounds</label>
+  <output for="pounds" id="weight">5 kg</output></p>
+
+<!-- A command that stays down. -->
+<p><button type="button" id="bold" aria-pressed="false">Bold</button> <span id="jar">Quince, October</span></p>
+</main>
+<script>
+{
+  const form = document.getElementById('cooking'), { season, variety } = form.elements
+  const gone = document.getElementById('gone'), [none, ...all] = variety.options
+  let wanted = '' // what the person last chose; a rewrite must not overwrite it
+  function offer(standing) { // standing: the answer the page opened with, kept even where the season disagrees
+    variety.replaceChildren(none, ...all.filter((o) => o.value === standing || o.dataset.in.split(' ').includes(season.value)))
+    variety.value = wanted
+    const lost = variety.value !== wanted
+    if (lost) variety.value = ''
+    gone.textContent = lost ? `No ${wanted} in ${season.value.toLowerCase()}. Choose another.` : ''
+  }
+  function begin() { wanted = variety.value || wanted; offer(variety.value) }
+  variety.addEventListener('change', () => { wanted = variety.value; gone.textContent = '' })
+  season.addEventListener('change', () => {
+    offer()
+    variety.dispatchEvent(new Event('input', { bubbles: true })) // a script's write sends none, and others may be listening
+  })
+  // Not before: after Back the browser restores both answers, and needs the whole list to do it. So does a reset.
+  addEventListener('pageshow', begin)
+  form.addEventListener('reset', () => { wanted = ''; variety.replaceChildren(none, ...all); setTimeout(begin) })
+}
+</script>
+<script>
+{
+  const pounds = document.getElementById('pounds'), bold = document.getElementById('bold')
+  pounds.addEventListener('change', () => { document.getElementById('weight').value = pounds.checked ? '11 lb' : '5 kg' })
+  bold.addEventListener('click', () => {
+    const on = bold.getAttribute('aria-pressed') !== 'true'
+    bold.setAttribute('aria-pressed', on)
+    document.getElementById('jar').style.fontWeight = on ? 'bold' : ''
+  })
+}
+</script>
+</html>

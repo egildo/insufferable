@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Quince cheese: the batches</title>
+<article>
+<h1>Quince cheese</h1>
+<p>Each batch is weighed before it goes in the pot. <a href="?method">The method</a>.</p>
+<h2>Batches so far</h2>
+<ul>
+  <li>2.4 kg, 8 jars</li>
+  <li>1.5 kg, 5 jars</li>
+</ul>
+<h2>A new batch</h2>
+<!-- From here to the closing script tag: the recipe's block, unchanged. -->
+<form id="batch" action="/batches">
+  <p>
+    <label for="kg">Fruit, kg</label>
+    <input id="kg" name="kg" inputmode="decimal" autocomplete="off" required
+           pattern="[0-9]+([.,][0-9]{1,2})?" title="Digits, and at most two decimals"
+           aria-describedby="kg-hint">
+    <small id="kg-hint">From 0.1 to 20, such as 1.5 or 1,5.</small>
+  </p>
+
+  <p><label>Jars <input name="jars" type="number" min="1" required></label></p>
+
+  <p>
+    <label for="cut">Cut height, mm</label>
+    <input id="cut" name="cut" type="range" min="0" max="3000" step="10" value="1200">
+    <output id="cutval" for="cut"></output>
+  </p>
+
+  <fieldset>
+    <legend>Window heights</legend>
+    <label>From, mm <input name="from" inputmode="numeric" pattern="[0-9]+" title="Digits only, such as 1200"></label>
+    <label>To, mm <input name="to" inputmode="numeric" pattern="[0-9]+" title="Digits only, such as 1200"></label>
+  </fieldset>
+
+  <button>Add</button> <button type="reset">Clear</button>
+</form>
+
+<script>
+  const form = document.getElementById('batch'), { kg, cut, cutval } = form.elements
+  const bound = () => {
+    const n = Number(kg.value.replace(',', '.'))
+    kg.setCustomValidity(n > 20 ? 'At most 20 kg.' : kg.value && n < 0.1 ? 'At least 0.1 kg.' : '')
+  }
+  const show = () => { cutval.value = cut.value }
+  kg.addEventListener('input', bound)
+  cut.addEventListener('input', show)
+  form.addEventListener('reset', () => setTimeout(() => { bound(); show() })) // reset sends no input event
+  addEventListener('pageshow', () => { bound(); show() }) // the browser may have restored a value
+</script>
+</article>

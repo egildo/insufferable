@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read it, work down it, or write in it</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<style>main { max-width: 40rem; margin-inline: auto; padding-inline: 1rem }</style>
+<script type="module" src="../../../dist/components/table.js"></script>
+<main>
+  <h1>The quince store</h1>
+
+  <section id="read">
+    <h2>Read it</h2>
+    <p>Press Tab: nothing in this table stops it, and a screen reader reads it with its own table keys.</p>
+    <table>
+      <caption>Quinces in store this morning</caption>
+      <thead><tr><th scope="col">Variety</th><th scope="col" class="numeric">Kilograms</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Vranja</th><td><data value="9">9</data></td></tr>
+        <tr><th scope="row">Champion</th><td><data value="12">12</data></td></tr>
+        <tr><th scope="row">Portugal</th><td><data value="4.5">4.5</data></td></tr>
+        <tr><th scope="row">Bereczki</th><td><data value="2">2</data></td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><td><data value="27.5">27.5</data></td></tr></tfoot>
+    </table>
+  </section>
+
+  <section id="order">
+    <h2>Read it in another order</h2>
+    <p>Press Kilograms, then press it again: the rows go up, then down, and the total stays last. Then add a batch: the new row stands at the end, and the heading stops claiming an order.</p>
+    <insufferable-table>
+    <table>
+      <caption>Quinces in store this morning</caption>
+      <thead><tr><th scope="col" aria-sort="none"><button type="button">Variety</button></th><th scope="col" class="numeric" aria-sort="none"><button type="button">Kilograms</button></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Vranja</th><td><data value="9">9</data></td></tr>
+        <tr><th scope="row">Champion</th><td><data value="12">12</data></td></tr>
+        <tr><th scope="row">Portugal</th><td><data value="4.5">4.5</data></td></tr>
+        <tr><th scope="row">Bereczki</th><td><data value="2">2</data></td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><td><data value="27.5">27.5</data></td></tr></tfoot>
+    </table>
+    </insufferable-table>
+    <p><button type="button" id="add" hidden>Add 6 kg of Smyrna</button></p>
+  </section>
+
+  <section id="work">
+    <h2>Work down it</h2>
+    <p>Tab past the Print button into the table, then Down, Space, Down, Right, Enter: order 41 is ticked and order 42 is opened (see the address bar). Then End, Enter: order 42 is finished and the focus is on the row that took its place.</p>
+    <form>
+    <p><button name="do" value="print">Print the ticked</button> <output></output></p>
+    <insufferable-table grid>
+    <table>
+      <caption>Orders to deal with</caption>
+      <thead><tr><th scope="col">Print</th><th scope="col">Order</th><th scope="col" class="numeric">Kilograms</th><th scope="col">Done</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" name="order" value="41" aria-label="Print order 41"></td><th scope="row"><a href="#order-41">Order 41</a></th><td><data value="12">12</data></td><td><button class="plain" name="finish" value="41" aria-label="Finish order 41">Finish</button></td></tr>
+        <tr><td><input type="checkbox" name="order" value="42" aria-label="Print order 42"></td><th scope="row"><a href="#order-42">Order 42</a></th><td><data value="8">8</data></td><td><button class="plain" name="finish" value="42" aria-label="Finish order 42">Finish</button></td></tr>
+        <tr><td><input type="checkbox" name="order" value="43" aria-label="Print order 43"></td><th scope="row"><a href="#order-43">Order 43</a></th><td><data value="105">105</data></td><td><button class="plain" name="finish" value="43" aria-label="Finish order 43">Finish</button></td></tr>
+        <tr><td><input type="checkbox" name="order" value="44" aria-label="Print order 44"></td><th scope="row"><a href="#order-44">Order 44</a></th><td><data value="9">9</data></td><td><button class="plain" name="finish" value="44" aria-label="Finish order 44">Finish</button></td></tr>
+      </tbody>
+    </table>
+    </insufferable-table>
+    </form>
+  </section>
+
+  <section id="write">
+    <h2>Write in it</h2>
+    <p>Tab from field to field, typing each right weight over the old one, then press Enter: all the weights are saved at once. An empty field is refused.</p>
+    <form>
+      <table>
+        <caption>Weights to correct</caption>
+        <thead><tr><th scope="col">Variety</th><th scope="col" id="w-kg">Kilograms</th></tr></thead>
+        <tbody>
+        <tr><th scope="row" id="w-vranja">Vranja</th><td><input name="vranja" inputmode="decimal" autocomplete="off" required pattern="[0-9]+([.,][0-9]{1,2})?" title="Digits, and at most two decimals" value="9" aria-labelledby="w-vranja w-kg"></td></tr>
+        <tr><th scope="row" id="w-champion">Champion</th><td><input name="champion" inputmode="decimal" autocomplete="off" required pattern="[0-9]+([.,][0-9]{1,2})?" title="Digits, and at most two decimals" value="12" aria-labelledby="w-champion w-kg"></td></tr>
+        <tr><th scope="row" id="w-portugal">Portugal</th><td><input name="portugal" inputmode="decimal" autocomplete="off" required pattern="[0-9]+([.,][0-9]{1,2})?" title="Digits, and at most two decimals" value="4.5" aria-labelledby="w-portugal w-kg"></td></tr>
+        <tr><th scope="row" id="w-bereczki">Bereczki</th><td><input name="bereczki" inputmode="decimal" autocomplete="off" required pattern="[0-9]+([.,][0-9]{1,2})?" title="Digits, and at most two decimals" value="2" aria-labelledby="w-bereczki w-kg"></td></tr>
+        </tbody>
+      </table>
+      <p><button>Save weights</button> <output></output></p>
+    </form>
+  </section>
+
+  <section id="first">
+    <h2>Put this one first</h2>
+    <p>Choose order 44, then press Move up three times without moving the pointer, or with Enter, on the button or on the order itself: the order climbs to the top and the button stays where it is.</p>
+    <form>
+      <fieldset>
+        <legend>Pressing order, first at the top</legend>
+        <ol>
+          <li><label><input type="radio" name="order" value="41" required> Order 41</label></li>
+          <li><label><input type="radio" name="order" value="42"> Order 42</label></li>
+          <li><label><input type="radio" name="order" value="43"> Order 43</label></li>
+          <li><label><input type="radio" name="order" value="44"> Order 44</label></li>
+        </ol>
+      </fieldset>
+      <p><button name="move" value="up">Move up</button> <button name="move" value="down">Move down</button> <output></output></p>
+    </form>
+  </section>
+</main>
+<script type="module">
+  // The app adds a row where it likes, and takes back the claim that the rows are in order.
+  add.hidden = false;
+  add.addEventListener('click', () => {
+    document.querySelector('#order tbody').insertAdjacentHTML('beforeend', '<tr><th scope="row">Smyrna</th><td><data value="6">6</data></td></tr>');
+    const total = document.querySelector('#order tfoot data');
+    total.textContent = total.value = Number(total.value) + 6;
+    for (const th of document.querySelectorAll('#order th[aria-sort]')) th.setAttribute('aria-sort', 'none');
+  });
+
+  // Each form shows what it would have sent, and stays on this page.
+  const sent = (event) => { event.preventDefault(); return String(new URLSearchParams(new FormData(event.target, event.submitter))); };
+
+  // Finishing an order takes its row away. The table finds the focus a new place.
+  document.querySelector('#work form').addEventListener('submit', (event) => {
+    event.target.querySelector('output').value = 'Sent: ' + sent(event);
+    if (event.submitter.name === 'finish') event.submitter.closest('tr').remove();
+  });
+  // A held Enter goes on pressing, and by now it is over the next Finish. One press, one order.
+  document.querySelector('#work form').addEventListener('keydown', (event) => { if (event.repeat && event.key === 'Enter') event.preventDefault(); });
+  document.querySelector('#write form').addEventListener('submit', (event) => { event.target.querySelector('output').value = 'Saved: ' + sent(event); });
+
+  // The buttons are outside the list, so neither the focus nor the pointer loses them.
+  document.querySelector('#first form').addEventListener('submit', (event) => {
+    sent(event);
+    const row = event.target.querySelector(':checked').closest('li'), up = event.submitter.value === 'up';
+    const other = up ? row.previousElementSibling : row.nextElementSibling;
+    if (other) row[up ? 'after' : 'before'](other); // the neighbour moves: Enter on a radio button comes here too, and its row holds the focus
+    const rows = [...row.parentElement.children];
+    event.target.querySelector('output').value = `${row.textContent.trim()} is ${rows.indexOf(row) + 1} of ${rows.length}.`;
+    // An app sends the place she now sees, not the step: order=43 and place=2.
+  });
+</script>
+</html>

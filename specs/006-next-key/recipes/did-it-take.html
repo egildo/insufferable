@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did it take?</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding-inline: var(--ins-space-3); }
+  textarea { inline-size: 100%; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ins-space-2); }
+  fieldset label { margin-inline-end: var(--ins-space-3); }
+  #note:has(~ insufferable-toolbar #bold[aria-pressed=true]) { font-weight: bold; }
+</style>
+<script type="module" src="../../../dist/components/toolbar.js"></script>
+
+<h1>Did it take?</h1>
+<p>The orders of a small orchard. Four moments when you press something and need to know what happened.</p>
+
+<h2 id="print">Print these. No, discard these.</h2>
+<form id="orders" method="get" action="#print">
+  <fieldset>
+    <legend>Orders</legend>
+    <label><input type="checkbox" name="order" value="41"> 41, Vranja quinces</label>
+    <label><input type="checkbox" name="order" value="42"> 42, Champion quinces</label>
+    <label><input type="checkbox" name="order" value="43"> 43, Comice pears</label>
+  </fieldset>
+  <p><label>Remark for the packer <input name="remark"></label></p>
+  <p class="row">
+    <button class="solid" name="do" value="print">Print these</button>
+    <button name="do" value="discard">Discard these</button>
+    <button type="reset">Clear the form</button>
+    <button type="button" class="plain" id="prices" aria-pressed="false">Show prices</button>
+  </p>
+  <p id="price" hidden>Vranja 3.20, Champion 2.90, Comice 3.50 a kilo.</p>
+</form>
+<p id="arrived"></p>
+<noscript><p>What was sent is written in the address bar.</p></noscript>
+
+<h2>I pressed Save. Did it take?</h2>
+<p>Each Save adds a note to the harvest book.</p>
+<fieldset>
+  <legend>How the imitation server behaves</legend>
+  <label><input type="radio" name="behaviour" value="answers" checked> Answers after three seconds</label>
+  <label><input type="radio" name="behaviour" value="refuses"> Refuses, with a reason</label>
+  <label><input type="radio" name="behaviour" value="lost"> Does the work, loses the answer</label>
+  <label><input type="radio" name="behaviour" value="never"> Never answers</label>
+</fieldset>
+<form id="save" method="post">
+  <label for="note">Note on the harvest</label>
+  <textarea id="note" name="note" rows="3">Pick the Vranja on Monday.</textarea>
+  <insufferable-toolbar aria-label="Format">
+    <button type="button" class="plain" id="bold" aria-pressed="false">Bold</button>
+  </insufferable-toolbar>
+  <p class="row">
+    <button class="solid" id="saving">Save</button>
+    <button type="button" id="stop" hidden>Stop waiting</button>
+  </p>
+</form>
+<p role="status" id="outcome"></p>
+<p><small>Imitation server, inside this page. Requests received: <output id="received">0</output>. Times it saved a note: <output id="saved">0</output>.</small></p>
+<noscript><p>Without script this Save has no server to go to.</p></noscript>
+
+<h2>I changed the question. This is the old answer.</h2>
+<fieldset id="who">
+  <legend>Whose orders?</legend>
+  <label><input type="radio" name="person" value="Ada" checked> Ada (slow to answer)</label>
+  <label><input type="radio" name="person" value="Bruno"> Bruno (quick)</label>
+</fieldset>
+<fieldset>
+  <legend>How the next reading goes</legend>
+  <label><input type="radio" name="reading" value="ok" checked> Answers</label>
+  <label><input type="radio" name="reading" value="none"> Finds no orders</label>
+  <label><input type="radio" name="reading" value="fail"> Fails</label>
+  <button type="button" id="again">Read the orders again</button>
+</fieldset>
+<p role="status" id="reading"></p>
+<div id="list"></div>
+<noscript><p>The list of orders needs script.</p></noscript>
+
+<h2>Why is this grey?</h2>
+<p><label><input type="checkbox" id="printer"> The printer is switched on</label></p>
+<p><button type="button" id="send" aria-disabled="true" aria-describedby="why">Send to the printer</button></p>
+<p id="why">You cannot send yet: the printer is switched off. Tick the box above.</p>
+<p role="status" id="sent"></p>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const picked = (name) => document.querySelector(`[name=${name}]:checked`).value;
+
+// 1. The three types of button.
+$('prices').onclick = () => {
+  const on = $('prices').getAttribute('aria-pressed') !== 'true';
+  $('prices').setAttribute('aria-pressed', on);
+  $('price').hidden = !on;
+};
+$('orders').onreset = () => { $('prices').setAttribute('aria-pressed', 'false'); $('price').hidden = true; };
+const sent = new URLSearchParams(location.search);
+if (sent.has('do')) $('arrived').textContent =
+  `What arrived: ${sent.get('do')}; orders ${sent.getAll('order').join(', ') || 'none'}; remark “${sent.get('remark')}”.`;
+
+// 2. Save. The imitation server remembers each key and what was saved under it, as a real one must.
+const done = new Map();
+let received = 0;
+async function server(key, text) {
+  const how = picked('behaviour');
+  $('received').value = ++received;
+  if (how === 'never') return new Promise(() => {});
+  await wait(3000);
+  const again = done.has(key);
+  if (how === 'refuses' && !again) return { refused: 'the harvest book is closed for today' };
+  if (again && done.get(key) !== text) return { other: done.get(key) };
+  done.set(key, text);
+  $('saved').value = done.size;
+  if (how === 'lost') throw new Error('The connection dropped');
+  return { again };
+}
+
+let busy = false, key = 1, saved = false, typed = false, stop; // saved: this key has had its yes. A real key comes from the server
+$('save').oninput = () => { typed = true; };
+$('save').onsubmit = async (event) => {
+  event.preventDefault();
+  if (busy) return;
+  busy = true;
+  const text = $('note').value;
+  if (saved && typed) { key++; saved = false; } // she has written since the yes, so this is another note
+  typed = false;
+  const what = `the note beginning “${text.slice(0, 30)}”`;
+  $('saving').setAttribute('aria-busy', 'true');
+  $('stop').hidden = false;
+  $('outcome').textContent = `Saving ${what}…`;
+  const gaveUp = new Promise((_, fail) => { stop = fail; });
+  const late = setTimeout(() => stop('No answer after ten seconds.'), 10000);
+  try {
+    const answer = await Promise.race([server(key, text), gaveUp]);
+    if (answer.other !== undefined) key++;
+    else if (!answer.refused) saved = true;
+    $('outcome').textContent = answer.refused ? `Not saved: ${what} was refused, because ${answer.refused}.`
+      : answer.other !== undefined ? `Not saved yet: ${what}. This page has already saved the one beginning “${answer.other.slice(0, 30)}”. Press again to save this one too.`
+      : answer.again ? `Already saved: the server had ${what}, and did not save it twice. To save another like it, write it again.`
+      : `Saved: ${what}.`;
+  } catch (error) {
+    $('outcome').textContent = `${typeof error === 'string' ? error : 'The answer was lost.'} We do not know whether ${what} was saved. ${typed
+      ? 'The box now holds something else. Look in the harvest book before you save that.'
+      : 'Saving it again is safe: it will not be saved twice.'}`;
+  }
+  clearTimeout(late);
+  busy = false;
+  $('saving').removeAttribute('aria-busy');
+  $('stop').hidden = true;
+};
+$('stop').onclick = () => { stop('You stopped waiting.'); $('saving').focus(); }; // before the button it is on goes away
+
+// 3. Only the newest reading is drawn.
+const books = { Ada: ['41, Vranja, 12 kg', '43, Comice, 8 kg'], Bruno: ['42, Champion, 20 kg'] };
+let latest = 0, shown;
+async function read() {
+  const person = picked('person'), how = picked('reading'), mine = ++latest, list = $('list');
+  list.setAttribute('aria-busy', 'true');
+  if (shown === person && list.querySelector('ul')) { // the same question: the old answer may stay, and says it is old
+    $('reading').textContent = `Reading ${person}'s orders again. Those below are from before.`;
+  } else {
+    $('reading').textContent = `Reading ${person}'s orders…`;
+    list.innerHTML = '<div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div>';
+  }
+  await wait(person === 'Ada' ? 3000 : 500);
+  if (mine !== latest) return;
+  list.removeAttribute('aria-busy');
+  if (how === 'ok') {
+    shown = person;
+    $('reading').textContent = `${person}'s orders: ${books[person].length}.`;
+    list.innerHTML = `<ul>${books[person].map((order) => `<li>${order}</li>`).join('')}</ul>`;
+  } else if (how === 'none') {
+    list.innerHTML = `<section class="empty" aria-labelledby="none"><h3 id="none">No orders yet</h3><p>${person} has not ordered anything.</p><a class="button" href="#print">Go to the order form</a></section>`;
+  } else {
+    list.innerHTML = `<section class="empty" aria-labelledby="failed"><h3 id="failed">We could not load the orders</h3><p>${person} may have orders. The order book did not answer.</p><button type="button">Try again</button></section>`;
+    list.querySelector('button').onclick = () => { document.querySelector('[name=reading][value=ok]').checked = true; read(); $('again').focus(); };
+  }
+  if (how !== 'ok') $('reading').textContent = `${list.querySelector('h3').textContent}.`;
+}
+$('who').onchange = read;
+$('again').onclick = read;
+read();
+
+// 4. Unavailable, and it says why.
+$('printer').onchange = () => {
+  const on = $('printer').checked;
+  $('send').setAttribute('aria-disabled', !on);
+  $('why').textContent = on ? '' : 'You cannot send yet: the printer is switched off. Tick the box above.';
+  $('sent').textContent = '';
+};
+$('send').onclick = () => {
+  if ($('send').getAttribute('aria-disabled') === 'true') return;
+  $('sent').textContent = 'Sent to the printer.';
+};
+</script>
+</html>

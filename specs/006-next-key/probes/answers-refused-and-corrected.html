@@ -1,0 +1,46 @@
+<!-- The batch form. The first part needs no script. The script at the end is the least that keeps the reason on the page. -->
+<form id="batch" action="/blank.html">
+  <label>Name <input name="name" required></label>
+  <label for="kg">Kilograms</label>
+  <input id="kg" name="kg" type="number" min="0.1" max="8" step="0.1" required aria-describedby="room">
+  <small id="room">There is room for 8 kg.</small>
+  <label>Email <input type="email" name="email" required></label>
+  <label>Email again <input type="email" name="again" required></label>
+  <label>Note <textarea name="note"></textarea></label>
+  <button name="do" value="add">Add fruit</button>
+</form>
+<script>
+  const form = document.getElementById('batch')
+  const { email, again } = form.elements
+  const messages = new Map()
+  const say = (field) => {
+    let message = messages.get(field)
+    if (!message) {
+      message = document.createElement('small')
+      message.id = `${field.name}-error`
+      messages.set(field, message)
+      ;(field.closest('label') ?? document.getElementById('room')).after(message)
+      field.setAttribute('aria-describedby', [field.getAttribute('aria-describedby'), message.id].filter(Boolean).join(' '))
+    }
+    message.textContent = field.validationMessage
+    field.setAttribute('aria-invalid', 'true')
+  }
+  const unsay = (field) => {
+    const message = messages.get(field)
+    const kept = (field.getAttribute('aria-describedby') ?? '').split(' ').filter((id) => id && id !== message.id)
+    kept.length ? field.setAttribute('aria-describedby', kept.join(' ')) : field.removeAttribute('aria-describedby')
+    field.removeAttribute('aria-invalid')
+    message.remove()
+    messages.delete(field)
+  }
+  form.addEventListener('invalid', ({ target }) => say(target), true)
+  form.addEventListener('input', () => {
+    again.setCustomValidity(again.value === email.value ? '' : 'The two addresses differ.')
+    for (const field of messages.keys()) field.validity.valid ? unsay(field) : say(field)
+  })
+  form.addEventListener('change', ({ target }) => target.validity.valid || say(target))
+  form.addEventListener('reset', () => {
+    again.setCustomValidity('')
+    for (const field of [...messages.keys()]) unsay(field)
+  })
+</script>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The orchard: days</title>
+<!-- The two forms need nothing below. The stylesheet and the element are for the third section only. -->
+<link rel="stylesheet" href="/dist/insufferable.css">
+<main>
+<article>
+  <h1>The orchard this autumn</h1>
+  <p>Each crate carries the day it was picked. Visitors come on Saturdays. The press is booked by the day.</p>
+
+  <h2>Record a picking</h2>
+  <form method="post" action="/pickings">
+    <label>Picked on <input type="date" name="picked" min="2026-09-01" max="2026-12-31" required></label>
+    <button>Save</button>
+  </form>
+
+  <h2>Visit us</h2>
+  <form method="post" action="/visits">
+    <fieldset>
+      <legend>Saturdays in November 2026</legend>
+      <p><label><input type="radio" name="day" value="2026-11-07" required disabled> 7 November, taken</label></p>
+      <p><label><input type="radio" name="day" value="2026-11-14" required> 14 November, free</label></p>
+      <p><label><input type="radio" name="day" value="2026-11-21" required> 21 November, free, mornings only</label></p>
+      <p><label><input type="radio" name="day" value="2026-11-28" required disabled> 28 November, taken</label></p>
+    </fieldset>
+    <button>Ask for this day</button>
+  </form>
+
+  <h2>Book the press</h2>
+  <form method="post" action="/press" id="press">
+    <label>Pressing day <input type="date" name="pressing" min="2026-11-01" max="2026-12-31" required></label>
+    <insufferable-calendar min="2026-11-01" max="2026-12-31">Type the date in the field above.</insufferable-calendar>
+    <button>Book</button>
+  </form>
+</article>
+</main>
+<script type="module" src="/dist/components/calendar.js"></script>
+<script type="module">
+  // Guessed: the recipe names no attribute, property or event of the calendar.
+  const taken = new Set(['2026-11-19', '2026-11-26'])
+  const field = document.querySelector('#press input')
+  const month = document.querySelector('#press insufferable-calendar')
+  const check = () => field.setCustomValidity(taken.has(field.value) ? 'That day is taken.' : '')
+  field.addEventListener('input', () => { check(); if (field.validity.valid) month.value = field.value })
+  month.addEventListener('change', () => { field.value = month.value; check(); field.reportValidity() })
+</script>

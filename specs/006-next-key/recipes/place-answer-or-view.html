@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pantry · Notebook of preserves</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<script type="module" src="../../../dist/components/tabs.js"></script>
+<script type="module" src="../../../dist/components/icon.js"></script>
+<style>
+  body { max-inline-size: 40rem; margin-inline: auto; padding-inline: 1rem }
+  nav[aria-label=Notebook] { display: flex; gap: 1.3rem }
+  :is(nav[aria-label=Notebook], [aria-label$=steps]) [aria-current] { color: var(--ins-color-text-1); font-weight: var(--ins-font-weight-medium); text-decoration: none }
+  @media (width >= 40em) {
+    [popovertarget=site-menu] { display: none }
+    #site-menu:not(:popover-open) { all: unset; display: block }
+  }
+  :root:has([name=draw][value=grid]:checked) #jars { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)) }
+</style>
+
+<!-- A place: two pages with their own addresses. -->
+<nav aria-label="Notebook">
+  <a href="place-answer-or-view/recipes.html">Recipes</a>
+  <a href="place-answer-or-view.html" aria-current="page">Pantry</a>
+</nav>
+
+<!-- The site menu: folded below 40em, on the page above it. -->
+<p><button type="button" popovertarget="site-menu">Menu</button></p>
+<nav id="site-menu" popover aria-label="Site">
+  <ul>
+    <li><a href="place-answer-or-view/recipes.html">All recipes</a></li>
+    <li><a href="place-answer-or-view.html#export">Export the notebook</a></li>
+    <li><a href="place-answer-or-view.html#batch">Making a batch</a></li>
+  </ul>
+</nav>
+
+<nav aria-label="Breadcrumb">
+  <ol class="breadcrumb">
+    <li><a href="place-answer-or-view/recipes.html">Notebook</a></li>
+    <li><a href="place-answer-or-view.html" aria-current="page">Pantry</a></li>
+  </ol>
+</nav>
+
+<main>
+<h1>Pantry</h1>
+
+<!-- A view: the same jars, looked at two ways. -->
+<h2>Jars on the shelf</h2>
+<insufferable-tabs aria-label="Order of the jars">
+  <button type="button" aria-controls="variety">By variety</button>
+  <button type="button" aria-controls="date">By date</button>
+</insufferable-tabs>
+<section id="variety">
+  <h3>Jars by variety</h3>
+  <ul>
+    <li>Damson jam, three jars</li>
+    <li>Quince paste, two tins</li>
+    <li>Rosehip jelly, five jars</li>
+  </ul>
+  <p><label for="shelf">Note for this shelf</label> <input id="shelf" name="shelf"></p>
+</section>
+<section id="date">
+  <h3>Jars by date</h3>
+  <ul>
+    <li>2 September, damson jam</li>
+    <li>18 October, rosehip jelly</li>
+    <li>9 November, quince paste</li>
+  </ul>
+</section>
+
+<nav aria-label="Jar list pages">
+  <ul class="pagination">
+    <li><a role="link" aria-disabled="true" aria-label="Previous page"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
+    <li><a href="?page=1" aria-current="page">1</a></li>
+    <li><a href="?page=2">2</a></li>
+    <li><a href="?page=2" aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></a></li>
+  </ul>
+</nav>
+
+<!-- An answer: sent with the form, read from the address. -->
+<h2 id="export">Export the notebook</h2>
+<form action="place-answer-or-view.html">
+  <p aria-hidden="true">Include in the export</p>
+  <fieldset class="segmented">
+    <legend>Include in the export</legend>
+    <label><input type="radio" name="part" value="recipes" checked> Recipes</label>
+    <label><input type="radio" name="part" value="pantry"> Pantry</label>
+  </fieldset>
+  <p><button>Export</button> <button type="reset">Start again</button></p>
+</form>
+
+<!-- Where am I in a sequence: the mark on a link, then on plain text. -->
+<h2 id="batch">Making a batch</h2>
+<nav aria-label="Batch steps">
+  <ol>
+    <li><a href="#batch">Weigh the fruit</a></li>
+    <li><a href="#batch" aria-current="step">Cook the pulp</a></li>
+    <li><a href="#batch">Fill the jars</a></li>
+  </ol>
+</nav>
+<h2>Labelling the damson jam</h2>
+<ol aria-label="Labelling steps">
+  <li>Wipe the jars</li>
+  <li aria-current="step">Write the date</li>
+  <li>Stick the labels</li>
+</ol>
+
+<!-- A view that remembers: choose By shelf, look at the address, reload. -->
+<h2>The same jars, with an address that remembers</h2>
+<insufferable-tabs id="order" aria-label="Where the jars are">
+  <button type="button" value="room" aria-controls="by-room">By room</button>
+  <button type="button" value="shelf" aria-controls="by-shelf">By shelf</button>
+</insufferable-tabs>
+<section id="by-room">
+  <h3>Jars by room</h3>
+  <ul>
+    <li>Cellar: damson jam, quince paste</li>
+    <li>Kitchen: rosehip jelly</li>
+  </ul>
+</section>
+<section id="by-shelf">
+  <h3>Jars by shelf</h3>
+  <ul>
+    <li>Top: rosehip jelly</li>
+    <li>Bottom: damson jam, quince paste</li>
+  </ul>
+</section>
+
+<!-- One list drawn two ways: radio buttons, not tabs, and no script. -->
+<h2>List or Grid</h2>
+<fieldset class="segmented">
+  <legend>Draw the jars as</legend>
+  <label><input type="radio" name="draw" value="list" checked> List</label>
+  <label><input type="radio" name="draw" value="grid"> Grid</label>
+</fieldset>
+<ul id="jars">
+  <li>Damson jam, three jars</li>
+  <li>Quince paste, two tins</li>
+  <li>Rosehip jelly, five jars</li>
+</ul>
+</main>
+<script type="module">
+  const tabs = document.getElementById('order')
+  const usable = (tab) => !tab.disabled && tab.ariaDisabled !== 'true'
+  const address = (tab) => `#order=${encodeURIComponent(tab.value)}`
+  const follow = () => {
+    const named = [...tabs.children].find((tab) => usable(tab) && location.hash === address(tab))
+    if (named) for (const tab of tabs.children) tab.setAttribute('aria-selected', tab === named)
+  }
+  tabs.addEventListener('command', (event) => {
+    if (!event.defaultPrevented && event.command === '--select' && usable(event.source)) location.replace(new URL(address(event.source), location))
+  })
+  addEventListener('hashchange', follow)
+  follow()
+
+  // Until the kit leaves these to the browser: Alt or Cmd with Left is Back.
+  tabs.addEventListener('keydown', (event) => {
+    if (/^(Arrow|Home|End)/.test(event.key) && (event.altKey || event.ctrlKey || event.metaKey)) event.stopPropagation()
+  }, true)
+</script>

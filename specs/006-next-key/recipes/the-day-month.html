@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>The day I know, or the day I am looking for: beside a month</title>
+<link rel="stylesheet" href="/dist/insufferable.css">
+
+<main>
+<h1>Next picking</h1>
+<form action="">
+  <p><label>Pick on <input type="date" name="on" id="on" min="2026-11-01" max="2026-12-31" required></label></p>
+  <insufferable-calendar id="month" month="2026-11" min="2026-11-01" max="2026-12-31" previous="Previous month" next="Next month">
+    <p>Type the date in the field above.</p>
+  </insufferable-calendar>
+  <p><button>Save</button></p>
+</form>
+</main>
+
+<script type="module">
+  import '/dist/components/icon.js'
+  import '/dist/components/calendar.js'
+  const on = document.getElementById('on'), month = document.getElementById('month')
+  const follow = () => {
+    const day = on.validity.valid ? on.value : ''
+    month.setAttribute('value', day)
+    if (day) month.setAttribute('month', day.slice(0, 7))
+  }
+  follow()
+  addEventListener('pageshow', follow) // Chromium gives a date back only now
+  on.addEventListener('change', follow)
+  month.addEventListener('command', ({ command, source }) => {
+    if (command === '--select' && source.ariaDisabled !== 'true') on.value = source.value
+  })
+</script>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pantry · Notebook of preserves</title>
+<link rel="stylesheet" href="/dist/insufferable.css">
+<script type="module" src="/dist/components/tabs.js"></script>
+<script type="module" src="/dist/components/icon.js"></script>
+<style>
+  nav[aria-label=Notebook] [aria-current], nav[aria-label=Site] [aria-current] { color: var(--ins-color-text-1); font-weight: var(--ins-font-weight-medium); text-decoration: none }
+  @media (width >= 40em) {
+    [popovertarget=site-menu] { display: none }
+    #site-menu:not(:popover-open) { all: unset; display: block }
+  }
+  /* guess: the recipe gives no markup for List or Grid */
+  body:has([name=draw][value=grid]:checked) #by-variety ul { display: grid; grid-template-columns: 1fr 1fr }
+</style>
+
+<p><button type="button" popovertarget="site-menu">Menu</button></p>
+<nav id="site-menu" popover aria-label="Site">
+  <ul>
+    <li><a href="/recipes">All recipes</a></li>
+    <li><a href="/pantry" aria-current="page">Pantry</a></li>
+  </ul>
+</nav>
+
+<nav aria-label="Notebook">
+  <ul>
+    <li><a href="/recipes">Recipes</a></li>
+    <li><a href="/pantry" aria-current="page">Pantry</a></li>
+  </ul>
+</nav>
+
+<nav aria-label="Trail">
+  <ol class="breadcrumb">
+    <li><a href="/">Notebook</a></li>
+    <li><a href="/pantry" aria-current="page">Pantry</a></li>
+  </ol>
+</nav>
+
+<main>
+  <h1>Pantry</h1>
+  <p>What is on the shelf this winter. <a href="#export">To the export</a>.</p>
+  <form action="/pantry">
+    <p><label for="q">Find a jar</label> <input id="q" name="q" type="search"> <button>Find</button></p>
+  </form>
+
+  <fieldset>
+    <legend>Draw the jars as</legend>
+    <label><input type="radio" name="draw" value="list" checked> List</label>
+    <label><input type="radio" name="draw" value="grid"> Grid</label>
+  </fieldset>
+
+  <h2>Jars on the shelf</h2>
+  <insufferable-tabs id="order" aria-label="Order of the jars">
+    <button type="button" value="variety" aria-controls="by-variety">By variety</button>
+    <button type="button" value="date" aria-controls="by-date">By date</button>
+  </insufferable-tabs>
+  <section id="by-variety">
+    <h3>Jars by variety</h3>
+    <ul>
+      <li>Damson jam, three jars</li>
+      <li>Quince paste, two tins</li>
+    </ul>
+  </section>
+  <section id="by-date">
+    <h3>Jars by date</h3>
+    <ul>
+      <li>2 September, damson jam</li>
+      <li>9 November, quince paste</li>
+    </ul>
+  </section>
+
+  <nav aria-label="Jar list pages">
+    <ul class="pagination">
+      <li><a role="link" aria-disabled="true" aria-label="Previous page"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
+      <li><a href="?page=1" aria-current="page">1</a></li>
+      <li><a href="?page=2">2</a></li>
+      <li><a href="?page=2" aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></a></li>
+    </ul>
+  </nav>
+
+  <h2 id="export">Export the notebook</h2>
+  <form action="/export">
+    <fieldset>
+      <legend>Include in the export</legend>
+      <label><input type="radio" name="part" value="recipes" checked> Recipes</label>
+      <label><input type="radio" name="part" value="pantry"> Pantry</label>
+    </fieldset>
+    <p><button>Export</button></p>
+  </form>
+</main>
+
+<script type="module">
+  const tabs = document.getElementById('order')
+  const follow = () => {
+    const named = [...tabs.children].find((tab) => location.hash === `#order=${tab.value}`)
+    if (named) for (const tab of tabs.children) tab.setAttribute('aria-selected', tab === named)
+  }
+  tabs.addEventListener('command', (event) => {
+    if (event.command === '--select') location.replace(`#order=${event.source.value}`)
+  })
+  addEventListener('hashchange', follow)
+  follow()
+</script>

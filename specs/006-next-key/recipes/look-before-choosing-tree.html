@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Look around a tree before choosing</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<script type="module" src="../../../dist/components/tree.js"></script>
+
+<main>
+  <h1>Quince, second batch</h1>
+  <p id="where">File this note under</p>
+  <insufferable-tree aria-labelledby="where">
+    <ul>
+      <li data-key="drafts" aria-selected="true"><span>Drafts</span></li>
+      <li data-key="jam" aria-expanded="false">
+        <span>Jam</span>
+        <ul>
+          <li data-key="quince"><span>Quince</span></li>
+        </ul>
+      </li>
+      <li data-key="archive"><span>Archive</span></li>
+    </ul>
+  </insufferable-tree>
+  <p role="status" id="why"></p>
+  <label>Note <input name="note"></label>
+</main>
+
+<script type="module">
+  const tree = document.querySelector('insufferable-tree')
+  const why = document.querySelector('#why')
+
+  tree.addEventListener('command', (event) => {
+    if (event.command !== '--select') return
+    const locked = event.source.dataset.key === 'archive'
+    if (locked) event.preventDefault()
+    why.textContent = locked ? 'Archive is locked. The note stays where it was.' : ''
+  })
+
+  // `list` is the new <ul>. Its rows carry aria-expanded, aria-selected and tabindex="-1".
+  const draw = (list) => {
+    const key = tree.contains(document.activeElement) && document.activeElement.closest('li').dataset.key
+    tree.querySelector('ul').replaceWith(list)
+    if (key) tree.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true })
+  }
+  window.draw = draw // for the probe: a real app calls it when its data changes
+</script>

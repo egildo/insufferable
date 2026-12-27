@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipes · Notebook of preserves</title>
+<link rel="stylesheet" href="../../../../dist/insufferable.css">
+<style>
+  body { max-inline-size: 40rem; margin-inline: auto; padding-inline: 1rem }
+  nav[aria-label=Notebook] { display: flex; gap: 1.3rem }
+  nav[aria-label=Notebook] [aria-current] { color: var(--ins-color-text-1); font-weight: var(--ins-font-weight-medium); text-decoration: none }
+  @media (width >= 40em) {
+    [popovertarget=site-menu] { display: none }
+    #site-menu:not(:popover-open) { all: unset; display: block }
+  }
+</style>
+
+<nav aria-label="Notebook">
+  <a href="recipes.html" aria-current="page">Recipes</a>
+  <a href="../place-answer-or-view.html">Pantry</a>
+</nav>
+<p><button type="button" popovertarget="site-menu">Menu</button></p>
+<nav id="site-menu" popover aria-label="Site">
+  <ul>
+    <li><a href="recipes.html">All recipes</a></li>
+    <li><a href="../place-answer-or-view.html#export">Export the notebook</a></li>
+    <li><a href="../place-answer-or-view.html#batch">Making a batch</a></li>
+  </ul>
+</nav>
+
+<main>
+<h1>Recipes</h1>
+<h2>Quince paste</h2>
+<p>Cook the pulp with its own weight of sugar until a spoon leaves a clean track across the pan.</p>
+<h2>Damson jam</h2>
+<p>Simmer the fruit until the stones rise, lift them out, then add the sugar and boil to a set.</p>
+</main>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Look around before choosing</title>
+<style>
+  nav { position: fixed; inset-block: 0; inset-inline-start: 0; inline-size: 14rem; overflow: auto; }
+  main { margin-inline-start: 15rem; }
+  section { min-block-size: 100vh; }
+  fieldset ~ div > p { display: none; }
+  fieldset:has([value=weight]:checked) ~ div > .weight,
+  fieldset:has([value=price]:checked) ~ div > .price { display: block; }
+</style>
+
+<nav id="parts" aria-label="Recipe parts">
+  <ul>
+    <li><a href="#fruit">Fruit</a></li>
+    <li><a href="#syrup">Syrup</a></li>
+    <li>
+      <details>
+        <summary>Storing</summary>
+        <ul>
+          <li><a href="#jars">Jars</a></li>
+          <li>
+            <details>
+              <summary>Keeping it a year</summary>
+              <ul>
+                <li><a href="#pantry">Pantry</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li><a href="./look-before-choosing-tree.html">The same choice in a tree</a></li>
+  </ul>
+</nav>
+
+<main>
+  <h1>Quince in syrup</h1>
+
+  <!-- The near miss: both passages are here, and showing one moves nothing. The arrows may choose. -->
+  <fieldset>
+    <legend>Show amounts by</legend>
+    <label><input type="radio" name="by" value="weight" checked> Weight</label>
+    <label><input type="radio" name="by" value="price"> Price</label>
+  </fieldset>
+  <div>
+    <p class="weight">2 kg of quince.</p>
+    <p class="price">8 euro of quince.</p>
+  </div>
+
+  <section id="fruit"><h2>Fruit</h2><p>Wipe off the down.</p></section>
+  <section id="syrup"><h2>Syrup</h2><p>Half a litre of water for each kilogram.</p></section>
+  <section id="jars"><h2>Jars</h2><p>Scald them.</p></section>
+  <section id="pantry"><h2>Pantry</h2><p>Cool, dark, a year.</p></section>
+</main>
+
+<script type="module">
+  // Opens every branch above the line that the address names. Without it, every link and radio works as before.
+  const reveal = () => {
+    for (const branch of document.querySelectorAll('#parts details')) {
+      if ([...branch.querySelectorAll('a')].some((link) => link.href === location.href)) branch.open = true
+    }
+  }
+  addEventListener('hashchange', reveal)
+  reveal()
+</script>

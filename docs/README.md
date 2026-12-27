@@ -1,6 +1,6 @@
 # The documents
 
-Where to read what. A document lives beside what it describes, so this folder holds only what belongs to no one file: the essays and the logo.
+Where to read what. A document lives beside what it describes. This folder keeps the essays, the plan for the next sessions and the logo.
 
 ## To use it
 
@@ -21,6 +21,10 @@ Where to read what. A document lives beside what it describes, so this folder ho
 Essays argue; they rule nothing. An idea taken from one becomes a ruling in the decisions first.
 
 - [The page that is already finished](./essays/the-page-that-is-already-finished.md), 26 December 2026: Jason Knight's way of building components, where it fails, and five proposals for insufferable.
+
+## What comes next
+
+[The next insufferable](./next/README.md) opens with an essay on semantic editing and the keyboard, then sets out five phases of work, from a map of common tasks to the refinement of Ultramarine.
 
 ## The logo
 

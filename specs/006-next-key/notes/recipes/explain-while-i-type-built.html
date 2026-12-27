@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record a batch of jam</title>
+<style>
+  body { font: 1rem/1.5 system-ui, sans-serif; max-width: 34rem; margin: auto; padding: 1rem }
+  input { font: inherit; max-width: 100% }
+</style>
+<main>
+  <h1>Record a batch of jam</h1>
+  <p>Three batches so far this August. Write each one down while the pan is still warm, so that the jars can be labelled from the list.</p>
+  <ul>
+    <li>Apricot, 3.5 kg of fruit</li>
+    <li>Plum, 4 kg of fruit</li>
+    <li>Fig, 2 kg of fruit</li>
+  </ul>
+
+  <form action="/batches" method="post">
+    <p><label for="fruit">Fruit</label> <input id="fruit" name="fruit"></p>
+
+    <p><label for="weight">Fruit, in kilos</label>
+      <input id="weight" name="weight" inputmode="decimal" aria-describedby="room">
+      <span id="room">The pan takes 4 kg at most.</span></p>
+
+    <details>
+      <summary>How to weigh the fruit</summary>
+      <p>Weigh it whole, before peeling.</p>
+    </details>
+
+    <p><button type="button" popovertarget="batch">What is a batch?</button></p>
+    <div popover id="batch">A batch is what goes into the pan at one time.</div>
+
+    <p><label for="sugar">Sugar, in kilos</label> <input id="sugar" name="sugar" inputmode="decimal"></p>
+
+    <button>Save</button>
+  </form>
+</main>
+</html>

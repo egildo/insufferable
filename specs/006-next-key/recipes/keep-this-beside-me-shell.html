@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quince batches, in a shell</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<style>
+  html, body { block-size: 100%; }
+  body { margin: 0; max-inline-size: none; }
+  .pane[popover] > .width { display: none; }
+</style>
+
+<insufferable-shell>
+  <insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Panes">
+    <button type="button" aria-expanded="true" aria-controls="batch">Batch</button>
+  </insufferable-toolbar>
+
+  <aside class="pane" id="batch" aria-labelledby="batch-title">
+    <header>
+      <h2 id="batch-title">Batch</h2>
+      <button type="button" class="plain" data-closes="batch" aria-label="Close: Batch">Close</button>
+    </header>
+    <p class="width">
+      <button type="button" data-by="-20" aria-label="Narrower: Batch">Narrower</button>
+      <button type="button" data-by="20" aria-label="Wider: Batch">Wider</button>
+    </p>
+    <label>Name <input name="name" form="save" required value="Vranja"></label>
+    <label>Note <textarea name="note" form="save"></textarea></label>
+  </aside>
+  <insufferable-splitter aria-controls="batch"></insufferable-splitter>
+
+  <main class="pane" aria-labelledby="list-title">
+    <header><h1 id="list-title">Quince batches</h1></header>
+    <label>Find a batch <input type="search"></label>
+    <ul>
+      <li>Vranja, picked 3 October</li>
+      <li>Champion, picked 4 October</li>
+      <li>Meech, picked 5 October</li>
+    </ul>
+    <form id="save" action="/batches/1" method="post"><button>Save</button></form>
+  </main>
+</insufferable-shell>
+
+<script type="module" src="../../../dist/components/toolbar.js"></script>
+<script type="module" src="../../../dist/components/splitter.js"></script>
+<script type="module" src="../../../dist/components/shell.js"></script>
+<script type="module">
+  const opener = (id) => document.querySelector(`button[aria-controls="${id}"][aria-expanded]`)
+
+  document.addEventListener('click', ({ target }) => {
+    // Close, inside the pane: press the dock's button, which may still be refused, then stand on it.
+    const close = target.closest('[data-closes]')
+    if (close) {
+      const button = opener(close.dataset.closes)
+      button.click()
+      if (button.getAttribute('aria-expanded') === 'false') button.focus()
+    }
+
+    // Narrower and Wider: move the splitter, and say so as its own keyboard does.
+    const step = target.closest('[data-by]')
+    if (step) {
+      const splitter = document.querySelector(`insufferable-splitter[aria-controls="${step.closest('.pane').id}"]`)
+      const before = splitter.value
+      splitter.value += Number(step.dataset.by)
+      if (splitter.value !== before) for (const type of ['input', 'change']) splitter.dispatchEvent(new Event(type, { bubbles: true }))
+    }
+  })
+
+  // The first field that stops Save is in a closed pane: open the pane, and the browser can show it.
+  document.addEventListener('invalid', ({ target }) => {
+    const first = [...target.form?.elements ?? [target]].find((field) => field.matches(':invalid:not(fieldset)'))
+    const pane = target.closest('aside.pane')
+    if (target === first && pane && !pane.checkVisibility()) opener(pane.id).click()
+  }, true)
+</script>
+</html>

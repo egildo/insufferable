@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quince paste, three ways</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<script type="module" src="../../../dist/components/tabs.js"></script>
+<style>
+  main { max-inline-size: 40rem; margin-inline: auto; padding: 1rem; }
+  /* A link into a fold stops at its target: this leaves room above it for the fold's title. */
+  details :target { scroll-margin-block-start: 8rem }
+  /* The kit has no print rule today: this one puts closed folds on paper. */
+  @media print { details::details-content { content-visibility: visible } }
+</style>
+
+<main>
+<h1>Quince paste, three ways</h1>
+<p>The same three recipes, from Portugal, Italy and Spain, arranged five ways.</p>
+<nav aria-label="The Spanish way">
+<p>Go to the Spanish way:
+<a href="#all-es">on the open page</a> ·
+<a href="#fold-es">in the separate folds</a> ·
+<a href="#one-es">in the folds that close each other</a> ·
+<a href="#tab-es">in the tabs</a> (expected to fail: the address changes, the tab does not).</p>
+</nav>
+
+<section>
+<h2>Everything on the page</h2>
+<p>You can read, search, link and print all of it; the price is a long scroll, and the three ways sit far apart.</p>
+<section>
+<h3 id="all-pt">Portugal</h3>
+<p>Sugar: <data value="900" data-sugar="pt">900&nbsp;g</data> for each kilogram of pulp. Time: 1 hour 30 minutes. Yield: 1.6 kg.</p>
+<p>Wash the quinces and cook them whole, skins on, in water until a knife goes through. Peel and core them while still warm and pass the flesh through a mill.</p>
+<p>Boil the sugar with a little water to a thick syrup, stir in the pulp off the heat, then cook gently until the spoon leaves a clean path across the pan. Pour into shallow bowls and dry for a few days under paper.</p>
+</section>
+<section>
+<h3 id="all-it">Italy</h3>
+<p>Sugar: <data value="700" data-sugar="it">700&nbsp;g</data> for each kilogram of pulp. Time: 2 hours. Yield: 1.4 kg.</p>
+<p>Cut the quinces in quarters, keep the peel, and simmer them with the juice of a lemon until soft. Sieve them, and weigh the pulp before you add the sugar.</p>
+<p>Cook pulp and sugar over a low flame, stirring without pause, until it comes away from the sides. Spread it a finger thick, let it set for two days, and cut it into lozenges rolled in sugar.</p>
+</section>
+<section>
+<h3 id="all-es">Spain</h3>
+<p>Sugar: <data value="800" data-sugar="es">800&nbsp;g</data> for each kilogram of pulp. Time: 1 hour. Yield: 1.5 kg.</p>
+<p>Peel and core the quinces first, cut them small, and cook them covered with only a glass of water and the juice of half a lemon.</p>
+<p>Blend the soft fruit, add the sugar and cook on medium heat, stirring, until it is a deep amber. Press it into a lined tin.</p>
+<p>Leave it overnight in a cool place. Serve it in slices with a firm sheep cheese.</p>
+</section>
+</section>
+
+<section>
+<h2>Separate folds</h2>
+<p>You can open any one or all three; each closed one costs a press, and to compare two you must open both, one above the other.</p>
+<details open>
+<summary>Portugal</summary>
+<p id="fold-pt">Sugar: <data value="900" data-sugar="pt">900&nbsp;g</data> for each kilogram of pulp. Time: 1 hour 30 minutes. Yield: 1.6 kg.</p>
+<p>Wash the quinces and cook them whole, skins on, in water until a knife goes through. Peel and core them while still warm and pass the flesh through a mill.</p>
+<p>Boil the sugar with a little water to a thick syrup, stir in the pulp off the heat, then cook gently until the spoon leaves a clean path across the pan. Pour into shallow bowls and dry for a few days under paper.</p>
+</details>
+<details>
+<summary>Italy</summary>
+<p id="fold-it">Sugar: <data value="700" data-sugar="it">700&nbsp;g</data> for each kilogram of pulp. Time: 2 hours. Yield: 1.4 kg.</p>
+<p>Cut the quinces in quarters, keep the peel, and simmer them with the juice of a lemon until soft. Sieve them, and weigh the pulp before you add the sugar.</p>
+<p>Cook pulp and sugar over a low flame, stirring without pause, until it comes away from the sides. Spread it a finger thick, let it set for two days, and cut it into lozenges rolled in sugar. A copper paiolo holds the heat evenly.</p>
+</details>
+<details>
+<summary>Spain</summary>
+<p id="fold-es">Sugar: <data value="800" data-sugar="es">800&nbsp;g</data> for each kilogram of pulp. Time: 1 hour. Yield: 1.5 kg.</p>
+<p>Peel and core the quinces first, cut them small, and cook them covered with only a glass of water and the juice of half a lemon.</p>
+<p>Blend the soft fruit, add the sugar and cook on medium heat, stirring, until it is a deep amber. Press it into a lined tin.</p>
+<p>Leave it overnight in a cool place. Serve it in slices with a firm sheep cheese.</p>
+</details>
+</section>
+
+<section>
+<h2>Folds that close each other</h2>
+<p>You can open one at a time, which keeps the page short; you cannot see two ways at once.</p>
+<details name="country" open>
+<summary>Portugal</summary>
+<p id="one-pt">Sugar: <data value="900" data-sugar="pt">900&nbsp;g</data> for each kilogram of pulp. Time: 1 hour 30 minutes. Yield: 1.6 kg.</p>
+<p>Wash the quinces and cook them whole, skins on, in water until a knife goes through. Peel and core them while still warm and pass the flesh through a mill.</p>
+<p>Boil the sugar with a little water to a thick syrup, stir in the pulp off the heat, then cook gently until the spoon leaves a clean path across the pan. Pour into shallow bowls and dry for a few days under paper.</p>
+</details>
+<details name="country">
+<summary>Italy</summary>
+<p id="one-it">Sugar: <data value="700" data-sugar="it">700&nbsp;g</data> for each kilogram of pulp. Time: 2 hours. Yield: 1.4 kg.</p>
+<p>Cut the quinces in quarters, keep the peel, and simmer them with the juice of a lemon until soft. Sieve them, and weigh the pulp before you add the sugar.</p>
+<p>Cook pulp and sugar over a low flame, stirring without pause, until it comes away from the sides. Spread it a finger thick, let it set for two days, and cut it into lozenges rolled in sugar.</p>
+</details>
+<details name="country">
+<summary>Spain</summary>
+<p id="one-es">Sugar: <data value="800" data-sugar="es">800&nbsp;g</data> for each kilogram of pulp. Time: 1 hour. Yield: 1.5 kg.</p>
+<p>Peel and core the quinces first, cut them small, and cook them covered with only a glass of water and the juice of half a lemon.</p>
+<p>Blend the soft fruit, add the sugar and cook on medium heat, stirring, until it is a deep amber. Press it into a lined tin.</p>
+<p>Leave it overnight in a cool place. Serve it in slices with a firm sheep cheese. For a smoother paste, push it through a chinois.</p>
+</details>
+</section>
+
+<section>
+<h2>Tabs</h2>
+<p>You can switch between the countries in one place; you see only one, and a link cannot choose it.</p>
+<insufferable-tabs aria-label="Country">
+<button type="button" id="tab-pt-button" aria-controls="tab-pt">Portugal</button>
+<button type="button" id="tab-it-button" aria-controls="tab-it">Italy</button>
+<button type="button" id="tab-es-button" aria-controls="tab-es">Spain</button>
+</insufferable-tabs>
+<div id="tab-pt">
+<p>Sugar: <data value="900" data-sugar="pt">900&nbsp;g</data> for each kilogram of pulp. Time: 1 hour 30 minutes. Yield: 1.6 kg.</p>
+<p>Wash the quinces and cook them whole, skins on, in water until a knife goes through. Peel and core them while still warm and pass the flesh through a mill.</p>
+<p>Boil the sugar with a little water to a thick syrup, stir in the pulp off the heat, then cook gently until the spoon leaves a clean path across the pan. Pour into shallow bowls and dry for a few days under paper.</p>
+</div>
+<div id="tab-it">
+<p>Sugar: <data value="700" data-sugar="it">700&nbsp;g</data> for each kilogram of pulp. Time: 2 hours. Yield: 1.4 kg.</p>
+<p>Cut the quinces in quarters, keep the peel, and simmer them with the juice of a lemon until soft. Sieve them, and weigh the pulp before you add the sugar.</p>
+<p>Cook pulp and sugar over a low flame, stirring without pause, until it comes away from the sides. Spread it a finger thick, let it set for two days, and cut it into lozenges rolled in sugar.</p>
+</div>
+<div id="tab-es">
+<p>Sugar: <data value="800" data-sugar="es">800&nbsp;g</data> for each kilogram of pulp. Time: 1 hour. Yield: 1.5 kg.</p>
+<p>Peel and core the quinces first, cut them small, and cook them covered with only a glass of water and the juice of half a lemon.</p>
+<p>Blend the soft fruit, add the sugar and cook on medium heat, stirring, until it is a deep amber. Press it into a lined tin.</p>
+<p>Leave it overnight in a cool place. Serve it in slices with a firm sheep cheese. A wooden spurtle reaches the corners of the pan.</p>
+</div>
+</section>
+
+<section>
+<h2>A table of what is compared</h2>
+<p>You can set the three ways against each other at a glance; the method is not here.</p>
+<table>
+<caption>Quince paste for each kilogram of pulp</caption>
+<thead><tr><th scope="col">Country</th><th scope="col" class="numeric">Sugar</th><th scope="col">Time</th><th scope="col" class="numeric">Yield</th></tr></thead>
+<tbody>
+<tr><th scope="row">Portugal</th><td><data value="900" data-sugar="pt">900&nbsp;g</data></td><td>1 hour 30 minutes</td><td><data value="1.6">1.6&nbsp;kg</data></td></tr>
+<tr><th scope="row">Italy</th><td><data value="700" data-sugar="it">700&nbsp;g</data></td><td>2 hours</td><td><data value="1.4">1.4&nbsp;kg</data></td></tr>
+<tr><th scope="row">Spain</th><td><data value="800" data-sugar="es">800&nbsp;g</data></td><td>1 hour</td><td><data value="1.5">1.5&nbsp;kg</data></td></tr>
+</tbody>
+</table>
+</section>
+</main>

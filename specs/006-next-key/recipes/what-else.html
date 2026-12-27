@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quince orders</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<script type="module" src="../../../dist/components/menu.js"></script>
+<script type="module" src="../../../dist/components/combobox.js"></script>
+
+<main>
+<h1>Quince orders</h1>
+<p>Three neighbours have asked for fruit from the old tree. Picking is on Saturday.</p>
+<noscript><p>Without script the links and notes work, and nothing here prints, copies, marks or deletes.</p></noscript>
+
+<!-- 1. Links behind a button: a nav holding a list. No menu, no menu roles. -->
+<h2>Other pages</h2>
+<p><button type="button" commandfor="pages" command="toggle-popover">Kitchen pages</button></p>
+<div id="pages" popover>
+  <nav aria-label="Kitchen pages">
+    <ul>
+      <li><a href="which-of-these.html">Cook a batch</a></li>
+      <li><a href="the-day.html">Choose a day</a></li>
+      <li><a href="#storing">How to store them</a></li>
+    </ul>
+  </nav>
+</div>
+<details>
+  <summary>More about the orders</summary>
+  <nav aria-label="About the orders">
+    <ul>
+      <li><a href="one-and-a-half.html">Amounts and halves</a></li>
+      <li><a href="#orders">This week's orders</a></li>
+      <li><a href="#storing">Keeping the fruit</a></li>
+    </ul>
+  </nav>
+</details>
+
+<!-- 2. A passage behind a line. -->
+<h2>A note for the pickers</h2>
+<details>
+  <summary>Why are they so hard?</summary>
+  <p>A quince is not eaten raw. It is picked firm and yellow, wiped of its down, and cooked slowly until it turns soft and pink.</p>
+</details>
+
+<!-- 3. Commands on one order. -->
+<h2 id="orders">This week's orders</h2>
+<p id="said" role="status"></p>
+<table aria-labelledby="orders">
+  <thead><tr><th scope="col">Name</th><th scope="col">Fruit</th><th scope="col">Actions</th></tr></thead>
+  <tbody>
+    <tr data-order="Ada">
+      <th scope="row">Ada</th><td>2 kg</td>
+      <td>
+        <button type="button" commandfor="m-ada" command="toggle-popover" aria-label="Actions for Ada's order">Actions</button>
+        <insufferable-menu id="m-ada" popover>
+          <button type="button" data-does="Duplicate">Duplicate</button>
+          <button type="button" data-does="Mark as paid">Mark as paid <kbd>P</kbd></button>
+          <!-- For comparison only: a press on it drops the focus. The recipe leaves such an item out. -->
+          <button type="button" disabled>Split the order</button>
+          <button type="button" data-does="Send a reminder" aria-disabled="true">Send a reminder <small>(no address)</small></button>
+          <hr>
+          <button type="button" data-does="Delete" commandfor="ask" command="show-modal">Delete</button>
+        </insufferable-menu>
+      </td>
+    </tr>
+    <tr data-order="Bruno">
+      <th scope="row">Bruno</th><td>5 kg</td>
+      <td>
+        <button type="button" commandfor="m-bruno" command="toggle-popover" aria-label="Actions for Bruno's order">Actions</button>
+        <insufferable-menu id="m-bruno" popover>
+          <button type="button" data-does="Duplicate">Duplicate</button>
+          <button type="button" data-does="Mark as paid">Mark as paid <kbd>P</kbd></button>
+          <button type="button" data-does="Send a reminder" aria-disabled="true">Send a reminder <small>(no address)</small></button>
+          <hr>
+          <button type="button" data-does="Delete" commandfor="ask" command="show-modal">Delete</button>
+        </insufferable-menu>
+      </td>
+    </tr>
+    <tr data-order="Carla">
+      <th scope="row">Carla</th><td>1 kg</td>
+      <td>
+        <button type="button" commandfor="m-carla" command="toggle-popover" aria-label="Actions for Carla's order">Actions</button>
+        <insufferable-menu id="m-carla" popover>
+          <button type="button" data-does="Duplicate">Duplicate</button>
+          <button type="button" data-does="Mark as paid">Mark as paid <kbd>P</kbd></button>
+          <button type="button" data-does="Send a reminder" aria-disabled="true">Send a reminder <small>(no address)</small></button>
+          <hr>
+          <button type="button" data-does="Delete" commandfor="ask" command="show-modal">Delete</button>
+        </insufferable-menu>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<dialog id="ask" class="small" role="alertdialog" aria-labelledby="ask-title" aria-describedby="ask-what">
+  <h2 id="ask-title">Delete this order?</h2>
+  <p id="ask-what">It goes from this list for everybody. No copy is kept.</p>
+  <form method="dialog">
+    <footer>
+      <button value="cancel" class="plain" autofocus>Keep it</button>
+      <button value="delete" class="solid">Delete</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- 4. A split button is two buttons. -->
+<h2>Printing</h2>
+<p>
+  <button type="button" data-does="Print">Print</button>
+  <button type="button" commandfor="ways" command="toggle-popover" aria-label="More ways to print">▾</button>
+</p>
+<insufferable-menu id="ways" popover>
+  <button type="button" data-does="Print to PDF">Print to PDF</button>
+  <button type="button" data-does="Print packing slips">Print packing slips</button>
+</insufferable-menu>
+
+<h2 id="storing">Storing</h2>
+<p>Keep them apart, on a shelf in a cool room, and turn them once a week. Their smell passes to apples and butter.</p>
+
+<!-- 5. A search over commands: a choice presses the button of that name. -->
+<h2>Looking for a command?</h2>
+<p><button type="button" commandfor="find" command="show-modal">Find a command</button></p>
+<dialog id="find" aria-label="Find a command">
+  <insufferable-combobox results="Results: {n}" empty="No commands">
+    <label>Command <input id="wanted" list="commands" autofocus></label>
+    <datalist id="commands">
+      <option value="Print"><option value="Print to PDF"><option value="Print packing slips">
+    </datalist>
+  </insufferable-combobox>
+  <form method="dialog"><footer><button class="plain">Close</button></footer></form>
+</dialog>
+</main>
+
+<script>
+const say = (text) => { document.getElementById('said').textContent = text }
+let asked
+
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-does]')
+  if (!button) return
+  const who = button.closest('[data-order]')?.dataset.order
+  if (button.dataset.does === 'Delete') {
+    asked = who
+    document.getElementById('ask-title').textContent = `Delete ${who}'s order?`
+  }
+  else say(`${button.dataset.does}: ${who ? `${who}'s order` : 'the whole list'}.`)
+})
+
+document.getElementById('ask').addEventListener('close', (event) => {
+  if (event.target.returnValue === 'delete') say(`Delete: ${asked}'s order would go now. This page keeps it.`)
+  event.target.returnValue = ''
+})
+
+// P is heard only from a button that opens a menu, and from inside that menu.
+document.addEventListener('keydown', (event) => {
+  if (!/^p$/i.test(event.key) || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return
+  const menu = event.target.closest('insufferable-menu') ?? document.getElementById(event.target.getAttribute('commandfor'))
+  const item = menu?.querySelector('[data-does="Mark as paid"]')
+  if (!item) return
+  event.preventDefault()
+  item.click()
+})
+
+// The row's menu and its button. On a link or in a field there is none, and the browser's own menu stays.
+const own = (target) => {
+  const row = target.closest('a[href], input, textarea, select, [contenteditable]') ? null : target.closest('[data-order]')
+  const menu = row?.querySelector('insufferable-menu')
+  return menu && { menu, button: document.querySelector(`[commandfor="${menu.id}"]`) }
+}
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'ContextMenu' && !(event.key === 'F10' && event.shiftKey)) return
+  const found = event.target.closest('insufferable-menu') ? null : own(event.target)
+  if (!found) return
+  event.preventDefault()
+  found.button.click()
+})
+
+// At the pointer: the row's own menu, opened once the press is over. Opened during it, the release would close it.
+let held = false, selected = false, pending = null
+addEventListener('pointerdown', (event) => {
+  const selection = getSelection()
+  held = true
+  selected = !selection.isCollapsed && selection.containsNode(event.target, true)
+}, true)
+addEventListener('keydown', () => { held = selected = false }, true)
+for (const end of ['pointerup', 'pointercancel']) addEventListener(end, () => {
+  held = false
+  if (pending) setTimeout(pending)
+  pending = null
+}, true)
+document.addEventListener('contextmenu', (event) => {
+  if (event.target.closest('insufferable-menu')) return event.preventDefault()
+  const found = own(event.target)
+  if (selected || !found) return // selected words keep the browser's menu too
+  event.preventDefault()
+  const { menu, button } = found
+  const open = () => {
+    menu.showPopover({ source: button })
+    const left = Math.max(8, Math.min(event.clientX, innerWidth - menu.offsetWidth - 8))
+    const top = Math.max(8, Math.min(event.clientY, innerHeight - menu.offsetHeight - 8))
+    menu.style.cssText = `position-area: none; position-try-fallbacks: none; margin: 0; left: ${left}px; top: ${top}px`
+  }
+  if (held) pending = open
+  else open()
+})
+
+// Until the menu does these itself.
+addEventListener('beforetoggle', (event) => {
+  if (event.newState !== 'open' || !event.target.matches('insufferable-menu, dialog')) return
+  if (event.target.matches('insufferable-menu')) event.target.removeAttribute('style') // where the pointer put it last time
+  event.source?.focus() // WebKit does not focus a pressed button, and would have nowhere to return to
+}, true)
+addEventListener('click', (event) => {
+  const item = event.target.closest('insufferable-menu > button')
+  if (item?.ariaDisabled === 'true') {
+    event.preventDefault()
+    event.stopPropagation()
+  } else item?.parentElement.hidePopover() // before the item acts: a dialog then remembers the menu's button
+}, true)
+
+// The popover of links closes when the person has gone elsewhere: to a heading of this page, or on by Tab.
+const pages = document.getElementById('pages')
+pages.addEventListener('beforetoggle', (event) => { if (event.newState === 'open') event.source?.focus() }) // Safari's engine does not focus a pressed button
+pages.addEventListener('click', (event) => { if (event.target.closest('a')) pages.hidePopover() })
+document.addEventListener('focusin', (event) => { if (!event.target.closest('#pages, [commandfor="pages"]')) pages.hidePopover() })
+
+// Runs `done` when the person takes a suggestion or presses Enter, and never when they only leave the field.
+function onCommit(field, done) {
+  field.addEventListener('change', (event) => { if (!event.isTrusted) done() })
+  field.closest('form, dialog').addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.target !== field || event.defaultPrevented) return
+    if (event.isComposing || event.keyCode === 229) return
+    event.preventDefault()
+    done()
+  })
+}
+
+const field = document.getElementById('wanted')
+onCommit(field, () => {
+  const button = [...document.querySelectorAll('button[data-does]:not([data-order] *)')].find((b) => b.dataset.does === field.value)
+  if (!button) return
+  field.value = '' // empty for the next time
+  document.getElementById('find').close()
+  button.click()
+})
+</script>
+</html>

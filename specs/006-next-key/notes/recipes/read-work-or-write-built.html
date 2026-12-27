@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The quince store</title>
+<link rel="stylesheet" href="../../../../dist/insufferable.css">
+<script type="module" src="../../../../dist/components/table.js"></script>
+<style>
+  insufferable-table tbody th { position: sticky; inset-inline-start: 0; background-color: var(--ins-color-surface) }
+  insufferable-table thead th:first-child { inset-inline-start: 0; z-index: 1 }
+  @media (width < 500px) { #wide tr > :nth-child(2) { display: none } }
+</style>
+<body>
+<nav><ul><li><a href="#store">Store</a></li><li><a href="#orders">Orders</a></li></ul></nav>
+<article>
+<h1>The quince store</h1>
+
+<h2 id="store">In store</h2>
+<p>How much is left, this morning.</p>
+<form id="note" action="/note" method="post">
+  <insufferable-table id="stock">
+    <table>
+      <caption>Quinces in store this morning</caption>
+      <thead><tr><th scope="col" aria-sort="none"><button type="button">Variety</button></th><th scope="col" aria-sort="none"><button type="button">Picked</button></th><th scope="col" aria-sort="none"><button type="button">Kilograms</button></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Vranja</th><td><time datetime="2026-10-12">12 October</time></td><td><data value="9">9</data></td></tr>
+        <tr><th scope="row">Champion</th><td><time datetime="2026-10-03">3 October</time></td><td><data value="12">12</data></td></tr>
+        <tr><th scope="row">Leskovac</th><td><time datetime="2026-10-07">7 October</time></td><td><data value="7">7</data></td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><td></td><td><data value="28">28</data></td></tr></tfoot>
+    </table>
+  </insufferable-table>
+  <p><button type="button" id="add">Add a delivery</button></p>
+  <p><label>Note <input name="note"></label> <button>Save note</button></p>
+</form>
+
+<h2>Held by the server</h2>
+<table>
+  <caption>Deliveries</caption>
+  <thead><tr><th scope="col">Grower</th><th scope="col" aria-sort="ascending"><a href="?by=kilograms&amp;order=down">Kilograms</a></th></tr></thead>
+  <tbody><tr><th scope="row">Ilić</th><td><data value="4">4</data></td></tr></tbody>
+</table>
+
+<h2 id="orders">Orders</h2>
+<p>Print this one, print that one, open the third.</p>
+<form id="work" action="/orders" method="post">
+  <p><button name="do" value="print">Print the ticked</button></p>
+  <insufferable-table grid>
+    <table>
+      <caption>Orders to deal with</caption>
+      <thead><tr><th scope="col">Print</th><th scope="col">Order</th><th scope="col">Done</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><input type="checkbox" name="order" value="41" aria-label="Print order 41"></td>
+          <th scope="row"><a href="/orders/41">Order 41</a></th>
+          <td><button name="finish" value="41" aria-label="Finish order 41">Finish</button></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" name="order" value="42" aria-label="Print order 42"></td>
+          <th scope="row"><a href="/orders/42">Order 42</a></th>
+          <td><button name="finish" value="42" aria-label="Finish order 42">Finish</button></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" name="order" value="43" aria-label="Print order 43"></td>
+          <th scope="row"><a href="/orders/43">Order 43</a></th>
+          <td><button name="finish" value="43" aria-label="Finish order 43">Finish</button></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" name="order" value="44" aria-label="Print order 44"></td>
+          <th scope="row"><a href="/orders/44">Order 44</a></th>
+          <td><button name="finish" value="44" aria-label="Finish order 44">Finish</button></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" name="order" value="45" aria-label="Print order 45"></td>
+          <th scope="row"><a href="/orders/45">Order 45</a></th>
+          <td><button name="finish" value="45" aria-label="Finish order 45">Finish</button></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" name="order" value="46" aria-label="Print order 46"></td>
+          <th scope="row"><a href="/orders/46">Order 46</a></th>
+          <td><button name="finish" value="46" aria-label="Finish order 46">Finish</button></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" name="order" value="47" aria-label="Print order 47"></td>
+          <th scope="row"><a href="/orders/47">Order 47</a></th>
+          <td><button name="finish" value="47" aria-label="Finish order 47">Finish</button></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" name="order" value="48" aria-label="Print order 48"></td>
+          <th scope="row"><a href="/orders/48">Order 48</a></th>
+          <td><button name="finish" value="48" aria-label="Finish order 48">Finish</button></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" name="order" value="49" aria-label="Print order 49"></td>
+          <th scope="row"><a href="/orders/49">Order 49</a></th>
+          <td><button name="finish" value="49" aria-label="Finish order 49">Finish</button></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" name="order" value="50" aria-label="Print order 50"></td>
+          <th scope="row"><a href="/orders/50">Order 50</a></th>
+          <td><button name="finish" value="50" aria-label="Finish order 50">Finish</button></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" name="order" value="51" aria-label="Print order 51"></td>
+          <th scope="row"><a href="/orders/51">Order 51</a></th>
+          <td><button name="finish" value="51" aria-label="Finish order 51">Finish</button></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" name="order" value="52" aria-label="Print order 52"></td>
+          <th scope="row"><a href="/orders/52">Order 52</a></th>
+          <td><button name="finish" value="52" aria-label="Finish order 52">Finish</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </insufferable-table>
+</form>
+
+<h2>Corrections</h2>
+<p>Three of these weights are wrong.</p>
+<form id="weights" action="/weights" method="post">
+  <table>
+    <caption>Weights to correct</caption>
+    <thead><tr><th scope="col">Variety</th><th scope="col" id="kg">Kilograms</th></tr></thead>
+    <tbody>
+      <tr>
+        <th scope="row" id="vranja">Vranja</th>
+        <td><input name="vranja" value="9" inputmode="decimal" autocomplete="off" required
+                   pattern="[0-9]+([.,][0-9]{1,2})?" title="Digits, and at most two decimals" aria-labelledby="vranja kg"></td>
+      </tr>
+      <tr>
+        <th scope="row" id="champion">Champion</th>
+        <td><input name="champion" value="12" inputmode="decimal" autocomplete="off" required
+                   pattern="[0-9]+([.,][0-9]{1,2})?" title="Digits, and at most two decimals" aria-labelledby="champion kg"></td>
+      </tr>
+      <tr>
+        <th scope="row" id="leskovac">Leskovac</th>
+        <td><input name="leskovac" value="7" inputmode="decimal" autocomplete="off" required
+                   pattern="[0-9]+([.,][0-9]{1,2})?" title="Digits, and at most two decimals" aria-labelledby="leskovac kg"></td>
+      </tr>
+    </tbody>
+  </table>
+  <button>Save weights</button>
+</form>
+
+<h2>Pressing</h2>
+<form id="queue" action="/queue" method="post">
+  <fieldset>
+    <legend>Pressing order, first at the top</legend>
+    <ol>
+      <li><label><input type="radio" name="order" value="41" required> Order 41</label></li>
+      <li><label><input type="radio" name="order" value="42"> Order 42</label></li>
+      <li><label><input type="radio" name="order" value="43"> Order 43</label></li>
+      <li><label><input type="radio" name="order" value="44"> Order 44</label></li>
+    </ol>
+  </fieldset>
+  <button name="move" value="up">Move up</button>
+  <button name="move" value="down">Move down</button>
+  <output></output>
+</form>
+
+<h2>The season</h2>
+<insufferable-table id="wide" tabindex="0" role="region" aria-labelledby="season">
+  <table>
+    <caption id="season">Kilograms by week</caption>
+    <thead><tr><th scope="col">Variety</th><th scope="col">Week&nbsp;36</th><th scope="col">Week&nbsp;37</th><th scope="col">Week&nbsp;38</th><th scope="col">Week&nbsp;39</th><th scope="col">Week&nbsp;40</th><th scope="col">Week&nbsp;41</th><th scope="col">Week&nbsp;42</th><th scope="col">Week&nbsp;43</th><th scope="col">Week&nbsp;44</th><th scope="col">Week&nbsp;45</th><th scope="col">Week&nbsp;46</th><th scope="col">Week&nbsp;47</th><th scope="col">Week&nbsp;48</th><th scope="col">Week&nbsp;49</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Vranja from the upper orchard behind the mill</th><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td></tr>
+      <tr><th scope="row">Champion</th><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row">Total</th><td>21</td><td>21</td><td>21</td><td>21</td><td>21</td><td>21</td><td>21</td><td>21</td><td>21</td><td>21</td><td>21</td><td>21</td><td>21</td><td>21</td></tr></tfoot>
+  </table>
+</insufferable-table>
+<p><a href="#store">Back to the top</a></p>
+</article>
+
+<script type="module">
+  const queue = document.getElementById('queue')
+  queue.addEventListener('submit', (event) => {
+    event.preventDefault()
+    // Send the move here too: new FormData(queue, event.submitter) holds the order and the direction.
+    const row = queue.querySelector(':checked').closest('li'), up = event.submitter.value === 'up'
+    const other = up ? row.previousElementSibling : row.nextElementSibling
+    if (other) other[up ? 'before' : 'after'](row)
+    const rows = [...row.parentElement.children]
+    queue.querySelector('output').value = `${row.textContent.trim()} is ${rows.indexOf(row) + 1} of ${rows.length}.`
+  })
+
+  // Not in the recipe, or only named by it: the app's half.
+  document.getElementById('work').addEventListener('submit', (event) => {
+    event.preventDefault()
+    if (event.submitter.name === 'finish') event.submitter.closest('tr').remove()
+    else event.target.dataset.printed = new FormData(event.target).getAll('order').join()
+  })
+  for (const id of ['weights', 'note']) document.getElementById(id).addEventListener('submit', (event) => {
+    event.preventDefault()
+    event.target.dataset.saved = Number(event.target.dataset.saved ?? 0) + 1
+  })
+  document.getElementById('add').addEventListener('click', () => {
+    const stock = document.getElementById('stock')
+    stock.querySelector('tbody').insertAdjacentHTML('beforeend', '<tr><th scope="row">Bereczki</th><td><time datetime="2026-10-20">20 October</time></td><td><data value="1">1</data></td></tr>')
+    stock.querySelector('[aria-sort$="ing"]')?.setAttribute('aria-sort', 'none')
+  })
+</script>

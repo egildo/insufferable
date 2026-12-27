@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quince notebook: tell me what happened</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<style>
+  body { padding: 1rem; }
+  #batches, #removed { padding: 0; list-style: none; display: grid; gap: .75rem; }
+  #batches form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; }
+  #run-log { max-block-size: 8rem; overflow: auto; max-inline-size: 24rem; }
+  @media print { .toasts { display: none; } #run-log { max-block-size: none; } }
+</style>
+
+<h1>Quince notebook</h1>
+
+<h2>Note a batch</h2>
+<form id="note">
+  <label>Name <input name="batch" required value="Membrillo"></label>
+  <label>Price, € <input name="price" inputmode="decimal" required value="7.50"></label>
+  <button type="submit">Save the batch</button>
+  <span role="status" id="note-said"></span>
+</form>
+<!-- the refusal, when there is one, goes here -->
+
+<h2 id="batches-title" tabindex="-1">Batches</h2>
+<ul id="batches">
+  <li data-name="Quince paste">
+    <form><label>Price of Quince paste, € <input name="price" inputmode="decimal" value="8.00"></label>
+      <button type="submit">Save price</button>
+      <button type="button" class="plain" data-do="remove">Remove Quince paste</button>
+      <button type="button" class="plain" commandfor="edit" command="show-modal">Edit Quince paste</button>
+      <span role="status"></span></form>
+  </li>
+  <li data-name="Quince jelly">
+    <form><label>Price of Quince jelly, € <input name="price" inputmode="decimal" value="6.00"></label>
+      <button type="submit">Save price</button>
+      <button type="button" class="plain" data-do="remove">Remove Quince jelly</button>
+      <span role="status"></span></form>
+  </li>
+</ul>
+<template id="row">
+  <li><form><label><span></span> <input name="price" inputmode="decimal"></label>
+    <button type="submit">Save price</button>
+    <button type="button" class="plain" data-do="remove"></button>
+    <span role="status"></span></form></li>
+</template>
+
+<h2>Removed batches</h2>
+<ul id="removed"></ul>
+
+<h2>Labels</h2>
+<p><button type="button" id="print">Print 12 labels</button></p>
+<p role="status" id="progress"></p>
+<!-- The sentence above speaks. The log is read when wanted, so it is quiet. -->
+<div id="run-log" role="log" aria-live="off" aria-label="Print run" tabindex="0"><ol class="log"></ol></div>
+
+<h2>What went on</h2>
+<ol class="log" id="history" aria-label="What went on">
+  <li><time datetime="2026-12-25T17:05">25 Dec, 17:05</time> <small class="status ok">Done</small> <span>Mira noted Quince jelly, 6.00 €.</span></li>
+</ol>
+
+<dialog id="edit" aria-labelledby="edit-title">
+  <header>
+    <h2 id="edit-title">Edit Quince paste</h2>
+    <button type="button" class="plain" aria-label="Close" commandfor="edit" command="close">×</button>
+  </header>
+  <label>Jars <input name="jars" inputmode="numeric" value="12"></label>
+  <div role="status" id="dialog-news"></div>
+  <p>Pretend, while this is open:
+    <button type="button" id="same-batch">Mira recounts this batch</button>
+    <button type="button" id="other-batch">Mira recounts the jelly</button></p>
+  <form method="dialog"><footer><button type="submit" class="solid">Done</button></footer></form>
+</dialog>
+
+<div class="toasts" role="status"></div>
+
+<h2>Make something happen</h2>
+<p>These pretend to be the server and the other person, Mira.</p>
+<p><label><input type="checkbox" id="refuse"> The server refuses to save a new batch</label></p>
+<p>
+  <button type="button" data-mira="Quince paste">Mira changes the price of Quince paste</button>
+  <button type="button" data-mira="Quince jelly">Mira changes the price of Quince jelly</button>
+</p>
+
+<script>
+// The page: each piece of news and its home.
+const $ = (s, at = document) => at.querySelector(s);
+const make = (html) => Object.assign(document.createElement('template'), { innerHTML: html }).content.firstElementChild;
+const words = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+const stamp = () => new Date().toLocaleString('sv').slice(0, 16).replace(' ', 'T');
+const row = (name) => $(`#batches > li[data-name="${CSS.escape(name)}"]`);
+
+// The history: everything, with its time, never live.
+function record(text, kind = 'ok', word = 'Done') {
+  const li = make(`<li><time datetime="${stamp()}">${stamp().slice(11)}</time> <small class="status ${kind}">${word}</small> <span></span></li>`);
+  $('span', li).textContent = text;
+  $('#history').append(li);
+}
+// The echo repeats what the page and the history already hold. After a save the button is still there, so it is a line beside it.
+// After a removal the button has gone, so it is a toast, which may leave.
+function echo(text) {
+  const item = make('<div class="toast"><p></p></div>');
+  item.firstElementChild.textContent = text;
+  $('.toasts').append(item);
+  setTimeout(() => item.remove(), 6000);
+}
+
+// Saved, or refused.
+$('#note').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const form = event.target, name = form.batch.value, price = form.price.value;
+  let refusal = $('#refusal');
+  if ($('#refuse').checked) {
+    if (!refusal) {
+      refusal = make('<div role="alert" class="danger" id="refusal"><p></p><button type="button" class="plain">Try again</button></div>');
+      $('button', refusal).onclick = () => form.requestSubmit();
+    }
+    // A new paragraph each time, so the same words count as news again; the button stays, and keeps the focus.
+    $('p', refusal)?.replaceWith(words('p', `${name} is not saved: the notebook is being written by Mira.`));
+    if (!refusal.isConnected) form.after(refusal);
+    $('#note-said').textContent = '';
+    record(`${name} was not saved: the notebook was being written.`, 'danger', 'Failed');
+    return;
+  }
+  if (refusal?.contains(document.activeElement)) $('button[type=submit]', form).focus();
+  refusal?.remove();
+  const li = $('#row').content.firstElementChild.cloneNode(true);
+  li.dataset.name = name;
+  $('span', li).textContent = `Price of ${name}, €`;
+  $('input', li).defaultValue = price;
+  $('[data-do=remove]', li).textContent = `Remove ${name}`;
+  $('#batches').append(li);
+  record(`Saved ${name}, ${price} €.`);
+  $('#note-said').textContent = `Saved ${name}.`;
+});
+
+$('#batches').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const li = event.target.closest('li'), input = event.target.price;
+  input.defaultValue = input.value;
+  $('[role=alert]', li)?.remove();
+  record(`Saved the price of ${li.dataset.name}, ${input.value} €.`);
+  $('[role=status]', li).textContent = `Saved the price of ${li.dataset.name} at ${stamp().slice(11)}.`;
+});
+
+// Removed: the same manners as saved, but the words say where the batch now is, and the way back waits there.
+$('#batches').addEventListener('click', (event) => {
+  if (!event.target.matches('[data-do=remove]')) return;
+  const li = event.target.closest('li'), name = li.dataset.name;
+  const near = li.nextElementSibling ?? li.previousElementSibling;
+  const gone = make('<li><span></span> <button type="button" class="plain"></button></li>');
+  $('span', gone).textContent = `${name}, removed at ${stamp().slice(11)}.`;
+  $('button', gone).textContent = `Restore ${name}`;
+  $('button', gone).onclick = () => {
+    $('#batches').append(li);
+    gone.remove();
+    $('[data-do=remove]', li).focus();
+    record(`Restored ${name}.`);
+    echo(`${name} is back under Batches.`);
+  };
+  li.remove();
+  $('[role=status]', li).textContent = ''; // or Restore would say again that a price was saved
+  $('#removed').append(gone);
+  (near ? $('[data-do=remove]', near) : $('#batches-title')).focus();
+  record(`Removed ${name}.`);
+  echo(`${name} is now under Removed batches.`);
+});
+
+// Someone else changed a price.
+function priceChanged(name, theirs) {
+  const li = row(name);
+  if (!li) return;
+  const input = $('input', li);
+  const busy = input === document.activeElement || input.value !== input.defaultValue;
+  record(`Mira set the price of ${name} to ${theirs} €.`, 'warn', 'Changed');
+  if (!busy) { input.defaultValue = theirs; return; }
+  const note = make('<div role="alert" class="warn"><p></p><button type="button" class="plain"></button> <button type="button" class="plain"></button></div>');
+  const [take, keep] = note.querySelectorAll('button');
+  $('p', note).textContent = `Mira changed the price of ${name} to ${theirs} € while you were typing.`;
+  take.textContent = `Take theirs, ${theirs} €`;
+  keep.textContent = 'Keep mine';
+  const settle = (value, text) => { input.defaultValue = input.value = value; input.focus(); note.remove(); record(text); };
+  take.onclick = () => settle(theirs, `Took Mira's ${theirs} € for ${name}. You had typed ${input.value} €.`);
+  keep.onclick = () => settle(input.value, `Kept your ${input.value} € for ${name}. Mira had set ${theirs} €.`);
+  $('[role=alert]', li)?.remove();
+  li.append(note);
+}
+
+// News while a dialog is open: what concerns the batch in it comes inside; the rest waits in the history.
+function recounted(name, jars) {
+  record(`Mira recounted ${name}: ${jars} jars.`, 'warn', 'Changed');
+  if (!$('#edit').open || name !== 'Quince paste') return;
+  const note = make('<div role="note" class="warn"><p></p><button type="button" class="plain">Seen</button></div>');
+  $('p', note).textContent = `Mira has just counted ${jars} jars of this batch. Your field still says ${$('#edit input').value}.`;
+  $('button', note).onclick = () => { $('#edit input').focus(); note.remove(); };
+  $('#dialog-news').replaceChildren(note);
+}
+
+// Twelve labels: one sentence that changes, and a log that follows its end unless the person has scrolled up.
+function logLine(text, kind = 'ok', word = 'Done') {
+  const box = $('#run-log'), end = box.scrollHeight - box.scrollTop - box.clientHeight < 2;
+  const li = make(`<li><time datetime="${stamp()}">${stamp().slice(11)}</time> <small class="status ${kind}">${word}</small> <span></span></li>`);
+  $('span', li).textContent = text;
+  $('ol', box).append(li);
+  if (end) box.scrollTop = box.scrollHeight;
+}
+let run;
+$('#print').onclick = () => {
+  let label = 0, printed = 0;
+  clearInterval(run);
+  record('Started printing 12 labels.');
+  run = setInterval(() => {
+    const failed = ++label === 7;
+    if (!failed) printed++;
+    logLine(failed ? `Label ${label} did not print` : `Label ${label} printed`, failed ? 'danger' : 'ok', failed ? 'Failed' : 'Done');
+    // Each sentence holds all that the ones before it said, so a sentence nobody caught costs nothing.
+    const sum = `${printed} of 12 printed.${label < 7 ? '' : ' Label 7 did not print.'}`;
+    $('#progress').textContent = sum;
+    if (label < 12) return;
+    clearInterval(run);
+    record(sum, 'danger', 'Failed');
+  }, 500);
+};
+</script>
+
+<script>
+// Pretending to be the server and the other person. Not part of the recipe.
+const theirs = { 'Quince paste': ['9.00', '9.50'], 'Quince jelly': ['6.50', '7.00'] };
+document.querySelectorAll('[data-mira]').forEach((button) => button.onclick = () => {
+  const next = theirs[button.dataset.mira];
+  priceChanged(button.dataset.mira, next[0]);
+  next.reverse();
+});
+document.querySelector('#same-batch').onclick = () => recounted('Quince paste', 11);
+document.querySelector('#other-batch').onclick = () => recounted('Quince jelly', 8);
+</script>
+</html>

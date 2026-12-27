@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Make a batch</title>
+<style>
+  /* Under the button that opens it, or above when there is no room. Unplaced, a popover opens mid-window and can hide the field. */
+  #batch { inset: auto; margin: 0; position-area: block-end span-inline-end; position-try-fallbacks: flip-block }
+</style>
+<main>
+<h1>Make a batch</h1>
+
+<form action="explain-while-i-type.html">
+  <!-- Cannot go on without: on the page, and the field's description. -->
+  <p><label for="weight">Fruit, in kilos</label>
+    <input id="weight" name="weight" inputmode="decimal" autocomplete="off" aria-describedby="room">
+    <span id="room">The pan takes 4 kg at most.</span></p>
+
+  <!-- May go on without, and may want beside them while typing: stays open. Not named by aria-describedby. -->
+  <details id="how">
+    <summary>How to weigh the fruit</summary>
+    <p>Weigh it whole, before peeling. Leave out any that are bruised through.</p>
+  </details>
+
+  <!-- A glance, then gone: a definition. -->
+  <p><button type="button" id="what" popovertarget="batch">What is a batch?</button></p>
+  <div popover id="batch">A batch is what goes into the pan at one time.</div>
+
+  <!-- A name the button already has; the hint only repeats it. Shown without script only where interestfor exists. -->
+  <p><button type="reset" id="clear" aria-label="Clear the weight" interestfor="clear-hint">&#x232B;</button></p>
+  <div popover="hint" id="clear-hint">Clear the weight</div>
+
+  <button id="save">Save</button>
+</form>
+</main>

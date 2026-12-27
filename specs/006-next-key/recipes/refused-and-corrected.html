@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a batch of fruit</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<style>
+  body { padding: 1rem; }
+  form { display: grid; gap: 1rem; max-inline-size: 24rem; }
+  form div { display: grid; gap: .25rem; justify-items: start; }
+  form fieldset:not(.segmented) { display: grid; gap: .25rem; }
+  .why { color: var(--ins-color-danger, #b3261e); }
+  .why:not([hidden]) { display: block; }
+</style>
+
+<h1>Add a batch of fruit</h1>
+<p>Press Add with the form empty, look away, then repair one answer at a time. Each reason stays under its question until the answer passes.</p>
+
+<form id="batch">
+  <div><label>Name <input name="name" required data-value-missing="Give the batch a name."></label></div>
+  <div>
+    <label>Crates <input name="crates" type="number" min="1" max="8" step="1" required aria-describedby="room"
+      data-bad-input="Write the number in figures." data-value-missing="Say how many crates."
+      data-range-overflow="Choose at most 8 crates." data-step-mismatch="Count whole crates."></label>
+    <small id="room">Whole crates, from 1 to 8.</small>
+  </div>
+  <div><label>Email <input name="email" type="email" required></label></div>
+  <div><label>Email again <input name="again" type="email" required></label></div>
+  <div><label>Picked on <input name="picked" type="date" min="2026-09-01" required></label></div>
+  <div><label>Cook by <input name="cook" type="date" min="2026-09-01" required></label></div>
+  <div>
+    <label>Variety
+      <select name="variety" required>
+        <option value="">Choose a variety</option>
+        <option>Champion quince</option>
+        <option>Vranja quince</option>
+      </select>
+    </label>
+  </div>
+  <fieldset role="radiogroup">
+    <legend>How will you cook it?</legend>
+    <label><input type="radio" name="how" value="baked" required> Baked</label>
+    <label><input type="radio" name="how" value="poached"> Poached</label>
+    <label><input type="radio" name="how" value="jam"> Jam</label>
+  </fieldset>
+  <fieldset class="segmented">
+    <legend>Where will you keep it?</legend>
+    <label><input type="radio" name="store" value="cellar" checked> Cellar</label>
+    <label><input type="radio" name="store" value="fridge"> Fridge</label>
+  </fieldset>
+  <div><label><input name="checked" type="checkbox" required> I have looked for bruises</label></div>
+  <div><label>Note (optional) <textarea name="note"></textarea></label></div>
+  <p><button>Add</button> <button type="reset">Clear</button></p>
+</form>
+
+<h2>The same page, sent back by a server</h2>
+<p>A refusal the browser could not foresee. The answers are kept and the reason is in the HTML. Change the name, then type the refused one again.</p>
+<!-- A real reply also has `autofocus` on the refused field, and a title that begins "Not saved". -->
+<form id="returned">
+  <div>
+    <label>Name <input name="name" required value="Orchard row 3" aria-invalid="true" aria-describedby="name-hint name-why"></label>
+    <small id="name-hint">As on the label.</small>
+    <small id="name-why" class="why">That name is already in the notebook.</small>
+  </div>
+  <fieldset role="radiogroup" aria-invalid="true" aria-describedby="how-why">
+    <legend>How will you cook it?</legend>
+    <label><input type="radio" name="how" value="baked" required> Baked</label>
+    <label><input type="radio" name="how" value="poached" checked> Poached</label>
+    <label><input type="radio" name="how" value="jam"> Jam</label>
+    <small id="how-why" class="why">The pan is in use this week.</small>
+  </fieldset>
+  <p><button>Add</button> <button type="reset">Clear</button></p>
+</form>
+
+<script>
+{
+  // The rules of this form that need two answers. Each blames the second, once it is filled in.
+  const form = document.getElementById('batch')
+  const { email, again, picked, cook } = form.elements
+  const agree = () => {
+    again.setCustomValidity(again.value && again.value !== email.value ? 'The two addresses differ.' : '')
+    cook.setCustomValidity(cook.value && cook.value < picked.value ? 'Choose the day of picking, or a later one.' : '')
+  }
+  form.addEventListener('input', agree)
+  form.addEventListener('click', agree) // before each sending: Enter presses the button too
+}
+</script>
+<script>
+{
+  const told = new Set() // questions refused on this page. A question is a field, or the fieldset of its radio buttons
+  const server = new Map() // question -> the answer a server refused, and its words
+  const faults = ['badInput', 'valueMissing', 'typeMismatch', 'patternMismatch', 'tooShort', 'rangeUnderflow', 'rangeOverflow', 'stepMismatch']
+  let count = 0
+
+  const questionOf = (field) => field.type === 'radio' ? field.closest('fieldset') : field
+  const fieldOf = (question) => question.matches('fieldset') ? question.querySelector('[type=radio]:enabled') ?? question.querySelector('[type=radio]') : question
+  const answerTo = (question, data) => String(data.getAll(fieldOf(question).name).map((part) => part instanceof File ? [part.name, part.size] : part))
+  // The element that holds the words: the last one described, if it is a .why, or a new one. It is emptied, never removed.
+  const noteOf = (question) => {
+    const ids = (question.getAttribute('aria-describedby') ?? '').split(' ').filter(Boolean)
+    const last = document.getElementById(ids.at(-1))
+    if (last?.matches('.why')) return last
+    const note = Object.assign(document.createElement('small'), { id: `why-${++count}`, className: 'why' })
+    const label = question.closest('label') ?? question
+    if (question.matches('fieldset')) question.append(note)
+    else (last && last === label.nextElementSibling ? last : label).after(note)
+    question.setAttribute('aria-describedby', [...ids, note.id].join(' '))
+    return note
+  }
+  // Says why the present answer is refused, or that it no longer is.
+  const tell = (question) => {
+    const field = fieldOf(question)
+    const own = field.willValidate && field.dataset[faults.find((fault) => field.validity[fault])]
+    const refused = server.get(question)
+    const same = refused && refused.answer === answerTo(question, new FormData(question.form))
+    const why = (told.has(question) && (own || field.validationMessage)) || (same ? refused.words : '')
+    const note = noteOf(question)
+    if (note.textContent !== why) note.textContent = why
+    note.hidden = !why
+    if (why) question.setAttribute('aria-invalid', 'true')
+    else question.removeAttribute('aria-invalid')
+  }
+  // `sent` is the FormData that the server judged. The field may hold something else by now.
+  const refuse = (field, words, sent) => {
+    const question = questionOf(field instanceof RadioNodeList ? field[0] : field)
+    server.set(question, { answer: answerTo(question, sent), words })
+    tell(question)
+  }
+  const tellAll = (form) => {
+    const marked = [...form?.elements ?? []].filter((question) => question.matches('[aria-invalid=true]') && !told.has(question) && !server.has(question))
+    if (marked.length) { // by the server. Its answers are read from the HTML, because the browser may already have put later ones in the fields
+      const outside = [...form.elements].filter((field) => !form.contains(field) && !field.matches('fieldset'))
+      const html = [form, ...outside].map((element) => element.outerHTML).join('')
+      const sent = new FormData(new DOMParser().parseFromString(html, 'text/html').forms[0])
+      for (const question of marked) refuse(question, noteOf(question).textContent, sent)
+    }
+    for (const question of new Set([...told, ...server.keys()])) if (question.isConnected && question.form === form) tell(question)
+  }
+
+  document.addEventListener('invalid', ({ target }) => {
+    const question = questionOf(target)
+    told.add(question)
+    tell(question)
+  }, true)
+  document.addEventListener('input', ({ target }) => tellAll(target.form))
+  document.addEventListener('reset', ({ target }) => setTimeout(() => { // the old answers are back only after the event
+    for (const question of told) if (question.form === target) { told.delete(question); tell(question) }
+    tellAll(target)
+  }))
+  addEventListener('pageshow', () => { for (const form of document.forms) tellAll(form) })
+}
+</script>

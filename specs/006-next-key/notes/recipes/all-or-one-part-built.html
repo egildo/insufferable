@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter preserves: quince paste</title>
+<style>
+  details :target { scroll-margin-block-start: 8rem }
+  @media print { details::details-content { content-visibility: visible } }
+  @media print { .answers::details-content { content-visibility: hidden } }
+  @media print { [role=tabpanel][hidden] { display: block !important } }
+</style>
+<main>
+  <article>
+    <h1>Winter preserves: quince paste, three ways</h1>
+    <p>Quinces arrive in October and keep for weeks in a cool room. Their smell fills the house long before you cook them.</p>
+    <p>With a sheep's cheese, make <a id="link" href="#spain">the Spanish one</a>.</p>
+
+    <table>
+      <caption>For each kilogram of pulp</caption>
+      <thead><tr><th scope="col">Country</th><th scope="col">Sugar</th><th scope="col">Time</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Portugal</th><td>900 g</td><td>1 h 30 min</td></tr>
+        <tr><th scope="row">Italy</th><td>700 g</td><td>2 h</td></tr>
+        <tr><th scope="row">Spain</th><td>800 g</td><td>1 h</td></tr>
+      </tbody>
+    </table>
+
+    <h2>The method</h2>
+    <details>
+      <summary>Portugal</summary>
+      <div id="portugal">
+        <p>Cook the quinces whole, then peel them. Stir the pulp into a thick syrup.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Italy</summary>
+      <div id="italy">
+        <p>Simmer the quarters with lemon. Weigh the pulp before you add the sugar.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Spain</summary>
+      <div id="spain">
+        <p>Peel first. Cook with one glass of water, blend, then add the sugar.</p>
+        <form onsubmit="return false"><label>My pulp, in grams <input id="pulp" type="number" name="pulp"></label></form>
+      </div>
+    </details>
+
+    <h2>Test yourself</h2>
+    <details class="answers">
+      <summary>Which country weighs the pulp first?</summary>
+      <p id="answer">Italy.</p>
+    </details>
+
+    <h2>Keeping it</h2>
+    <p>See <a id="link-jar" href="#jar">how to keep it in a jar</a>.</p>
+    <!-- The recipe gives no markup for tabs. This is a guess. -->
+    <insufferable-tabs aria-label="Where to keep it">
+      <button role="tab" id="t-paper" aria-controls="p-paper" aria-selected="true">In paper</button>
+      <button role="tab" id="t-tin" aria-controls="p-tin">In a tin</button>
+      <button role="tab" id="t-jar" aria-controls="p-jar">In a jar</button>
+    </insufferable-tabs>
+    <div role="tabpanel" id="p-paper" aria-labelledby="t-paper"><p id="paper">Wrap each block in baking paper.</p></div>
+    <div role="tabpanel" id="p-tin" aria-labelledby="t-tin" hidden><p id="tin">Line the tin and close it loosely.</p></div>
+    <div role="tabpanel" id="p-jar" aria-labelledby="t-jar" hidden><p id="jar">Pour it hot into a wide jar.</p></div>
+
+    <p>Whatever you choose, keep it somewhere dry.</p>
+    <p style="min-height: 100vh">Next month: bitter oranges.</p>
+  </article>
+</main>
+<script type="module">
+import '/dist/components/tabs.js' // where your page keeps it
+
+const reveal = () => {
+  let id
+  try { id = decodeURIComponent(location.hash.slice(1)) } catch { return } // a broken address, such as #%E0
+  const target = document.getElementById(id)
+  const panel = target?.closest('[role=tabpanel][hidden]')
+  if (!panel) return
+  document.querySelector(`[role=tab][aria-controls="${CSS.escape(panel.id)}"]`)?.click()
+  target.scrollIntoView()
+}
+reveal()
+navigation.addEventListener('currententrychange', reveal)
+</script>

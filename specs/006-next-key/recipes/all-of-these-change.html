@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change 5 trees</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<style>body { max-inline-size: 36rem; margin-inline: auto; padding: 1rem }</style>
+
+<h1>Change 5 trees</h1>
+<form method="get">
+  <input type="hidden" name="tree" value="3">
+  <input type="hidden" name="tree" value="4">
+  <input type="hidden" name="tree" value="8">
+  <input type="hidden" name="tree" value="9">
+  <input type="hidden" name="tree" value="12">
+
+  <p><label>Ripe
+    <select name="ripe">
+      <option value="">Leave as they are: 2 ripe, 3 not</option>
+      <option value="yes">Ripe</option>
+      <option value="no">Not ripe</option>
+    </select></label></p>
+
+  <p><label>Season
+    <select name="season">
+      <option value="">Leave as they are: 4 autumn, 1 none</option>
+      <option value="summer">Summer</option>
+      <option value="autumn">Autumn</option>
+      <option value="none">No season</option>
+    </select></label></p>
+
+  <p>
+    <label for="note">New note</label>
+    <input id="note" name="note" aria-describedby="note-hint">
+    <small id="note-hint">Left empty, each tree keeps the note it has.</small><br>
+    <label><input type="checkbox" name="clear" value="note"> Remove the notes from all 5</label>
+  </p>
+
+  <button>Change 5 trees</button>
+</form>

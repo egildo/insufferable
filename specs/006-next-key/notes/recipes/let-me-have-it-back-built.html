@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Sunday programme</title>
+<article>
+<h1>Sunday programme</h1>
+<p>What the choir sings on Sunday. The server keeps what is taken off.</p>
+
+<h2>Pieces</h2>
+<!--list--><ul>
+  <li id="piece-1">Ave verum, 4 minutes
+    <form action="/pieces/1/remove" method="post">
+      <button>Take off: Ave verum</button></form></li>
+  <li id="piece-2" tabindex="-1" autofocus>Taken off: Locus iste, 3 minutes. Kept until 26 January.
+    <form action="/pieces/2/restore" method="post">
+      <button>Put back: Locus iste</button></form></li>
+  <li id="piece-3">Sicut cervus, 3 minutes
+    <form action="/pieces/3/remove" method="post">
+      <button>Take off: Sicut cervus</button></form></li>
+</ul><!--/list-->
+
+<h2>Rehearsal</h2>
+<form action="/rehearsal" method="post" id="next">
+  <p><label for="tempo">Tempo</label> <span id="unit">beats a minute</span>
+    <input id="tempo" name="tempo" value="60" aria-describedby="other"></p>
+  <div id="other" role="alert" tabindex="-1">
+    <p>Changed elsewhere to <data value="72">72</data>.</p>
+    <button type="button" data-swap>Take theirs</button>
+    <button type="button" data-done>Keep mine</button>
+  </div>
+  <p><label><input type="checkbox" name="organ" checked> With organ</label></p>
+  <p><label for="score">Score</label> <input id="score" name="score" type="file"></p>
+  <p><label for="remark">Remark</label> <input id="remark" name="remark" value="none"></p>
+  <button>Save the rehearsal</button>
+  <button type="reset">Reset</button>
+  <button type="button" id="back">Put my answers back</button>
+</form>
+
+<h2>A note for the singers</h2>
+<button type="button" id="write" commandfor="note" command="show-modal">Write a note</button>
+<dialog id="note" aria-labelledby="note-title">
+  <h2 id="note-title">Write a note</h2>
+  <form action="/notes" method="post">
+    <p><label for="words">Note</label> <textarea id="words" name="words" rows="5"></textarea></p>
+    <button>Save the note</button>
+    <button type="button" commandfor="note" command="close">Close</button>
+  </form>
+</dialog>
+
+<h2>The programme itself</h2>
+<button type="button" id="ask" commandfor="delete" command="show-modal">Delete the programme</button>
+<dialog id="delete" role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-what">
+  <h2 id="delete-title">Delete the Sunday programme?</h2>
+  <p id="delete-what">All three pieces go, for you and the whole choir. No copy is kept.</p>
+  <form action="/programme/delete" method="post">
+    <button formmethod="dialog">Cancel</button>
+    <button>Delete the programme</button>
+  </form>
+</dialog>
+
+<h2>Door code</h2>
+<button type="button" id="make" commandfor="key" command="show-modal">Make a door code</button>
+<dialog id="key" closedby="none" aria-labelledby="key-title">
+  <h2 id="key-title">Your door code, shown once</h2>
+  <p><code>4471-09</code></p>
+  <button type="button" id="shut" commandfor="key" command="request-close">Close</button>
+</dialog>
+<dialog id="leave" role="alertdialog" aria-labelledby="leave-title" aria-describedby="leave-what">
+  <h2 id="leave-title">Close without the code?</h2>
+  <p id="leave-what">It cannot be shown again. You would have to make another.</p>
+  <form method="dialog"><button autofocus>Go back</button> <button value="leave">Close for good</button></form>
+</dialog>
+</article>
+
+<script type="module">
+// A figure written over: exchange, never lose.
+const next = document.getElementById('next'), other = document.getElementById('other')
+let held = other.querySelector('data').value
+other.addEventListener('click', ({ target }) => {
+  const field = document.getElementById('tempo')
+  if (target.matches('[data-swap]')) {
+    const fresh = field.cloneNode(true)
+    fresh.value = held
+    held = field.value
+    field.replaceWith(fresh)
+    other.role = 'note'
+    other.querySelector('p').textContent = `Replaced: ${held}.`
+    target.textContent = `Put ${held} back`
+    other.querySelector('[data-done]').textContent = 'Close'
+    other.focus()
+  } else if (target.matches('[data-done]')) {
+    field.removeAttribute('aria-describedby')
+    other.remove()
+    field.focus()
+  }
+})
+next.addEventListener('keydown', (event) => {
+  if (event.repeat && event.key === 'Enter') event.preventDefault()
+})
+
+// Reset keeps the answers.
+let kept = []
+next.addEventListener('reset', () => {
+  kept = [...next.querySelectorAll('input, select, textarea')].map((control) => [control, control.value, control.checked, control.indeterminate])
+})
+document.getElementById('back').addEventListener('click', () => {
+  for (const [control, value, checked, indeterminate] of kept) Object.assign(control, { value, checked, indeterminate })
+})
+
+// A note half written.
+const words = document.getElementById('words'), draft = 'draft:/notes'
+if (document.getElementById('saved')) localStorage.removeItem(draft)
+words.value ||= localStorage.getItem(draft) ?? ''
+const tell = () => {
+  document.getElementById('write').textContent = words.value ? 'Write a note (a draft is waiting)' : 'Write a note'
+}
+words.addEventListener('input', () => { localStorage.setItem(draft, words.value); tell() })
+tell()
+
+// The code shown once.
+const key = document.getElementById('key'), leave = document.getElementById('leave')
+key.addEventListener('cancel', (event) => {
+  event.preventDefault()
+  leave.returnValue = ''
+  leave.showModal()
+})
+leave.addEventListener('close', () => { if (leave.returnValue === 'leave') key.close() })
+</script>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed library</title>
+<style>
+  #run { max-block-size: 8rem; overflow: auto }
+  @media print { #run { max-block-size: none } }
+</style>
+
+<header>
+  <!-- a neighbour the recipe never mentions: a search form -->
+  <form action="" method="get" role="search"><label>Find in this site <input name="q" type="search"></label> <button>Find</button></form>
+</header>
+
+<main>
+<article>
+<h1>Seed library</h1>
+<p id="prose">The library lends seed in spring and asks for some back in autumn. A packet that nobody returns is not replaced until somebody grows it out again.</p>
+
+<h2>Add a packet</h2>
+<form action="/batches" method="post" id="add">
+  <label>Batch <input name="batch" required></label>
+  <button>Save the batch</button>
+  <span role="status" id="line"></span>
+</form>
+
+<h2>Batches</h2>
+<ul id="batches">
+  <li>Borlotto bean
+    <form action="/batches/1/remove" method="post"><button>Remove Borlotto bean</button></form></li>
+  <li>Removed: Chicory. Kept until 25 January.
+    <form action="/batches/2/restore" method="post"><button>Restore Chicory</button></form></li>
+</ul>
+
+<h2>Deposit</h2>
+<!-- someone else's change: the field -->
+<p id="deposit-row"><label>Deposit for a packet, in euros <input id="deposit" value="8.50" inputmode="decimal"></label></p>
+
+<h2>Labels</h2>
+<button type="button" id="print">Print twelve labels</button>
+<p role="status" id="sum"></p>
+<div id="run" role="log" aria-live="off" aria-label="Print run" tabindex="0"><ol></ol></div>
+
+<p><button type="button" id="open">About the deposit</button></p>
+<dialog id="about" aria-label="About the deposit">
+  <p>The deposit comes back with the seed.</p>
+  <p role="status" id="in-dialog"></p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<h2 id="log-title">What went on</h2>
+<ol id="log" aria-labelledby="log-title">
+  <li><time datetime="2026-12-25T17:05">Dec 25, 2026, 5:05 PM</time> Removed Chicory.</li>
+</ol>
+</article>
+</main>
+
+<!-- the recipe's first script, unchanged -->
+<script type="module">
+const [line, batches, log] = ['line', 'batches', 'log'].map((id) => document.getElementById(id))
+const make = (tag, ...content) => {
+  const element = document.createElement(tag)
+  element.append(...content)
+  return element
+}
+
+// The history. It is not live: what is news has been said already.
+function record(said) {
+  const now = new Date()
+  const time = make('time', now.toLocaleString(document.documentElement.lang, { dateStyle: 'medium', timeStyle: 'short' }))
+  time.dateTime = now.toISOString()
+  log.append(make('li', time, ' ', said))
+}
+
+// The server answers { said, row }: a sentence, and the batch as it now stands. A refusal has no row.
+const ask = (form) => fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)) })
+  .then((answer) => answer.json())
+  .catch(() => ({ said: 'No answer came. We do not know whether this was done.' }))
+
+let waiting = false
+document.addEventListener('submit', async (event) => {
+  event.preventDefault()
+  if (waiting) return
+  waiting = true
+  const form = event.target, old = form.closest('li')
+  const { said, row } = await ask(form)
+  waiting = false
+  record(said)
+  line.textContent = ''
+  if (form.nextElementSibling?.role === 'alert') form.nextElementSibling.remove()
+  if (!row) { // it stays beside what failed
+    const box = make('div', make('p', said))
+    box.role = 'alert'
+    form.after(box)
+  } else if (!old) { // the echo
+    batches.insertAdjacentHTML('beforeend', row)
+    line.textContent = said
+  } else { // the new row says what happened, in the place where it happened
+    const here = old.contains(document.activeElement) || document.activeElement === document.body
+    old.insertAdjacentHTML('afterend', row)
+    const fresh = old.nextElementSibling
+    old.remove()
+    fresh.tabIndex = -1
+    if (here) fresh.focus()
+    else line.textContent = said
+  }
+})
+</script>
+
+<!-- the recipe's print run script, unchanged, plus a caller it leaves to the app -->
+<script type="module">
+const run = document.getElementById('run'), sum = document.getElementById('sum')
+const failed = []
+let printed = 0
+// The app calls this, in this module, as the answer for each label arrives.
+function answered(label, ok) {
+  const atEnd = run.scrollHeight - run.scrollTop - run.clientHeight < 2
+  const item = document.createElement('li')
+  item.textContent = ok ? `Label ${label} printed` : `Label ${label} did not print`
+  run.firstElementChild.append(item)
+  if (atEnd) run.scrollTop = run.scrollHeight
+  ok ? printed++ : failed.push(label)
+  sum.textContent = `${printed} of 12 printed.` + (failed.length ? ` Did not print: ${failed.join(', ')}.` : '')
+}
+
+document.getElementById('print').addEventListener('click', () => {
+  for (let n = 1; n <= 12; n++) setTimeout(() => answered(n, n !== 7), n * 20)
+})
+</script>
+
+<!-- guessed: the recipe gives the alert's markup and leaves the script to another recipe -->
+<script type="module">
+const field = document.getElementById('deposit'), log = document.getElementById('log')
+document.getElementById('open').addEventListener('click', () => document.getElementById('about').showModal())
+function record(said) {
+  const li = document.createElement('li'), time = document.createElement('time'), now = new Date()
+  time.dateTime = now.toISOString()
+  time.textContent = now.toLocaleString('en', { dateStyle: 'medium', timeStyle: 'short' })
+  li.append(time, ' ', said)
+  log.append(li)
+}
+// The app calls this when another person has changed the value.
+window.changed = (who, value) => {
+  const using = document.activeElement === field || field.value !== field.defaultValue
+  const said = `${who} changed the deposit to ${value} €.`
+  record(said)
+  document.querySelector('#conflict')?.remove()
+  if (!using) { field.value = field.defaultValue = value; return }
+  const box = document.createElement('div'), p = document.createElement('p')
+  box.id = 'conflict'
+  box.role = 'alert'
+  p.textContent = `${said} Your field says ${field.value} €.`
+  const choose = (text, chosen) => {
+    const b = document.createElement('button')
+    b.type = 'button'
+    b.textContent = text
+    b.onclick = () => { field.value = chosen(); field.defaultValue = value; box.remove(); field.focus() }
+    return b
+  }
+  box.append(p, choose(`Take theirs, ${value} €`, () => value), ' ', choose(`Keep mine, ${field.value} €`, () => field.value))
+  document.getElementById('deposit-row').after(box)
+}
+</script>
+</html>

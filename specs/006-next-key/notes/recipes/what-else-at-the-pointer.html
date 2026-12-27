@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A menu at the pointer: two candidates</title>
+<link rel="stylesheet" href="../../../../dist/insufferable.css">
+<style>
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 2rem; padding: 1rem; }
+  td { padding: .75rem .5rem; }
+  /* The one thing an app must write to place the menu by coordinates: menu.css places it by its source. */
+  .at-pointer { position: fixed; inset: auto; margin: 0; position-area: none; position-try-fallbacks: none; }
+  #log { grid-column: 1 / -1; font: .8rem/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
+</style>
+<main>
+  <p style="grid-column: 1 / -1; margin: 0">Try each table: right click (hold a moment), Control with click, a long press, Tab to a row then Shift and F10 or the menu key, the "More" button, a right click on the link and on selected words. Every event heard is written below. The third row cannot take the focus.</p>
+
+  <section id="one">
+    <h2>One: on release, as practical-pig</h2>
+    <table aria-label="Fruit, candidate one"><tbody></tbody></table>
+    <insufferable-menu class="at-pointer" id="menu-one" popover></insufferable-menu>
+  </section>
+  <section id="two">
+    <h2>Two: one contextmenu listener</h2>
+    <table aria-label="Fruit, candidate two"><tbody></tbody></table>
+    <insufferable-menu class="at-pointer" id="menu-two" popover></insufferable-menu>
+  </section>
+
+  <p><button id="elsewhere">Elsewhere</button> <button id="clear">Clear the log</button></p>
+  <ol id="log" aria-label="Events heard"></ol>
+</main>
+
+<script type="module" src="../../../../dist/components/menu.js"></script>
+<script type="module">
+const $ = (selector) => document.querySelector(selector)
+const say = (text) => { const li = document.createElement('li'); li.textContent = text; $('#log').append(li) }
+$('#clear').onclick = () => $('#log').replaceChildren()
+say(navigator.userAgent)
+
+for (const type of ['pointerdown', 'pointerup', 'pointercancel', 'contextmenu', 'keydown', 'keyup']) {
+  addEventListener(type, (event) => {
+    if (!event.target.closest?.('section')) return
+    if (type.startsWith('key') && !['ContextMenu', 'F10', 'Escape'].includes(event.key)) return
+    const where = event.target.closest('tr')?.dataset.name ?? event.target.closest('insufferable-menu')?.id ?? event.target.localName
+    say(type.startsWith('key')
+      ? `${type} ${event.shiftKey ? 'Shift+' : ''}${event.key} on ${where}`
+      : `${type} on ${where}: pointerType "${event.pointerType ?? '(none)'}", button ${event.button}, buttons ${event.buttons}${event.ctrlKey ? ', Control' : ''}`)
+  }, true)
+}
+
+// The rows and the items, the same for both.
+for (const section of document.querySelectorAll('section')) {
+  section.querySelector('tbody').innerHTML = ['Champion', 'Vranja', 'Leskovac'].map((name, i) =>
+    `<tr data-name="${name}"${i < 2 ? ' tabindex="0"' : ''}><td><span>${name}</span></td><td><span class="words">ripe in October</span> <a href="#notes-${name}">notes</a></td><td><button class="more" aria-label="Actions for ${name}">More</button></td></tr>`).join('')
+  const menu = section.querySelector('insufferable-menu')
+  menu.innerHTML = '<button>Duplicate</button><button>Delete</button>'
+  menu.addEventListener('click', (event) => { const b = event.target.closest('button'); if (b) say(`chose ${b.textContent} for ${menu.getAttribute('aria-label')}`) })
+  menu.addEventListener('toggle', (event) => say(`${menu.id} ${event.newState} (${menu.getAttribute('aria-label')})`))
+}
+
+const options = window.options = { source: true }
+
+// Shared: place the menu at a point, inside the window.
+function place(menu, row, x, y) {
+  menu.setAttribute('aria-label', `Actions for ${row.dataset.name}`)
+  menu.showPopover(options.source ? { source: row } : undefined)
+  menu.style.left = `${Math.max(8, Math.min(x, innerWidth - menu.offsetWidth - 8))}px`
+  menu.style.top = `${Math.max(8, Math.min(y, innerHeight - menu.offsetHeight - 8))}px`
+}
+const corner = (row) => { const r = row.cells[0].getBoundingClientRect(); return [r.left + 16, r.bottom] }
+const rowOf = (event) => event.target.closest('tbody tr')
+const isMenuKey = (event) => event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey)
+
+// The visible road, the same for both.
+for (const section of document.querySelectorAll('section')) {
+  section.addEventListener('click', (event) => {
+    const button = event.target.closest('button.more')
+    if (button) { const r = button.getBoundingClientRect(); place(section.querySelector('insufferable-menu'), rowOf(event), r.left, r.bottom) }
+  })
+}
+
+// ---- Candidate one, after practical-pig app/pick.html ----
+{
+  const table = $('#one table'), menu = $('#menu-one')
+  let opened = null
+  const open = (row, x, y) => { opened = row; place(menu, row, x, y); menu.querySelector('button').focus() }
+  table.addEventListener('contextmenu', (event) => event.preventDefault())
+  table.addEventListener('pointerup', (event) => { const row = rowOf(event); if (row && (event.button === 2 || (event.button === 0 && event.ctrlKey))) setTimeout(open, 0, row, event.clientX, event.clientY) })
+  table.addEventListener('keydown', (event) => { const row = rowOf(event); if (row && isMenuKey(event)) { event.preventDefault(); open(row, ...corner(row)) } })
+  menu.addEventListener('toggle', (event) => {
+    if (event.newState !== 'closed' || !opened || options.noReturn) return
+    const row = opened; opened = null
+    if (document.activeElement === document.body || menu.contains(document.activeElement)) row.focus()
+  })
+}
+
+// ---- Candidate two ----
+{
+  const table = $('#two table'), menu = $('#menu-two')
+
+  // Is a pointer down, and was it put down on selected text? Ask at the press: some systems then select the word under it.
+  let held = false, selected = false
+  addEventListener('pointerdown', (event) => { const s = getSelection(); held = true; selected = !s.isCollapsed && s.containsNode(event.target, true) }, true)
+  addEventListener('keydown', () => { held = selected = false }, true)
+  for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { held = false }, true)
+
+  table.addEventListener('contextmenu', (event) => {
+    const row = rowOf(event)
+    // A link and selected text keep the browser's menu.
+    if (!row || selected || event.target.closest('a[href]')) return
+    event.preventDefault()
+    const open = () => place(menu, row, event.clientX, event.clientY)
+    if (!held) return open()
+    const release = new AbortController()
+    for (const type of ['pointerup', 'pointercancel'])
+      addEventListener(type, () => { release.abort(); setTimeout(open) }, { capture: true, signal: release.signal })
+  })
+  table.addEventListener('keydown', (event) => {
+    const row = rowOf(event)
+    if (!row || !isMenuKey(event)) return
+    event.preventDefault()
+    place(menu, row, ...corner(row))
+  })
+  menu.addEventListener('contextmenu', (event) => event.preventDefault()) // a contextmenu that follows the key lands in the menu
+}
+
+// For the probe only: open directly on contextmenu, the control.
+window.direct = () => {
+  const table = $('#two table'), copy = table.cloneNode(true)
+  table.replaceWith(copy)
+  copy.addEventListener('contextmenu', (event) => { const row = rowOf(event); if (!row) return; event.preventDefault(); place($('#menu-two'), row, event.clientX + (options.away ?? 0), event.clientY + (options.away ?? 0)) })
+}
+window.ready = true
+</script>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take it away, and let me have it back</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<style>
+  body { padding: 1rem; max-inline-size: 40rem; }
+  ul { padding-inline-start: 1.25rem; }
+  li { margin-block: .5rem; }
+</style>
+
+<h1>The quince ledger</h1>
+<p>In this specimen the browser's own storage (<code>localStorage</code>) stands in for the server.</p>
+<p><button type="button" id="over">Start the page over</button></p>
+<p role="status" id="said"></p>
+
+<h2>Batches on the shelf</h2>
+<ul id="batches">
+  <li data-name="Quince paste, 12 jars"><span>Quince paste, 12 jars</span> <button type="button" data-take>Take Quince paste, 12 jars, off the list</button></li>
+  <li data-name="Quince jelly, 8 jars"><span>Quince jelly, 8 jars</span> <button type="button" data-take>Take Quince jelly, 8 jars, off the list</button></li>
+  <li data-name="Poached quince, 6 jars"><span>Poached quince, 6 jars</span> <button type="button" data-take>Take Poached quince, 6 jars, off the list</button></li>
+  <li data-name="Quince vinegar, 3 bottles"><span>Quince vinegar, 3 bottles</span> <button type="button" data-take>Take Quince vinegar, 3 bottles, off the list</button></li>
+  <li data-name="Dried quince, 2 bags"><span>Dried quince, 2 bags</span> <button type="button" data-take>Take Dried quince, 2 bags, off the list</button></li>
+</ul>
+
+<h2>Sugar for the next batch</h2>
+<form id="next">
+<fieldset class="properties">
+  <legend>Recipe</legend>
+  <div class="property">
+    <span></span>
+    <label for="amount">Sugar</label>
+    <input id="amount" value="600 g" aria-describedby="conflict">
+    <div role="alert" class="warn" id="conflict" tabindex="-1">
+      <p>Changed elsewhere to <data value="650 g">650 g</data></p>
+      <div>
+        <button type="button" class="plain" commandfor="amount" command="--accept">Take theirs, 650 g</button>
+        <button type="button" class="plain" commandfor="amount" command="--dismiss">Keep mine</button>
+      </div>
+    </div>
+  </div>
+</fieldset>
+<p><button class="solid">Save the batch</button></p>
+</form>
+
+<h2>A note</h2>
+<p><button type="button" id="write" commandfor="note" command="show-modal">Write a note</button></p>
+<dialog id="note" aria-labelledby="note-title">
+  <header>
+    <h2 id="note-title">Write a note</h2>
+    <button type="button" class="plain" commandfor="note" command="close">Close</button>
+  </header>
+  <label>Note <textarea id="draft" rows="5"></textarea></label>
+  <footer><button type="button" class="solid" id="keep">Save the note</button></footer>
+</dialog>
+<p id="kept" hidden></p>
+
+<section id="notebook">
+  <h2 tabindex="-1">The Quince notebook</h2>
+  <p>Fourteen pages of ripening dates and weights. Ada and Bruno write in it too.</p>
+  <p><button type="button" commandfor="bin" command="show-modal">Delete the notebook</button></p>
+</section>
+<dialog id="bin" class="small" role="alertdialog" aria-labelledby="bin-title" aria-describedby="bin-lost">
+  <header><h2 id="bin-title">Delete the Quince notebook?</h2></header>
+  <p id="bin-lost">All fourteen pages go, for you, Ada and Bruno. No copy is kept and it cannot be brought back.</p>
+  <form method="dialog">
+    <footer>
+      <button type="submit" class="plain" value="cancel" autofocus>Cancel</button>
+      <button type="submit" class="solid" value="delete">Delete the notebook</button>
+    </footer>
+  </form>
+</dialog>
+
+<script type="module">
+  const key = 'let-me-have-it-back';
+  const store = { removed: {}, draft: '', note: '', gone: false, ...JSON.parse(localStorage.getItem(key) ?? '{}') };
+  const save = () => localStorage.setItem(key, JSON.stringify(store));
+  const say = (words) => { said.textContent = words; };
+  const day = (at) => new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+  const time = (at) => new Date(at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+  // 1. A removed record stays in its place, as a line with its way back.
+  const draw = (li) => {
+    const name = li.dataset.name, at = store.removed[name];
+    li.innerHTML = at
+      ? `<span>Taken off: ${name}, on ${day(at)} at ${time(at)}. Kept until ${day(at + 30 * 864e5)}.</span> <button type="button" data-back>Put it back: ${name}</button>`
+      : `<span>${name}</span> <button type="button" data-take>Take ${name}, off the list</button>`;
+  };
+  for (const li of batches.children) draw(li);
+  batches.addEventListener('click', ({ target }) => {
+    const button = target.closest('button');
+    if (!button) return;
+    const li = button.closest('li'), name = li.dataset.name;
+    if (button.hasAttribute('data-take')) store.removed[name] = Date.now();
+    else delete store.removed[name];
+    save();
+    draw(li);
+    say(`${store.removed[name] ? 'Taken off' : 'Back on the list'}: ${name}.`);
+    li.tabIndex = -1;
+    li.focus(); // the line, not a button: a key still held finds nothing to press
+  });
+
+  // 3. A note: closing keeps the words. The draft ends when something else holds them: here, the note under the button.
+  const waiting = () => {
+    write.textContent = store.draft ? 'Write a note (a draft is waiting)' : 'Write a note';
+    kept.hidden = !store.note;
+    kept.textContent = `Saved: ${store.note}`;
+  };
+  draft.value = store.draft;
+  waiting();
+  draft.addEventListener('input', () => { store.draft = draft.value; save(); waiting(); });
+  keep.addEventListener('click', () => {
+    if (!draft.value) return note.close();
+    store.note = draft.value;
+    draft.value = store.draft = '';
+    save();
+    waiting();
+    note.close();
+    say('Note saved.');
+  });
+
+  // 2. The notebook: asked first, not kept.
+  const gone = () => {
+    notebook.innerHTML = '<h2 tabindex="-1">The Quince notebook is deleted</h2><p>It is gone for you, Ada and Bruno.</p>';
+  };
+  if (store.gone) gone();
+  bin.addEventListener('close', () => {
+    if (bin.returnValue !== 'delete') return;
+    store.gone = true;
+    save();
+    gone();
+    say('The Quince notebook is deleted.');
+    notebook.querySelector('h2').focus();
+  });
+
+  // 4. A figure written over: the field and the notice exchange their values, so neither is lost until the notice is closed.
+  const conflict = document.getElementById('conflict');
+  let held = conflict.querySelector('data').value;
+  next.addEventListener('command', ({ target: field, command, source }) => {
+    if (command === '--accept') {
+      const fresh = field.cloneNode(true); // a fresh field has no old undo to go wrong
+      fresh.value = held;
+      held = field.value;
+      field.replaceWith(fresh);
+      conflict.role = 'note';
+      conflict.classList.remove('warn');
+      conflict.querySelector('p').textContent = `Replaced: ${held}`;
+      source.textContent = `Put ${held} back`;
+      conflict.querySelector('[command="--dismiss"]').textContent = 'Close';
+      conflict.focus(); // the words, not a field: a key still held would send the form
+    } else if (command === '--dismiss') {
+      conflict.remove();
+      field.focus();
+    }
+  }, true);
+  next.addEventListener('keydown', (event) => { if (event.repeat && event.key === 'Enter') event.preventDefault(); });
+  let sent = 0;
+  next.addEventListener('submit', (event) => {
+    event.preventDefault();
+    say(`Batch saved with ${document.getElementById('amount').value}, press ${++sent}.`);
+  });
+
+  over.addEventListener('click', () => { localStorage.removeItem(key); location.reload(); });
+</script>

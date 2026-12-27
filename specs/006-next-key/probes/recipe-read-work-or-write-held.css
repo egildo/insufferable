@@ -1,0 +1,12 @@
+/* A first column of row headers held at the start, in <insufferable-table> without `grid`. The smallest that worked. */
+insufferable-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background-color: var(--ins-color-surface);
+}
+
+/* The kit already makes the header's cells sticky, at the top, on a ground. The corner also holds at the start, over its neighbours. */
+insufferable-table thead th:first-child {
+  inset-inline-start: 0;
+  z-index: 1;
+}

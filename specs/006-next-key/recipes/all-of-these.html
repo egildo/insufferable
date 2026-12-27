@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All of these, and only these</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<style>
+  body { max-inline-size: 44rem; margin-inline: auto; padding: 1rem }
+  pre { white-space: pre-wrap }
+</style>
+
+<h1>Fruit orders</h1>
+
+<!-- Outside the form, so that Enter in the search field does not send the orders. -->
+<div id="filter" hidden>
+  <p><label>Find <input id="find" type="search"></label>
+     <label><input id="unpaid" type="checkbox"> Unpaid only</label></p>
+  <fieldset>
+    <legend>What the filter narrows</legend>
+    <label><input type="radio" name="meaning" value="choice" checked> The choice: a row that is filtered out is not sent</label><br>
+    <label><input type="radio" name="meaning" value="view"> Only the view: a ticked row stays chosen out of sight</label>
+  </fieldset>
+</div>
+
+<form id="orders" method="get">
+  <h2>This week</h2>
+  <table>
+    <caption>Orders 41 to 46, the first page of 40</caption>
+    <thead>
+      <tr>
+        <th scope="col"><input type="checkbox" id="all" aria-label="Select all orders shown" hidden></th>
+        <th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Quinces</th><th scope="col">Paid</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><input type="checkbox" name="order" value="41" aria-label="Select order 41"></td>
+        <th scope="row">41</th><td>Marta Ilić</td><td>Champion, 12 kg</td>
+        <td><input type="checkbox" name="paid" value="41" aria-label="Order 41 is paid"></td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" name="order" value="42" aria-label="Select order 42"></td>
+        <th scope="row">42</th><td>Pekara Sunce</td><td>Vranja, 30 kg</td>
+        <td><input type="checkbox" name="paid" value="42" aria-label="Order 42 is paid" checked></td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" name="order" value="43" aria-label="Select order 43"></td>
+        <th scope="row">43</th><td>Dragan Perić</td><td>Champion, 5 kg</td>
+        <td><input type="checkbox" name="paid" value="43" aria-label="Order 43 is paid" checked></td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" name="order" value="44" aria-label="Select order 44"></td>
+        <th scope="row">44</th><td>Ana Kostić</td><td>Vranja, 8 kg</td>
+        <td><input type="checkbox" name="paid" value="44" aria-label="Order 44 is paid"></td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" name="order" value="45" aria-label="Select order 45"></td>
+        <th scope="row">45</th><td>Bistro Dunja</td><td>Leskovac, 20 kg</td>
+        <td><input type="checkbox" name="paid" value="45" aria-label="Order 45 is paid"></td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" name="order" value="46" aria-label="Select order 46"></td>
+        <th scope="row">46</th><td>Nikola Savić</td><td>Vranja, 15 kg</td>
+        <td><input type="checkbox" name="paid" value="46" aria-label="Order 46 is paid"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><button type="button" id="every" hidden>Select all 40 orders</button></p>
+  <input type="hidden" name="scope" value="all-40" disabled>
+  <p>
+    <output name="count" id="count"></output>
+    <button name="do" value="print">Print</button>
+    <button name="do" value="delete">Delete</button>
+  </p>
+</form>
+
+<section id="result" hidden>
+  <h2>What the form would send</h2>
+  <pre id="sends"></pre>
+  <p id="sent">Nothing has been sent yet.</p>
+</section>
+
+<script>
+  const form = document.getElementById('orders')
+  const find = document.getElementById('find')
+  const all = document.getElementById('all')
+  const every = document.getElementById('every')
+  const scope = form.elements.scope
+  const rows = () => [...form.querySelector('table').tBodies].flatMap((body) => [...body.rows])
+  const box = (row) => row.querySelector('[name=order]') // the box that speaks for the row, if it has one
+  const shown = () => rows().filter((row) => !row.hidden && box(row))
+
+  // The header's box reports the rows that show.
+  function header() {
+    const ticked = shown().filter((row) => box(row).checked).length
+    all.disabled = shown().length === 0
+    all.checked = ticked > 0 && ticked === shown().length
+    all.indeterminate = ticked > 0 && ticked < shown().length
+  }
+
+  // The words report what the form will send, and what it will not.
+  function count() {
+    const ticked = rows().filter((row) => box(row)?.checked)
+    const chosen = ticked.filter((row) => !box(row).disabled)
+    const unseen = chosen.filter((row) => row.hidden).length
+    const aside = ticked.length - chosen.length
+    form.elements.count.value = !scope.disabled ? 'All 40 orders chosen, on every page'
+      : (chosen.length ? `${chosen.length} chosen` : 'None chosen')
+        + (unseen ? `, ${unseen} of them not shown` : '')
+        + (aside ? `. ${aside} more ticked, set aside by the filter` : '')
+    document.getElementById('sends').textContent = lines(new FormData(form))
+  }
+
+  function filter() {
+    const word = find.value.trim().toLowerCase()
+    for (const row of rows()) {
+      row.hidden = !row.textContent.toLowerCase().includes(word)
+        || (document.getElementById('unpaid').checked && row.querySelector('[name=paid]').checked)
+      if (box(row)) box(row).disabled = row.hidden && document.querySelector('[value=choice]').checked
+    }
+    scope.disabled = true
+    every.disabled = rows().some((row) => box(row)?.disabled) // the 40 are not what the filter shows
+    header()
+    count()
+  }
+
+  form.addEventListener('change', (event) => {
+    if (event.target === all) for (const row of shown()) box(row).checked = all.checked
+    scope.disabled = true // a tick by hand: no longer all 40
+    header()
+    count()
+  })
+
+  every.addEventListener('click', () => {
+    for (const row of rows()) if (box(row)) box(row).checked = true
+    scope.disabled = false
+    header()
+    count()
+  })
+
+  // Only for this specimen: say what would be sent, and send nothing.
+  const lines = (data) => [...data].map(([name, value]) => `${name}=${value}`).join('\n') || '(nothing)'
+  form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    document.getElementById('sent').textContent = `Sent by ${event.submitter.textContent}: ` + lines(new FormData(form, event.submitter)).replaceAll('\n', ', ')
+  })
+
+  for (const part of [document.getElementById('filter'), all, every, document.getElementById('result')]) part.hidden = false
+  document.getElementById('filter').addEventListener('input', filter)
+  addEventListener('pageshow', filter) // Back and Reload may bring back ticks, or a word in the field
+  filter()
+</script>

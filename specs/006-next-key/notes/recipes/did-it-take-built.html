@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>The harvest</title>
+<!-- Built from recipes/did-it-take.md alone. Its server is in did-it-take-built.mjs. Lines marked GUESS are not in the recipe. -->
+<article>
+  <h1>The harvest</h1>
+  <form id="batch" action="/batches" method="post">
+    <input type="hidden" name="key" value="k-1">
+    <p><label>Fruit <input name="fruit" required></label></p>
+    <p><label>Kilos <input name="kilos" inputmode="decimal" required></label></p>
+    <button name="do" value="add">Add the batch</button>
+    <button name="do" value="label">Add it and print a label</button>
+    <button type="button" id="stop" hidden>Stop waiting</button><!-- GUESS: place, words, when shown -->
+    <button type="button" id="last" aria-pressed="false">Show last year</button>
+  </form>
+  <p id="said" role="status"></p>
+  <p id="year" hidden>Last year: 14 batches, 61 kg.</p>
+
+  <h2>Today</h2>
+  <ul id="today"><!--today--></ul><!-- GUESS: the recipe never says how this list learns of an addition -->
+
+  <p>
+    <button type="button" id="send" aria-disabled="true" aria-describedby="why">Send to the printer</button>
+    <span id="why">The printer is switched off.</span>
+  </p>
+
+  <h2>Who picked what</h2>
+  <form id="find" action="/picked">
+    <label>Picker <select name="picker"><option>Ada</option><option>Bruno</option></select></label>
+    <button>Show</button>
+  </form>
+  <p id="state" role="status"></p>
+  <div id="rows"><!--rows--></div>
+</article>
+
+<script>
+{
+  const [form, said, last, year, stop] = ['batch', 'said', 'last', 'year', 'stop'].map((id) => document.getElementById(id))
+  const { key, fruit, kilos } = form.elements
+  const read = (button) => new URLSearchParams(new FormData(form, button))
+  let waiting = false
+  let added
+  let stopper // GUESS
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault()
+    if (waiting) return
+    waiting = true
+    const button = event.submitter
+    if (added && String(read(button)) !== added.sent) [key.value, added] = [added.next, null]
+    const body = read(button)
+    const what = `${fruit.value}, ${kilos.value} kg`
+    said.textContent = `Adding ${what}…`
+    button?.setAttribute('aria-busy', 'true')
+    let words = `We could not tell whether ${what} was added. Press again: it will not be added twice.`
+    stopper = new AbortController() // GUESS
+    stop.hidden = false // GUESS
+    try {
+      const answer = await fetch(form.action, { method: 'POST', body, headers: { Accept: 'application/json' }, signal: AbortSignal.any([stopper.signal, AbortSignal.timeout(10_000)]) })
+      const reply = await answer.json()
+      if (reply.words) words = reply.words
+      if (answer.ok) added = { sent: String(body), next: reply.key }
+      else if (reply.key) key.value = reply.key
+    } catch {
+      if (stopper.signal.aborted) words = `You stopped waiting. ${what} may still be added.` // GUESS
+    }
+    if (document.activeElement === stop) button?.focus() // GUESS: "the button that sent"
+    stop.hidden = true
+    said.textContent = words
+    button?.removeAttribute('aria-busy')
+    waiting = false
+  })
+  stop.addEventListener('click', () => stopper.abort())
+
+  last.addEventListener('click', () => {
+    year.hidden = !year.hidden
+    last.setAttribute('aria-pressed', String(!year.hidden))
+  })
+}
+{
+  const send = document.getElementById('send')
+  send.addEventListener('click', () => {
+    if (send.getAttribute('aria-disabled') === 'true') return
+    // send it
+  })
+}
+{
+  const [find, state, rows] = ['find', 'state', 'rows'].map((id) => document.getElementById(id))
+  let latest = 0
+  let shown
+
+  find.addEventListener('submit', async (event) => {
+    event.preventDefault()
+    const mine = ++latest
+    const picker = find.elements.picker.value
+    if (picker !== shown) [shown, rows.innerHTML] = [null, '']
+    state.textContent = `Reading ${picker}'s batches…`
+    let list = null
+    try {
+      const answer = await fetch(`${find.action}?${new URLSearchParams({ picker })}`, { signal: AbortSignal.timeout(10_000) })
+      if (answer.ok) list = await answer.text()
+    } catch {}
+    if (mine !== latest) return
+    if (list === null) {
+      state.textContent = shown ? `We could not read ${picker}'s batches again. These are from before.`
+        : `We could not load ${picker}'s batches. There may be some. Press Show to try again.`
+      return
+    }
+    [shown, rows.innerHTML] = [picker, list]
+    state.textContent = list ? `${picker}'s batches, as of now.` : `${picker} has no batches yet.`
+  })
+}
+</script>

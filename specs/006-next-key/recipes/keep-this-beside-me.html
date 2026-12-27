@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quince batches</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<style>
+  body { margin: 1rem; }
+  .desk { display: grid; gap: 1rem; align-items: start; overflow-wrap: anywhere; }
+  #panel { box-sizing: border-box; padding: 1rem; }
+  #panel textarea { box-sizing: border-box; inline-size: 100%; }
+  :root:has(#ripe:checked) #list li:not([data-ripe]) { display: none; }
+  @media (width >= 48rem) {
+    .desk { grid-template-columns: 1fr auto; }
+    #panel { inline-size: 20rem; position: sticky; top: 1rem; max-block-size: calc(100vh - 2rem); overflow: auto; }
+  }
+</style>
+
+<h1>Quince batches</h1>
+<p data-js hidden><label>Find a batch <input id="find" type="search"></label></p>
+<p data-js hidden><button type="button" commandfor="filters" command="show-modal">Filters</button></p>
+
+<div class="desk">
+  <ul id="list">
+    <li data-weight="8 kg" data-store="Cellar, shelf 1" data-ripe><a href="/batches/1">Batch 1, Vranja</a>, 3 October <button type="button" aria-label="Show batch 1" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="15 kg" data-store="Cold store" data-ripe><a href="/batches/2">Batch 2, Champion</a>, 4 October <button type="button" aria-label="Show batch 2" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="22 kg" data-store="Cellar, shelf 2"><a href="/batches/3">Batch 3, Meech</a>, 5 October <button type="button" aria-label="Show batch 3" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="12 kg" data-store="Kitchen crate" data-ripe><a href="/batches/4">Batch 4, Smyrna</a>, 6 October <button type="button" aria-label="Show batch 4" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="19 kg" data-store="Loft, north side" data-ripe><a href="/batches/5">Batch 5, Portugal</a>, 7 October <button type="button" aria-label="Show batch 5" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="9 kg" data-store="Cellar, shelf 1"><a href="/batches/6">Batch 6, Vranja</a>, 8 October <button type="button" aria-label="Show batch 6" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="16 kg" data-store="Cold store" data-ripe><a href="/batches/7">Batch 7, Champion</a>, 9 October <button type="button" aria-label="Show batch 7" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="23 kg" data-store="Cellar, shelf 2" data-ripe><a href="/batches/8">Batch 8, Meech</a>, 10 October <button type="button" aria-label="Show batch 8" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="13 kg" data-store="Kitchen crate"><a href="/batches/9">Batch 9, Smyrna</a>, 11 October <button type="button" aria-label="Show batch 9" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="20 kg" data-store="Loft, north side" data-ripe><a href="/batches/10">Batch 10, Portugal</a>, 12 October <button type="button" aria-label="Show batch 10" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="10 kg" data-store="Cellar, shelf 1" data-ripe><a href="/batches/11">Batch 11, Vranja</a>, 13 October <button type="button" aria-label="Show batch 11" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="17 kg" data-store="Cold store"><a href="/batches/12">Batch 12, Champion</a>, 14 October <button type="button" aria-label="Show batch 12" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="24 kg" data-store="Cellar, shelf 2" data-ripe><a href="/batches/13">Batch 13, Meech</a>, 15 October <button type="button" aria-label="Show batch 13" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="14 kg" data-store="Kitchen crate" data-ripe><a href="/batches/14">Batch 14, Smyrna</a>, 16 October <button type="button" aria-label="Show batch 14" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="21 kg" data-store="Loft, north side"><a href="/batches/15">Batch 15, Portugal</a>, 17 October <button type="button" aria-label="Show batch 15" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="11 kg" data-store="Cellar, shelf 1" data-ripe><a href="/batches/16">Batch 16, Vranja</a>, 18 October <button type="button" aria-label="Show batch 16" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="18 kg" data-store="Cold store" data-ripe><a href="/batches/17">Batch 17, Champion</a>, 19 October <button type="button" aria-label="Show batch 17" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="8 kg" data-store="Cellar, shelf 2"><a href="/batches/18">Batch 18, Meech</a>, 20 October <button type="button" aria-label="Show batch 18" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="15 kg" data-store="Kitchen crate" data-ripe><a href="/batches/19">Batch 19, Smyrna</a>, 21 October <button type="button" aria-label="Show batch 19" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="22 kg" data-store="Loft, north side" data-ripe><a href="/batches/20">Batch 20, Portugal</a>, 22 October <button type="button" aria-label="Show batch 20" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="12 kg" data-store="Cellar, shelf 1"><a href="/batches/21">Batch 21, Vranja</a>, 23 October <button type="button" aria-label="Show batch 21" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="19 kg" data-store="Cold store" data-ripe><a href="/batches/22">Batch 22, Champion</a>, 24 October <button type="button" aria-label="Show batch 22" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="9 kg" data-store="Cellar, shelf 2" data-ripe><a href="/batches/23">Batch 23, Meech</a>, 25 October <button type="button" aria-label="Show batch 23" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="16 kg" data-store="Kitchen crate"><a href="/batches/24">Batch 24, Smyrna</a>, 26 October <button type="button" aria-label="Show batch 24" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+    <li data-weight="23 kg" data-store="Loft, north side" data-ripe><a href="/batches/25">Batch 25, Portugal</a>, 27 October <button type="button" aria-label="Show batch 25" aria-controls="panel" aria-expanded="false" data-js hidden>Show</button></li>
+  </ul>
+
+  <aside id="panel" class="pane" aria-labelledby="panel-title" hidden>
+    <h2 id="panel-title" tabindex="-1">Batch</h2>
+    <p><button type="button" id="close">Close</button></p>
+    <dl>
+      <dt>Weight</dt><dd id="weight"></dd>
+      <dt>Kept in</dt><dd id="store"></dd>
+    </dl>
+    <p><label>Note <textarea id="note" rows="3"></textarea></label></p>
+  </aside>
+</div>
+
+<dialog id="filters" class="drawer" aria-labelledby="filters-title">
+  <header>
+    <h2 id="filters-title">Filters</h2>
+    <button type="button" class="plain" commandfor="filters" command="close">Close</button>
+  </header>
+  <label><input type="checkbox" id="ripe"> Only ripe batches</label>
+</dialog>
+
+<script type="module">
+  const [list, find, panel, title, note] =
+    ['list', 'find', 'panel', 'panel-title', 'note'].map((id) => document.getElementById(id))
+  const notes = new Map() // by the batch's address, so a row drawn again, or a second one, finds its note
+  let opener, batch // the button last pressed, and the address of the batch on show
+
+  // Can the person see that the panel is there? Ask what is drawn where its heading should be.
+  const seen = () => {
+    const { left, top, height } = title.getBoundingClientRect()
+    return title.contains(document.elementFromPoint(left + 1, top + height / 2))
+  }
+
+  function show(button) {
+    opener?.setAttribute('aria-expanded', 'false')
+    opener = button
+    const row = button.closest('li, tr'), link = row.querySelector('a')
+    batch = link.href
+    title.textContent = link.textContent
+    document.getElementById('weight').textContent = row.dataset.weight
+    document.getElementById('store').textContent = row.dataset.store
+    note.value = notes.get(batch) ?? ''
+    panel.hidden = false
+    button.setAttribute('aria-expanded', 'true')
+    // Beside the list, the person stays where they are. Out of sight below it, they are taken there.
+    const place = seen() ? button : title // Safari does not focus a button that is clicked
+    place.focus()
+  }
+
+  function putAway() {
+    panel.hidden = true
+    opener?.setAttribute('aria-expanded', 'false')
+    const place = opener?.checkVisibility() ? opener : find // the row may be filtered away, or drawn again
+    place.focus()
+    place.scrollIntoView({ block: 'nearest' })
+  }
+
+  list.addEventListener('click', ({ target }) => {
+    const button = target.closest('button[aria-controls="panel"]')
+    if (button) button === opener && seen() ? putAway() : show(button)
+  })
+  document.getElementById('close').addEventListener('click', putAway)
+  note.addEventListener('input', () => { notes.set(batch, note.value) })
+
+  // The window crossed the break with the person inside: bring their field back into view.
+  matchMedia('(width >= 48rem)').addEventListener('change', () => {
+    if (panel.contains(document.activeElement)) document.activeElement.scrollIntoView({ block: 'nearest' })
+  })
+
+  function filter() {
+    for (const row of list.children) row.hidden = !row.querySelector('a').textContent.toLowerCase().includes(find.value.toLowerCase())
+  }
+  find.addEventListener('input', filter)
+
+  for (const part of document.querySelectorAll('[data-js]')) part.hidden = false
+</script>
+</html>

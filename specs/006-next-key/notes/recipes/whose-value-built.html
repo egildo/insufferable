@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Bill 14</title>
+<style>
+  p:has(> [name=declare]:not(:checked)) > [type=color] { display: none }
+</style>
+
+<main>
+<article>
+<h1>Bill 14</h1>
+<ul><li>Binding, 3 copies <li>Delivery</ul>
+
+<h2>The name on the bill</h2>
+<dl>
+  <dt>Element</dt> <dd><code>p.name</code></dd>
+  <dt>Page</dt> <dd>1 of 3</dd>
+</dl>
+
+<!-- First form on the page on purpose: the recipe's script takes document.querySelector('form'). -->
+<form id="rule" action="/rules/name" method="post">
+  <fieldset>
+    <legend>What this rule says</legend>
+    <p data-otherwise="700">
+      <input type="checkbox" name="declare" value="font-weight" aria-label="Declare font-weight">
+      <label for="weight">font-weight</label>
+      <select id="weight" name="font-weight" aria-describedby="weight-source">
+        <option>400</option><option selected>700</option></select>
+      <small id="weight-source">unticked: 700 from <code>.name</code></small></p>
+    <p data-otherwise="#000000">
+      <input type="checkbox" name="declare" value="color" aria-label="Declare color" aria-describedby="color-source">
+      <label for="color">color</label>
+      <input type="color" id="color" name="color" value="#000000" aria-describedby="color-source">
+      <small id="color-source">unticked: black from <code>body</code></small></p>
+    <p data-otherwise="9 pt">
+      <input type="checkbox" name="declare" value="font-size" aria-label="Declare font-size" checked>
+      <label for="size">font-size</label>
+      <input id="size" name="font-size" value="11 pt" aria-describedby="size-source">
+      <small id="size-source">unticked: 9 pt from <code>body</code></small></p>
+  </fieldset>
+  <fieldset>
+    <legend>The seal beside it</legend>
+    <p data-otherwise="">
+      <input type="checkbox" name="declare" value="alt" aria-label="Declare alt">
+      <label for="alt">alt</label>
+      <input id="alt" name="alt" aria-describedby="alt-source">
+      <small id="alt-source">ticked and empty: a decoration; unticked: nobody has said</small></p>
+  </fieldset>
+  <button>Save</button>
+  <button type="reset">Reset</button>
+</form>
+
+<h2>The amount</h2>
+<form id="bill" action="/bill/amount" method="post">
+  <p><label for="amount">Amount</label> <input id="amount" name="amount" value="120,00 €">
+  <p><label for="vat">VAT number</label> <input id="vat" name="vat" disabled aria-describedby="vat-why">
+    <small id="vat-why">Not relevant: the bill is to a person.</small></p>
+  <button>Save</button>
+</form>
+
+<h2>Paper</h2>
+<form id="paper" action="/bill/paper" method="post">
+  <p><label for="size-of-paper">Paper</label>
+    <select id="size-of-paper" name="paper"><option selected>A4</option><option>Letter</option></select></p>
+  <div id="ask" hidden>
+    <p id="ask-words"></p>
+    <button type="button" value="no">No</button> <button type="button" value="yes">Go on</button>
+  </div>
+</form>
+
+<h2>To quote</h2>
+<p><code id="ref">BILL-2026-0014</code> <button type="button" id="copy">Copy</button> <output id="copied"></output></p>
+<p><label for="terms">Payment terms</label><br>
+  <textarea id="terms" readonly rows="3" cols="30">Payable within 30 days.
+Late payment bears interest.</textarea></p>
+</article>
+</main>
+
+<script>
+// Copied from the recipe, unchanged.
+// Touching a value ticks its mark. Clearing the mark puts the value in force back on show.
+const form = document.querySelector('form')
+form.addEventListener('input', ({ target }) => {
+  const row = target.closest('[data-otherwise]'), otherwise = row.dataset.otherwise
+  const mark = row.querySelector('[name=declare]'), value = form.elements[mark.value]
+  if (target === mark) {
+    row.typed = false
+    if (!mark.checked) value.value = otherwise
+  } else if (!mark.checked) {
+    mark.checked = row.typed = true
+  } else if (row.typed && value.value === '' && otherwise === '') {
+    mark.checked = row.typed = false // typed and taken back: still nobody has said
+  }
+})
+</script>
+
+<script>
+// Mine: "a script asks in place", which the recipe describes and does not write.
+const paper = document.querySelector('#paper'), ask = document.querySelector('#ask')
+const select = paper.elements.paper
+let agreed = select.value
+select.addEventListener('change', () => {
+  ask.hidden = select.value === agreed // any change takes the old question away; the new value asks its own
+  ask.querySelector('p').textContent = `Three pages use this paper. Set all three in ${select.value}?`
+})
+ask.addEventListener('click', ({ target }) => {
+  if (!target.value) return
+  if (target.value === 'yes') agreed = select.value
+  else select.value = agreed
+  ask.hidden = true
+  select.focus()
+})
+document.querySelector('#copy').addEventListener('click', async () => {
+  await navigator.clipboard.writeText(document.querySelector('#ref').textContent)
+  document.querySelector('#copied').textContent = 'Copied'
+})
+</script>

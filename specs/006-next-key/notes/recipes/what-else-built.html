@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>The quince kitchen</title>
+<!-- Built from recipes/what-else.md. The surroundings are an article, a list of orders inside a form, and a dialog outside it. -->
+<link rel="stylesheet" href="../../../../dist/insufferable.css">
+<script type="module" src="../../../../dist/components/menu.js"></script>
+<script type="module" src="../../../../dist/components/combobox.js"></script>
+
+<main>
+<article>
+<h1>The quince kitchen</h1>
+<p>Fruit is collected on Fridays.</p>
+
+<p><button type="button" commandfor="pages" command="toggle-popover">Kitchen pages</button></p>
+<div id="pages" popover>
+  <nav aria-label="Kitchen pages">
+    <ul>
+      <li><a href="#batches">Cook a batch</a></li>
+      <li><a href="#visits">Choose a day</a></li>
+      <li><a href="#storing">How to store them</a></li>
+    </ul>
+  </nav>
+</div>
+
+<details>
+  <summary>Why are they so hard?</summary>
+  <p>A quince is picked firm, and cooked slowly until it turns soft and pink.</p>
+</details>
+
+<h2 id="orders">This week's orders</h2>
+<p id="said" role="status"></p>
+<form id="delivery">
+  <ul aria-labelledby="orders" id="list">
+    <li data-order="Ada">
+      <strong>Ada</strong>, 2 kg, <a href="#storing">storing notes</a>
+      <label>Note <input name="note-ada"></label>
+      <button type="button" commandfor="m-ada" command="toggle-popover" aria-label="Actions for Ada's order">Actions</button>
+      <insufferable-menu id="m-ada" popover>
+          <button type="button" data-does="Duplicate">Duplicate</button>
+          <button type="button" data-does="Mark as paid">Mark as paid <kbd>P</kbd></button>
+          <button type="button" data-does="Send a reminder" aria-disabled="true">Send a reminder <small>(no address)</small></button>
+          <hr>
+          <button type="button" data-does="Delete" commandfor="ask" command="show-modal">Delete</button>
+        </insufferable-menu>
+    </li>
+    <li data-order="Bruno">
+      <strong>Bruno</strong>, 5 kg, <a href="#storing">storing notes</a>
+      <label>Note <input name="note-bruno"></label>
+      <button type="button" commandfor="m-bruno" command="toggle-popover" aria-label="Actions for Bruno's order">Actions</button>
+      <insufferable-menu id="m-bruno" popover>
+          <button type="button" data-does="Duplicate">Duplicate</button>
+          <button type="button" data-does="Mark as paid">Mark as paid <kbd>P</kbd></button>
+          <button type="button" data-does="Send a reminder">Send a reminder</button>
+          <hr>
+          <button type="button" data-does="Delete" commandfor="ask" command="show-modal">Delete</button>
+        </insufferable-menu>
+    </li>
+  </ul>
+  <p><label>Delivery day <input type="date" name="day"></label> <button>Save</button></p>
+</form>
+
+<h2>Printing</h2>
+<p>
+  <button type="button" data-does="Print">Print</button>
+  <button type="button" commandfor="ways" command="toggle-popover" aria-label="More ways to print">▾</button>
+</p>
+<insufferable-menu id="ways" popover>
+  <button type="button" data-does="Print to PDF">Print to PDF</button>
+  <button type="button" data-does="Print packing slips">Print packing slips</button>
+</insufferable-menu>
+
+<p><button type="button" commandfor="find" command="show-modal">Find a command</button></p>
+
+<h2 id="storing">Storing</h2>
+<p>Keep them apart, on a shelf in a cool room.</p>
+</article>
+</main>
+
+<dialog id="ask" class="small" role="alertdialog" aria-labelledby="ask-title">
+  <h2 id="ask-title">Delete this order?</h2>
+  <form method="dialog">
+    <footer>
+      <button value="cancel" class="plain" autofocus>Keep it</button>
+      <button value="delete" class="solid">Delete</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="find" aria-label="Find a command">
+  <insufferable-combobox results="{n} results" empty="No commands">
+    <label>Command <input id="wanted" list="commands" autofocus></label>
+    <datalist id="commands">
+      <option value="Print"><option value="Print to PDF"><option value="Print packing slips">
+    </datalist>
+  </insufferable-combobox>
+  <form method="dialog"><footer><button class="plain">Close</button></footer></form>
+</dialog>
+
+<script type="module">
+  const pages = document.getElementById('pages')
+  pages.addEventListener('click', (event) => { if (event.target.closest('a')) pages.hidePopover() })
+  document.addEventListener('focusin', (event) => { if (!event.target.closest('#pages, [commandfor="pages"]')) pages.hidePopover() })
+
+  let asked
+  const ask = document.getElementById('ask')
+  const say = (text) => { document.getElementById('said').textContent = text }
+  document.getElementById('delivery').addEventListener('submit', (event) => { event.preventDefault(); say('Saved the delivery.') })
+
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-does]')
+    if (!button) return
+    const order = button.closest('[data-order]')?.dataset.order
+    if (button.dataset.does === 'Delete') {
+      asked = order
+      document.getElementById('ask-title').textContent = `Delete ${order}'s order?`
+    } else say(`${button.dataset.does}: ${order ? `${order}'s order` : 'the whole list'}.`)
+  })
+  ask.addEventListener('close', () => {
+    if (ask.returnValue === 'delete') say(`Delete: ${asked}'s order.`)
+    ask.returnValue = ''
+  })
+
+  const rows = document.getElementById('list')
+
+  // P is heard by a row, except where it is being typed.
+  rows.addEventListener('keydown', (event) => {
+    if (event.key.toLowerCase() !== 'p' || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return
+    if (event.target.closest('input, textarea, select, [contenteditable]')) return
+    const paid = event.target.closest('[data-order]')?.querySelector('[data-does="Mark as paid"]')
+    if (!paid) return
+    event.preventDefault()
+    paid.click()
+  })
+
+  addEventListener('beforetoggle', (event) => {
+    if (event.newState !== 'open' || !event.target.matches('insufferable-menu')) return
+    event.target.removeAttribute('style')
+    event.source?.focus()
+  }, true)
+  addEventListener('click', (event) => {
+    const item = event.target.closest('insufferable-menu > button')
+    if (item?.ariaDisabled === 'true') {
+      event.preventDefault()
+      event.stopPropagation()
+    } else item?.parentElement.hidePopover()
+  }, true)
+
+  // The pointer
+  let held = false, selected = false, pending = null
+  addEventListener('pointerdown', (event) => {
+    const selection = getSelection()
+    held = true
+    selected = !selection.isCollapsed && selection.containsNode(event.target, true)
+  }, true)
+  addEventListener('keydown', () => { held = selected = false }, true)
+  for (const end of ['pointerup', 'pointercancel']) addEventListener(end, () => {
+    held = false
+    if (pending) setTimeout(pending)
+    pending = null
+  }, true)
+
+  rows.addEventListener('contextmenu', (event) => {
+    if (event.target.closest('insufferable-menu')) return event.preventDefault()
+    if (selected || event.target.closest('a[href]')) return
+    const button = event.target.closest('[data-order]')?.querySelector('[commandfor]')
+    if (!button) return
+    event.preventDefault()
+    const menu = document.getElementById(button.getAttribute('commandfor'))
+    const open = () => {
+      menu.showPopover({ source: button })
+      const left = Math.max(8, Math.min(event.clientX, innerWidth - menu.offsetWidth - 8))
+      const top = Math.max(8, Math.min(event.clientY, innerHeight - menu.offsetHeight - 8))
+      menu.style.cssText = `position-area: none; position-try-fallbacks: none; margin: 0; left: ${left}px; top: ${top}px`
+    }
+    if (held) pending = open
+    else open()
+  })
+  rows.addEventListener('keydown', (event) => {
+    if (event.key !== 'ContextMenu' && !(event.key === 'F10' && event.shiftKey)) return
+    if (event.target.closest('insufferable-menu')) return
+    const button = event.target.closest('[data-order]')?.querySelector('[commandfor]')
+    if (!button) return
+    event.preventDefault()
+    button.click()
+  })
+
+  // The search
+  const field = document.getElementById('wanted')
+  field.addEventListener('change', () => {
+    const button = [...document.querySelectorAll('button[data-does]')].find((b) => b.dataset.does === field.value)
+    if (!button) return
+    field.value = ''
+    document.getElementById('find').close()
+    button.click()
+  })
+</script>
+</html>

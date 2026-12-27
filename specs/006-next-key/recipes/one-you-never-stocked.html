@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I may type one you have never stocked</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<script type="module" src="../../../dist/components/combobox.js"></script>
+<style>
+  body { padding: 1rem; overflow-wrap: anywhere; }
+  form { display: grid; gap: 1rem; max-inline-size: 24rem; justify-items: start; }
+  form > div, form > insufferable-combobox, form > label, form > ul { justify-self: stretch; }
+  form label, form > div { display: grid; gap: .25rem; }
+  [hidden] { display: none !important; }
+  output { display: block; white-space: pre-wrap; font-family: monospace; }
+</style>
+
+<p>To open this page, run <code>python3 -m http.server</code> at the root of the repository and visit <code>/specs/006-next-key/recipes/one-you-never-stocked.html</code>. Modules do not load from a file address.</p>
+
+<script>
+  // Until the element leaves these keys alone: those of an input method, and Escape once the list is closed.
+  document.addEventListener('keydown', (event) => {
+    if (!event.target.closest('insufferable-combobox')) return;
+    const composing = event.isComposing || event.keyCode === 229;
+    const shut = event.key === 'Escape' && event.target.getAttribute('aria-expanded') === 'false';
+    if (composing || shut) event.stopPropagation();
+  }, true);
+</script>
+
+<h1>I may type one you have never stocked</h1>
+<p>Under each form is what the page heard and what would be sent. The page holds the form back only to show it.</p>
+
+<h2>One word, plain</h2>
+<form id="plain">
+  <label>Variety <input name="variety" list="stock-plain"></label>
+  <datalist id="stock-plain"><option value="Champion"><option value="Vranja"><option value="Pèsca"><option value="Mela cotogna"></datalist>
+  <label>Crates <input name="crates" type="number" min="1" value="1"></label>
+  <button type="submit">Add the batch</button>
+  <output></output>
+</form>
+
+<h2>One word, with suggestions drawn</h2>
+<form id="element">
+  <insufferable-combobox results="Results: {n}">
+    <label>Variety <input name="variety" list="stock-element" aria-describedby="free"></label>
+    <datalist id="stock-element"><option value="Champion"><option value="Vranja"><option value="Pèsca"><option value="Mela cotogna"><option value="Cydonia oblonga, the common quince of the rose family, picked late in October"></datalist>
+  </insufferable-combobox>
+  <small id="free">A name we have never stocked is welcome.</small>
+  <label>Crates <input name="crates" type="number" min="1" value="1"></label>
+  <button type="submit">Add the batch</button>
+  <output></output>
+</form>
+
+<h2>One word, the list comes late</h2>
+<form id="late">
+  <insufferable-combobox filter="none" results="Results: {n}">
+    <label>Variety <input id="variety" name="variety" list="found" required></label>
+    <datalist id="found"></datalist>
+  </insufferable-combobox>
+  <p id="said" role="status" style="min-block-size: 1lh"></p>
+  <button type="submit">Add the batch</button>
+  <output></output>
+</form>
+<script>
+  // Stands in for a server: 600 ms. "none" finds nothing and "fail" is refused.
+  const search = (text) => new Promise((found, refused) => setTimeout(() => /^fail/i.test(text) ? refused(new Error()) : found(["Champion", "Chinese quince", "Vranja", "Mela cotogna"].filter((name) => name.toLowerCase().includes(text.toLowerCase()))), 600));
+</script>
+<script type="module">
+  const field = document.getElementById('variety')
+  const list = document.getElementById('found')
+  const said = document.getElementById('said')
+  let turn = 0
+  async function show(words, found = []) {
+    said.textContent = words
+    list.replaceChildren(...found.map((value) => new Option(value)))
+    if (!found.length || document.activeElement !== field) return
+    await null // the element reads the new list first
+    field.dispatchEvent(new Event('input', { bubbles: true })) // then this opens it
+  }
+  field.addEventListener('input', async (event) => {
+    if (!event.isTrusted) return // a choice, or the line above
+    const mine = ++turn
+    const text = field.value.trim()
+    show(text && 'Still looking')
+    if (!text) return
+    try {
+      const found = await search(text) // yours: gives an array of names, or fails
+      if (mine === turn) show(found.length ? '' : 'Not in our list. Kept as typed.', found)
+    } catch {
+      if (mine === turn) show('No answer. Your word is kept.')
+    }
+  })
+  const stop = () => { turn++; said.textContent = '' } // she has finished: a late answer opens nothing
+  field.form.addEventListener('submit', stop)
+  addEventListener('keydown', (event) => { if (event.key === 'Escape' && event.target === field) stop() }, true)
+</script>
+
+<h2>In a dialog</h2>
+<p><button type="button" commandfor="batch" command="show-modal">Add a batch</button></p>
+<dialog id="batch" aria-labelledby="batch-title">
+  <h3 id="batch-title">Add a batch</h3>
+  <form id="dialogue">
+    <label>Note <input name="note"></label>
+    <insufferable-combobox results="Results: {n}">
+      <label>Variety <input name="variety" list="stock-dialog"></label>
+      <datalist id="stock-dialog"><option value="Champion"><option value="Vranja"><option value="Pèsca"><option value="Mela cotogna"></datalist>
+    </insufferable-combobox>
+    <button type="submit">Add the batch</button>
+    <button type="button" commandfor="batch" command="close">Cancel</button>
+    <output></output>
+  </form>
+</dialog>
+
+<h2>Several words, plain</h2>
+<form id="lines">
+  <div>
+    <label for="lines-field">Varieties</label>
+    <textarea id="lines-field" name="fruit" rows="4" aria-describedby="lines-hint"></textarea>
+    <small id="lines-hint">One to a line.</small>
+  </div>
+  <button type="submit">Add the batch</button>
+  <output></output>
+</form>
+
+<h2>Several words, as chips</h2>
+<form id="chips">
+  <div id="several">
+    <label for="several-field">Varieties</label>
+    <textarea id="several-field" name="fruit" rows="4" aria-describedby="several-hint"></textarea>
+    <small id="several-hint">One to a line.</small>
+  </div>
+  <template id="as-chips">
+    <ul class="chips" aria-label="Varieties in this batch"></ul>
+    <insufferable-combobox results="Results: {n}">
+      <label>Add a variety <input id="one-more" list="stocked" aria-describedby="chips-hint"></label>
+      <datalist id="stocked">
+        <option value="Champion"><option value="Vranja"><option value="Pèsca"><option value="Mela cotogna"><option value="Cydonia oblonga, the common quince of the rose family, picked late in October">
+      </datalist>
+    </insufferable-combobox>
+    <small id="chips-hint">Press Enter after each one. A name we have never stocked is welcome.</small>
+    <p id="chips-said" role="status"></p>
+  </template>
+  <button type="submit">Add the batch</button>
+  <output></output>
+</form>
+<script type="module">
+  // Runs `done` when the person takes a suggestion or presses Enter, and never when they only leave the field.
+  // The field stands in a form or a dialog, where the element has had the key first.
+  function onCommit(field, done) {
+    field.addEventListener('change', (event) => { if (!event.isTrusted) done() })
+    field.closest('form, dialog').addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' || event.target !== field || event.defaultPrevented) return
+      if (event.isComposing || event.keyCode === 229) return
+      event.preventDefault()
+      done()
+    })
+  }
+
+  const lines = document.getElementById('several-field')
+  if (document.activeElement !== lines) swap() // never under someone who is writing in it
+
+  function swap() {
+    const several = document.getElementById('several')
+    several.hidden = true
+    several.after(document.getElementById('as-chips').content)
+    const chips = lines.form.querySelector('.chips')
+    const field = document.getElementById('one-more')
+    const said = document.getElementById('chips-said')
+    const words = () => [...new Set(lines.value.split('\n').map((line) => line.trim()).filter(Boolean))]
+
+    function write(next) {
+      lines.value = next.join('\n')
+      chips.replaceChildren(...next.map((word, place) => {
+        const item = document.createElement('li')
+        const remove = Object.assign(document.createElement('button'), { type: 'button', textContent: '×' })
+        remove.setAttribute('aria-label', `Remove ${word}`)
+        remove.addEventListener('click', () => {
+          write(words().filter((other) => other !== word))
+          said.textContent = `${word} removed.`
+          const left = chips.querySelectorAll('button')
+          ;(left[place] ?? left[place - 1] ?? field).focus()
+        })
+        item.append(word, remove)
+        return item
+      }))
+    }
+
+    function take() {
+      const word = field.value.trim()
+      field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) // or the open list stays, over the button
+      field.value = '' // now, or leaving the field tells the same choice again
+      if (!word) return
+      const there = words().includes(word)
+      said.textContent = there ? `${word} is already there.` : `${word} added.`
+      if (!there) write([...words(), word])
+    }
+
+    onCommit(field, take)
+    lines.form.addEventListener('submit', take, true) // a word still in the field goes too
+    write(words())
+    addEventListener('pageshow', () => write(words())) // Chromium gives the words back only now
+  }
+</script>
+
+<h2>It must be one of yours</h2>
+<form id="strict">
+  <label>Grower <input id="grower" name="grower" list="growers" aria-describedby="exact" required></label>
+  <datalist id="growers"><option value="Alberi"><option value="F.lli Neri (Alba)"><option value="Monti"></datalist>
+  <small id="exact">Write the name exactly as the list has it.</small>
+  <button>Save</button>
+  <output></output>
+</form>
+<script type="module">
+  const grower = document.getElementById('grower')
+  const growers = document.getElementById('growers')
+  const judge = () => {
+    const listed = [...growers.options].some((option) => !option.disabled && option.value === grower.value)
+    grower.setCustomValidity(!grower.value || listed ? '' : 'Choose a grower from the list.')
+  }
+  grower.addEventListener('input', judge)
+  addEventListener('pageshow', judge) // the browser may have restored a word
+</script>
+
+<script>
+// Only for reading the page: it lists what each form heard and what it would send.
+for (const form of document.forms) {
+  const heard = [];
+  const out = form.querySelector('output');
+  const say = (line) => { if (heard.at(-1) !== line) heard.push(line); out.textContent = heard.join('\n'); };
+  addEventListener('keydown', (event) => { if (event.target.form === form && ['Enter', 'Escape', 'Tab'].includes(event.key)) say(`key ${event.key}`); }, true);
+  for (const type of ['input', 'change', 'focusout']) {
+    form.addEventListener(type, (event) => { if (event.target.name) say(`${type} on ${event.target.name}${type === 'change' && !event.isTrusted ? ' (made by script)' : ''}: ${JSON.stringify(event.target.value)}`); }, true);
+  }
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = [...new FormData(form, event.submitter)];
+    say(`SENT ${JSON.stringify(data)}`);
+    if (data.some(([name]) => name === 'fruit')) say(`server reads ${JSON.stringify(data.flatMap(([, value]) => value.split('\n')).map((line) => line.trim()).filter(Boolean))}`);
+  });
+}
+</script>
+</html>
