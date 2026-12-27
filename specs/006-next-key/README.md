@@ -20,22 +20,22 @@ A study of what people come to do with a tool made from this kit, and of how lit
 
 **What HTML cannot say, a sentence must.** Not known, out of date, set aside by the filter: no drawing tells these apart, and a few words do.
 
-## What to rule on first
+## What was ruled
 
-[The decisions](./decisions.md) hold fifteen questions in order, three small ones, and the choices that stand unless you object. Each plan builds on the recommended answer. Two answers decide most of the rest.
+[The decisions](./decisions.md) held fifteen questions, and [all were ruled](../../decisions.md#the-next-key-fifteen-rulings) on 27 December, as recommended. Two of them decide most of the rest.
 
 1. **[Can the arrows reach a command that is not available?](./decisions.md#can-the-arrows-reach-what-is-not-available)** Yes, if the page writes `aria-disabled`; it then refuses and can say why. `disabled` is still passed over. Tabs, menu and toolbar turn on this.
 2. **[May a lost state show as a dash, or a system grey?](./decisions.md#may-a-state-that-loses-its-colour-be-shown-with-a-dash-or-a-system-grey)** Yes to both: a dashed ring for a refused field, and the system's grey for one unavailable button. The second is the first exception to the token rules.
 
-A third costs a minute: [which is the oldest browser we support](./decisions.md#which-is-the-oldest-browser-the-kit-supports)? Name what the kit's own markup already needs, the `command` attribute. No plan waits on it.
+Three small ones, and [the choices that stand unless you object](./decisions.md#choices-that-stand-unless-you-object), are still yours to change.
 
-Of the essay's five ideas, the study proposes to amend two ([no control before it can act](./decisions.md#may-a-control-show-before-it-can-act), and panels as passages), to decline [the calendar that begins as a date field](./decisions.md#should-the-calendar-begin-as-a-date-field), and to adopt [the letter test and the two sentences of guidance](./decisions.md#three-small-ones-from-the-essay-and-the-map).
+Of the essay's five ideas, two are amended ([no control before it can act](./decisions.md#may-a-control-show-before-it-can-act), and panels as passages), one is declined, [the calendar that begins as a date field](./decisions.md#should-the-calendar-begin-as-a-date-field), and two are to be adopted, [the letter test and the two sentences of guidance](./decisions.md#three-small-ones-from-the-essay-and-the-map).
 
 ## How to start phase 3
 
-[The order of work](./tasks.md) lists the tasks in waves. Each names its plan, files, patch, the ruling it waits on and what may run beside it. A refused ruling holds back only its own patch.
+[The order of work](./tasks.md) lists the tasks in waves. Each names its plan, files, patch, the ruling it waits on and what may run beside it.
 
-1. Rule, at least on the two questions above and on those the first waves name: [a control before it can act](./decisions.md#may-a-control-show-before-it-can-act) and [the letter test](./decisions.md#three-small-ones-from-the-essay-and-the-map) for the manual; [Select all](./decisions.md#what-does-select-all-take), [the row's name](./decisions.md#should-a-rows-own-name-look-like-the-cells-beside-it) and [the grid](./decisions.md#do-you-confirm-the-tables-grid-as-built) for the table; [the current link](./decisions.md#does-the-kit-draw-the-current-link). Then read [the choices that stand unless you object](./decisions.md#choices-that-stand-unless-you-object).
+1. Read [the three small questions](./decisions.md#three-small-ones-from-the-essay-and-the-map) and [the choices that stand unless you object](./decisions.md#choices-that-stand-unless-you-object). The rest is ruled.
 2. The integrator lays the common ground: the shared key rule, the manual's corrections and the frame of our pages.
 3. Build the two pilots, the slider and the table. See how much a worker had to guess, and size the rest by that.
 4. Go wave by wave. No two tasks of a wave hold one file, or the two ends of one dependency. Run the build, the type check and the tests after each, and the plan's own probe.

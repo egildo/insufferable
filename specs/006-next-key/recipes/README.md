@@ -121,9 +121,9 @@ An address has one place after the `#`. So one thing on a page can use it: a str
 | Two answers that must agree | [It said no](./refused-and-corrected.md#the-document) |
 | What a tab in the address can and cannot promise | [A place](./place-answer-or-view.md#with-the-kit-tabs-and-an-address-that-remembers) |
 
-## Where two recipes still differ
+## The voice of a refusal
 
-**The voice of a refusal.** [Tell me what happened](./tell-me-what-happened.md) interrupts, with `role="alert"`, when the person's own press was refused or its fate is not known. [Did it take?](./did-it-take.md) uses `role="status"`, which waits its turn, and [Put me back](./put-me-back.md) does the same. All keep the words in view. The [author is asked](../map.md#for-the-author). Until he rules, choose one for the whole app.
+When the person's own press was refused, or its fate is not known, the words interrupt, with `role="alert"` ([ruled](../../../decisions.md#the-next-key-fifteen-rulings) on 27 December). Every other answer is a `status` and waits its turn. [Tell me what happened](./tell-me-what-happened.md) adds a new alert; [Did it take?](./did-it-take.md) and [Put me back](./put-me-back.md) turn the line they have into one. The words stay in view in all three.
 
 ## From the map to the recipes
 

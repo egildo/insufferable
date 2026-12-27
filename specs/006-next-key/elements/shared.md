@@ -7,9 +7,9 @@ Nobody asks for these things by name. The person says “I pressed Tab, where am
 | [Keys that are not ours](#keys-that-are-not-ours) | change, first of all | An arrow with Alt goes back to the browser |
 | [`hidden`](#hidden) | change | What is marked hidden disappears |
 | [The focus ring in forced colours](#the-focus-ring-in-forced-colours) | change | One ring on the page, where the keyboard is |
-| [A refused control in that mode](#a-refused-control-in-that-mode) | waiting on the author's look | A dashed ring, so that the focus can still be seen |
+| [A refused control in that mode](#a-refused-control-in-that-mode) | change, ruled 27 December | A dashed ring, so that the focus can still be seen |
 | [Paper](#paper) | change | Long code folds, and a mark stays marked |
-| [Long code on the screen](#long-code-on-the-screen) | waiting on the author: fold or scroll? | The same fold, everywhere |
+| [Long code on the screen](#long-code-on-the-screen) | change, ruled 27 December | The same fold, everywhere |
 | [Names an element makes](#names-an-element-makes) | change, after the elements | A name is taken only if it is free |
 | [Commands](#commands) | keep | Eight words are enough |
 | [Words and dates](#words-and-dates) | keep the code, correct the manual | It promises warnings that do not exist |
@@ -149,7 +149,7 @@ No system colour is named, so this does not wait for [that ruling](../map.md#for
 
 ## A refused control in that mode
 
-**Waiting on the author's look at a dashed ring.** In Firefox, focus on a refused field changes no pixel, today and with the rule above: refusal and focus are the same solid ring (**observed**). The [answers](./answers.md#what-the-four-share) propose a dash for the refusal. I recommend it. Once he agrees, the first rule loses `, :user-invalid, [aria-invalid='true']`, and one rule follows it:
+**Ruled 27 December: a dashed ring.** In Firefox, focus on a refused field changes no pixel, today and with the rule above: refusal and focus are the same solid ring (**observed**). The [answers](./answers.md#what-the-four-share) proposed a dash for the refusal. So the first rule loses `, :user-invalid, [aria-invalid='true']`, and one rule follows it:
 
 ```css
   :is(input, select, textarea):is(:user-invalid, [aria-invalid='true'], [role='radiogroup'][aria-invalid='true'] [type='radio']):not(:focus-visible) {
@@ -196,9 +196,9 @@ The second line of `pre` is for an address longer than the sheet, which without 
 
 ## Long code on the screen
 
-**Waiting on the author: does a [long line of code](../map.md#for-the-author) fold or scroll?** I plan on the recommended answer, that it folds. In a window of 320 px one command makes the whole page scroll sideways; folded, it does not. The price is in [the sketch](../sketches/base.html): columns drawn with spaces fall apart. A page made mostly of source code would write `white-space: pre` once for itself.
+**Ruled 27 December: a [long line of code](../map.md#for-the-author) folds.** In a window of 320 px one command makes the whole page scroll sideways; folded, it does not. The price is in [the sketch](../sketches/base.html): columns drawn with spaces fall apart. A page made mostly of source code would write `white-space: pre` once for itself.
 
-If he agrees, the two declarations for `pre` move out of the print block to a rule of their own, and `dev/page.css` gets `white-space: pre` in its rule for `pre`, because our own samples of markup are aligned. The probe's `paper` must still hold. If he prefers the scroll, nothing is built, and the manual says to give such a `pre` an `overflow-x: auto` of its own.
+The two declarations for `pre` move out of the print block to a rule of their own, and `dev/page.css` gets `white-space: pre` in its rule for `pre`, because our own samples of markup are aligned. The probe's `paper` must still hold.
 
 **Not tried:** nothing is built.
 

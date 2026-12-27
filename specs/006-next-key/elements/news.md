@@ -7,7 +7,7 @@
 | [Callout](#callout) | change, in its document and page only | How it arrives, stays and leaves is written down |
 | [Status](#status) | change | The word is written once; the mark keeps its shape without its ground |
 | [Toast, on paper](#toast-on-paper) | change | It does not print |
-| [Toast, with nothing to press](#toast-with-nothing-to-press) | waiting on the author: may an Undo or a failure be in a toast? | No, and no buttons |
+| [Toast, with nothing to press](#toast-with-nothing-to-press) | change, ruled 27 December | No, and no buttons |
 | [Log](#log) | change | The words have their own column, and the document says how a log follows its end |
 
 ## What the family shares
@@ -129,7 +129,7 @@ An app that wants it writes `@media print { .toasts { display: grid } }` in its 
 
 ## Toast, with nothing to press
 
-**Waiting on the author:** may an Undo or a failure be in a toast? This plan takes the recommended answer: neither, and no buttons at all.
+**Ruled 27 December:** neither an Undo nor a failure is in a toast, and it has no buttons at all.
 
 **Case and evidence.** “Give it back.” Our page puts Undo in a toast. The pointer leaves, the toast goes, and the focus on Undo falls to nothing (observed, all three, [probe](../probes/element-toast.mjs)). A message that leaves by itself is a poor place for whatever must be answered.
 

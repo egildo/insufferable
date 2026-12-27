@@ -1322,7 +1322,7 @@ Figma itself; the TTF installed and typed in FigCraft for an app's font (the sys
 
 ## A table that is worked
 
-> **Built 26 December 2026,** on the author's word to fix [issue 1](https://codeberg.org/egildo/insufferable/issues/1). The issue left its questions open; the answers below are the builder's, and wait for the author's ruling. It amends the line drawn on 2 November 2026 between a table and a grid, since a records app built on the kit now needs the arrows.
+> **Built 26 December 2026,** on the author's word to fix [issue 1](https://codeberg.org/egildo/insufferable/issues/1). The issue left its questions open; the answers below are the builder's. **Confirmed 27 December 2026,** in [the next key](#the-next-key-fifteen-rulings). It amends the line drawn on 2 November 2026 between a table and a grid, since a records app built on the kit now needs the arrows.
 
 - **The same element, by an attribute,** `<insufferable-table grid>`. A second element would repeat the sorting and the header's box. A plain attribute of the element's own, as the combobox's `filter` and the calendar's `month`; not a class, since it changes what the element does and not how it looks.
 - **The element writes `role="grid"`,** on the `<table>`; the page only opts in. The role promises a keyboard, so it is there only when the script is.
@@ -1334,3 +1334,25 @@ Figma itself; the TTF installed and typed in FigCraft for an app's font (the sys
 - **Not checked.** A screen reader, installed Safari, forced colours, touch.
 
 **A dialog's footer in a form,** [issue 2](https://codeberg.org/egildo/insufferable/issues/2), the same day: the form hands the ground on, as the issue proposed. Seen while checking it, the header and the footer covered only the column of the text, so a field's focus ring showed at the sides; they now reach the dialog's edges. Compared by pixels in the three engines, in the dialog and both drawers, light and dark, both directions, the footer in a form and beside it.
+
+## The next key, fifteen rulings
+
+> **Ruled 27 December 2026.** The questions of [the study of the next key](./specs/006-next-key/decisions.md), each as recommended; the options, their prices and what would reopen each are there. Not built yet: the patches are in the study, and go in with [its order of work](./specs/006-next-key/tasks.md).
+
+- **The arrows reach what is `aria-disabled`, and pass over what is `disabled`,** in the tabs, the menu and the toolbar. The word in the markup says which is meant. The element refuses the command; the press is still heard, so the app can answer it with the reason. A button in a table's cell is the page's own, and the app refuses it. This amends the arrows of [the tabs](#the-first-element-tabs), which passed over both. The price is one press more on the way past, and an app with a click listener of its own asks `event.defaultPrevented`.
+- **In forced colours a refused field or choice wears a dashed ring until it has the focus.** The dash means *refused* and nothing else.
+- **In forced colours a button that is `aria-disabled` is painted `GrayText`.** It is the one exception to the rule that no system colour is named, and the rules test holds it to this button. A pagination link, a menu item, a tab and a calendar day stay as they are.
+- **The oldest browser is the first that has the `command` and `commandfor` attributes,** which the kit's own markup already needs. A newer refinement may be used where an older browser loses only the refinement.
+- **The pane that holds the focus stays open when the window narrows,** over the document, until one Escape. It amends [the narrow shell](#the-narrow-shell), by which every side pane closes. A page that loads narrow with `autofocus` in a pane is left alone.
+- **Select all takes the enabled box in the first cell of each row that is not `hidden`.** The header's box is the one in the header's first cell. Until now it took every enabled box.
+- **The table's grid is confirmed as built,** all seven choices of [A table that is worked](#a-table-that-is-worked).
+- **A row's own name, `th scope="row"`, no longer wears the look of a column's heading.** A theme's `ins.table.header` stops reaching it.
+- **Escape in the combobox closes the list and nothing more.** It amends [the combobox](#the-combobox), where a second press emptied the field. A `type="search"` field still clears itself where the browser does so.
+- **Neither an Undo nor a failure is in a toast, and a toast has no buttons.** They stand beside their subject. `warn` and `danger` stay in the sheet until practical-pig and tabularius have moved.
+- **The refusal of the person's own press interrupts,** with `role="alert"`, and so does “we could not tell”.
+- **A closed fold opens on paper,** by the kit, with an exception a page can write. Tab panels stay the page's.
+- **A long line of code folds on the screen.** A page made mostly of source writes `white-space: pre` once.
+- **A control may show before it can act,** and must do no harm while it cannot: a command button carries `type="button"`, and an element reads what the person has done before it writes. The tab strip is not hidden, the table makes no sort buttons of its own, and `hidden="until-found"` is declined for now. Panels are written with headings and sentences.
+- **The calendar does not wrap a date field.** It stands beside one, and principle 4 names it as the exception: a date typed into a wrapped field is lost when the element draws.
+- **The kit draws the current link,** from `aria-current`, by a rule that weighs nothing. The underline stays, as [ruled for links](#links).
+- **Not checked.** A real Windows contrast theme, where the dash or the grey may not read, and a screen reader. A menu so long that its unavailable items are in the way would reopen the first. Whether a status would have been spoken in time, and printing from an installed Safari, are open too.

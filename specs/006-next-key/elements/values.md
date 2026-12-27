@@ -127,7 +127,7 @@ Leave `field.css` alone, and the two drawings.
 
 ## Combobox
 
-**Change.** Keys meant for the list reach the form, the word or a field that is held. Ready, except what Escape does, which waits on the author.
+**Change.** Keys meant for the list reach the form, the word or a field that is held. Ready, and so is what Escape does, ruled on 27 December.
 
 ### Case and evidence
 
@@ -169,11 +169,13 @@ A choice still sends `input`, then `change`, on the field.
 
 ### Escape, for the author
 
+**Ruled 27 December:** it closes the list and nothing more, as below.
+
 As shipped, Escape closes the list, and a second Escape empties the word. In a dialog that second press is meant for the dialog, and it destroys what she typed instead.
 
 I recommend that Escape close the list and nothing more. The [Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/#keyboardinteraction) make the clearing optional (**read**). In a `type="search"` field Chromium and Firefox clear it themselves, and that stays. The cost is that a person who relied on two presses to empty an ordinary field selects the text instead. `ComboboxState.hasText` and `ComboboxAction.clear` leave `keys.ts`, both exported types.
 
-If the answer is no, leave `values-escape.patch` out. Everything else holds without it.
+Everything else holds without `values-escape.patch`, should it have to come out.
 
 ### Edits, in order
 

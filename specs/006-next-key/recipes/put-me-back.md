@@ -101,6 +101,7 @@ The hazard of “the next one” is a key held down: each repeat removes another
   async function remove(form, value, last) {
     const name = find(form, value)?.closest('tr, li')?.querySelector('a')?.textContent ?? value
     going.add(form.id + value)
+    said.role = 'status'
     said.textContent = `Removing ${name}…`
     const done = await fetch(form.action, { method: 'POST', body: new URLSearchParams({ remove: value }), signal: AbortSignal.timeout(10_000) })
       .then((answer) => answer.ok, () => false)
@@ -109,6 +110,7 @@ The hazard of “the next one” is a key held down: each repeat removes another
       const item = find(form, value)?.closest('tr, li')
       if (item) take(item, last)
     }
+    if (!done) said.role = 'alert' // refused, or not known: this one interrupts
     said.textContent = done ? `Removed ${name}.` : `${name} is still listed. The server did not confirm.`
   }
 

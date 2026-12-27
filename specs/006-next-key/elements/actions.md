@@ -6,7 +6,7 @@ A link goes somewhere and a button does something. An icon and a key only name w
 | --- | --- | --- |
 | [Link](#link) | change, ready | The link to where the reader already is gets drawn |
 | [Button](#button) | change, ready | It keeps its name while it waits, its states in forced colours, its shape beside a long title and its look in a shadow root |
-| [Button, one that is unavailable](#button-one-that-is-unavailable) | waiting on the author: may a stylesheet name a system colour? | Forced colours do not show `aria-disabled`. The rule is written and tried |
+| [Button, one that is unavailable](#button-one-that-is-unavailable) | change, ruled 27 December | Forced colours do not show `aria-disabled`. The rule is written and tried |
 | [Icon](#icon) | change, ready | An app's list of icons no longer removes ours |
 | [Kbd](#kbd) | keep; a paragraph in the document | It names a shortcut, and the app listens |
 
@@ -161,7 +161,7 @@ Stop there. To back out, revert the sheet and its test together.
 
 ## Button, one that is unavailable
 
-**Waiting.** In forced colours a button with `aria-disabled="true"` looks ready to press, and only a ruling can say how to show it. A button with `disabled` is greyed by the browser.
+**Ruled 27 December: `GrayText`, for this alone.** In forced colours a button with `aria-disabled="true"` looks ready to press. A button with `disabled` is greyed by the browser.
 
 **The decision.** May a stylesheet name a system colour in this one mode? The [contract of the tokens](../../002-token-refinement/contracts/rules.md) says no: no colour but `currentColor`. [The archive](../../../decisions.md) kept to it for the selection, and adds that a role for system colours is the way, if one is wanted. The [map](../map.md#for-the-author) recommends a shape first, and the colour only where no shape can be told.
 

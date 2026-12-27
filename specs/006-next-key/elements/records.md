@@ -24,7 +24,7 @@ On the kit as shipped the second fails on each of its seven names, some only bec
 | [Which box selects the row](#which-box-selects-the-row) | Select all also marks every order as paid | `records-table-membership` | Ready |
 | [Sorting](#sorting) | A heading in a form does nothing, and in Firefox Enter no longer saves | `records-table-sorting` | Ready |
 | [The grid](#the-grid) | The arrows are dead if the script came late; Tab can pass the table by | `records-table-grid` | Ready |
-| [Headings](#headings) | The name of the thing is the faintest word in its row | `records-table-headings` | Ready, if the author likes [the look](../sketches/table.html) |
+| [Headings](#headings) | The name of the thing is the faintest word in its row | `records-table-headings` | Ready; [the look](../sketches/table.html) ruled 27 December |
 
 **Who uses it.** Tabularius wraps its tables in the element (**read**). One of them, *Carves*, has a box in the first cell of each row and none in the header, and its script sets `checked` itself. It behaves alike before and after ([scout](../notes/elements/table-membership.md), observed on a copy of its markup). No box that selects a row was found outside a first cell in any tool searched.
 
@@ -165,6 +165,8 @@ The `const active` further down in `#syncGrid` goes, since this one takes its pl
 `table.ts` and `table.md`. `keys.ts`, `#targetOf` and the sheet stay alone. The table's probe holds the cases above, a table hidden and shown again, and a focus that truly fell in a shadow root, which must still come back. Stop when both probes pass with this name. To undo, revert the commit.
 
 #### The choices that wait for the author
+
+**Ruled 27 December:** all seven confirmed.
 
 They were built on 26 December under [A table that is worked](../../../decisions.md#a-table-that-is-worked). I would confirm all seven as they stand. The first three cost something to somebody.
 

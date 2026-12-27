@@ -45,16 +45,19 @@ The page alone cannot settle the second. A script can stop a finger that presses
     const to = button?.getAttribute('formaction') ?? form.getAttribute('action')
     const body = new URLSearchParams(new FormData(form, button)) // the pressed button's name too
     const what = `${fruit.value}, ${kilos.value} kg`
+    said.role = 'status'
     said.textContent = `Adding ${what}…`
     button?.setAttribute('aria-busy', 'true') // the kit draws a ring for this. Nothing else depends on it
-    let words
+    let words, yes
     try {
       const answer = await fetch(to, { method: 'POST', body, headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(10_000) })
       const reply = await answer.json()
       words = reply.words
+      yes = answer.ok && words
       if (answer.ok) next = reply.key
       else if (reply.key) key.value = reply.key
     } catch {} // lost, late or unreadable: there are no words
+    if (!yes) said.role = 'alert' // refused, or not known: this one interrupts
     said.textContent = words || `We could not tell whether ${what} was added. ` + (typed
       ? 'The form now holds something else. Look in the list before you send that.'
       : 'Press again: it will not be added twice.')
@@ -73,7 +76,7 @@ The page alone cannot settle the second. A script can stop a finger that presses
 - **Without the script it works.** The button pressed sends its `name` and `value`, and the other sends nothing. Enter in a field presses the [first submit button](./README.md#enter-in-a-form), so put the harmless one first.
 - **A button with no `type` submits,** and with a `command` as well [it does neither thing](./README.md#a-button-says-what-it-is). The third type, `reset`, is in [Take it away](./let-me-have-it-back.md#undo-belongs-to-whoever-wrote-last).
 - **The key** is written by the server, new and random in each page it sends. It names one batch, whichever button sends it. `autocomplete="off"` stops Firefox from putting a used key back after a reload (observed).
-- **The status is on the page from the start**, empty. Where the news goes afterwards is in [Tell me what happened](./tell-me-what-happened.md). **The two differ until the author rules**: there a refusal, and “we could not tell”, interrupt as an alert; here they are a status and wait their turn. What would decide is whether a screen reader says a status before she has moved on. Until then, choose one for the whole app.
+- **The status is on the page from the start**, empty. Where the news goes afterwards is in [Tell me what happened](./tell-me-what-happened.md). A yes is a status and waits its turn. A refusal, and “we could not tell”, become an alert just before their words arrive, because the next act rests on them. How a screen reader takes a line that changes its role is unknown.
 
 ## What the server does
 

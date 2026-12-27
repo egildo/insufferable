@@ -1,6 +1,6 @@
 # The elements
 
-The 42 element names of [the count](./count.md), each with what its plan proposes. Questions for the author are in [the decisions](../decisions.md). Nothing is built.
+The 42 element names of [the count](./count.md), each with what its plan proposes. The questions were [ruled on 27 December](../decisions.md), as recommended. Nothing is built.
 
 *Change* alters code or a sheet. *Document* is a change to words and example pages only. *Keep* leaves the element as it is, and corrects its document where it misled. *Waits* names a part that needs a ruling.
 
@@ -61,7 +61,7 @@ Each is written here once. Where a section of the [shared plan](./shared.md) hol
 
 **A command button says `type="button"`.** Inside a form an untyped one does nothing. The tabs, toolbar and table write it where the page has not, each in its own patch. Examples write it.
 
-**What is unavailable.** `disabled` is passed over. Whether `aria-disabled` is reached waits on [the author](../decisions.md#can-the-arrows-reach-what-is-not-available).
+**What is unavailable.** `disabled` is passed over. `aria-disabled` is reached, says why and refuses ([ruled](../decisions.md#can-the-arrows-reach-what-is-not-available)).
 
 **Who keeps the place.** Whoever takes the focused thing away names the next one: the kit for a pane it hides, the app for a record it deletes. Better still, the button stays and refuses.
 

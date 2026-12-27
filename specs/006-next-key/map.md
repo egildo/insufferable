@@ -123,13 +123,13 @@ Two groups need almost nothing: [comparing answers or reaching one](./map/answer
 
 ### For the author
 
-Each amends a ruling, or chooses between two defensible answers. The first six change what gets built. Phase 2 does not wait for them: it plans on the recommended answer and marks each plan that depends on one. Nothing is built before he rules.
+Each amends a ruling, or chooses between two defensible answers. The first six change what gets built. Phase 2 planned on the recommended answers, and [all were ruled that way](./decisions.md) on 27 December.
 
 | Question | One side | The other | Recommended, and what would change it |
 | --- | --- | --- | --- |
 | Does the [narrowing shell](./recipes/keep-this-beside-me.md#the-window-narrows-while-someone-types) close every pane? | Yes, as ruled on 30 October, so that no overlay covers the document unasked | Not the pane that holds the focus | The second. At 900 px it covers 322 of the document's 714, and one Escape uncovers it. If most people had left the pane to read, keep it open only for a field |
 | Can the arrows reach [an item that is not available](./recipes/what-else.md#the-interaction)? | No: they pass over it, in the menu, the tabs and the toolbar | Yes, so that it can be found and can say why. So the Authoring Practices advise | One rule for the kit, which leaves the choice in the markup. `disabled` is passed over. `aria-disabled` is reached, keeps the focus and refuses. A menu so long that unavailable items are in the way |
-| Does the [refusal of my own press](./recipes/README.md#where-two-recipes-still-differ), or “we could not tell”, interrupt? | Yes, `alert`: the next act rests on it | No, `status`: the words stay in view in any case | It interrupts. Hearing that a status is always spoken before the person moves on |
+| Does the [refusal of my own press](./recipes/README.md#the-voice-of-a-refusal), or “we could not tell”, interrupt? | Yes, `alert`: the next act rests on it | No, `status`: the words stay in view in any case | It interrupts. Hearing that a status is always spoken before the person moves on |
 | What does [Select all](./map/working.md#the-definition) take? | Every enabled box, as `table.md` says | The enabled box in the first cell of each row without `hidden` | The second. A row that cannot be chosen has no box. A table with folded groups, where “all” should include the closed ones |
 | Does [Escape in the combobox](./recipes/one-you-never-stocked.md#the-document) empty the field? | Yes, once the list is closed, as built in October | No: in a dialog, leaving must not destroy what was typed | No. It closes the list and nothing more. A tool where people clear a combobox that way all day |
 | What is the oldest browser the kit supports? | Nothing says | Several repairs lean on recent parts of the platform | Name one. I would take what the kit's own markup already needs. An app that must run on something older |

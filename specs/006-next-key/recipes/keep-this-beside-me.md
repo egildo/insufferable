@@ -242,7 +242,7 @@ A plain skip link also overwrites the address after the `#`, where tabularius an
 
 ### The window narrows while someone types
 
-This is a change to the kit, and the author's to rule on. Below 987 px the shell closes every side pane, so that none covers the document unasked. The [ruling](../../../decisions.md#the-narrow-shell) assumes that the person is in the document. If they are typing in the pane, their next letters go nowhere.
+This is a change to the kit, ruled on 27 December and not built yet. Below 987 px the shell closes every side pane, so that none covers the document unasked. The [ruling](../../../decisions.md#the-narrow-shell) assumes that the person is in the document. If they are typing in the pane, their next letters go nowhere.
 
 | The pane that holds the focus | Next letters | Cost |
 | --- | --- | --- |

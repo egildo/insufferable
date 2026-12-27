@@ -35,7 +35,7 @@ Nineteen recipes used the kit as an app would, and this is what they met. It is 
 - The keys of a composition are left alone, by `isComposing` and by the old code 229, since Safari does not always report the first.
 - Enter on a word of the person's own closes the list. Today it stays open over the button, and the click meant to send takes a suggestion ([probe](../probes/recipe-one-you-never-stocked-printed.mjs)).
 - Shortening a closed list raises an error at the next key.
-- Escape closes the list and nothing more, if the author agrees.
+- Escape closes the list and nothing more (ruled on 27 December).
 - A disabled option is left out by Firefox and counted by the others ([probe](../probes/recipe-one-you-never-stocked-late-waiting.mjs)).
 
 *Page:* the `empty` line lies over the next control, so prefer a hint; “Results: {n}” instead of “{n} results”; removing the element leaves three attributes behind; the same `change` means a choice and a leaving.

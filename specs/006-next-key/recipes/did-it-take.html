@@ -128,6 +128,7 @@ $('save').onsubmit = async (event) => {
   const what = `the note beginning “${text.slice(0, 30)}”`;
   $('saving').setAttribute('aria-busy', 'true');
   $('stop').hidden = false;
+  $('outcome').role = 'status';
   $('outcome').textContent = `Saving ${what}…`;
   const gaveUp = new Promise((_, fail) => { stop = fail; });
   const late = setTimeout(() => stop('No answer after ten seconds.'), 10000);
@@ -135,11 +136,13 @@ $('save').onsubmit = async (event) => {
     const answer = await Promise.race([server(key, text), gaveUp]);
     if (answer.other !== undefined) key++;
     else if (!answer.refused) saved = true;
+    if (answer.refused || answer.other !== undefined) $('outcome').role = 'alert';
     $('outcome').textContent = answer.refused ? `Not saved: ${what} was refused, because ${answer.refused}.`
       : answer.other !== undefined ? `Not saved yet: ${what}. This page has already saved the one beginning “${answer.other.slice(0, 30)}”. Press again to save this one too.`
       : answer.again ? `Already saved: the server had ${what}, and did not save it twice. To save another like it, write it again.`
       : `Saved: ${what}.`;
   } catch (error) {
+    $('outcome').role = 'alert';
     $('outcome').textContent = `${typeof error === 'string' ? error : 'The answer was lost.'} We do not know whether ${what} was saved. ${typed
       ? 'The box now holds something else. Look in the harvest book before you save that.'
       : 'Saving it again is safe: it will not be saved twice.'}`;

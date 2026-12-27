@@ -49,7 +49,7 @@ await probe('1. the page', async (t) => {
     await del('Quince', by); await yes(by); await wait(700)
     expect(`${by}: the only row goes`, await at(), 'batches')
     await open(); await del('Medlar', by); status = 500; await yes(by); await wait(700)
-    expect(`${by}: refused`, [await at(), await page.textContent('#said')], ['Delete Medlar', 'Medlar is still listed. The server did not confirm.'])
+    expect(`${by}: refused, and it interrupts`, [await at(), await page.textContent('#said'), await page.getAttribute('#said', 'role')], ['Delete Medlar', 'Medlar is still listed. The server did not confirm.', 'alert'])
   }
   await open(html.replace('land(find(list, asked), heading)', '{}')); await del('Medlar', 'click'); await key('Escape')
   expect('control, no line on close: click, Escape', await at(), engine === 'webkit' ? 'body' : 'Delete Medlar')
@@ -153,7 +153,7 @@ await probe('1b. other controls in the row, and other forms', async (t) => {
     await open(tied(add(html))); await page.focus(sel); await key('Enter'); await wait(400)
     expect(`${what}, Delete tied to its own form, Enter`, posts.map((post) => post.split(' ')[0]), ['/orders'])
     await open(tied(add(html))); await page.focus('[aria-label="Delete Medlar"]'); await key('Enter'); await page.focus('#ask [value=delete]'); await key('Enter'); await wait(500)
-    expect(`${what}, the same page: Delete`, [await at(), await rows(), await page.textContent('#said')], ['Delete Sloe', 2, 'Removed Medlar.'])
+    expect(`${what}, the same page: Delete`, [await at(), await rows(), await page.textContent('#said'), await page.getAttribute('#said', 'role')], ['Delete Sloe', 2, 'Removed Medlar.', 'status'])
   }
   // Rows in no form at all.
   const loose = (code) => tied(code).replace('<form action="/orders" method="post"><button name="print">Print</button>', '').replace('</table>\n</form>', '</table>')

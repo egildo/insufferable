@@ -10,7 +10,7 @@ Toolbar, menu, popover, dialog, drawer and tooltip. The person says “let me do
 | [Dialog](#dialog) | change | In a low window the title and the actions scroll; Enter saves |
 | [Drawer](#drawer) | keep the code, correct the document | It is for looking and leaving, not for working beside |
 | [Tooltip](#tooltip) | change | One Escape closes the hint, and leaves the dialog |
-| [Menu and toolbar, what is unavailable](#menu-and-toolbar-what-is-unavailable) | waiting on the author: can the arrows reach it? | They can, it says why, and it refuses |
+| [Menu and toolbar, what is unavailable](#menu-and-toolbar-what-is-unavailable) | change, ruled 27 December | They can, it says why, and it refuses |
 
 ## What the family shares
 
@@ -249,7 +249,7 @@ Observed. In Chromium the platform does the showing, and closes both layers with
 
 ## Menu and toolbar, what is unavailable
 
-**Waiting on the author:** can the arrows reach a command that is not available? This plan takes the recommended answer, as [the tabs' does](./places.md#tabs-one-that-is-unavailable): `disabled` is passed over, `aria-disabled` is reached and refuses. The three must be built together.
+**Ruled 27 December:** the arrows can reach a command that is not available, as in [the tabs' plan](./places.md#tabs-one-that-is-unavailable): `disabled` is passed over, `aria-disabled` is reached and refuses. The three must be built together.
 
 **Case.** “Why can't I send it to Ada?” On the keyboard the item is passed over, and its reason is too faint: 2.56 to 1 in light, 2.71 in dark, where text needs 4.5.
 
@@ -279,7 +279,7 @@ The reason is a `small` after the item's words. It takes the second grey, 5.05 i
 
 **Order.** After the toolbar's and the menu's patches, with [the tabs'](../notes/elements/places-reach.patch): `menu.tokens.json`, `menu.css`, `menu.ts`, `toolbar.ts`, the two documents, `dev/menu.html`. The recipe [What else can I do?](../recipes/what-else.md) then drops its `stopPropagation`, which keeps the press from the app.
 
-**Exit.** `--built reach`. The controls: `disabled` is still passed over, an unavailable toggle still sends its command and does not turn, and an available button still opens its dialog. What a screen reader says there is unknown. How such an item looks in forced colours waits on the author's other ruling, on system colours. To back out, revert this patch alone.
+**Exit.** `--built reach`. The controls: `disabled` is still passed over, an unavailable toggle still sends its command and does not turn, and an available button still opens its dialog. What a screen reader says there is unknown. How such an item looks in forced colours follows the ruling on system colours: for this item nothing changes. To back out, revert this patch alone.
 
 **Tried.** The menu's refusals and the toolbar's reach; the dialog, popover and menu buttons that the toolbar now refuses. Not tried: a screen reader, and forced colours.
 

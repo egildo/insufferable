@@ -1,6 +1,6 @@
 # The order of work
 
-What phase 3 builds, once [the decisions](./decisions.md) are ruled. Nothing is built yet. The plans behind each task are in [the elements](./elements/README.md), and the couplings in [what each stylesheet depends on](./elements/dependencies.md).
+What phase 3 builds, now that [the decisions](./decisions.md) are ruled. Nothing is built yet. The plans behind each task are in [the elements](./elements/README.md), and the couplings in [what each stylesheet depends on](./elements/dependencies.md).
 
 ## How a wave runs
 
@@ -46,7 +46,7 @@ Tabs, toolbar, menu, splitter and tree do not compile without it.
 ### 0.2 The manual's small jobs, and its corrections
 
 - Plan: [shared: small jobs](./elements/shared.md#small-jobs-with-no-element)
-- Waits on: [a control before it can act](./decisions.md#may-a-control-show-before-it-can-act), [the letter test](./decisions.md#three-small-ones-from-the-essay-and-the-map)
+- Waits on: nothing. [A control before it can act](./decisions.md#may-a-control-show-before-it-can-act) is ruled, and [the letter test](./decisions.md#three-small-ones-from-the-essay-and-the-map) stands unless you object
 - Beside: nothing
 - Files: `manual.md`, `package.json`
 
@@ -87,7 +87,7 @@ Leave `field.css` and the drawing alone.
 ### 1.2 Table (pilot, composite)
 
 - Plan: [records: table](./elements/records.md#table)
-- Waits on: [Select all](./decisions.md#what-does-select-all-take), [the row's name](./decisions.md#should-a-rows-own-name-look-like-the-cells-beside-it) (after [the sketch](./sketches/table.html)), [the grid](./decisions.md#do-you-confirm-the-tables-grid-as-built)
+- Waits on: nothing; ruled, [Select all](./decisions.md#what-does-select-all-take), [the row's name](./decisions.md#should-a-rows-own-name-look-like-the-cells-beside-it) (after [the sketch](./sketches/table.html)), [the grid](./decisions.md#do-you-confirm-the-tables-grid-as-built)
 - Beside: the other tasks of wave 1
 - Files: `dev/table.html`, `src/components/table.css`, `src/components/table.md`, `src/components/table.ts`, `src/components/tablecell.component.kdl`, `tokens/table.tokens.json`
 
@@ -105,7 +105,7 @@ Each patch may be refused alone; the sorting's and the grid's build whatever is 
 ### 2.1 Button
 
 - Plan: [actions: button](./elements/actions.md#button)
-- Waits on: the second patch only: [a dash or a system grey](./decisions.md#may-a-state-that-loses-its-colour-be-shown-with-a-dash-or-a-system-grey)
+- Waits on: nothing; the second patch is ruled, [the system grey](./decisions.md#may-a-state-that-loses-its-colour-be-shown-with-a-dash-or-a-system-grey)
 - Beside: the other tasks of wave 2
 - Files: `dev/button.html`, `dev/shadow.html`, `specs/002-token-refinement/contracts/rules.md`, `src/components/button.css`, `src/components/button.md`, `test/build.test.ts`, `test/rules.test.ts`
 - Join, files: `README.md`, `manual.md`, `specs.md`
@@ -160,7 +160,7 @@ Holds `src/keys.ts` for this wave. Add by hand the two sentences that [the gaps]
 ### 2.4 Link
 
 - Plan: [actions: link](./elements/actions.md#link)
-- Waits on: [the current link](./decisions.md#does-the-kit-draw-the-current-link)
+- Waits on: nothing; ruled, [the current link](./decisions.md#does-the-kit-draw-the-current-link)
 - Beside: the other tasks of wave 2
 - Files: `dev/link.html`, `src/components/link.css`, `src/components/link.md`, `tokens/link.tokens.json`
 
@@ -259,7 +259,7 @@ git apply specs/006-next-key/elements/shared-starter.patch
 ### 3.1 Shell, splitter and toolbar
 
 - Plan: [panes: shell](./elements/panes.md#shell), [overlays: toolbar](./elements/overlays.md#toolbar)
-- Waits on: `panes-focus.patch` only: [the held pane](./decisions.md#may-the-pane-you-are-typing-in-stay-open-when-the-window-narrows)
+- Waits on: nothing; `panes-focus.patch` is ruled, [the held pane](./decisions.md#may-the-pane-you-are-typing-in-stay-open-when-the-window-narrows)
 - Beside: the other tasks of wave 3
 - Files: `dev/shell.html`, `dev/studio.html`, `dev/toolbar.html`, `src/components/shell.css`, `src/components/shell.md`, `src/components/shell.ts`, `src/components/splitter.md`, `src/components/splitter.ts`, `src/components/toolbar.md`, `src/components/toolbar.ts`
 
@@ -294,7 +294,7 @@ Must be in before 4.1.
 ### 3.3 Icon
 
 - Plan: [actions: icon](./elements/actions.md#icon)
-- Waits on: [an icon off the grid](./decisions.md#choices-that-stand-unless-you-object), which stands unless you object
+- Waits on: nothing; [an icon off the grid](./decisions.md#choices-that-stand-unless-you-object), which stands unless you object
 - Beside: the other tasks of wave 3
 - Files: `contracts/config.schema.json`, `scripts/build.mjs`, `scripts/config.mjs`, `scripts/icons.mjs`, `src/components/icon.md`, `src/components/icon.ts`, `test/build.test.ts`, `test/config.test.ts`, `test/icons.test.ts`
 - Join, files: `guide.md`, `specs.md`
@@ -312,7 +312,7 @@ git apply --include=guide.md --include=specs.md specs/006-next-key/notes/element
 ### 3.4 Combobox
 
 - Plan: [values: combobox](./elements/values.md#combobox)
-- Waits on: `values-escape.patch` only: [Escape](./decisions.md#does-escape-empty-the-combobox)
+- Waits on: nothing; `values-escape.patch` is ruled, [Escape](./decisions.md#does-escape-empty-the-combobox)
 - Beside: the other tasks of wave 3
 - Files: `dev/combobox.html`, `src/components/combobox.css`, `src/components/combobox.md`, `src/components/combobox.ts`, `src/keys.ts`, `test/keys.test.ts`, `tokens/combobox.tokens.json`
 - Join, files: `dev/index.html`
@@ -397,7 +397,7 @@ Words only.
 ### 4.1 `hidden`, and the ring in forced colours
 
 - Plan: [shared: hidden](./elements/shared.md#hidden), [the ring](./elements/shared.md#the-focus-ring-in-forced-colours)
-- Waits on: the dashed rule only: [a dash](./decisions.md#may-a-state-that-loses-its-colour-be-shown-with-a-dash-or-a-system-grey)
+- Waits on: nothing; the dashed rule is ruled, [a dash](./decisions.md#may-a-state-that-loses-its-colour-be-shown-with-a-dash-or-a-system-grey)
 - Beside: the other tasks of wave 4
 - Files: `src/index.css`, `src/last.css`, `test/build.test.ts`
 - Join, files: `manual.md`, `specs.md`
@@ -491,7 +491,7 @@ git apply specs/006-next-key/elements/records-empty.patch
 ### 4.6 Breadcrumb, pagination, disclosure
 
 - Plan: [places](./elements/places.md)
-- Waits on: `places-paper.patch` only: [a fold on paper](./decisions.md#does-a-closed-fold-open-on-paper)
+- Waits on: nothing; `places-paper.patch` is ruled, [a fold on paper](./decisions.md#does-a-closed-fold-open-on-paper)
 - Beside: the other tasks of wave 4
 - Files: `dev/breadcrumb.html`, `dev/pagination.html`, `src/components/breadcrumb.md`, `src/components/disclosure.css`, `src/components/disclosure.md`, `src/components/pagination.css`, `src/components/pagination.md`, `tokens/pagination.tokens.json`
 - Join, files: `dev/index.html`
@@ -538,7 +538,7 @@ After 0.1 and 4.1. The patch writes a panel's `hidden` only when it changes; [wi
 ### 5.2 Paper, and long code
 
 - Plan: [shared: paper](./elements/shared.md#paper), [long code](./elements/shared.md#long-code-on-the-screen)
-- Waits on: the screen rule only: [fold or scroll](./decisions.md#does-a-long-line-of-code-fold-or-scroll-on-the-screen)
+- Waits on: nothing; the screen rule is ruled, [it folds](./decisions.md#does-a-long-line-of-code-fold-or-scroll-on-the-screen)
 - Beside: the other tasks of wave 5
 - Files: `src/base.css`
 - Join, files: `manual.md`
@@ -579,7 +579,7 @@ Add by hand the heading-level sentence in `card.md`.
 ### 5.4 No buttons in a toast
 
 - Plan: [news: toast](./elements/news.md#toast-with-nothing-to-press)
-- Waits on: [Undo or a failure in a toast](./decisions.md#may-an-undo-or-a-failure-be-in-a-toast)
+- Waits on: nothing; ruled, [no Undo and no failure in a toast](./decisions.md#may-an-undo-or-a-failure-be-in-a-toast)
 - Beside: the other tasks of wave 5
 - Files: `dev/callout.html`, `dev/toast.html`, `src/commands.ts`, `src/components/callout.md`, `src/components/toast.css`, `src/components/toast.md`
 - Join, files: `dev/index.html`, `manual.md`, `specs.md`
@@ -601,7 +601,7 @@ After 4.3. The two apps move their messages in their own sessions.
 ### 6.1 Tabs, menu and toolbar reach `aria-disabled`
 
 - Plan: [overlays](./elements/overlays.md#menu-and-toolbar-what-is-unavailable), [places](./elements/places.md#tabs-one-that-is-unavailable)
-- Waits on: [can the arrows reach it](./decisions.md#can-the-arrows-reach-what-is-not-available)
+- Waits on: nothing; ruled, [the arrows reach it](./decisions.md#can-the-arrows-reach-what-is-not-available)
 - Beside: nothing
 - Files: `dev/menu.html`, `src/components/menu.css`, `src/components/menu.md`, `src/components/menu.ts`, `src/components/tabs.md`, `src/components/tabs.ts`, `src/components/toolbar.md`, `src/components/toolbar.ts`, `tokens/menu.tokens.json`
 

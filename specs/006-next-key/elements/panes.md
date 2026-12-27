@@ -5,7 +5,7 @@ These four make a tool: a desk with panes, the line between two of them, a list 
 | Element | Disposition | In a line |
 | --- | --- | --- |
 | [Shell](#shell) | change | Panes stay closed, sheets are whole, a low dock scrolls, and a page with two panes keeps room to read |
-| [Shell, the pane that holds the focus](#shell-the-pane-that-holds-the-focus) | waiting on the author: may the pane you are typing in stay open when the window narrows? | It lies over the document, and no letter is lost |
+| [Shell, the pane that holds the focus](#shell-the-pane-that-holds-the-focus) | change, ruled 27 December | It lies over the document, and no letter is lost |
 | [Splitter](#splitter) | change | It says it changed only when it did, and it can be seen in forced colours |
 | [Tree](#tree) | change | Space chooses, rows keep their names, hidden rows are passed over |
 | [Properties](#properties) | change | The words under a value, the row with no mark, the mark in forced colours |
@@ -98,7 +98,7 @@ Run `shell`, `room` and `pages`. The controls: panes that were open come back, t
 
 ## Shell, the pane that holds the focus
 
-**Waiting on the author:** may the pane you are typing in stay open when the window narrows? I recommend yes. It amends the ruling of [30 October](../../../decisions.md#the-narrow-shell), by which every open pane closes. The edits are ready.
+**Ruled 27 December:** the pane you are typing in stays open when the window narrows. It amends the ruling of [30 October](../../../decisions.md#the-narrow-shell), by which every open pane closes. The edits are ready.
 
 ### Case and evidence
 

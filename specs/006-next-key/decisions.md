@@ -1,10 +1,12 @@
 # Decisions for the author
 
-Fifteen questions, in the order to take them, and three small ones in a table. Each plan in [`elements/`](./elements/README.md) already builds on the recommended answer and says so, and nothing is built before you rule. Every question is weighed from three sides: the **source**, someone who reads a page's markup and must understand it; the **apps**, someone who keeps a dense editor and a small notebook on this kit and upgrades both the day it ships; the **person**, at the keyboard, with a screen reader, at 400% zoom, in German or Arabic, on a phone. “Observed” means seen in Playwright's Chromium, Firefox and WebKit, not in installed browsers. No screen reader, real contrast theme or finger was used anywhere.
+Fifteen questions, in the order to take them, and three small ones in a table. **The fifteen were ruled on 27 December 2026, each as recommended.** The three small ones, and [the choices at the end](#choices-that-stand-unless-you-object), stand unless you object. Each plan in [`elements/`](./elements/README.md) already builds on these answers. Nothing is built yet. Every question is weighed from three sides: the **source**, someone who reads a page's markup and must understand it; the **apps**, someone who keeps a dense editor and a small notebook on this kit and upgrades both the day it ships; the **person**, at the keyboard, with a screen reader, at 400% zoom, in German or Arabic, on a phone. “Observed” means seen in Playwright's Chromium, Firefox and WebKit, not in installed browsers. No screen reader, real contrast theme or finger was used anywhere.
 
 **Two answers decide most of the rest.** The first is whether the keyboard can reach [what is not available](#can-the-arrows-reach-what-is-not-available): it settles the tabs, the menu, the toolbar, two choices in the table's grid and what a refused press does. The second is [how a state shows when the system takes the colours away](#may-a-state-that-loses-its-colour-be-shown-with-a-dash-or-a-system-grey): it settles the last open shapes in the button, the fields and the shared ring, and whether the token rules get their first exception. A third, [the oldest browser](#which-is-the-oldest-browser-the-kit-supports), blocks no plan but takes a minute and says how much each repair owes to an older machine.
 
 ## Can the arrows reach what is not available?
+
+> **Ruled 27 December 2026: the second, as recommended.** [The ruling](../../decisions.md#the-next-key-fifteen-rulings).
 
 **Why now.** The tabs, menu and toolbar plans each hold a patch that waits on it, and building one without the others makes the three differ.
 
@@ -22,6 +24,8 @@ Fifteen questions, in the order to take them, and three small ones in a table. E
 **Unblocks.** [Tabs](./elements/places.md#tabs-one-that-is-unavailable), [menu and toolbar](./elements/overlays.md#menu-and-toolbar-what-is-unavailable), and the [grid's](./elements/records.md#the-choices-that-wait-for-the-author) unavailable control. The recipe [What else can I do?](./recipes/what-else.md) then drops its `stopPropagation`.
 
 ## May a state that loses its colour be shown with a dash or a system grey?
+
+> **Ruled 27 December 2026: yes to both, as recommended.** [The ruling](../../decisions.md#the-next-key-fifteen-rulings).
 
 In forced colours the system replaces a page's colours with its own. Most states have been cured with a shape or the platform's own mark and need no ruling. Two have not.
 
@@ -42,6 +46,8 @@ In forced colours the system replaces a page's colours with its own. Most states
 
 ## Which is the oldest browser the kit supports?
 
+> **Ruled 27 December 2026: the second, as recommended.** [The ruling](../../decisions.md#the-next-key-fifteen-rulings).
+
 **Why now.** Nothing says, so each plan decides for itself what an old browser loses.
 
 **Options.** Say nothing, and every repair is argued again. Name what the kit's own markup already needs, the `command` and `commandfor` attributes. Or name something older, and carry fallbacks for each.
@@ -53,6 +59,8 @@ In forced colours the system replaces a page's colours with its own. Most states
 **What would change it.** An app that must run on something older. **Unblocks.** `Temporal` for dates, when its turn comes.
 
 ## May the pane you are typing in stay open when the window narrows?
+
+> **Ruled 27 December 2026: the second, as recommended.** [The ruling](../../decisions.md#the-next-key-fifteen-rulings).
 
 **Why now.** Tabularius keeps its find field in a pane, and letters are lost today. It amends your ruling of 30 October.
 
@@ -69,6 +77,8 @@ In forced colours the system replaces a page's colours with its own. Most states
 
 ## What does Select all take?
 
+> **Ruled 27 December 2026: the second, as recommended.** [The ruling](../../decisions.md#the-next-key-fifteen-rulings).
+
 **Why now.** Today it also ticks *Paid*, the hidden rows and the rows of an outer table.
 
 **Options.** Every enabled box, as `table.md` says. Or the enabled box in the first cell of each row that is not `hidden`, with the header's box in the header's first cell.
@@ -80,6 +90,8 @@ In forced colours the system replaces a page's colours with its own. Most states
 **What would change it.** A folded group whose closed rows “all” should include: then the two `:not([hidden])` go. **Unblocks.** [Which box selects the row](./elements/records.md#which-box-selects-the-row).
 
 ## Do you confirm the table's grid as built?
+
+> **Ruled 27 December 2026: all seven confirmed, as recommended.** [The ruling](../../decisions.md#the-next-key-fifteen-rulings).
 
 **Why now.** It was built on 26 December with its questions [open](../../decisions.md#a-table-that-is-worked), and its repair goes into the same code.
 
@@ -101,6 +113,8 @@ In forced colours the system replaces a page's colours with its own. Most states
 
 ## Should a row's own name look like the cells beside it?
 
+> **Ruled 27 December 2026: yes, as recommended.** [The ruling](../../decisions.md#the-next-key-fifteen-rulings).
+
 **Why now.** A `th scope="row"` is drawn like a column's heading: the name of the thing is the faintest word in its row.
 
 **Options.** Leave it, and every app mends its own, as tabularius does. Or the header look stops reaching row headers.
@@ -112,6 +126,8 @@ In forced colours the system replaces a page's colours with its own. Most states
 **What would change it.** More of your tables being key-and-value lists than records. **Unblocks.** [Headings](./elements/records.md#headings).
 
 ## Does Escape empty the combobox?
+
+> **Ruled 27 December 2026: no, it closes the list only, as recommended.** [The ruling](../../decisions.md#the-next-key-fifteen-rulings).
 
 **Why now.** A second Escape, meant for the dialog around it, destroys what was typed.
 
@@ -125,6 +141,8 @@ In forced colours the system replaces a page's colours with its own. Most states
 
 ## May an Undo or a failure be in a toast?
 
+> **Ruled 27 December 2026: neither, as recommended.** [The ruling](../../decisions.md#the-next-key-fifteen-rulings).
+
 **Why now.** Our example puts Undo in a toast. The toast leaves, and the focus on Undo falls to nothing.
 
 **Options.** Both may, with buttons. Or neither, and no buttons at all: the way back and the reason stand beside their subject.
@@ -137,7 +155,9 @@ In forced colours the system replaces a page's colours with its own. Most states
 
 ## Does the refusal of your own press interrupt?
 
-**Why now.** Two recipes still differ, and each app should choose once.
+> **Ruled 27 December 2026: yes, as recommended.** [The ruling](../../decisions.md#the-next-key-fifteen-rulings).
+
+**Why now.** Two recipes differed, and each app should choose once. They now agree.
 
 **Options.** `role="alert"`: spoken at once, over whatever is being read. `role="status"`: waits its turn, and may be missed by someone who moves on.
 
@@ -145,9 +165,11 @@ In forced colours the system replaces a page's colours with its own. Most states
 
 **Three sides.** Source: the role says which. Apps: choose once for the whole app; in a property row, a refusal that waits needs a change of layout. Person: only they can tell, and nobody has listened.
 
-**What would change it.** Hearing, with VoiceOver and NVDA, that a status is always spoken before the person moves on. **Unblocks.** The [recipes](./recipes/README.md#where-two-recipes-still-differ); no element plan waits.
+**What would change it.** Hearing, with VoiceOver and NVDA, that a status is always spoken before the person moves on. **Unblocks.** The [recipes](./recipes/README.md#the-voice-of-a-refusal); no element plan waits.
 
 ## Does a closed fold open on paper?
+
+> **Ruled 27 December 2026: yes, by the kit, as recommended.** [The ruling](../../decisions.md#the-next-key-fifteen-rulings).
 
 **Why now.** A cook prints three methods, two closed, and finds out in the kitchen.
 
@@ -161,6 +183,8 @@ In forced colours the system replaces a page's colours with its own. Most states
 
 ## Does a long line of code fold or scroll on the screen?
 
+> **Ruled 27 December 2026: it folds, as recommended.** [The ruling](../../decisions.md#the-next-key-fifteen-rulings).
+
 **Why now.** At 320 px one command makes the whole page scroll sideways. On paper it folds in either case.
 
 **Options.** Fold: nobody does anything, and columns drawn with spaces fall apart. Scroll: columns stay, and each `pre` needs its own `overflow-x`.
@@ -172,6 +196,8 @@ In forced colours the system replaces a page's colours with its own. Most states
 **What would change it.** One of your apps being mostly source code. **Unblocks.** [Long code](./elements/shared.md#long-code-on-the-screen).
 
 ## May a control show before it can act?
+
+> **Ruled 27 December 2026: yes, and it does no harm, as recommended.** [The ruling](../../decisions.md#the-next-key-fifteen-rulings).
 
 This is the essay's first idea, [No control before it can act](../../docs/essays/the-page-that-is-already-finished.md), and its second, panels written as passages.
 
@@ -191,6 +217,8 @@ This is the essay's first idea, [No control before it can act](../../docs/essays
 
 ## Should the calendar begin as a date field?
 
+> **Ruled 27 December 2026: no, as recommended.** [The ruling](../../decisions.md#the-next-key-fifteen-rulings).
+
 The essay's third idea.
 
 **Why now.** Principle 4 says an element wraps native markup that works without script. The calendar draws its own and shows nothing without it.
@@ -204,6 +232,8 @@ The essay's third idea.
 **What would change it.** A tool that needs the month as the only way in. **Unblocks.** A sentence in `specs.md`; the [calendar's repair](./elements/values.md#calendar) does not wait.
 
 ## Does the kit draw the current link?
+
+> **Ruled 27 December 2026: yes, as recommended.** [The ruling](../../decisions.md#the-next-key-fifteen-rulings).
 
 **Why now.** A page marks where the reader is for those who listen, and nothing shows for those who look.
 

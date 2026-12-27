@@ -64,6 +64,7 @@ async function serve({ page = press, work = 0, fail = '', times = Infinity, uniq
 
 const active = (page) => page.evaluate(() => document.activeElement === document.body ? 'body' : document.activeElement.value || document.activeElement.name || document.activeElement.id)
 const words = (page) => page.textContent('#said')
+const voice = (page) => page.evaluate(() => document.querySelector('#said').getAttribute('role'))
 const fill = async (page, fruit = 'Quince', kilos = '9') => { await page.fill('[name=fruit]', fruit); await page.fill('[name=kilos]', kilos) }
 const rested = (page) => page.waitForFunction(() => !document.querySelector('[aria-busy]') && document.querySelector('#said').textContent, null, { timeout: 15_000 })
   .catch(async () => { throw new Error(`no words after 15 s: ${JSON.stringify(await page.evaluate(() => [location.pathname, said.textContent, batch.fruit.value, batch.kilos.value, document.querySelectorAll('[aria-busy]').length]))}`) })
@@ -113,14 +114,14 @@ await probe('2: refused, lost, broken, never answered', async ({ page, see, expe
   const add = page.locator('[value=add]'), press1 = async () => { await add.press('Enter'); await page.waitForTimeout(50); await rested(page) }
   await onServer(page, {}, async (s) => {
     await fill(page, 'Quince', 'nine'); await press1()
-    expect('refused', [await words(page), s.batches.length], ['Not added: Quince, nine kg. Write the kilos as a number.', 0])
+    expect('refused, and it interrupts', [await words(page), s.batches.length, await voice(page)], ['Not added: Quince, nine kg. Write the kilos as a number.', 0, 'alert'])
     await page.fill('[name=kilos]', '9'); await press1(); expect('corrected', names(s), ['Quince, 9 kg'])
   })
   for (const [how, unique] of [['the server knows the key', true], ['control: it does not', false]]) {
     await onServer(page, { fail: 'lost', unique }, async (s) => {
       await fill(page); await press1()
       see(`lost, ${how}: arrivals for one press, batches`, [s.arrivals.length, s.batches.length])
-      expect('lost: the words', await words(page), 'We could not tell whether Quince, 9 kg was added. Press again: it will not be added twice.')
+      expect('lost: the words, and they interrupt', [await words(page), await voice(page)], ['We could not tell whether Quince, 9 kg was added. Press again: it will not be added twice.', 'alert'])
       s.fail = ''; const before = s.batches.length; await press1()
       expect(`lost, then pressed again, ${how}: batches more`, s.batches.length - before, unique ? 0 : 1)
       if (unique) expect('one batch in all, and the words', [names(s), await words(page)], [['Quince, 9 kg'], 'Added once: Quince, 9 kg. To add another like it, write it again.'])
@@ -143,18 +144,18 @@ await probe('2: refused, lost, broken, never answered', async ({ page, see, expe
       await page.route('**/batches', async (route) => { await new Promise((done) => setTimeout(done, 400)); await route.continue() })
       await fill(page); await add.click(); await fill(page, 'Medlar', '2'); await page.waitForTimeout(50); await rested(page)
       expect(`dropped, typed on meanwhile, ${how}`, [await words(page), s.batches.length], [lostAnswer + want, 0])
-      s.fail = ''; await press1(); expect('  pressing then sends the other batch: the quince is lost', [names(s), await words(page)], [['Medlar, 2 kg'], 'Added: Medlar, 2 kg.'])
+      s.fail = ''; await press1(); expect('  pressing then sends the other batch: the quince is lost, and the yes waits its turn', [names(s), await words(page), await voice(page)], [['Medlar, 2 kg'], 'Added: Medlar, 2 kg.', 'status'])
       await page.unroute('**/batches')
     })
   }
   await onServer(page, { fail: 'broken' }, async () => { await fill(page); await press1(); expect('a 500 is not a refusal', (await words(page)).startsWith('We could not tell'), true) })
   // Stop waiting, as the recipe describes it: one controller, aborted by the button or by the clock.
   const stop = (signal) => swap(swap(swap(press, '<button type="button" id="last"', '<button type="button" id="stop" hidden>Stop waiting</button>\n  <button type="button" id="last"'),
-    'let words\n', `const giveUp = new AbortController(), stop = document.getElementById('stop')
+    'let words, yes\n', `const giveUp = new AbortController(), stop = document.getElementById('stop')
     const late = setTimeout(() => giveUp.abort(), 10_000)
     stop.hidden = false
     stop.onclick = () => { button.focus(); giveUp.abort() }
-    let words\n`), 'signal: AbortSignal.timeout(10_000)', `signal: ${signal}`).replace("button?.removeAttribute('aria-busy')", "button?.removeAttribute('aria-busy'); clearTimeout(late); stop.hidden = true")
+    let words, yes\n`), 'signal: AbortSignal.timeout(10_000)', `signal: ${signal}`).replace("button?.removeAttribute('aria-busy')", "button?.removeAttribute('aria-busy'); clearTimeout(late); stop.hidden = true")
   await onServer(page, { fail: 'mute', page: stop('giveUp.signal') }, async () => {
     await fill(page); await add.click(); await page.focus('#stop'); await page.keyboard.press('Enter'); await rested(page); await page.waitForTimeout(100)
     expect('Stop: focus, hidden, words', [await active(page), await page.isVisible('#stop'), (await words(page)).startsWith('We could not tell')], ['add', false, true])

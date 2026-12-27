@@ -29,7 +29,7 @@ The group's mark reaches its radio buttons and nothing else. With `*` in that pl
 
 Dashed is refused; solid is the focus. The first rule no longer needs its exception for refused controls. A refused control in focus wears the solid ring, as a checkbox does in ordinary colours, and its words say the rest. The scout's cure, an edge of 3 px, also works and keeps both marks at once, but only on a field, and with sums on its padding.
 
-This rule is **waiting on** two things: the [ring's rule](./shared.md#the-focus-ring-in-forced-colours), which must be built first, and the author's look at the shape. [The button's scout](../notes/elements/button.md) tried a dashed *edge* for “unavailable”. One shape cannot mean both. I would keep it for refused, since a refusal asks for something to be done. Its place is the [shared plan's](./shared.md#a-refused-control-in-that-mode) `src/last.css`, in the layer `ins.last`. Both rules were tried in a layer after `ins.components`, on the built sheet (**observed**). Nothing else in this file waits.
+This rule was **ruled on 27 December**, and waits only on the [ring's rule](./shared.md#the-focus-ring-in-forced-colours), which must be built first. [The button's scout](../notes/elements/button.md) tried a dashed *edge* for “unavailable”. One shape cannot mean both. I would keep it for refused, since a refusal asks for something to be done. Its place is the [shared plan's](./shared.md#a-refused-control-in-that-mode) `src/last.css`, in the layer `ins.last`. Both rules were tried in a layer after `ins.components`, on the built sheet (**observed**). Nothing else in this file waits.
 
 ## Field
 

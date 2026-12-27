@@ -7,9 +7,9 @@ Breadcrumb, pagination, disclosure and tabs. The person says “where am I, what
 | [Breadcrumb](#breadcrumb) | change, in its document and page only | The last link has its own address |
 | [Pagination](#pagination) | change | The current page can be read under the pointer; the page before the first leads nowhere |
 | [Disclosure, a link into it](#disclosure-a-link-into-it) | change | The title stays in view |
-| [Disclosure, on paper](#disclosure-on-paper) | waiting on the author: does a closed fold open on paper? | It opens |
+| [Disclosure, on paper](#disclosure-on-paper) | change, ruled 27 December | It opens |
 | [Tabs, keys, forms and names](#tabs-keys-forms-and-names) | change | Four repairs in the module, one rule, and the document |
-| [Tabs, one that is unavailable](#tabs-one-that-is-unavailable) | waiting on the author: can the arrows reach what is not available? | They can, and it refuses |
+| [Tabs, one that is unavailable](#tabs-one-that-is-unavailable) | change, ruled 27 December | They can, and it refuses |
 | [Tabs, which panel shows](#tabs-which-panel-shows) | keep | The app that takes a tab away takes its panel |
 
 ## What the family shares
@@ -156,7 +156,7 @@ form.addEventListener('invalid', ({ target }) => {
 
 ## Disclosure, on paper
 
-**Waiting on the author:** does a closed fold open on paper? This plan takes the recommended answer, yes.
+**Ruled 27 December:** a closed fold opens on paper.
 
 **The fact that decides.** What is left out of a print is invisible, and what is too much shows in the preview. A cook who prints three methods with two closed finds out in the kitchen.
 
@@ -255,7 +255,7 @@ The margin keeps the words level. The first rule earns nothing without [the ring
 
 ## Tabs, one that is unavailable
 
-**Waiting on the author:** can the arrows reach an item that is not available? This plan takes the recommended answer: `disabled` is passed over, `aria-disabled` is reached and refuses. It must be built together with the menu's and the toolbar's, or the three will differ.
+**Ruled 27 December:** the arrows can reach an item that is not available. `disabled` is passed over, `aria-disabled` is reached and refuses. It must be built together with the menu's and the toolbar's, or the three will differ.
 
 **Case.** “Why can't I open the print log?” Today the arrows pass over it, so someone on the keyboard never learns that it is there. No user in the author's tools was found; the case is the menu's, and the reason to do it here is one rule for the kit.
 

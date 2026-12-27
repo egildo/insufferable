@@ -11,7 +11,7 @@
 
 A refusal interrupts because she has just pressed Save, and will go on as if it were saved. ARIA asks authors to interrupt [only when it is imperative](https://www.w3.org/TR/wai-aria-1.2/#aria-live), since it may disorient people or make them abandon a task. I think a refusal qualifies: it answers her own press, and her next act rests on it.
 
-**Two recipes differ here until the author rules.** [I pressed it. Did it take?](./did-it-take.md) puts the same refusal, and the same “we could not tell”, in a status line. The words stay in view in both; the voice differs. What would decide is whether a screen reader says a status before she has moved on. Until then, choose one for the whole app.
+**A refusal of the person's own press interrupts,** and so does “we could not tell”, since the next act rests on it ([ruled](../../../decisions.md#the-next-key-fifteen-rulings)). [I pressed it. Did it take?](./did-it-take.md) has one line for every answer, and makes it an alert for these two. Hearing that a screen reader always says a status in time would reopen it.
 
 One event may have two homes. A refused save stays by the form and is also a line in the history. It should still be announced only once.
 

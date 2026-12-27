@@ -292,7 +292,7 @@ Take the word as it is typed, and let the server ask about near duplicates. Use 
 The person pays for a free field with an occasional misspelling. The writer of the page pays, for now, with a few lines that belong in the element. The kit owes five repairs:
 
 - Leave alone the keys of a composition.
-- Let Escape close the list and nothing more, if the author agrees.
+- Let Escape close the list and nothing more (ruled on 27 December).
 - Let Enter on a word of her own close the list.
 - When the *app* rewrites the list, keep the option a key has reached. If it is gone, let the next Enter close the list and do nothing else. When the *person* types on, let the option go, as today: the word is hers again. A [patched copy](../probes/recipe-one-you-never-stocked-repair.mjs) did this in the three engines.
 - Forget the old options when the list closes. Today, if the app shortens a closed list, the next key raises an error.
