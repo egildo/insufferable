@@ -1,0 +1,209 @@
+diff --git a/dev/popover.html b/dev/popover.html
+index 211891f..9f6338d 100644
+--- a/dev/popover.html
++++ b/dev/popover.html
+@@ -11,11 +11,11 @@
+ 
+ <section id="anatomy">
+   <p>The native <code>popover</code> attribute on a <code>div</code>, closed until its button's command opens it: open it to see its parts.</p>
+-  <p><button commandfor="share" command="toggle-popover"><insufferable-icon name="mail"></insufferable-icon> Share</button></p>
+-  <div id="share" popover aria-labelledby="share-title" data-sample>
++  <p><button type="button" commandfor="share" command="toggle-popover"><insufferable-icon name="mail"></insufferable-icon> Share</button></p>
++  <div id="share" popover role="group" aria-labelledby="share-title" data-sample>
+     <h3 id="share-title">Share the recipe</h3>
+     <label>Send to <input type="email" name="to" placeholder="name@example.com"></label>
+-    <p class="row"><button class="plain" commandfor="share" command="hide-popover">Cancel</button> <button class="solid">Send</button></p>
++    <p class="row"><button type="button" class="plain" commandfor="share" command="hide-popover">Cancel</button> <button type="button" class="solid">Send</button></p>
+   </div>
+   <dl>
+     <dt>The surface</dt>
+@@ -28,15 +28,15 @@
+   <div class="row">
+     <div class="light">
+       <p>Light, whatever the page's scheme.</p>
+-      <p><button commandfor="share-light" command="toggle-popover">About this recipe</button></p>
+-      <div id="share-light" popover aria-label="About this recipe">
++      <p><button type="button" commandfor="share-light" command="toggle-popover">About this recipe</button></p>
++      <div id="share-light" popover role="group" aria-label="About this recipe">
+         <p>Quince paste keeps for a year in a cool, dark place.</p>
+       </div>
+     </div>
+     <div class="dark">
+       <p>Dark, whatever the page's scheme.</p>
+-      <p><button commandfor="share-dark" command="toggle-popover">About this recipe</button></p>
+-      <div id="share-dark" popover aria-label="About this recipe">
++      <p><button type="button" commandfor="share-dark" command="toggle-popover">About this recipe</button></p>
++      <div id="share-dark" popover role="group" aria-label="About this recipe">
+         <p>Quince paste keeps for a year in a cool, dark place.</p>
+       </div>
+     </div>
+@@ -45,7 +45,7 @@
+ 
+ <section id="variants">
+   <p>No class: one look, on a <code>div</code> or a <code>section</code>. An <code>aside</code> with <code>popover</code> is left alone, since the shell draws its side panes itself.</p>
+-  <p><button commandfor="as-section" command="toggle-popover">On a section</button></p>
++  <p><button type="button" commandfor="as-section" command="toggle-popover">On a section</button></p>
+   <section id="as-section" popover aria-labelledby="as-section-title" data-sample>
+     <h3 id="as-section-title">Season</h3>
+     <p>October to December.</p>
+@@ -66,12 +66,12 @@
+       <tr>
+         <th scope="row">Default</th>
+         <td>
+-          <button commandfor="state-auto" command="toggle-popover">Open</button>
+-          <div id="state-auto" popover aria-label="Closes by itself"><p>A click elsewhere closes it.</p></div>
++          <button type="button" commandfor="state-auto" command="toggle-popover">Open</button>
++          <div id="state-auto" popover role="group" aria-label="Closes by itself"><p>A click elsewhere closes it.</p></div>
+         </td>
+         <td>
+-          <button commandfor="state-manual" command="toggle-popover">Open</button>
+-          <div id="state-manual" popover="manual" aria-label="Stays open"><p>It stays until it is closed.</p><p><button class="plain" commandfor="state-manual" command="hide-popover">Close</button></p></div>
++          <button type="button" commandfor="state-manual" command="toggle-popover">Open</button>
++          <div id="state-manual" popover="manual" role="group" aria-label="Stays open"><p>It stays until it is closed.</p><p><button type="button" class="plain" commandfor="state-manual" command="hide-popover">Close</button></p></div>
+         </td>
+       </tr>
+     </tbody>
+@@ -81,36 +81,36 @@
+ <section id="long-text">
+   <p>What it holds wraps at a readable line. A popover sits on the top layer and takes its place from its button, so a narrow box holds the button and not the panel.</p>
+   <div class="narrow">
+-    <button commandfor="long" command="toggle-popover">How long quince paste keeps, and where to keep it</button>
++    <button type="button" commandfor="long" command="toggle-popover">How long quince paste keeps, and where to keep it</button>
+   </div>
+-  <div id="long" popover aria-label="How long it keeps">
++  <div id="long" popover role="group" aria-label="How long it keeps">
+     <p>Quince paste keeps for a year in a cool, dark place, wrapped in paper and laid flat in a tin, away from anything with a strong smell; cut it in squares and eat it with a hard cheese, or melt a little into the gravy of a roast.</p>
+   </div>
+ </section>
+ 
+ <section id="rtl">
+   <div dir="rtl" lang="ar">
+-    <p><button commandfor="rtl-share" command="toggle-popover"><insufferable-icon name="mail"></insufferable-icon> مشاركة</button></p>
+-    <div id="rtl-share" popover aria-labelledby="rtl-share-title">
++    <p><button type="button" commandfor="rtl-share" command="toggle-popover"><insufferable-icon name="mail"></insufferable-icon> مشاركة</button></p>
++    <div id="rtl-share" popover role="group" aria-labelledby="rtl-share-title">
+       <h3 id="rtl-share-title">مشاركة الوصفة</h3>
+       <label>إلى <input type="email" name="to"></label>
+-      <p class="row"><button class="plain" commandfor="rtl-share" command="hide-popover">إلغاء</button> <button class="solid">إرسال</button></p>
++      <p class="row"><button type="button" class="plain" commandfor="rtl-share" command="hide-popover">إلغاء</button> <button type="button" class="solid">إرسال</button></p>
+     </div>
+   </div>
+ </section>
+ 
+ <section id="composition">
+   <p>Behind a quiet button in the text, for what a person may glance at and leave: a word's meaning, here.</p>
+-  <p>Cook it until it turns to <button class="plain" commandfor="membrillo" command="toggle-popover">membrillo</button>, then let it set.</p>
+-  <div id="membrillo" popover aria-label="Membrillo" data-sample>
++  <p>Cook it until it turns to <button type="button" class="plain" commandfor="membrillo" command="toggle-popover">membrillo</button>, then let it set.</p>
++  <div id="membrillo" popover role="group" aria-label="Membrillo" data-sample>
+     <p>The Spanish name for quince paste, eaten with Manchego.</p>
+   </div>
+ </section>
+ 
+ <section id="events">
+   <p>The platform's <code>toggle</code>, after a popover opens or closes, with its <code>newState</code>; it does not bubble, so the app hears it at the root in the capture phase. Open this one, then click elsewhere or press Escape.</p>
+-  <p><button commandfor="heard" command="toggle-popover">Show the note</button></p>
+-  <div id="heard" popover aria-label="A note"><p>Close me by clicking elsewhere.</p></div>
++  <p><button type="button" commandfor="heard" command="toggle-popover">Show the note</button></p>
++  <div id="heard" popover role="group" aria-label="A note"><p>Close me by clicking elsewhere.</p></div>
+ </section>
+ 
+ <script type="module">
+diff --git a/manual.md b/manual.md
+index 4debc34..ab348eb 100644
+--- a/manual.md
++++ b/manual.md
+@@ -318,7 +318,7 @@ There is almost none, and that is a position. A state changes at once: a tab sel
+ 
+ **Test the rules, not the DOM.** `pnpm test` runs the kit's tests with Node's own test runner and type stripping, no browser, because what is tested is the pure functions: the keyboard walks, the date arithmetic, the filtering, the config's refusals, the build's layout. The same run reads the tokens and the stylesheets against the rules of the element tokens, and the pages and the documents against the standard of [specs.md](./specs.md#the-standard-a-page-and-a-document). An element is thin by design, and a test that mounts one proves little the function tests did not.
+ 
+-**Browsers.** Checked in Chrome. Firefox and Safari are not yet checked, and the honest expectation is that anchor positioning and `interestfor` are where they will differ first. The tooltip carries its fallback; the menu and the popover open where the browser puts a popover when anchor positioning is missing, which is usable and not pretty. Screen readers and touch are not yet checked on the newer elements either. These are the open items, written down so they are not mistaken for a position.
++**Browsers.** Checked in Chrome. Firefox and Safari are not yet checked, and the honest expectation is that anchor positioning and `interestfor` are where they will differ first. The tooltip carries its fallback; the menu and the popover open in the window's top corner when anchor positioning is missing, which is usable and not pretty. Screen readers and touch are not yet checked on the newer elements either. These are the open items, written down so they are not mistaken for a position.
+ 
+ ## 11. What we refuse, and why
+ 
+diff --git a/src/components/popover.css b/src/components/popover.css
+index d37c11c..189c589 100644
+--- a/src/components/popover.css
++++ b/src/components/popover.css
+@@ -3,8 +3,9 @@
+  * content, opened by a button whose `command` is `toggle-popover` and whose `commandfor` names it.
+  * Whether it is open is `:popover-open`, the platform's, and light dismiss and Escape are too.
+  * It sits on a raised surface under the button that opens it: anchor positioning takes that button
+- * as its anchor, and flips the panel above when there is no room below, and to the other side of the button when there is none toward the end of the line. Without anchor
+- * positioning it opens where the browser puts a popover. What it holds is laid out in one column,
++ * as its anchor, and flips the panel above when there is no room below, and to the other side of the button when there is none toward the end of the line, and stands
++ * across the button when neither side is wide enough. It takes the width of what it holds, never more than the window's, so that it is not squeezed
++ * beside its button; taller than the window, it scrolls. Without anchor positioning it opens in the window's top corner. What it holds is laid out in one column,
+  * its children spaced by its gap and keeping no margin of their own. An `<aside>` is left alone:
+  * the shell makes its side panes popovers, and draws them itself.
+  */
+@@ -13,7 +14,12 @@
+   box-sizing: border-box;
+   margin: 0;
+   border-style: solid;
++  overflow-wrap: break-word;
++  grid-template-columns: minmax(0, 1fr);
+   @apply --ins-popover;
++  inline-size: max-content;
++  max-inline-size: min(t(insufferable.ins.popover.maxInlineSize), calc(100dvw - 2 * t(insufferable.ins.popover.marginBlock)));
++  max-block-size: calc(100dvh - 2 * t(insufferable.ins.popover.marginBlock));
+ 
+   & > * {
+     margin: 0;
+@@ -28,7 +34,7 @@
+   :is(div, section)[popover] {
+     inset: auto;
+     position-area: block-end span-inline-end;
+-    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
++    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, block-end, block-start;
+     margin-inline: 0;
+   }
+ }
+diff --git a/src/components/popover.md b/src/components/popover.md
+index c3e5908..178a6ce 100644
+--- a/src/components/popover.md
++++ b/src/components/popover.md
+@@ -3,16 +3,17 @@
+ The native `popover` attribute on a `<div>` or a `<section>`: a panel of any content, under the button that opens it. There is no custom element and no insufferable command.
+ 
+ ```html
+-<button commandfor="share" command="toggle-popover">Share</button>
+-<div id="share" popover aria-labelledby="share-title">
++<button type="button" commandfor="share" command="toggle-popover">Share</button>
++<div id="share" popover role="group" aria-labelledby="share-title">
+   <h3 id="share-title">Share the recipe</h3>
+   <label>Send to <input type="email" name="to"></label>
+-  <button class="solid">Send</button>
++  <button type="button" class="solid">Send</button>
+ </div>
+ ```
+ 
+ - **A panel that must be answered is a dialog,** and a list of actions a menu; the popover is for what a person may glance at and leave: a form of two fields, a colour, a definition.
+-- **Named** by its heading, `aria-labelledby`, or by `aria-label`. It has no role of its own: an app that opens it as a dialog says `role="dialog"`.
++- **Named** by its heading, `aria-labelledby`, or by `aria-label`, with `role="group"`: a `div` has no role of its own, and ARIA allows no name on one without. An app that opens it as a dialog says `role="dialog"`.
++- **`type="button"`** on its button and on those inside, since in a form a button with a command and no type does nothing, and one with neither sends the form.
+ 
+ Its page is [`dev/popover.html`](../../dev/popover.html), which links back here.
+ 
+@@ -34,9 +35,9 @@ What the platform's popover sends: `beforetoggle` and `toggle`, with the `newSta
+ 
+ ## Default
+ 
+-Closed, nothing shows. Open, the surface is the menu's, wider and padded: the raised ground, `color.raised`, in the text colour, `color.text.1`, an edge of `color.line` at `border.1` (1 px), corners of `radius.2` (13 px), padding of `space.3` (13 px) and the raised shadow, `shadow.raised`, at most `size.measure.3` (521 px) wide. What it holds is laid out in one column, spaced by `space.2` (8 px), its children with no margin of their own.
++Closed, nothing shows. Open, the surface is the menu's, wider and padded: the raised ground, `color.raised`, in the text colour, `color.text.1`, an edge of `color.line` at `border.1` (1 px), corners of `radius.2` (13 px), padding of `space.3` (13 px) and the raised shadow, `shadow.raised`, as wide as what it holds, at most `size.measure.3` (521 px), never wider nor taller than the window less `space.1` (5 px) at each edge; it scrolls when it holds more. A word longer than the panel breaks, and a table wider than it scrolls sideways inside it, its words whole. What it holds is laid out in one column, spaced by `space.2` (8 px), its children with no margin of their own.
+ 
+-It is placed by anchor positioning under the button that opens it, at its start, `space.1` (5 px) apart, and flips above when there is no room below, as the menu does, and to the other side of the button when there is none toward the end of the line, so that near the window's edge it opens inward. The content of a popover is `space.3` (13 px) from its edge. Without anchor positioning it opens where the browser puts a popover.
++It is placed by anchor positioning under the button that opens it, at its start, `space.1` (5 px) apart, and flips above when there is no room below, as the menu does, and to the other side of the button when there is none toward the end of the line, so that near the window's edge it opens inward, and across the button when neither side is wide enough. In a window lower than what it holds it covers its button, until it closes. The content of a popover is `space.3` (13 px) from its edge. Without anchor positioning it opens in the window's top corner.
+ 
+ ## States
+ 
+@@ -45,7 +46,7 @@ It is placed by anchor positioning under the button that opens it, at its start,
+ 
+ ## Keyboard
+ 
+-The platform's. Escape closes it unless it is manual; Tab moves through what it holds.
++The platform's. Escape closes it unless it is manual; Tab moves through what it holds, and out of it: it then stays open, over whatever comes next. A page that wants it closed listens for `focusin` on the document, and calls `hidePopover()` when the focus lands outside it and its button.
+ 
+ ## Focus
+ 

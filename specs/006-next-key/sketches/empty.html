@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empty state, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<script type="module" src="../../../dist/components/icon.js"></script>
+
+<!-- The proposal, inside the @scope, which is only this page's way of showing both.
+     In src/components/empty.css nothing is added: “:is(h1, h2, h3, h4)” becomes “:is(h1, h2, h3, h4, h5, h6)” in its two places,
+     and the mixins there write what is written out here. -->
+<style id="proposed">
+  @layer ins.components {
+    @scope (.after) {
+      .empty > :is(h5, h6) {
+        color: var(--ins-empty-heading-color, var(--ins-color-text-1));
+      }
+
+      @container (inline-size < 20rem) {
+        .empty > :is(h5, h6) {
+          font: var(--ins-empty-narrow-heading-font, var(--ins-typography-heading));
+          letter-spacing: var(--ins-empty-narrow-heading-font-letter-spacing, var(--ins-typography-heading-letter-spacing));
+        }
+      }
+    }
+  }
+</style>
+
+<!-- This page's own layout. -->
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ins-space-4); }
+  .one { display: grid; gap: var(--ins-space-3); }
+  .pane { inline-size: 280px; }
+</style>
+
+<h1>Empty state</h1>
+<p>Each pair holds the same markup. On the left, or above, the kit as it is; on the right, or below, with the proposal.</p>
+
+<h2>A fifth-level heading, in a page</h2>
+<div class="one"><div class="before">
+  <div class="empty"><h5>No recipes yet</h5><p>Write down the first one.</p></div>
+</div></div>
+
+<h2>The same, in a pane</h2>
+<div class="both"><div class="before">
+  <div class="pane"><div class="empty"><h5>No recipes yet</h5><p>Write down the first one.</p></div></div>
+</div></div>
+
+<h2>Four different nothings</h2>
+<p>These are the document's new examples. They need no new rule, so there is one of each. Every action is a link, and works without a script.</p>
+<div class="both">
+  <div class="empty"><h3>No recipes yet</h3><p>Write down the first one.</p><p><a href="?new">New recipe</a></p></div>
+  <div class="empty"><h3>No recipe matches “marmalade”</h3><p><a href="?">Show all recipes</a></p></div>
+  <div class="empty"><h3>You cannot see these recipes</h3><p>Ada keeps this notebook. Ask her for access.</p><p><a href="mailto:ada@example.org">Write to Ada</a></p></div>
+  <div class="empty"><h3>We could not load the recipes</h3><p>There may be some.</p><p><a href="?q=marmalade">Try again</a></p></div>
+</div>
+
+<script>
+  // The right side is a copy of the left, so the content is the same by construction.
+  for (const before of document.querySelectorAll('.before')) {
+    const after = before.cloneNode(true);
+    after.className = 'after';
+    for (const named of after.querySelectorAll('[id]')) named.id += '-after';
+    for (const button of after.querySelectorAll('[commandfor]')) button.setAttribute('commandfor', `${button.getAttribute('commandfor')}-after`);
+    before.after(after);
+  }
+</script>
+</html>

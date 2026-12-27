@@ -1,0 +1,96 @@
+diff --git a/specs.md b/specs.md
+index 6008129..a59fb49 100644
+--- a/specs.md
++++ b/specs.md
+@@ -172,7 +172,7 @@ The shape follows `@toghen/ui`, written in TypeScript. `tsc` writes the modules
+ 
+ Four layers in one group, `ins`. **Primitives** hold the literals: the ladder `ins.quanta`, the palette, and the font sizes `ins.font.size`. **Scales** cut their steps from them: `ins.space`, `ins.border`, `ins.radius`, `ins.size`, `ins.motion`, `ins.shadow`, and the font's families, weights, line heights and letter spacings. **Roles** say what a step is for: the colours under `ins.color`, the text styles `ins.typography`, and the focus ring `ins.ring`. **Elements** are one group each, keyed by CSS property, and every token of an element is an alias of a role or of a scale: none holds a literal and none reads a primitive.
+ 
+-A sub-element is a group nested in its element: `ins.dialog.header`, `ins.slider.thumb`, `ins.table.row`. A key is logical, `borderBlockEnd…` and never `borderBottom…`, and reads its own family: a padding reads a space, a corner a radius, an outline the ring. A stylesheet reads tokens of its own element only, and names no colour but `currentColor` and no easing by keyword but `linear`. These are eleven rules, written in `specs/002-token-refinement/contracts/rules.md` and held by `test/rules.test.ts`, which names the token that breaks one.
++A sub-element is a group nested in its element: `ins.dialog.header`, `ins.slider.thumb`, `ins.table.row`. A key is logical, `borderBlockEnd…` and never `borderBottom…`, and reads its own family: a padding reads a space, a corner a radius, an outline the ring. A stylesheet reads tokens of its own element only, and names no colour but `currentColor`, or `GrayText` for what is unavailable in forced colours, and no easing by keyword but `linear`. These are eleven rules, written in `specs/002-token-refinement/contracts/rules.md` and held by `test/rules.test.ts`, which names the token that breaks one.
+ 
+ A state is a part: a subgroup named after its value, such as `ins.tabs.tab.selected`. The vocabulary in the `com.toghen` extension of `ins` spells each value as the platform does:
+ 
+diff --git a/specs/002-token-refinement/contracts/rules.md b/specs/002-token-refinement/contracts/rules.md
+index 2437b39..4a86f36 100644
+--- a/specs/002-token-refinement/contracts/rules.md
++++ b/specs/002-token-refinement/contracts/rules.md
+@@ -31,7 +31,8 @@ The test is `test/rules.test.ts`. It reads the token files the resolver names an
+ 7. **A stylesheet reads no role or scale.** Every `t(insufferable.…)` in `src/components/*.css` names a token of
+    an element.
+ 8. **A stylesheet names no easing by keyword** but `linear`, and no colour but `currentColor`. Inside a gradient
+-   `transparent` draws a shape, the edge of a dot or of a sweep, and is no colour of a theme.
++   `transparent` draws a shape, the edge of a dot or of a sweep, and is no colour of a theme. Inside
++   `@media (forced-colors: active)`, where no theme's colour is left, `GrayText` may say what is unavailable.
+ 9. **A description is owed** by every primitive, scale step, role, palette step and every group of an element. An
+    alias repeats no `$type`. The ladder is described once, itself and each of its two rows: a step of it is its
+    own number and means nothing until a scale names it, so a step owes no words.
+diff --git a/src/components/button.css b/src/components/button.css
+index c885ac5..17fffe6 100644
+--- a/src/components/button.css
++++ b/src/components/button.css
+@@ -85,6 +85,12 @@ button:where(:not(:is(insufferable-tabs, insufferable-menu, th[aria-sort], insuf
+       border-block-end-style: none;
+     }
+ 
++    /* The browser greys what is `disabled` and not this. A busy one is left out: its words would show through the ring. */
++    &[aria-disabled='true']:not([aria-busy='true']) {
++      color: GrayText;
++      border-color: GrayText;
++    }
++
+     &[aria-pressed='true'] {
+       position: relative;
+ 
+diff --git a/src/components/button.md b/src/components/button.md
+index 6cd12c1..3e55b14 100644
+--- a/src/components/button.md
++++ b/src/components/button.md
+@@ -58,6 +58,7 @@ Outlined: the text colour, `color.text.1`, on the surface, `color.surface`, with
+ - **Disabled,** by `disabled` or `aria-disabled="true"`, it keeps its shape and loses its contrast: the disabled text, `color.text.disabled`, and nothing changes under the pointer. The outlined button stays on the surface with a light edge, `color.line`; the solid one gives up the ink for the fill, edge and ground, so it no longer reads as the way forward; the plain one stays clear.
+ - **Hidden,** by `hidden`, it is not drawn: the stylesheet says so itself, since the display it gives a button would outrank the platform's.
+ - **Pressed and disabled,** it keeps a grey ground, the deep fill, with the light edge and the disabled text, so the state still shows while nothing answers the pointer.
++- **In forced colours** the browser greys a button with `disabled`, and the stylesheet gives one with `aria-disabled="true"` the same system colour, `GrayText`, on its words and its edge. A tab, a menu item, a sortable column's title, a calendar's day and the pagination's links are not greyed by this rule; the pagination's buttons are. A button that is busy as well shows only the ring.
+ 
+ - **Busy** (`aria-busy="true"`): the button keeps its words, its icon and its width, and does not draw them; a ring, the spinner's own size and turn, stands over the middle (`ins.button.busy`, `ins.button.busy.ring`, the solid button's own in `ins.button.busy.ring.solid`, and a pressed toggle's in `ins.button.busy.ring.pressed`, the arc in the text on the accent). The width is the same before, during and after the work, and the words come back where they were. Where motion is reduced the ring stands still, an arc on a track. The attribute is the platform's `aria-busy`; the app sets it and takes it off. It does not stop a click: the app's handler returns at once when the work has already begun. Do not add `aria-disabled` for that: it stops nothing, and it greys the ring. While it waits the button keeps its name. In forced colours the ring has a side missing, so that it is seen to turn; there, in Chrome, words written bare in the button show under it, since they are hidden by their colour, and words in a `span` do not.
+ - **A form's `reset()`** gives back the fields and leaves `aria-pressed`, `aria-busy` and `aria-disabled` as they are: they are the app's.
+diff --git a/test/rules.test.ts b/test/rules.test.ts
+index 4385b8b..991b685 100644
+--- a/test/rules.test.ts
++++ b/test/rules.test.ts
+@@ -138,7 +138,7 @@ const RULE = {
+   nested: 'a sub-element is nested',
+   word: 'a nested group is not a vocabulary word by accident',
+   stylesheetReads: 'a stylesheet reads no role or scale',
+-  stylesheetNames: 'a stylesheet names no easing by keyword but linear, and no colour but currentColor',
++  stylesheetNames: 'a stylesheet names no easing by keyword but linear, and no colour but currentColor, or GrayText in forced colours',
+   description: 'a description is owed',
+   type: 'an alias repeats no $type',
+   written: 'a name written by hand exists',
+@@ -243,10 +243,13 @@ const EASING = word('ease|ease-in|ease-out|ease-in-out|step-start|step-end');
+ /** Inside a gradient `transparent` draws a shape, the edge of a dot or of a sweep, and is no colour of a theme. */
+ const shape = (value: string) => (/gradient\(/i.test(value) ? value.replace(/(?<![\w-])transparent(?![\w-])/gi, '') : value);
+ 
++/** A block for forced colours, with its rules nested up to three deep. */
++const FORCED = /@media \(forced-colors: active\) \{(?:[^{}]|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\})*\}/g;
++
+ /** Rule 8, over each declaration's value. A comment is blanked to spaces, so the lines still count true. */
+ const stylesheetNames = (sheets: Text[]) =>
+   sheets.flatMap(({ file, text }) => {
+-    const bare = text.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' '));
++    const bare = text.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' ')).replace(FORCED, (block) => block.replace(/\bGrayText\b/g, 'currentColor'));
+     return [...bare.matchAll(/([-\w]+)\s*:\s*([^;{}]*)(?=[;}])/g)]
+       .filter(([property, , value]) => COLOUR.test(PAINTS.test(property) ? shape(value) : value.replace(NAMES, '')) || EASING.test(value))
+       .map(({ 1: property, 2: value, index }) => failure(`${property}: ${value.trim()}`, where(file, bare, index), RULE.stylesheetNames));
+@@ -383,6 +386,11 @@ test('a stylesheet names no easing by keyword but linear, and no colour but curr
+   for (const name of ['ease-in-out', 'transparent', 'gray', 'Canvas', 'EASE-IN']) caught(failures, name, 'broken.css', RULE.stylesheetNames);
+   assert.deepEqual(stylesheetNames([{ file: 'shape.css', text: 'a { background-image: linear-gradient(90deg, transparent, currentColor); }' }]), []);
+   assert.equal(failures.length, 5, failures.join('\n'));
++  // What is unavailable may take the system's own grey, in forced colours alone, and no other system colour may be named there.
++  const forced = (colour: string) => stylesheetNames([{ file: 'forced.css', text: `a { @media (forced-colors: active) { &[x] { color: ${colour}; } } }` }]);
++  assert.deepEqual(forced('GrayText'), []);
++  caught(forced('Canvas'), 'Canvas', 'forced.css', RULE.stylesheetNames);
++  caught(stylesheetNames([{ file: 'plain.css', text: 'a { @media (forced-colors: active) { b { gap: 0; } } color: GrayText; }' }]), 'GrayText', 'plain.css', RULE.stylesheetNames);
+   none(stylesheetNames(stylesheets));
+ });
+ 

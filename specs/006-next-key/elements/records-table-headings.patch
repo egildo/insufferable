@@ -1,0 +1,98 @@
+diff --git a/dev/table.html b/dev/table.html
+index 0fa2bab..9b685a6 100644
+--- a/dev/table.html
++++ b/dev/table.html
+@@ -33,4 +33,4 @@
+     <dd>The table's name, quieter, in the label style, at the start.</dd>
+-    <dt>A header cell</dt>
+-    <dd>A <code>th</code>, quieter, in the label style, over a stronger line.</dd>
++    <dt>A column's header</dt>
++    <dd>A <code>th</code>, quieter, in the label style, over a stronger line. A row's own header, <code>th scope="row"</code>, is drawn as a cell.</dd>
+     <dt>A cell</dt>
+@@ -103,5 +103,5 @@
+       <tbody>
+-        <tr><td>Energy</td><td><data value="74.98">74,98 €</data></td></tr>
+-        <tr><td>Transport</td><td><data value="19.80">19,80 €</data></td></tr>
+-        <tr><td>Total</td><td><data value="94.78">94,78 €</data></td></tr>
++        <tr><th scope="row">Energy</th><td><data value="74.98">74,98 €</data></td></tr>
++        <tr><th scope="row">Transport</th><td><data value="19.80">19,80 €</data></td></tr>
++        <tr><th scope="row">Total</th><td><data value="94.78">94,78 €</data></td></tr>
+       </tbody>
+diff --git a/src/components/table.css b/src/components/table.css
+index c664067..5c2e0ac 100644
+--- a/src/components/table.css
++++ b/src/components/table.css
+@@ -2,4 +2,5 @@
+  * table: the native `<table>`, its cells and its caption, by element name. Rows
+- * are divided by a line; a header cell, `th`, is quieter and in the label style,
+- * over a stronger line. Cells start where the text starts, in either direction.
++ * are divided by a line; a column's header, `th`, is quieter and in the label style,
++ * over a stronger line. A row's own header, `th scope="row"`, names what the row is
++ * about, so it is drawn as the cells beside it. Cells start where the text starts, in either direction.
+  */
+@@ -17,3 +18,3 @@ table {
+ 
+-th {
++th:not(:where([scope=row])) {
+   @apply --ins-table-header;
+@@ -44,2 +45,3 @@ caption {
+  * start; the checkbox is the selection's own control, so the row does not take the full accent as a tree's does.
++ * The mark is silent, since `aria-sort` says the order: `/ ''` after a plain line, which older browsers keep.
+  * In a numeric column the mark stands before the title, so the title ends at the figures' edge.
+@@ -76,2 +78,3 @@ insufferable-table {
+       content: '\eb1d';
++      content: '\eb1d' / '';
+       @apply --ins-table-sort-mark;
+@@ -86,2 +89,3 @@ insufferable-table {
+     content: '\ea25';
++    content: '\ea25' / '';
+   }
+@@ -90,2 +94,3 @@ insufferable-table {
+     content: '\ea16';
++    content: '\ea16' / '';
+   }
+diff --git a/src/components/table.md b/src/components/table.md
+index de4a392..c2a0ad6 100644
+--- a/src/components/table.md
++++ b/src/components/table.md
+@@ -67,3 +67,3 @@ With `grid`, also:
+ 
+-- **The native table, by element name:** `table`, `th`, `td` and `caption`. A row's header, a `th` in the body, is drawn as a header too.
++- **The native table, by element name:** `table`, `th`, `td` and `caption`. A row's own header, `<th scope="row">`, is drawn as the cells beside it. Write the `scope`: a `th` in the body without it is drawn as a column's header.
+ - **One class, `numeric`,** on the header cell of a column of figures. `<insufferable-table>` is not a variant but the element that wraps the table.
+@@ -87,3 +87,3 @@ Unless the app cancels `--sort`, the element sets `aria-sort` on the header that
+ 
+-Drawn, the borders collapse and the rows are divided by a line, `color.line` at `border.1` (1 px). A cell is in the body style, `typography.body`, in `color.text.1`, padded `space.2` (8 px) above and below and `space.3` (13 px) along the line; it starts where the text starts, in either direction, and sits at the top of its row. A header cell, `th`, is quieter, `color.text.2`, in the label style, `typography.label`, over a stronger line, `color.lineStrong`.
++Drawn, the borders collapse and the rows are divided by a line, `color.line` at `border.1` (1 px). A cell is in the body style, `typography.body`, in `color.text.1`, padded `space.2` (8 px) above and below and `space.3` (13 px) along the line; it starts where the text starts, in either direction, and sits at the top of its row. A row's own header, `th scope="row"`, is a cell in all of this. A column's header, `th`, is quieter, `color.text.2`, in the label style, `typography.label`, over a stronger line, `color.lineStrong`.
+ 
+@@ -91,3 +91,3 @@ Drawn, the borders collapse and the rows are divided by a line, `color.line` at
+ 
+-`<insufferable-table>` is a box that scrolls sideways when the table is wider than it, and up when the app gives it a height; the table fills its width, and the header stays at the top of it (`position: sticky`), on the surface, `color.surface`, so the rows do not show through. A sortable column's title is a button as quiet as the header, with corners of `radius.1` (8 px) and a mark after it, `space.1` (5 px) away: a glyph of the icon font, two chevrons while unsorted, an arrow up for ascending, an arrow down for descending.
++`<insufferable-table>` is a box that scrolls sideways when the table is wider than it, and up when the app gives it a height; the table fills its width, and the header stays at the top of it (`position: sticky`), on the surface, `color.surface`, so the rows do not show through. A sortable column's title is a button as quiet as the header, with corners of `radius.1` (8 px) and a mark after it, `space.1` (5 px) away: a glyph of the icon font, two chevrons while unsorted, an arrow up for ascending, an arrow down for descending. It is not read out: `aria-sort` says the order.
+ 
+diff --git a/src/components/tablecell.component.kdl b/src/components/tablecell.component.kdl
+index c0174d7..4c62c26 100644
+--- a/src/components/tablecell.component.kdl
++++ b/src/components/tablecell.component.kdl
+@@ -7,3 +7,3 @@
+ component TableCell
+-description "One cell of a native table: a data cell, or a header cell, quieter, over a stronger line."
++description "One cell of a native table: a data cell, which is also a row's own header, or a column's header, quieter, over a stronger line."
+ 
+diff --git a/tokens/table.tokens.json b/tokens/table.tokens.json
+index af32202..0ead699 100644
+--- a/tokens/table.tokens.json
++++ b/tokens/table.tokens.json
+@@ -3,5 +3,5 @@
+     "table": {
+-      "$description": "A native table: rows divided by a line, the header cells quieter, in the label style, over a stronger line.",
++      "$description": "A native table: rows divided by a line, the columns' headers quieter, in the label style, over a stronger line.",
+       "cell": {
+-        "$description": "A data cell: the body style and the first text colour, with a line below it, so that the rows are told apart without a ground.",
++        "$description": "A data cell, and a row's own header, th scope=row: the body style and the first text colour, with a line below it, so that the rows are told apart without a ground.",
+         "color": {
+@@ -26,3 +26,3 @@
+       "header": {
+-        "$description": "A header cell, a th: quieter, in the label style and the second grey, over a stronger line that closes the head of the table.",
++        "$description": "A column's header, a th: quieter, in the label style and the second grey, over a stronger line that closes the head of the table.",
+         "color": {

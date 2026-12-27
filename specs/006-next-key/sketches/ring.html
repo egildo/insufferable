@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The focus ring in forced colours, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<script type="module" src="../../../dist/components/tree.js"></script>
+<script type="module" src="../../../dist/components/splitter.js"></script>
+
+<!-- The proposal, as in elements/shared-last.patch. It acts only in the true mode: in Chrome's developer tools, Rendering, “forced-colors: active”. -->
+<style id="proposed">
+  @layer ins.tokens, ins.base, ins.components, ins.last;
+  @layer ins.last {
+    @media (forced-colors: active) {
+      :not(:focus-visible, :has(:focus-visible), [role='treeitem']:focus-visible > span, :user-invalid, [aria-invalid='true']) { outline-style: none; }
+      insufferable-splitter:focus-visible { outline-style: solid; }
+      button[aria-busy='true']:focus-visible { color: initial; }
+    }
+  }
+</style>
+
+<!-- This page's own layout and its imitation of forced colours: every ground goes, and every outline is drawn, clear or not. -->
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--ins-space-4); }
+  .forced { padding: var(--ins-space-3); background: Canvas; color: CanvasText; }
+  .forced :is(button, a, input, summary) { background: Canvas; color: CanvasText; border-color: ButtonBorder; }
+  .forced .plain { border-color: Canvas; }
+  .forced p { display: flex; flex-wrap: wrap; gap: var(--ins-space-3); align-items: center; }
+  .before :is(button, a, input, summary), .after .here { outline: var(--ins-ring-width) solid CanvasText; outline-offset: var(--ins-ring-outset); }
+  .after :not(.here) { outline-style: none; }
+</style>
+
+<h1>The focus ring in forced colours</h1>
+<p>Both sides hold the same controls, and on both the keyboard is on Save. The colours are imitated. Under them stand real controls, for the true mode.</p>
+
+<div class="both">
+  <div><h2>Before</h2><div class="forced before">
+    <p><button type="button">Preview</button> <button type="button" class="here">Save</button> <button type="button" class="plain">Cancel</button></p>
+    <p><label>Variety <input value="Vranja"></label></p>
+    <p><a href="#real">Its history</a></p>
+    <details><summary>More</summary>Picked in October.</details>
+  </div></div>
+  <div><h2>After</h2><div class="forced after">
+    <p><button type="button">Preview</button> <button type="button" class="here">Save</button> <button type="button" class="plain">Cancel</button></p>
+    <p><label>Variety <input value="Vranja"></label></p>
+    <p><a href="#real">Its history</a></p>
+    <details><summary>More</summary>Picked in October.</details>
+  </div></div>
+</div>
+
+<h2 id="real">To try with Tab, in the true mode</h2>
+<p>To see the kit as it is, delete the first style element.</p>
+<p><button type="button">Preview</button> <button type="button" class="solid" aria-busy="true"><span>Saving</span></button> <input aria-label="Variety" value="Vranja"></p>
+<insufferable-tree aria-label="Document"><ul><li><span>Orchard</span></li><li><span>Storage</span></li></ul></insufferable-tree>
+<div style="display: flex; block-size: 6rem"><div id="pane" style="min-inline-size: 6rem; max-inline-size: 16rem">A pane</div><insufferable-splitter aria-controls="pane" aria-label="Width of the pane"></insufferable-splitter><div>The rest</div></div>
+</html>

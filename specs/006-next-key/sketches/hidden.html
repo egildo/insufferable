@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal, as in elements/shared-last.patch, held to the right side. -->
+<style id="proposed">
+  @layer ins.tokens, ins.base, ins.components, ins.last;
+  @layer ins.last { .after [hidden]:not([hidden='until-found' i]) { display: none; } }
+</style>
+
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--ins-space-4); }
+</style>
+
+<h1>Hidden</h1>
+<p>On both sides everything under the line has the attribute <code>hidden</code>.</p>
+<div class="both"><div class="before">
+  <h2>Before</h2>
+  <hr>
+  <section class="card" hidden><h3>Vranja</h3><p>Eight kilograms.</p></section>
+  <section class="empty" hidden><p>No quinces yet.</p></section>
+  <p>12 crates <small class="tag" hidden>Draft</small> <kbd hidden>Esc</kbd></p>
+  <progress hidden value="40" max="100"></progress>
+  <div role="note" hidden><p>Ripen them apart.</p></div>
+</div></div>
+<script>
+  // The right side is a copy of the left, so the content is the same by construction.
+  const before = document.querySelector('.before'), after = before.cloneNode(true);
+  after.className = 'after'; after.querySelector('h2').textContent = 'After'; before.after(after);
+</script>
+</html>

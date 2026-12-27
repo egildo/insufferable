@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splitter, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal. Lift what is inside the @scope into the splitter's rule in src/components/shell.css, with
+     t(insufferable.ins.splitter.grip.inlineSize) in place of the custom property. -->
+<style id="proposed">
+  @layer ins.components {
+    @scope (.after) {
+      @media (forced-colors: active) {
+        insufferable-splitter::before {
+          inline-size: 0;
+          border-inline-start: var(--ins-splitter-grip-inline-size, var(--ins-size-grip)) solid;
+        }
+      }
+    }
+  }
+</style>
+
+<!-- This page's own layout, and an imitation of forced colours: grounds go, borders and outlines stay. The ring of the focused
+     splitter comes from the rule all elements share, not from this proposal. -->
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: var(--ins-space-4); }
+  .desk { display: flex; gap: var(--ins-space-3); block-size: 9rem; }
+  .desk > div { flex: 1; padding: var(--ins-space-2); border: var(--ins-border-1) solid var(--ins-color-line); border-radius: var(--ins-radius-2); }
+  .desk > insufferable-splitter { inline-size: var(--ins-space-3); margin-inline: calc(-1 * var(--ins-space-3)); }
+  .width { display: flex; gap: var(--ins-space-1); }
+  .forced { padding: var(--ins-space-2); background: Canvas; color: CanvasText; }
+  .forced .desk > div { border-color: CanvasText; }
+  .forced insufferable-splitter { color: CanvasText; }
+  .forced insufferable-splitter::before { background: none; }
+  .focused::before { block-size: var(--ins-size-dock) !important; }
+  .after .forced insufferable-splitter::before { inline-size: 0; border-inline-start: var(--ins-size-grip) solid; }
+  .after .forced .focused { outline: var(--ins-ring-width, 2px) solid Highlight; }
+</style>
+
+<h1>Splitter</h1>
+<p>Each pair holds the same content, drawn without the script. First the kit as it is, then the proposal.</p>
+
+<h2>In forced colours, imitated</h2>
+<p>The system replaces a page's colours with a few of its own, and paints no ground. The grip is a ground. The true mode is in the browser's developer tools, under Rendering, “forced-colors: active”.</p>
+<div class="both"><div class="before">
+  <div class="forced">
+    <p>At rest</p>
+    <div class="desk"><div>Structure</div><insufferable-splitter></insufferable-splitter><div>Quince paste</div></div>
+    <p>With the focus</p>
+    <div class="desk"><div>Structure</div><insufferable-splitter class="focused"></insufferable-splitter><div>Quince paste</div></div>
+  </div>
+</div></div>
+
+<h2>Unchanged: in ordinary colours</h2>
+<div class="both"><div class="before">
+  <div class="desk"><div>Structure</div><insufferable-splitter></insufferable-splitter><div>Quince paste</div></div>
+</div></div>
+
+<h2>A width without a drag</h2>
+<p>Markup that the page writes, not the kit. Whoever cannot hold a button down and move at once presses one of the two.</p>
+<div class="both">
+  <div><div class="desk"><div>Structure</div><insufferable-splitter></insufferable-splitter><div>Quince paste</div></div></div>
+  <div><div class="desk"><div>Structure
+    <p class="width"><button type="button" aria-label="Narrower: Structure">Narrower</button><button type="button" aria-label="Wider: Structure">Wider</button></p>
+  </div><insufferable-splitter></insufferable-splitter><div>Quince paste</div></div></div>
+</div>
+
+<script>
+  // The second of a pair is a copy of the first, so the content is the same by construction.
+  for (const before of document.querySelectorAll('.before')) {
+    const after = before.cloneNode(true);
+    after.className = 'after';
+    before.after(after);
+  }
+</script>
+</html>

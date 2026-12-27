@@ -1,0 +1,305 @@
+diff --git a/specs.md b/specs.md
+index 761ea7f..44ea09e 100644
+--- a/specs.md
++++ b/specs.md
+@@ -146,7 +146,7 @@ insufferable/
+ │   ├── commands.ts                  the command vocabulary
+ │   ├── keys.ts                      the keyboard rules, as pure functions
+ │   ├── icons.ts                     the shipped icons, by Tabler's names
+-│   ├── elements.ts                  the elements, by name, and the rename under an app's prefix
++│   ├── elements.ts                  the elements, by name, the rename under an app's prefix, and a free id
+ │   ├── dates.ts                     the calendar's arithmetic, as pure functions
+ │   ├── color.ts                     OKLCH to hex, contrast, and the pairs of roles the theme owes a ratio
+ │   ├── base.css                     the page's text, in the house fonts
+diff --git a/src/components/calendar.ts b/src/components/calendar.ts
+index 15bd62a..9e724fb 100644
+--- a/src/components/calendar.ts
++++ b/src/components/calendar.ts
+@@ -33,8 +33,8 @@
+ 
+ import { commands } from '../commands.ts';
+ import { addMonths, clamp, isDate, isMonth, lastDay, monthGrid, monthOf, moveDay, weekOrder, addDays } from '../dates.ts';
++import { freeId } from '../elements.ts';
+ 
+-let count = 0;
+ let warned = false;
+ 
+ const pad = (n: number) => String(n).padStart(2, '0');
+@@ -68,7 +68,7 @@ export class InsCalendar extends HTMLElement {
+   #focus = '';
+ 
+   connectedCallback() {
+-    if (!this.id) this.id = `ins-calendar-${++count}`;
++    if (!this.id) this.id = freeId(this, 'ins-calendar');
+     this.addEventListener('command', this.#onCommand);
+     this.addEventListener('keydown', this.#onKeydown);
+     this.addEventListener('focusin', this.#onFocusin);
+diff --git a/src/components/combobox.ts b/src/components/combobox.ts
+index 8688257..8e5b38a 100644
+--- a/src/components/combobox.ts
++++ b/src/components/combobox.ts
+@@ -43,10 +43,9 @@
+  * Light DOM, as every element.
+  */
+ 
++import { freeId } from '../elements.ts';
+ import { comboboxAction, matches } from '../keys.ts';
+ 
+-let count = 0;
+-
+ /** Sets an attribute only when it differs, so the observer does not hear the element's own writes twice. */
+ function set(element: Element, name: string, value: string) {
+   if (element.getAttribute(name) !== value) element.setAttribute(name, value);
+@@ -61,7 +60,6 @@ interface Choice {
+ }
+ 
+ export class InsCombobox extends HTMLElement {
+-  #id = `ins-combobox-${++count}`;
+   #observer = new MutationObserver((records) => {
+     // The element's own list and status are not news.
+     if (records.every((record) => record.target === this.#list || this.#list.contains(record.target) || record.target === this.#status)) return;
+@@ -83,7 +81,7 @@ export class InsCombobox extends HTMLElement {
+   #writing = false;
+ 
+   connectedCallback() {
+-    this.#list.id = `${this.#id}-list`;
++    if (!this.#list.id) this.#list.id = freeId(this, 'ins-combobox-list');
+     set(this.#list, 'role', 'listbox');
+     this.#list.setAttribute('popover', 'manual');
+     set(this.#status, 'role', 'status');
+@@ -184,7 +182,7 @@ export class InsCombobox extends HTMLElement {
+       ...this.#shown.map((index, position) => {
+         const choice = this.#choices[index];
+         const item = document.createElement('li');
+-        item.id = `${this.#id}-option-${position}`;
++        item.id = `${this.#list.id}-option-${position}`;
+         item.setAttribute('role', 'option');
+         item.dataset.value = choice.value;
+         item.textContent = choice.text;
+diff --git a/src/components/menu.md b/src/components/menu.md
+index 04ab381..000e747 100644
+--- a/src/components/menu.md
++++ b/src/components/menu.md
+@@ -22,7 +22,7 @@ Its page is [`dev/menu.html`](../../dev/menu.html), which links back here.
+ ## Writes
+ 
+ - **On itself:** `role="menu"`; an `id`, `ins-menu-` and a number, when it has none; and `aria-labelledby`, naming its opening button, so the menu takes the button's name. Where several buttons open one menu, it is named by the one that did. Opened from something that does not name it in `commandfor`, a row at the pointer, it keeps the name the app gave.
+-- **On its opening button,** the one that opened it, or, before that, the first in its tree whose `commandfor` names the menu: an `id`, the menu's id and `-opener`, with a number if that is taken, when it has none.
++- **On its opening button,** the one that opened it, or, before that, the first in its tree whose `commandfor` names the menu: an `id`, the menu's id, `-opener-` and a number, when it has none.
+ - **On each item,** a button that is its direct child: `role="menuitem"` and `tabindex="-1"`, which takes the items out of the page's tab order.
+ - **Its open state,** through the platform: `showPopover()`, with the opening button as its source, when Down or Up opens it; `hidePopover()` when Tab leaves it, when an item is chosen, and when focus lands outside it.
+ - **Focus,** on what opened it, just before it opens, since WebKit does not focus a pressed button and would have nowhere to go back to; then on its first enabled item, or its last when Up opened it.
+diff --git a/src/components/menu.ts b/src/components/menu.ts
+index b52c94e..122df03 100644
+--- a/src/components/menu.ts
++++ b/src/components/menu.ts
+@@ -23,9 +23,9 @@
+  * Light DOM: the opening button finds the menu by id in the same tree.
+  */
+ 
++import { freeId } from '../elements.ts';
+ import { nextIndex, notOurs } from '../keys.ts';
+ 
+-let count = 0;
+ 
+ /** Sets an attribute only when it differs, so the observer does not hear the element's own writes twice. */
+ function set(element: Element, name: string, value: string) {
+@@ -45,7 +45,7 @@ export class InsMenu extends HTMLElement {
+   #source: Element | null = null;
+ 
+   connectedCallback() {
+-    if (!this.id) this.id = `ins-menu-${++count}`;
++    if (!this.id) this.id = freeId(this, 'ins-menu');
+     this.#root = this.getRootNode() as Document | ShadowRoot;
+     this.addEventListener('beforetoggle', this.#onBeforetoggle);
+     this.addEventListener('toggle', this.#onToggle);
+@@ -91,12 +91,7 @@ export class InsMenu extends HTMLElement {
+     set(this, 'role', 'menu');
+     const opener = this.#opener;
+     if (opener) {
+-      if (!opener.id) {
+-        const id = `${this.id}-opener`;
+-        let free = id;
+-        for (let n = 2; this.#root.getElementById(free); n++) free = `${id}-${n}`;
+-        opener.id = free;
+-      }
++      if (!opener.id) opener.id = freeId(opener, `${this.id}-opener`);
+       set(this, 'aria-labelledby', opener.id);
+     }
+     for (const item of this.#items) {
+diff --git a/src/components/table.ts b/src/components/table.ts
+index 6ee38be..0d223be 100644
+--- a/src/components/table.ts
++++ b/src/components/table.ts
+@@ -30,9 +30,9 @@
+  */
+ 
+ import { commands } from '../commands.ts';
++import { freeId } from '../elements.ts';
+ import { gridMove } from '../keys.ts';
+ 
+-let count = 0;
+ 
+ /** Sets an attribute only when it differs, so the observer does not hear the element's own writes twice. */
+ function set(element: Element, name: string, value: string) {
+@@ -84,7 +84,7 @@ export class InsTable extends HTMLElement {
+   #recount = () => { setTimeout(() => this.#sync()); };
+ 
+   connectedCallback() {
+-    if (!this.id) this.id = `ins-table-${++count}`;
++    if (!this.id) this.id = freeId(this, 'ins-table');
+     this.#root = this.getRootNode();
+     // A Reset, and Chromium's Back, change the boxes and send no `change`.
+     this.#root.addEventListener('reset', this.#recount);
+diff --git a/src/components/tabs.md b/src/components/tabs.md
+index 6993794..1d87173 100644
+--- a/src/components/tabs.md
++++ b/src/components/tabs.md
+@@ -19,7 +19,7 @@ Its page is [`dev/tabs.html`](../../dev/tabs.html), which links back here.
+ 
+ - **On itself:** `role="tablist"`, and an `id`, `ins-tabs-` and a number, when it has none, so that its tabs can name it.
+ - **On each tab,** a button that is its direct child: `role="tab"`; `type="button"` unless it has a `type`, since inside a form a button with a command and no type does nothing; `commandfor`, naming the element, unless the tab names its own target; `command="--select"` unless the tab names another command; an attribute the app wrote stands, so a tab pointed elsewhere sends its command there, and the element's default does not run for it, while a `commandfor` a tab list wrote is its own, so a tab moved into another list is pointed at that one; `aria-selected`, `"true"` on the selected tab and `"false"` on the others; and the roving `tabindex`, `0` on the selected tab, or, when that one is `disabled` or `hidden`, on the first that can be chosen, and `-1` on the rest.
+-- **On a tab whose panel is found,** an `id`, the element's id, `-tab-` and its index, or the next number that nothing else has taken, when it has none.
++- **On a tab whose panel is found,** an `id`, the element's id, `-tab-` and a number, when it has none.
+ - **On each panel:** `role="tabpanel"`; `aria-labelledby`, naming its tab; `tabindex="0"` unless it has a `tabindex`; and `hidden` on every panel but the selected tab's, which it takes away from that one.
+ 
+ It writes these at once, again whenever the app adds or removes a tab or writes `aria-selected`, `aria-controls`, `disabled`, `aria-disabled` or `hidden` on one, and after each choice. It does not watch the panels: one that arrives later, or a new element put in place of an old one, is found at the next of these.
+diff --git a/src/components/tabs.ts b/src/components/tabs.ts
+index 4e65adb..4fde4f3 100644
+--- a/src/components/tabs.ts
++++ b/src/components/tabs.ts
+@@ -21,9 +21,9 @@
+  */
+ 
+ import { commands } from '../commands.ts';
++import { freeId } from '../elements.ts';
+ import { nextIndex, notOurs } from '../keys.ts';
+ 
+-let count = 0;
+ 
+ /** Sets an attribute only when it differs, so the observer does not hear the element's own writes twice. */
+ function set(element: Element, name: string, value: string) {
+@@ -51,7 +51,7 @@ export class InsTabs extends HTMLElement {
+   #observer = new MutationObserver(() => this.#sync());
+ 
+   connectedCallback() {
+-    if (!this.id) this.id = `ins-tabs-${++count}`;
++    if (!this.id) this.id = freeId(this, 'ins-tabs');
+     this.addEventListener('command', this.#onCommand);
+     this.addEventListener('keydown', this.#onKeydown);
+     this.addEventListener('focusin', this.#onFocusin);
+@@ -81,13 +81,6 @@ export class InsTabs extends HTMLElement {
+     return id ? (this.getRootNode() as Document | ShadowRoot).getElementById(id) : null;
+   }
+ 
+-  /** A name for a tab that has none: its place, or the next number that nothing in the tree has taken. */
+-  #freeId(from: number) {
+-    const root = this.getRootNode() as Document | ShadowRoot;
+-    while (root.getElementById(`${this.id}-tab-${from}`)) from++;
+-    return `${this.id}-tab-${from}`;
+-  }
+-
+   /** Writes roles, wiring, the tab stop and the panels from `aria-selected`. */
+   #sync() {
+     set(this, 'role', 'tablist');
+@@ -109,7 +102,7 @@ export class InsTabs extends HTMLElement {
+ 
+       const panel = this.#panelOf(tab);
+       if (!panel) return;
+-      if (!tab.id) tab.id = this.#freeId(index);
++      if (!tab.id) tab.id = freeId(tab, `${this.id}-tab`);
+       set(panel, 'role', 'tabpanel');
+       set(panel, 'aria-labelledby', tab.id);
+       if (!panel.hasAttribute('tabindex')) panel.tabIndex = 0;
+diff --git a/src/components/toolbar.ts b/src/components/toolbar.ts
+index ec56126..7ff86f0 100644
+--- a/src/components/toolbar.ts
++++ b/src/components/toolbar.ts
+@@ -30,9 +30,9 @@
+  */
+ 
+ import { commands } from '../commands.ts';
++import { freeId } from '../elements.ts';
+ import { nextIndex, notOurs } from '../keys.ts';
+ 
+-let count = 0;
+ 
+ /** Sets an attribute only when it differs, so the observer does not hear the element's own writes twice. */
+ function set(element: Element, name: string, value: string) {
+@@ -64,7 +64,7 @@ export class InsToolbar extends HTMLElement {
+   #stop: HTMLButtonElement | null = null;
+ 
+   connectedCallback() {
+-    if (!this.id) this.id = `ins-toolbar-${++count}`;
++    if (!this.id) this.id = freeId(this, 'ins-toolbar');
+     this.addEventListener('command', this.#onCommand);
+     this.addEventListener('keydown', this.#onKeydown);
+     this.addEventListener('focusin', this.#onFocusin);
+diff --git a/src/components/tree.ts b/src/components/tree.ts
+index 086570d..2cc9293 100644
+--- a/src/components/tree.ts
++++ b/src/components/tree.ts
+@@ -24,9 +24,9 @@
+  */
+ 
+ import { commands } from '../commands.ts';
++import { freeId } from '../elements.ts';
+ import { notOurs, treeAction, typeAhead } from '../keys.ts';
+ 
+-let count = 0;
+ 
+ /** Sets an attribute only when it differs, so the observer does not hear the element's own writes twice. */
+ function set(element: Element, name: string, value: string) {
+@@ -42,7 +42,7 @@ export class InsTree extends HTMLElement {
+   #typedAt = 0;
+ 
+   connectedCallback() {
+-    if (!this.id) this.id = `ins-tree-${++count}`;
++    if (!this.id) this.id = freeId(this, 'ins-tree');
+     this.addEventListener('keydown', this.#onKeydown);
+     this.addEventListener('click', this.#onClick);
+     this.addEventListener('focusin', this.#onFocusin);
+@@ -71,13 +71,6 @@ export class InsTree extends HTMLElement {
+     return this.#nodes.filter((node) => !node.closest('li[hidden]') && !node.parentElement?.closest('li[aria-expanded="false"]'));
+   }
+ 
+-  /** A name for a row that nothing else has, from its place on: a number alone is taken again by the next row put there. */
+-  #freeId(from: number) {
+-    const root = this.getRootNode() as Document | ShadowRoot;
+-    while (root.getElementById(`${this.id}-row-${from}`)) from++;
+-    return `${this.id}-row-${from}`;
+-  }
+-
+   /** Writes roles, wiring and the tab stop from `aria-expanded` and `aria-selected`. */
+   #sync() {
+     set(this, 'role', 'tree');
+@@ -90,7 +83,7 @@ export class InsTree extends HTMLElement {
+       if (!node.hasAttribute('aria-selected')) node.setAttribute('aria-selected', 'false');
+       const row = rowOf(node);
+       if (row) {
+-        if (!row.id) row.id = this.#freeId(index);
++        if (!row.id) row.id = freeId(row, `${this.id}-row`);
+         set(node, 'aria-labelledby', row.id);
+       }
+       const group = groupOf(node);
+diff --git a/src/elements.ts b/src/elements.ts
+index 263f6b0..c96a6d9 100644
+--- a/src/elements.ts
++++ b/src/elements.ts
+@@ -16,3 +16,16 @@ export function withPrefix(text: string, to: string, from: string) {
+   const names = new RegExp(`(?<![\\w-])${from}-(${elements.join('|')})(?![\\w-])`, 'g');
+   return text.replace(names, `${to}-$1`);
+ }
++
++let count = 0;
++
++/**
++ * A name for an element that has none: `stem-n`. The number is never given twice, so a part taken out and put back
++ * still has its own, and is passed over where the tree has the name already, as in markup an app saved and restored.
++ */
++export function freeId(element: Element, stem: string) {
++  const root = element.getRootNode() as Document | ShadowRoot;
++  let id: string;
++  do id = `${stem}-${++count}`; while (root.getElementById(id));
++  return id;
++}

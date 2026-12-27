@@ -1,0 +1,84 @@
+diff --git a/manual.md b/manual.md
+index 4debc34..1ff2ac2 100644
+--- a/manual.md
++++ b/manual.md
+@@ -143,7 +143,7 @@ Sooner or later an app needs an element the kit has not got. Write it the same w
+ ```ts
+ // quince-listbox.ts: a single-select listbox whose options hold more than text.
+ // Delete it when the customizable select can hold an avatar in an option.
+-import { nextIndex } from './keys.js';          // beside your stylesheet, or 'insufferable/keys.js'
++import { nextIndex, notOurs } from './keys.js'; // beside your stylesheet, or 'insufferable/keys.js'
+ 
+ let count = 0;
+ const set = (element: Element, name: string, value: string) => {
+@@ -206,6 +206,7 @@ export class QuinceListbox extends HTMLElement {
+   };
+ 
+   #onKeydown = (event: KeyboardEvent) => {
++    if (notOurs(event)) return;                 // already used, or a chord of the browser's or the app's
+     const options = this.#options;
+     const current = options.indexOf(event.target as HTMLElement);
+     if (current < 0) return;
+@@ -220,7 +221,7 @@ export class QuinceListbox extends HTMLElement {
+ if (!customElements.get('quince-listbox')) customElements.define('quince-listbox', QuinceListbox);
+ ```
+ 
+-Read it against the kit's own tabs element and the shape is the same, because the shape is the contract. The element gives itself an id when it has none, so a command can name it. It writes consequences, `role`, `tabindex`, `aria-selected="false"`, and reads choices, `aria-selected="true"`, `aria-disabled`. It sets an attribute only when it differs, so its own writes do not wake the observer twice. The keyboard is `nextIndex` from the kit, vertical, which already wraps, passes over a disabled option and knows Home and End; type-ahead is one more call, `typeAhead`, as the tree does it. An app that owns the selection hears `--select` at the root with `event.target` the listbox, cancels, and writes `aria-selected` itself. Nothing is stored. Nothing is rendered: the options are the app's markup, unchanged.
++Read it against the kit's own tabs element and the shape is the same, because the shape is the contract. The element gives itself an id when it has none, so a command can name it. It writes consequences, `role`, `tabindex`, `aria-selected="false"`, and reads choices, `aria-selected="true"`, `aria-disabled`. It sets an attribute only when it differs, so its own writes do not wake the observer twice. The keyboard is `nextIndex` from the kit, vertical, which already wraps, passes over a disabled option and knows Home and End; `notOurs`, asked first, leaves alone a key that is somebody else's; type-ahead is one more call, `typeAhead`, as the tree does it. An app that owns the selection hears `--select` at the root with `event.target` the listbox, cancels, and writes `aria-selected` itself. Nothing is stored. Nothing is rendered: the options are the app's markup, unchanged.
+ 
+ **Fifth, the stylesheet.** Your element's rules go in your own stylesheet, after the kit's, and read the kit's roles, so a theme reaches your element as it reaches ours. The state selectors are the same spellings the kit uses.
+ 
+diff --git a/src/keys.ts b/src/keys.ts
+index 90a7245..2ce1089 100644
+--- a/src/keys.ts
++++ b/src/keys.ts
+@@ -1,5 +1,6 @@
+ /**
+- * The keyboard, as pure functions: no element, no event, so a test can hold them.
++ * The keyboard, as pure functions: no element, and of the event only `notOurs` reads anything but the key, so a test
++ * can hold them.
+  *
+  * Tabs follow the WAI-ARIA Authoring Practices
+  * (https://www.w3.org/WAI/ARIA/apg/patterns/tabs/): in a horizontal tab list
+@@ -12,6 +13,17 @@
+  * Down, and the reading direction does not turn them.
+  */
+ 
++/**
++ * Whether a key belongs to somebody else: already used, part of a composition, or a chord with Alt, Control or
++ * Command, which is the browser's or the app's. A handler asks this first and leaves such a key alone; a chord that
++ * its pattern names is excepted there, beside the key it goes with. Shift is not asked about: it makes a capital in
++ * type-ahead, and a year in the calendar.
++ *
++ * `keyCode` 229 is the older mark of an input method's key, and a browser may send it without `isComposing`.
++ */
++export const notOurs = (event: Pick<KeyboardEvent, 'defaultPrevented' | 'isComposing' | 'keyCode' | 'altKey' | 'ctrlKey' | 'metaKey'>) =>
++  event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.altKey || event.ctrlKey || event.metaKey;
++
+ /**
+  * The index a key moves to, or -1 when it moves nowhere (another key, or nothing enabled).
+  *
+diff --git a/test/keys.test.ts b/test/keys.test.ts
+index bd1ea10..850f1d3 100644
+--- a/test/keys.test.ts
++++ b/test/keys.test.ts
+@@ -1,9 +1,18 @@
+ import assert from 'node:assert/strict';
+ import { test } from 'node:test';
+-import { comboboxAction, gridMove, matches, nextIndex, splitterValue, treeAction, typeAhead } from '../src/keys.ts';
++import { comboboxAction, gridMove, matches, nextIndex, notOurs, splitterValue, treeAction, typeAhead } from '../src/keys.ts';
+ 
+ const all = [true, true, true];
+ 
++test('a key that is somebody else\'s is left alone, and Shift does not make it so', () => {
++  const plain = { defaultPrevented: false, isComposing: false, keyCode: 39, altKey: false, ctrlKey: false, metaKey: false };
++  assert.equal(notOurs(plain), false);
++  assert.equal(notOurs({ ...plain, shiftKey: true } as typeof plain), false);
++  for (const theirs of [{ defaultPrevented: true }, { isComposing: true }, { keyCode: 229 }, { altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
++    assert.equal(notOurs({ ...plain, ...theirs }), true, JSON.stringify(theirs));
++  }
++});
++
+ test('the arrows move and wrap', () => {
+   assert.equal(nextIndex('ArrowRight', 0, all), 1);
+   assert.equal(nextIndex('ArrowRight', 2, all), 0);

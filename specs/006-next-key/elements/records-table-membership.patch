@@ -1,0 +1,113 @@
+diff --git a/dev/table.html b/dev/table.html
+index 0fa2bab..8cbf346 100644
+--- a/dev/table.html
++++ b/dev/table.html
+@@ -248,2 +248,14 @@
+   </insufferable-table>
++  <p>The box in the first cell is the row's. <em>Reserved</em> is the app's: “Select all” leaves it alone, and ticking it tints nothing. Order 53 is hidden, and is not taken.</p>
++  <insufferable-table id="reserved" lang="en">
++    <table>
++      <caption>Quinces to send</caption>
++      <thead><tr><th scope="col"><input type="checkbox" aria-label="Select all"></th><th scope="col">Order</th><th scope="col">Reserved</th></tr></thead>
++      <tbody>
++        <tr><td><input type="checkbox" aria-label="Select order 51"></td><td>Order 51</td><td><input type="checkbox" aria-label="Order 51 is reserved"></td></tr>
++        <tr><td><input type="checkbox" aria-label="Select order 52"></td><td>Order 52</td><td><input type="checkbox" aria-label="Order 52 is reserved" checked></td></tr>
++        <tr hidden><td><input type="checkbox" aria-label="Select order 53"></td><td>Order 53</td><td><input type="checkbox" aria-label="Order 53 is reserved"></td></tr>
++      </tbody>
++    </table>
++  </insufferable-table>
+   <p>A list that is worked, with <code>grid</code>: one Tab stop, the arrows, Home, End, Page Up and Page Down from cell to cell, Enter on a link and Space on a box. Press Done on a row and it goes; the focus moves to the row that takes its place.</p>
+diff --git a/src/components/table.md b/src/components/table.md
+index de4a392..b622ce0 100644
+--- a/src/components/table.md
++++ b/src/components/table.md
+@@ -2,3 +2,3 @@
+ 
+-The native `<table>`, its cells and its caption, drawn by element name. Wrapped in `<insufferable-table>`, a column sorts and a checkbox selects a row; without script it is a table whose sort buttons do nothing and whose boxes check.
++The native `<table>`, its cells and its caption, drawn by element name. Wrapped in `<insufferable-table>`, a column sorts, and a row is selected by the checkbox in its first cell; without script it is a table whose sort buttons do nothing and whose boxes check.
+ 
+@@ -55,3 +55,3 @@ The native table: nothing; the stylesheet draws it.
+ - **The rows,** in the command's default: the rows of each `<tbody>` of the table, put in the column's order, by moving them.
+-- **On the checkbox in the `thead`:** its `checked`, when every enabled box in the bodies is checked, and its `indeterminate`, when some are and some are not. When it is changed, it sets `checked` on every enabled box in the bodies to its own.
++- **On the header's box,** the checkbox in the first cell of the `thead`: its `checked`, when every row's box is checked, and its `indeterminate`, when some are and some are not. When it is changed, it sets `checked` on every row's box to its own.
+ 
+@@ -63,3 +63,3 @@ With `grid`, also:
+ 
+-`aria-selected` is not written on a row: it is not allowed on a row of a table, and in a grid, where it is, the checkbox already says it, and a screen reader might say both. It writes the buttons and the header's box at once, and again whenever the app adds or removes rows or headers, or writes a box's `checked` or `disabled` attribute, and after each change of a box.
++`aria-selected` is not written on a row: it is not allowed on a row of a table, and in a grid, where it is, the checkbox already says it, and a screen reader might say both. It writes the buttons and the header's box at once, and again whenever the app adds or removes rows or headers, or writes a box's `checked` or `disabled` attribute or a row's `hidden`, after each change of a box, after a form's `reset`, and when the page is shown again, as by Back.
+ 
+@@ -73,3 +73,7 @@ With `grid`, also:
+ - **A cell, when sorting:** the `value` of a `<data>` or the `datetime` of a `<time>` it holds, else its text. Two numbers sort as numbers; any other text in the language of the nearest `lang` around the element, or around the host of its shadow root, or the document's, with digits by value and in any case.
+-- **The checkboxes:** the one in the `thead`, and those in the bodies that are not `disabled`, with their `checked`, and their `change`.
++- **The row's box:** the checkbox in the first cell of a row of a `<tbody>`, when it is not `disabled` and neither the row nor its body is `hidden`. Its `checked` and its `change`. Any other checkbox, in a row or in the header, is the app's: “Paid” is a fact about the order and not a choice of it. So:
++  - filter with `hidden`; a row hidden by a class still counts;
++  - give the first cell one checkbox; of two, both are taken for the row's;
++  - keep a table with boxes of its own out of the first cell; the header's box leaves them alone, but the tint cannot tell them from the row's;
++  - with no row to choose, the header's box is clear, and a press leaves it clear; an app that wants it `disabled` writes so.
+ - It watches the rows and the headers coming and going, and the `checked`, `disabled` and `hidden` attributes in it. A box whose `checked` property is set by script writes no attribute and sends no `change`, so the platform tells no one and the header's box shows it at the next change; an app that checks boxes so sends their `change` itself.
+@@ -98,3 +102,4 @@ Drawn, the borders collapse and the rows are divided by a line, `color.line` at
+ - **A selected row,** whose box is checked, takes the accent's tint, `color.accentTint`, and a bar of the accent, `color.accent`, `border.2` (2 px) wide at the start of its first cell. It keeps both whether or not the table has focus: the focus is on a checkbox, which draws its own ring, and a row on the full accent would swallow the checkbox, which is the accent too. The tree and the listbox, whose selection has no control of its own, take the full accent while they have focus. In forced colours the tint is dropped and the bar, a border, is kept.
+-- **The header's box** is checked when every row is, and shows, as a checkbox does, that only some are (`indeterminate`).
++- **A row whose box is `disabled`** keeps its tick and its tint, and is not counted.
++- **The header's box** is checked when every row's is, and shows, as a checkbox does, that only some are (`indeterminate`).
+ 
+diff --git a/src/components/table.ts b/src/components/table.ts
+index 4c26a60..29a8adc 100644
+--- a/src/components/table.ts
++++ b/src/components/table.ts
+@@ -15,5 +15,5 @@
+  *
+- * Selecting. A row is selected by a checkbox in it. The checkbox in the header, in a `<thead>`,
+- * checks and unchecks all of them, and shows that only some are checked as a checkbox does
+- * (`indeterminate`). A row with its box checked takes the accent's tint, from the stylesheet. The
++ * Selecting. A row is selected by the checkbox in its first cell. The checkbox in the header's first
++ * cell checks and unchecks all the enabled ones whose row is not `hidden`, and shows that only some
++ * are checked as a checkbox does (`indeterminate`). Any other checkbox is the app's. A row with its box checked takes the accent's tint, from the stylesheet. The
+  * element writes no event of its own: the checkboxes' `change` is the platform's, and the app
+@@ -79,2 +79,5 @@ export class InsTable extends HTMLElement {
+   #stops = new Set<HTMLElement>();
++  /** Where a form's `reset` is heard, and the count made again: the boxes change after the event, so a task later. */
++  #root: Node = this;
++  #recount = () => { setTimeout(() => this.#sync()); };
+ 
+@@ -82,2 +85,6 @@ export class InsTable extends HTMLElement {
+     if (!this.id) this.id = `ins-table-${++count}`;
++    this.#root = this.getRootNode();
++    // A Reset, and Chromium's Back, change the boxes and send no `change`.
++    this.#root.addEventListener('reset', this.#recount);
++    window.addEventListener('pageshow', this.#recount);
+     this.addEventListener('command', this.#onCommand);
+@@ -94,2 +101,4 @@ export class InsTable extends HTMLElement {
+   disconnectedCallback() {
++    this.#root.removeEventListener('reset', this.#recount);
++    window.removeEventListener('pageshow', this.#recount);
+     this.removeEventListener('command', this.#onCommand);
+@@ -107,8 +116,12 @@ export class InsTable extends HTMLElement {
+ 
++  /** The box that speaks for all the rows: the one in the first cell of the header. */
+   get #all() {
+-    return this.querySelector<HTMLInputElement>('thead input[type=checkbox]');
++    return this.querySelector('table')?.querySelector<HTMLInputElement>(':scope > thead > tr > :first-child input[type=checkbox]') ?? null;
+   }
+ 
++  /** The boxes that speak for a row: enabled, in its first cell, the row not `hidden`, and in no table inside that cell. */
+   get #boxes() {
+-    return [...this.querySelectorAll<HTMLInputElement>('tbody input[type=checkbox]:not(:disabled)')];
++    const table = this.querySelector('table');
++    return [...(table?.querySelectorAll<HTMLInputElement>(':scope > tbody:not([hidden]) > tr:not([hidden]) > :first-child input[type=checkbox]:not(:disabled)') ?? [])]
++      .filter((box) => box.closest('table') === table);
+   }
+@@ -158,3 +171,3 @@ export class InsTable extends HTMLElement {
+     if (!(box instanceof HTMLInputElement) || box.type !== 'checkbox') return;
+-    if (box.closest('thead')) for (const row of this.#boxes) row.checked = box.checked;
++    if (box === this.#all) for (const row of this.#boxes) row.checked = box.checked;
+     this.#sync();
+diff --git a/tokens/table.tokens.json b/tokens/table.tokens.json
+index af32202..98048ec 100644
+--- a/tokens/table.tokens.json
++++ b/tokens/table.tokens.json
+@@ -118,3 +118,3 @@
+       "row": {
+-        "$description": "A row of a table that has a checkbox in it: with the box checked, the row takes the accent's tint.",
++        "$description": "A row of a table with a checkbox in its first cell: with the box checked, the row takes the accent's tint.",
+         "$extensions": {

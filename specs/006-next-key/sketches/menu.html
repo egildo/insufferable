@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal. Lift what is inside the layer into src/components/menu.css.
+     The gap is t(insufferable.ins.menu.marginBlock) there, in place of the custom property. The last rule waits on the author:
+     there it reads a token of its own, ins.menu.item.reason.color, as in elements/overlays-reach.patch. -->
+<style id="proposed">
+  @layer ins.components {
+    insufferable-menu {
+      overflow-wrap: anywhere;
+      box-sizing: border-box;
+      inline-size: max-content;
+      max-inline-size: calc(100dvw - 2 * var(--ins-menu-margin-block, var(--ins-space-1)));
+      max-block-size: calc(100dvh - 2 * var(--ins-menu-margin-block, var(--ins-space-1)));
+    }
+
+    @supports (position-area: block-end) {
+      insufferable-menu {
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, block-end, block-start;
+      }
+    }
+
+    insufferable-menu > button {
+      white-space: normal; /* in the sheet, the nowrap is taken out */
+    }
+
+    insufferable-menu > button > kbd {
+      inline-size: max-content;
+    }
+
+    /* Waits on the ruling about commands that are not available. */
+    insufferable-menu > button:is(:disabled, [aria-disabled='true']) > small {
+      color: var(--ins-color-text-2);
+    }
+  }
+</style>
+
+<!-- This page's own layout. -->
+<style>
+  body { max-inline-size: 62rem; margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: flex; flex-wrap: wrap; gap: var(--ins-space-4); }
+  figure { margin: 0; }
+  figcaption { margin-block-end: var(--ins-space-1); color: var(--ins-color-text-2); }
+  iframe { display: block; border: 1px dashed var(--ins-color-text-2); }
+</style>
+
+<h1>Menu</h1>
+<p>Each dashed box is a window of its own. The menus are drawn without their script, already open. The other changes to the menu are of behaviour, and have nothing to look at.</p>
+
+<h2>A page at 400%, nine items</h2>
+<p>The window is 320 by 256 px. Before, the menu runs past the bottom and its last items cannot be reached. After, it stays inside and scrolls.</p>
+<template data-title="A page at 400%, nine items" data-size="320 256">
+  <div style="position: absolute; inset-inline-start: 8px; inset-block-start: 8px"><button type="button" data-opens>More</button></div>
+  <insufferable-menu popover="manual">
+    <button type="button">Weigh the quinces</button>
+    <button type="button">Send the list to Ada and Bruno</button>
+    <button type="button">Move to the autumn notebook</button>
+    <button type="button">Copy the method</button>
+    <button type="button">Print two copies</button>
+    <button type="button">Set a reminder for Sunday</button>
+    <button type="button">Show the last three versions</button>
+    <button type="button">Export for the reader</button>
+    <button type="button">Delete the recipe</button>
+  </insufferable-menu>
+</template>
+
+<h2>A phone, an item wider than the window</h2>
+<p>Before, the shortcuts are outside. After, the long item wraps.</p>
+<template data-title="A phone, an item wider than the window" data-size="320 200">
+  <div style="position: absolute; inset-inline-start: 8px; inset-block-start: 8px"><button type="button" data-opens>Sort</button></div>
+  <insufferable-menu popover="manual">
+    <button type="button">By the date they were last cooked, newest first <kbd>⌘D</kbd></button>
+    <button type="button">By name <kbd>⌘N</kbd></button>
+  </insufferable-menu>
+</template>
+
+<h2>An ordinary window</h2>
+<p>Nothing moves.</p>
+<template data-title="An ordinary window" data-size="460 340">
+  <div style="position: absolute; inset-inline-start: 8px; inset-block-start: 8px"><button type="button" data-opens>More</button></div>
+  <insufferable-menu popover="manual">
+    <button type="button">Weigh the quinces</button>
+    <button type="button">Send the list to Ada and Bruno</button>
+    <button type="button">Move to the autumn notebook</button>
+    <button type="button">Copy the method</button>
+    <button type="button">Print two copies</button>
+    <button type="button">Set a reminder for Sunday</button>
+    <button type="button">Show the last three versions</button>
+    <button type="button">Export for the reader</button>
+    <button type="button">Delete the recipe</button>
+  </insufferable-menu>
+</template>
+
+<h2>Why a command is not available</h2>
+<p>This one waits on the author. The words stay faint, and the reason can be read.</p>
+<template data-title="Why a command is not available" data-size="320 170">
+  <div style="position: absolute; inset-inline-start: 8px; inset-block-start: 8px"><button type="button" data-opens>More</button></div>
+  <insufferable-menu popover="manual">
+    <button type="button">Copy the link</button>
+    <button type="button" aria-disabled="true">Send to Ada <small>(no address)</small></button>
+    <button type="button">Print</button>
+  </insufferable-menu>
+</template>
+
+<script>
+  // Every case is one piece of markup, opened twice, each time in a small window of its own: the kit as it is, then with the proposal added.
+  const proposed = document.getElementById('proposed').textContent;
+  for (const from of document.querySelectorAll('template')) {
+    const both = document.createElement('div');
+    both.className = 'both';
+    for (const when of ['Before', 'After']) {
+      const figure = document.createElement('figure'), caption = document.createElement('figcaption'), frame = document.createElement('iframe');
+      caption.textContent = when;
+      [frame.width, frame.height] = from.dataset.size.split(' ');
+      frame.title = `${from.dataset.title}, ${when.toLowerCase()}`;
+      frame.srcdoc = `<!doctype html><html lang="en"><link rel="stylesheet" href="${document.querySelector('link').href}"><style>${when === 'After' ? proposed : ''}</style><style>body { margin: 0; }</style>${from.innerHTML}`;
+      frame.addEventListener('load', () => {
+        const page = frame.contentDocument, panel = page.querySelector('dialog, [popover]');
+        if (panel.localName === 'dialog') panel.showModal();
+        else panel.showPopover({ source: page.querySelector('[data-opens]') });
+        panel.scrollTop = Number(from.dataset.scroll ?? 0);
+      });
+      figure.append(caption, frame);
+      both.append(figure);
+    }
+    from.after(both);
+  }
+</script>
+</html>

@@ -1,0 +1,337 @@
+diff --git a/dev/toolbar.html b/dev/toolbar.html
+index 4436fa9..715a41e 100644
+--- a/dev/toolbar.html
++++ b/dev/toolbar.html
+@@ -15,10 +15,10 @@
+   <p>Buttons inside <code>insufferable-toolbar</code>, in a row with one tab stop. Its buttons are buttons, drawn by the button's rules: this page writes <code>class="plain"</code>.</p>
+   <div class="stack">
+     <insufferable-toolbar aria-label="Format" data-sample>
+-      <button class="plain" aria-pressed="true">Bold</button>
+-      <button class="plain" aria-pressed="false">Italic</button>
+-      <button class="plain" aria-expanded="false" aria-controls="anatomy-find">Find</button>
+-      <button class="plain">Clear</button>
++      <button type="button" class="plain" aria-pressed="true">Bold</button>
++      <button type="button" class="plain" aria-pressed="false">Italic</button>
++      <button type="button" class="plain" aria-expanded="false" aria-controls="anatomy-find">Find</button>
++      <button type="button" class="plain">Clear</button>
+     </insufferable-toolbar>
+   </div>
+   <p id="anatomy-find">The find bar, which the Find button shows and hides.</p>
+@@ -38,17 +38,17 @@
+     <div class="light">
+       <p>Light, whatever the page's scheme.</p>
+       <insufferable-toolbar aria-label="Format, light">
+-        <button class="plain" aria-pressed="true">Bold</button>
+-        <button class="plain" aria-pressed="false">Italic</button>
+-        <button class="plain">Clear</button>
++        <button type="button" class="plain" aria-pressed="true">Bold</button>
++        <button type="button" class="plain" aria-pressed="false">Italic</button>
++        <button type="button" class="plain">Clear</button>
+       </insufferable-toolbar>
+     </div>
+     <div class="dark">
+       <p>Dark, whatever the page's scheme.</p>
+       <insufferable-toolbar aria-label="Format, dark">
+-        <button class="plain" aria-pressed="true">Bold</button>
+-        <button class="plain" aria-pressed="false">Italic</button>
+-        <button class="plain">Clear</button>
++        <button type="button" class="plain" aria-pressed="true">Bold</button>
++        <button type="button" class="plain" aria-pressed="false">Italic</button>
++        <button type="button" class="plain">Clear</button>
+       </insufferable-toolbar>
+     </div>
+   </div>
+@@ -58,16 +58,16 @@
+   <p>A row by default, its buttons taking their look from their own class: here icon buttons, <code>plain</code>.</p>
+   <div class="stack">
+     <insufferable-toolbar aria-label="Icons" data-sample>
+-      <button class="plain" aria-label="Bold" aria-pressed="false"><insufferable-icon name="bold"></insufferable-icon></button>
+-      <button class="plain" aria-label="Italic" aria-pressed="true"><insufferable-icon name="italic"></insufferable-icon></button>
+-      <button class="plain" aria-label="Code" aria-pressed="false"><insufferable-icon name="code"></insufferable-icon></button>
++      <button type="button" class="plain" aria-label="Bold" aria-pressed="false"><insufferable-icon name="bold"></insufferable-icon></button>
++      <button type="button" class="plain" aria-label="Italic" aria-pressed="true"><insufferable-icon name="italic"></insufferable-icon></button>
++      <button type="button" class="plain" aria-label="Code" aria-pressed="false"><insufferable-icon name="code"></insufferable-icon></button>
+     </insufferable-toolbar>
+   </div>
+   <p><code>class="dock"</code>, which the shell's stylesheet draws, is a narrow column of disclosure buttons, each its icon over its word; it is written with <code>aria-orientation="vertical"</code>, so the arrows are Up and Down.</p>
+   <div class="stack">
+     <insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Panes" data-sample>
+-      <button aria-expanded="true" aria-controls="variants-structure"><insufferable-icon name="list-tree"></insufferable-icon> Structure</button>
+-      <button aria-expanded="false" aria-controls="variants-resources"><insufferable-icon name="folder"></insufferable-icon> Resources</button>
++      <button type="button" aria-expanded="true" aria-controls="variants-structure"><insufferable-icon name="list-tree"></insufferable-icon> Structure</button>
++      <button type="button" aria-expanded="false" aria-controls="variants-resources"><insufferable-icon name="folder"></insufferable-icon> Resources</button>
+     </insufferable-toolbar>
+   </div>
+   <p id="variants-structure">The structure pane.</p>
+@@ -90,19 +90,19 @@
+     <tbody>
+       <tr>
+         <th scope="row">Toolbar</th>
+-        <td><insufferable-toolbar aria-label="At rest"><button class="plain" aria-pressed="false">Bold</button></insufferable-toolbar></td>
+-        <td><insufferable-toolbar aria-label="Pressed"><button class="plain" aria-pressed="true">Bold</button></insufferable-toolbar></td>
+-        <td><insufferable-toolbar aria-label="Expanded"><button class="plain" aria-expanded="true" aria-controls="states-find">Find</button></insufferable-toolbar></td>
+-        <td><insufferable-toolbar aria-label="Disabled"><button class="plain" aria-pressed="false" disabled>Bold</button></insufferable-toolbar></td>
+-        <td><insufferable-toolbar aria-label="Disabled by ARIA"><button class="plain" aria-pressed="false" aria-disabled="true">Bold</button></insufferable-toolbar></td>
++        <td><insufferable-toolbar aria-label="At rest"><button type="button" class="plain" aria-pressed="false">Bold</button></insufferable-toolbar></td>
++        <td><insufferable-toolbar aria-label="Pressed"><button type="button" class="plain" aria-pressed="true">Bold</button></insufferable-toolbar></td>
++        <td><insufferable-toolbar aria-label="Expanded"><button type="button" class="plain" aria-expanded="true" aria-controls="states-find">Find</button></insufferable-toolbar></td>
++        <td><insufferable-toolbar aria-label="Disabled"><button type="button" class="plain" aria-pressed="false" disabled>Bold</button></insufferable-toolbar></td>
++        <td><insufferable-toolbar aria-label="Disabled by ARIA"><button type="button" class="plain" aria-pressed="false" aria-disabled="true">Bold</button></insufferable-toolbar></td>
+       </tr>
+       <tr>
+         <th scope="row"><code>dock</code></th>
+-        <td><insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="At rest"><button aria-expanded="false" aria-controls="states-dock-1"><insufferable-icon name="folder"></insufferable-icon> Files</button></insufferable-toolbar></td>
++        <td><insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="At rest"><button type="button" aria-expanded="false" aria-controls="states-dock-1"><insufferable-icon name="folder"></insufferable-icon> Files</button></insufferable-toolbar></td>
+         <td>The dock holds disclosure buttons, not toggles.</td>
+-        <td><insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Expanded"><button aria-expanded="true" aria-controls="states-dock-2"><insufferable-icon name="folder"></insufferable-icon> Files</button></insufferable-toolbar></td>
+-        <td><insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Disabled"><button aria-expanded="false" aria-controls="states-dock-3" disabled><insufferable-icon name="folder"></insufferable-icon> Files</button></insufferable-toolbar></td>
+-        <td><insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Disabled by ARIA"><button aria-expanded="false" aria-controls="states-dock-4" aria-disabled="true"><insufferable-icon name="folder"></insufferable-icon> Files</button></insufferable-toolbar></td>
++        <td><insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Expanded"><button type="button" aria-expanded="true" aria-controls="states-dock-2"><insufferable-icon name="folder"></insufferable-icon> Files</button></insufferable-toolbar></td>
++        <td><insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Disabled"><button type="button" aria-expanded="false" aria-controls="states-dock-3" disabled><insufferable-icon name="folder"></insufferable-icon> Files</button></insufferable-toolbar></td>
++        <td><insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Disabled by ARIA"><button type="button" aria-expanded="false" aria-controls="states-dock-4" aria-disabled="true"><insufferable-icon name="folder"></insufferable-icon> Files</button></insufferable-toolbar></td>
+       </tr>
+     </tbody>
+   </table>
+@@ -116,13 +116,13 @@
+ <section id="long-text">
+   <p>A button's label stays on one line; the toolbar wraps its buttons, so in a narrow box they go onto the next line, and one longer than the box runs past its edge.</p>
+   <insufferable-toolbar aria-label="Long">
+-    <button class="plain" aria-pressed="false">Keep the draft for the whole kitchen</button>
+-    <button class="plain">Clear every mark from the selection</button>
++    <button type="button" class="plain" aria-pressed="false">Keep the draft for the whole kitchen</button>
++    <button type="button" class="plain">Clear every mark from the selection</button>
+   </insufferable-toolbar>
+   <div class="narrow">
+     <insufferable-toolbar aria-label="Long, narrow">
+-      <button class="plain" aria-pressed="false">Keep the draft for the whole kitchen</button>
+-      <button class="plain">Clear</button>
++      <button type="button" class="plain" aria-pressed="false">Keep the draft for the whole kitchen</button>
++      <button type="button" class="plain">Clear</button>
+     </insufferable-toolbar>
+   </div>
+ </section>
+@@ -131,10 +131,10 @@
+   <p>The buttons run from the right, and the arrows follow the reading direction: Left moves to the next button.</p>
+   <div dir="rtl" lang="ar">
+     <insufferable-toolbar aria-label="تنسيق">
+-      <button class="plain" aria-pressed="true">عريض</button>
+-      <button class="plain" aria-pressed="false">مائل</button>
+-      <button class="plain" aria-pressed="false" disabled>تسطير</button>
+-      <button class="plain">مسح</button>
++      <button type="button" class="plain" aria-pressed="true">عريض</button>
++      <button type="button" class="plain" aria-pressed="false">مائل</button>
++      <button type="button" class="plain" aria-pressed="false" disabled>تسطير</button>
++      <button type="button" class="plain">مسح</button>
+     </insufferable-toolbar>
+   </div>
+ </section>
+@@ -142,30 +142,30 @@
+ <section id="composition">
+   <p>Over an editor: toggle buttons with icons, and a button that opens a menu, which the toolbar walks and leaves to the menu.</p>
+   <insufferable-toolbar aria-label="Editor">
+-    <button class="plain" aria-label="Undo"><insufferable-icon name="arrow-back-up"></insufferable-icon></button>
+-    <button class="plain" aria-label="Redo"><insufferable-icon name="arrow-forward-up"></insufferable-icon></button>
+-    <button class="plain" aria-label="Bold" aria-pressed="false"><insufferable-icon name="bold"></insufferable-icon></button>
+-    <button class="plain" aria-label="Italic" aria-pressed="false"><insufferable-icon name="italic"></insufferable-icon></button>
+-    <button class="plain" commandfor="insert" command="toggle-popover">Insert <insufferable-icon name="chevron-down"></insufferable-icon></button>
++    <button type="button" class="plain" aria-label="Undo"><insufferable-icon name="arrow-back-up"></insufferable-icon></button>
++    <button type="button" class="plain" aria-label="Redo"><insufferable-icon name="arrow-forward-up"></insufferable-icon></button>
++    <button type="button" class="plain" aria-label="Bold" aria-pressed="false"><insufferable-icon name="bold"></insufferable-icon></button>
++    <button type="button" class="plain" aria-label="Italic" aria-pressed="false"><insufferable-icon name="italic"></insufferable-icon></button>
++    <button type="button" class="plain" commandfor="insert" command="toggle-popover">Insert <insufferable-icon name="chevron-down"></insufferable-icon></button>
+   </insufferable-toolbar>
+   <insufferable-menu id="insert" popover>
+-    <button>A picture</button>
+-    <button>A table</button>
++    <button type="button">A picture</button>
++    <button type="button">A table</button>
+   </insufferable-menu>
+ </section>
+ 
+ <section id="events">
+   <p>A toggle button sends <code>--press</code> and a disclosure button <code>--expand</code>, and the frame writes each. The first toolbar keeps its own state. In the second the app owns it: it cancels every <code>--press</code>, turns the button over itself, and refuses to turn Strike on.</p>
+   <insufferable-toolbar id="format" aria-label="Format">
+-    <button class="plain" aria-pressed="false">Bold</button>
+-    <button class="plain" aria-pressed="true">Italic</button>
+-    <button class="plain" aria-pressed="false" disabled>Underline</button>
+-    <button class="plain" aria-expanded="false" aria-controls="events-find">Find</button>
++    <button type="button" class="plain" aria-pressed="false">Bold</button>
++    <button type="button" class="plain" aria-pressed="true">Italic</button>
++    <button type="button" class="plain" aria-pressed="false" disabled>Underline</button>
++    <button type="button" class="plain" aria-expanded="false" aria-controls="events-find">Find</button>
+   </insufferable-toolbar>
+   <p id="events-find">The find bar.</p>
+   <insufferable-toolbar id="more" aria-label="More">
+-    <button class="plain" aria-pressed="false">Code</button>
+-    <button class="plain" aria-pressed="false" id="strike">Strike</button>
++    <button type="button" class="plain" aria-pressed="false">Code</button>
++    <button type="button" class="plain" aria-pressed="false" id="strike">Strike</button>
+   </insufferable-toolbar>
+ </section>
+ 
+diff --git a/src/components/toolbar.md b/src/components/toolbar.md
+index 19bea4d..8a1540d 100644
+--- a/src/components/toolbar.md
++++ b/src/components/toolbar.md
+@@ -4,9 +4,9 @@
+ 
+ ```html
+ <insufferable-toolbar aria-label="Format">
+-  <button class="plain" aria-pressed="false">Bold</button>
+-  <button class="plain" aria-pressed="true">Italic</button>
+-  <button class="plain">Clear</button>
++  <button type="button" class="plain" aria-pressed="false">Bold</button>
++  <button type="button" class="plain" aria-pressed="true">Italic</button>
++  <button type="button" class="plain">Clear</button>
+ </insufferable-toolbar>
+ ```
+ 
+@@ -15,21 +15,21 @@ Its page is [`dev/toolbar.html`](../../dev/toolbar.html), which links back here.
+ ## Writes
+ 
+ - **On itself:** `role="toolbar"`, and an `id`, `ins-toolbar-` and a number, when it has none.
+-- **On each toggle button and each disclosure button,** a button that is its direct child: `commandfor`, naming the toolbar, unless the button names its own target; and `command`, `--press` for a toggle button and `--expand` for a disclosure button, unless the button names its own command. An attribute the app wrote stands, so a button pointed elsewhere sends its command there, and the toolbar's default does not run for it. A `commandfor` a toolbar wrote is its own: a button moved into another toolbar is pointed at that one.
+-- **On every button:** the roving `tabindex`, `0` on the button that holds the tab stop and `-1` on the others. The stop is the button last focused, or the first enabled one when that is gone or cannot be chosen.
++- **On each toggle button and each disclosure button,** a button that is its direct child: `commandfor`, naming the toolbar, unless the button names its own target; and `command`, `--press` for a toggle button and `--expand` for a disclosure button, unless the button names its own command; and `type="button"`, unless it has a `type`, since inside a form a button with a command and no type does nothing. An attribute the app wrote stands, so a button pointed elsewhere sends its command there, and the toolbar's default does not run for it. A `commandfor` a toolbar wrote is its own: a button moved into another toolbar is pointed at that one.
++- **On every button:** the roving `tabindex`, `0` on the button that holds the tab stop and `-1` on the others. The stop is the button last focused, and stays there if that one becomes `aria-disabled`. When it is gone, `disabled` or `hidden`, the stop goes to the first enabled button, or, if none is enabled, to the first that is only `aria-disabled`, so that Tab still finds the toolbar.
+ - **On the element a disclosure button names:** `hidden` while the button's `aria-expanded` is not `"true"`, taken away while it is. A popover is shown and hidden instead, by `showPopover()`, with the button as its source, and `hidePopover()`; its `hidden` is taken away.
+ - **On the button, in its default:** `aria-pressed` or `aria-expanded`, turned over. When the platform closes a popover a disclosure button names, by Escape or a click outside, it writes `aria-expanded="false"` on every button of the toolbar that names it, and `"true"` when the popover opens.
+ 
+-It writes these at once, and again whenever the app adds or removes a button, writes one of the attributes it watches, or focus moves to another of its buttons.
++It writes these at once, and again whenever the app adds or removes a button, or writes one of the attributes it watches. When focus moves to another of its buttons, only the `tabindex` changes.
+ 
+ ## Reads
+ 
+ - **No class of its own.** Its buttons are buttons, drawn by the button's rules, and take their variant from their own class: the page writes `class="plain"`. The shell's stylesheet reads `class="dock"` on it, a narrow column of disclosure buttons, each its icon over its word: see [Shell](./shell.md).
+-- **On each button:** `aria-pressed`, which makes it a toggle button and says whether it is pressed; `aria-expanded` with `aria-controls`, which make it a disclosure button and say whether what it names is shown; `disabled` or `aria-disabled="true"`, which take it out of the walk and the command's default; and whether it has a `command`.
++- **On each button:** `aria-pressed`, which makes it a toggle button and says whether it is pressed; `aria-expanded` with `aria-controls`, which make it a disclosure button and say whether what it names is shown; `disabled`, `hidden` or `aria-disabled="true"`, which take it out of the walk and the command's default; and whether it has a `command`.
+ - **On itself:** `aria-orientation`; `"vertical"` turns the walk to Up and Down. It changes the keys only: the stylesheet still lays the buttons in a row.
+ - **On the element a disclosure button names:** whether it has `popover`, whether it is open (`:popover-open`), and the platform's `toggle` on it.
+ - **Its direction,** `:dir(rtl)`, for the arrows.
+-- It watches `aria-pressed`, `aria-expanded`, `aria-controls`, `disabled` and `aria-disabled` on its buttons, `aria-orientation` on itself, and the buttons coming and going. When a disclosure button names another element, the toolbar shows or hides that one, and leaves the one it named before as it stands.
++- It watches `aria-pressed`, `aria-expanded`, `aria-controls`, `disabled`, `hidden` and `aria-disabled` on its buttons, `aria-orientation` on itself, and the buttons coming and going. When a disclosure button names another element, the toolbar shows or hides that one, and leaves the one it named before as it stands.
+ - **The tokens:** the group `ins.toolbar`, in `tokens/toolbar.tokens.json`: its gap, and nothing else.
+ 
+ ## Sends
+@@ -54,12 +54,13 @@ After the WAI-ARIA toolbar pattern:
+ - **Right and Left** move to the next and the previous button, and wrap; right to left, Left is the next and Right the previous.
+ - **With `aria-orientation="vertical"`,** Down and Up move instead, and the direction does not turn them.
+ - **Home and End** go to the first and the last enabled button.
+-- A disabled button is passed over. Moving only moves focus: it presses nothing.
++- A disabled button is passed over, and a hidden one. Moving only moves focus: it presses nothing.
++- A key with Alt, Control or Command is the browser's, and one that somebody has already cancelled is theirs: both are left alone.
+ - **Enter and Space** are the button's own: they press the focused button, which sends its command.
+ 
+ ## Focus
+ 
+-One tab stop, held by the button last focused. The ring is the button's own: see [Button](./button.md#focus).
++One tab stop, held by the button last focused. A button that uses itself up, an Undo with nothing left, takes `aria-disabled="true"` and keeps the focus; `disabled` or `hidden` would drop the focus to the page. The attribute stops no click by itself, so what the button does asks for it first. The ring is the button's own: see [Button](./button.md#focus).
+ 
+ ## Right to left
+ 
+diff --git a/src/components/toolbar.ts b/src/components/toolbar.ts
+index a558438..ec56126 100644
+--- a/src/components/toolbar.ts
++++ b/src/components/toolbar.ts
+@@ -13,8 +13,8 @@
+  * Attributes in: `aria-pressed` on a toggle button says whether it is pressed;
+  * `aria-expanded` on a disclosure button whether what it names is shown, and
+  * the element keeps that element's `hidden` in step, or, for a popover, shows
+- * and hides it, and hears the platform close it (Escape, a click outside); `disabled` or
+- * `aria-disabled="true"` takes a button out of the walk; `aria-orientation=
++ * and hides it, and hears the platform close it (Escape, a click outside); `disabled`,
++ * `hidden` or `aria-disabled="true"` takes a button out of the walk; `aria-orientation=
+  * "vertical"` on the element turns the walk to Up and Down.
+  *
+  * Commands out: each toggle button sends `--press` to the element, each
+@@ -30,7 +30,7 @@
+  */
+ 
+ import { commands } from '../commands.ts';
+-import { nextIndex } from '../keys.ts';
++import { nextIndex, notOurs } from '../keys.ts';
+ 
+ let count = 0;
+ 
+@@ -54,11 +54,13 @@ function aim(button: Element, id: string) {
+   aimed.set(button, id);
+ }
+ 
+-const isEnabled = (button: HTMLButtonElement) => !button.disabled && button.getAttribute('aria-disabled') !== 'true';
++/** Whether a button can hold the tab stop. One with `aria-disabled` can: it keeps the focus it has. */
++const isReachable = (button: HTMLButtonElement) => !button.disabled && !button.hidden;
++const isEnabled = (button: HTMLButtonElement) => isReachable(button) && button.getAttribute('aria-disabled') !== 'true';
+ 
+ export class InsToolbar extends HTMLElement {
+   #observer = new MutationObserver(() => this.#sync());
+-  /** The button that holds the tab stop: the last one focused, or the first enabled. */
++  /** The button that holds the tab stop: the last one focused, or the first enabled, or the first that can be reached. */
+   #stop: HTMLButtonElement | null = null;
+ 
+   connectedCallback() {
+@@ -70,7 +72,7 @@ export class InsToolbar extends HTMLElement {
+       childList: true,
+       subtree: true,
+       attributes: true,
+-      attributeFilter: ['aria-pressed', 'aria-expanded', 'aria-controls', 'aria-disabled', 'disabled', 'aria-orientation'],
++      attributeFilter: ['aria-pressed', 'aria-expanded', 'aria-controls', 'aria-disabled', 'disabled', 'hidden', 'aria-orientation'],
+     });
+     this.#sync();
+   }
+@@ -90,18 +92,25 @@ export class InsToolbar extends HTMLElement {
+   #sync() {
+     set(this, 'role', 'toolbar');
+     const buttons = this.#buttons;
+-    if (!this.#stop || !buttons.includes(this.#stop) || !isEnabled(this.#stop)) {
+-      this.#stop = buttons.find(isEnabled) ?? null;
++    if (!this.#stop || !buttons.includes(this.#stop) || !isReachable(this.#stop)) {
++      this.#stop = buttons.find(isEnabled) ?? buttons.find(isReachable) ?? null;
+     }
+     for (const button of buttons) {
+       const kind = this.#kindOf(button);
+       if (kind) {
+         aim(button, this.id);
+         if (!button.hasAttribute('command')) button.setAttribute('command', kind);
++        // Inside a form a button with a command and no type does nothing at all.
++        if (!button.hasAttribute('type')) button.setAttribute('type', 'button');
+       }
+       if (kind === commands.expand) this.#show(button);
+-      set(button, 'tabindex', button === this.#stop ? '0' : '-1');
+     }
++    this.#rove();
++  }
++
++  /** Writes the tab stop, and nothing else. */
++  #rove() {
++    for (const button of this.#buttons) set(button, 'tabindex', button === this.#stop ? '0' : '-1');
+   }
+ 
+   /** The command a button sends by its kind: `--press` for a toggle button, `--expand` for a disclosure button. */
+@@ -120,7 +129,8 @@ export class InsToolbar extends HTMLElement {
+     if (!target) return;
+     const expanded = button.getAttribute('aria-expanded') === 'true';
+     if (!target.hasAttribute('popover')) {
+-      target.hidden = !expanded;
++      // Written only when it differs: a target inside the toolbar would wake the observer for ever.
++      target.toggleAttribute('hidden', !expanded);
+       return;
+     }
+     // A popover: the platform shows it, and may close it, which the button then says.
+@@ -157,6 +167,7 @@ export class InsToolbar extends HTMLElement {
+   };
+ 
+   #onKeydown = (event: KeyboardEvent) => {
++    if (notOurs(event)) return;
+     const buttons = this.#buttons;
+     const current = buttons.indexOf(event.target as HTMLButtonElement);
+     if (current < 0) return;
+@@ -171,7 +182,8 @@ export class InsToolbar extends HTMLElement {
+     const button = event.target;
+     if (!(button instanceof HTMLButtonElement) || button.parentElement !== this) return;
+     this.#stop = button;
+-    this.#sync();
++    // Not the whole of `#sync`: Escape in a pane sends the focus here while the pane is still closing.
++    this.#rove();
+   };
+ }
+ 

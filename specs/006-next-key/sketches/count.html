@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Count, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal. Lift what is inside the @scope: one more selector and one more declaration in src/components/count.css. -->
+<style id="proposed">
+  @layer ins.components {
+    @scope (.after) {
+      :is(button, summary, label, legend, insufferable-tree li > span) > data,
+      header > :is(h1, h2, h3, h4, h5, h6) > data {
+        unicode-bidi: isolate;
+        font-variant-numeric: tabular-nums;
+        font-weight: var(--ins-count-font-weight, var(--ins-font-weight-regular));
+      }
+    }
+  }
+</style>
+
+<!-- This page's own layout. -->
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ins-space-4); }
+</style>
+
+<h1>Count</h1>
+<p>Each pair holds the same markup. On the left, the kit as it is; on the right, with the proposed rule.</p>
+
+<h2>Tabs: the third name is Arabic. Its count belongs after it, on the right</h2>
+<div class="both"><div class="before">
+  <insufferable-tabs><button aria-selected="true">Champion <data value="12">12</data></button><button>Vranja <data value="8">8</data></button><button>سفرجل <data value="37">37</data></button></insufferable-tabs>
+</div></div>
+
+<h2>A legend</h2>
+<div class="both"><div class="before">
+  <fieldset><legend>سفرجل <data value="37">37</data></legend><label><input type="checkbox"> Ripe</label></fieldset>
+</div></div>
+
+<h2>A pane's heading, beside a tab for comparison: the number becomes a count</h2>
+<div class="both"><div class="before">
+  <section class="pane"><header><h3>Structure <data value="26">26</data></h3></header>
+    <insufferable-tabs><button aria-selected="true">Structure <data value="26">26</data></button></insufferable-tabs></section>
+</div></div>
+
+<h2>A right-to-left page, with a Latin name. The count belongs on the left</h2>
+<div class="both"><div class="before">
+  <div dir="rtl" lang="ar"><insufferable-tabs><button aria-selected="true">سفرجل <data value="12">12</data></button><button>Champion <data value="37">37</data></button></insufferable-tabs></div>
+</div></div>
+
+<h2>The price: a full stop at the end of the name moves to the wrong side, unless the name is in a bdi, as in the second tab</h2>
+<div class="both"><div class="before">
+  <insufferable-tabs><button aria-selected="true">سفرجل. <data value="37">37</data></button><button><bdi>سفرجل.</bdi> <data value="37">37</data></button></insufferable-tabs>
+</div></div>
+
+<h2>Unchanged: a button, and a number in a sentence</h2>
+<div class="both"><div class="before">
+  <button>سفرجل <data value="37">37</data></button>
+  <p>The crate holds <data value="26">26</data> quinces.</p>
+</div></div>
+
+<script>
+  // The right side is a copy of the left, so the content is the same by construction.
+  for (const before of document.querySelectorAll('.before')) {
+    const after = before.cloneNode(true);
+    after.className = 'after';
+    before.after(after);
+  }
+</script>
+</html>

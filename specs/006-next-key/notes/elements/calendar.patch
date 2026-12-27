@@ -1,0 +1,97 @@
+--- a/src/components/calendar.ts	2026-12-27 06:59:10
++++ b/src/components/calendar.ts	2026-12-27 07:02:19
+@@ -52,9 +52,10 @@
+   button.className = 'plain';
+   if (label) button.setAttribute('aria-label', label);
+   button.setAttribute('commandfor', id);
+-  button.setAttribute('command', commands.show);
+   button.value = month;
++  // An unavailable button has no command, so a press sends nothing.
+   if (disabled) button.setAttribute('aria-disabled', 'true');
++  else button.setAttribute('command', commands.show);
+   const icon = document.createElement('insufferable-icon');
+   icon.setAttribute('name', name);
+   button.append(icon);
+@@ -67,6 +68,9 @@
+   /** The date that has the tab stop: the one the person last reached. */
+   #focus = '';
+ 
++  /** The heading as first drawn. It stays, so its buttons keep the focus and the live region is one node. */
++  #heading?: HTMLElement;
++
+   connectedCallback() {
+     if (!this.id) this.id = `ins-calendar-${++count}`;
+     this.addEventListener('command', this.#onCommand);
+@@ -125,7 +129,7 @@
+     const [min, max] = [this.#date('min'), this.#date('max')];
+     const [value, now, first] = [this.#value, today(), this.#firstDay];
+     const lang = this.#lang;
+-    const hadFocus = this.contains((this.getRootNode() as Document | ShadowRoot).activeElement);
++    const hadFocus = this.querySelector('table')?.contains((this.getRootNode() as Document | ShadowRoot).activeElement);
+ 
+     const stop = this.#stop(month);
+     const title = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+@@ -180,15 +184,31 @@
+         button.textContent = numeral.format(Number(date.slice(8)));
+         button.setAttribute('aria-label', full.format(at(date)));
+         button.setAttribute('commandfor', this.id);
+-        button.setAttribute('command', commands.select);
+         button.tabIndex = date === stop ? 0 : -1;
+         if (date === now) button.setAttribute('aria-current', 'date');
+         if (clamp(date, min, max) !== date) button.setAttribute('aria-disabled', 'true');
++        else button.setAttribute('command', commands.select);
+         cell.append(button);
+       }
+     }
+ 
+-    this.replaceChildren(heading, table);
++    const kept = this.#heading;
++    if (kept?.parentNode !== this) this.replaceChildren((this.#heading = heading), table);
++    else {
++      [...heading.children].forEach((drawn, i) => {
++        const node = kept.children[i];
++        if (drawn === name) {
++          if (node.textContent !== name.textContent) node.textContent = name.textContent;
++          return;
++        }
++        for (const attribute of ['value', 'aria-label', 'aria-disabled', 'command']) {
++          const text = drawn.getAttribute(attribute);
++          if (text === null) node.removeAttribute(attribute);
++          else node.setAttribute(attribute, text);
++        }
++      });
++      this.querySelector(':scope > table')!.replaceWith(table);
++    }
+     if (hadFocus) this.#button(stop)?.focus();
+   }
+ 
+@@ -206,7 +226,9 @@
+ 
+   #onFocusin = (event: FocusEvent) => {
+     const button = event.target;
+-    if (button instanceof HTMLButtonElement && button.closest('td')) this.#focus = button.value;
++    if (!(button instanceof HTMLButtonElement) || !button.closest('td')) return;
++    this.#focus = button.value;
++    for (const day of this.querySelectorAll<HTMLButtonElement>('td > button')) day.tabIndex = day === button ? 0 : -1;
+   };
+ 
+   #onKeydown = (event: KeyboardEvent) => {
+@@ -220,11 +242,13 @@
+     this.#focus = target;
+     const month = monthOf(target);
+     if (month === this.#month) return this.#button(target)?.focus();
+-    // A neighbouring month is the heading button's, so the app that owns the month hears it as it hears a click.
+-    const heading = this.querySelectorAll<HTMLButtonElement>('header > button');
+-    const lead = [...heading].find((candidate) => candidate.value === month);
+-    if (lead) this.dispatchEvent(new CommandEvent('command', { command: commands.show, source: lead, cancelable: true }));
+-    else this.setAttribute('month', month);
++    // Another month is the heading button's, so the app that owns the month hears it as it hears a click. A year
++    // away borrows the button on that side, which is never an unavailable one.
++    const lead = this.querySelectorAll<HTMLButtonElement>('header > button')[month < this.#month ? 0 : 1];
++    const near = lead.value;
++    lead.value = month;
++    this.dispatchEvent(new CommandEvent('command', { command: commands.show, source: lead, cancelable: true }));
++    if (lead.value === month) lead.value = near;
+   };
+ }
+ 

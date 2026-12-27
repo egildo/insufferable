@@ -1,0 +1,131 @@
+diff --git a/dev/drawer.html b/dev/drawer.html
+index 15cc8fb..2f1b6ee 100644
+--- a/dev/drawer.html
++++ b/dev/drawer.html
+@@ -12,28 +12,30 @@
+ <p>The native <code>dialog</code> with <code>class="drawer"</code>, pinned to the end edge of the window and as tall as it. Opened and closed by the platform's own commands; Escape closes it.</p>
+ 
+ <p class="row">
+-  <button commandfor="filters" command="show-modal">Filters</button>
+-  <button commandfor="notes" command="show-modal">Notes on the left</button>
+-  <button commandfor="long" command="show-modal">A long one</button>
++  <button type="button" commandfor="filters" command="show-modal">Filters</button>
++  <button type="button" commandfor="notes" command="show-modal">Notes on the left</button>
++  <button type="button" commandfor="long" command="show-modal">A long one</button>
+ </p>
+ 
+ <dialog id="filters" class="drawer" aria-labelledby="filters-title">
+   <header>
+     <h2 id="filters-title">Filters</h2>
+-    <button class="plain" aria-label="Close" commandfor="filters" command="close"><insufferable-icon name="x"></insufferable-icon></button>
++    <button type="button" class="plain" aria-label="Close" commandfor="filters" command="close"><insufferable-icon name="x"></insufferable-icon></button>
+   </header>
+-  <label>Variety <select name="variety"><option>Any</option><option>Champion</option><option>Vranja</option></select></label>
+-  <label><input type="checkbox" name="cooked"> Cooked only</label>
+-  <footer>
+-    <button class="plain" commandfor="filters" command="close">Reset</button>
+-    <button class="solid" commandfor="filters" command="close">Show 12 recipes</button>
+-  </footer>
++  <form method="dialog">
++    <label>Variety <select name="variety"><option>Any</option><option>Champion</option><option>Vranja</option></select></label>
++    <label><input type="checkbox" name="cooked"> Cooked only</label>
++    <footer>
++      <button type="reset" class="plain">Reset</button>
++      <button value="show" class="solid">Show the recipes</button>
++    </footer>
++  </form>
+ </dialog>
+ 
+ <dialog id="notes" class="drawer start" aria-labelledby="notes-title">
+   <header>
+     <h2 id="notes-title">Notes</h2>
+-    <button class="plain" aria-label="Close" commandfor="notes" command="close"><insufferable-icon name="x"></insufferable-icon></button>
++    <button type="button" class="plain" aria-label="Close" commandfor="notes" command="close"><insufferable-icon name="x"></insufferable-icon></button>
+   </header>
+   <p>The other edge takes <code>class="start"</code>.</p>
+ </dialog>
+@@ -41,7 +43,7 @@
+ <dialog id="long" class="drawer" aria-labelledby="long-title">
+   <header>
+     <h2 id="long-title">Everything about quinces</h2>
+-    <button class="plain" aria-label="Close" commandfor="long" command="close"><insufferable-icon name="x"></insufferable-icon></button>
++    <button type="button" class="plain" aria-label="Close" commandfor="long" command="close"><insufferable-icon name="x"></insufferable-icon></button>
+   </header>
+   <p>When what a drawer holds is taller than the window it scrolls, and its title with the button that closes it, and its actions, stay in view.</p>
+   <p>Gather them, wipe off the down, and leave them on a cool shelf, apart, until their scent fills the room. A quince that fell early ripens off the tree as well as one picked.</p>
+@@ -52,15 +54,14 @@
+   <p>Peel them, core them, and cook the pieces in a little water until soft. The next day, weigh the pulp and add the same weight of sugar.</p>
+   <label><input type="checkbox" name="last"> The last field, reached by the keyboard</label>
+   <footer>
+-    <button class="plain" commandfor="long" command="close">Cancel</button>
+-    <button class="solid" commandfor="long" command="close">Done</button>
++    <button type="button" class="solid" commandfor="long" command="close">Done</button>
+   </footer>
+ </dialog>
+ 
+ <h2>Right to left</h2>
+-<p class="row" dir="rtl"><button commandfor="rtl" command="show-modal">فتح</button></p>
++<p class="row" dir="rtl"><button type="button" commandfor="rtl" command="show-modal">فتح</button></p>
+ <dialog id="rtl" class="drawer" dir="rtl" aria-label="rtl">
+-  <button class="plain" commandfor="rtl" command="close">إغلاق</button>
++  <button type="button" class="plain" commandfor="rtl" command="close">إغلاق</button>
+   <p>يظهر عند الحافة الأخرى.</p>
+ </dialog>
+ </html>
+diff --git a/manual.md b/manual.md
+index 4debc34..00ae3a3 100644
+--- a/manual.md
++++ b/manual.md
+@@ -96,7 +96,8 @@ The kit is small on purpose, and some of the restraint is the point. Before reac
+ | A list of actions | `insufferable-menu popover` | the platform's, by `toggle-popover` |
+ | Something to glance at and leave: two fields, a colour, a definition | a `div` with `popover` | the platform's |
+ | Something that must be answered | `dialog`, by `show-modal`; `role="alertdialog"` for a confirmation | the platform's, by `show-modal` and `close` |
+-| A panel beside the page, the page still readable | `dialog.drawer`, by `show-modal`, or by the app's script with `show()` when the page stays usable behind it, since the platform has no command for that | the platform's |
++| A panel to look at or change, and then leave: filters, settings | `dialog.drawer`, by `show-modal` | the platform's |
++| A panel used together with the page: an inspector beside its list | an `aside`, or a pane of `insufferable-shell` | the app's, and the shell's when it is narrow |
+ | A hint that adds to a control's own name | `insufferable-tooltip popover="hint"` | the platform's, by `interestfor` |
+ 
+ A tooltip is never where a person learns something they need: the control keeps its own name, and a touch screen may never show the hint.
+diff --git a/src/components/drawer.md b/src/components/drawer.md
+index efd1bc7..b7d1dc8 100644
+--- a/src/components/drawer.md
++++ b/src/components/drawer.md
+@@ -3,11 +3,11 @@
+ The native `<dialog class="drawer">`, pinned to the end edge of the window and as tall as it. There is no custom element and no insufferable command: whether it is open is the platform's, as for any dialog.
+ 
+ ```html
+-<button commandfor="filters" command="show-modal">Filters</button>
++<button type="button" commandfor="filters" command="show-modal">Filters</button>
+ <dialog id="filters" class="drawer" aria-labelledby="filters-title">
+   <header>
+     <h2 id="filters-title">Filters</h2>
+-    <button class="plain" aria-label="Close" commandfor="filters" command="close"><insufferable-icon name="x"></insufferable-icon></button>
++    <button type="button" class="plain" aria-label="Close" commandfor="filters" command="close"><insufferable-icon name="x"></insufferable-icon></button>
+   </header>
+ </dialog>
+ ```
+@@ -15,7 +15,8 @@ The native `<dialog class="drawer">`, pinned to the end edge of the window and a
+ - **`class="start"`** pins it to the other edge. Right to left turns both.
+ - **The dialog's surface** (`ins.drawer`, with the dialog's header, body and footer): raised, a hairline on the edge that faces the page, no shadow of its own, `size.measure.2` (322 px) wide or the window's width if that is less, the dialog's padding and gap. Modal, it lays `ins.color.shade` over the page.
+ - **One elevation with the dialog.** The same raised surface and line, the same shade, `ins.color.shade`, while it is modal, and the raised shadow only while it is not (the dialog's `:not(:modal)` state, which it takes); the drawer's own shadow is gone, since under the shade it was a second edge on a modal one.
+-- **It scrolls** when what it holds is taller than the window, and its header and its footer stay in view, stuck to the window's top and bottom, as a dialog's do.
+-- **It slides in from its edge and out again,** and the shade fades with it, in `motion.slow` (377 ms), eased by `ins.motion.ease`, from `@starting-style` and with `transition-behavior: allow-discrete`, so the platform keeps it drawn until it has left. Where motion is reduced it simply appears.
+-- **A drawer that is not modal** is opened by the app's script, by `show()`, since the platform has no command that opens a dialog without making it modal, and has no shade. The same markup holds, but focus is not kept inside it: use it for a panel the page can be read beside.
++- **It scrolls** when what it holds is taller than the window, and its header and its footer stay in view, stuck to the window's top and bottom, as a dialog's do, and as there they scroll with the rest in a low window.
++- **It slides in from its edge and out again,** and the shade fades with it, in `motion.slow` (377 ms), eased by `ins.motion.ease`, from `@starting-style` and with `transition-behavior: allow-discrete`, so the platform keeps it drawn until it has left. That last part is Chromium's alone: Firefox and WebKit draw the way in, and on closing the drawer is gone at once. Where motion is reduced it simply appears.
++- **For looking or changing something, and then leaving.** A panel used together with the page, an inspector beside its list, is an `aside`, or a [pane of the shell](./shell.md). A drawer opened by `show()` does not serve there: it covers the end of every row, Escape does not close it, and it scrolls away with the page.
++- **Its actions do what they say.** The drawer closes, and nothing else. In a `form method="dialog"`, `type="reset"` puts the fields back and leaves it open, and a submit button closes it.
+ - **Not built:** a drawer from the top or the bottom (a sheet: the shell draws one at a phone's width), a drawer that is resized, and one that is pushed in beside the page.
+diff --git a/tokens/drawer.tokens.json b/tokens/drawer.tokens.json
+index 5f39422..d4d555c 100644
+--- a/tokens/drawer.tokens.json
++++ b/tokens/drawer.tokens.json
+@@ -1,7 +1,7 @@
+ {
+   "ins": {
+     "drawer": {
+-      "$description": "A native dialog pinned to the end edge of the window and as tall as it, for what sits beside the page rather than over it: filters, settings, a record's details. It is on the same step of the elevation as a dialog: the raised surface, the same line, the same shade while it is modal, and the same shadow only while it is not; only the edge that faces the page is drawn, and its corners are square, since they meet the window's. Its title and actions stay in view when what it holds scrolls. It slides in from its edge on the shared curve. class=start pins it to the other edge.",
++      "$description": "A native dialog pinned to the end edge of the window and as tall as it, for what is looked at or changed and then left: filters, settings, a record's details. It is on the same step of the elevation as a dialog: the raised surface, the same line, the same shade while it is modal, and the same shadow only while it is not; only the edge that faces the page is drawn, and its corners are square, since they meet the window's. Its title and actions stay in view when what it holds scrolls. It slides in from its edge on the shared curve. class=start pins it to the other edge.",
+       "$extensions": {
+         "com.toghen": {
+           "css": {

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code and marks, on paper and on a narrow screen, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal for paper, as in elements/shared-paper.patch. Print this page, with background graphics off, to see it. -->
+<style id="proposed">
+  @layer ins.base {
+    @media print {
+      .after pre { white-space: pre-wrap; overflow-wrap: break-word; }
+      .after mark { print-color-adjust: exact; }
+    }
+  }
+</style>
+
+<!-- The proposal that waits for the author: the same fold on the screen. -->
+<style id="waiting">
+  @layer ins.base { .narrow.after pre { white-space: pre-wrap; overflow-wrap: break-word; } }
+</style>
+
+<!-- This page's own layout and its imitation of paper. -->
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--ins-space-4); }
+  .sheet { overflow: hidden; padding: var(--ins-space-3); border: var(--ins-border-1) solid var(--ins-color-line); background: white; color: black; }
+  .sheet.before mark { background: none; color: inherit; }
+  .sheet.after pre { white-space: pre-wrap; overflow-wrap: break-word; }
+  .narrow { inline-size: 18rem; overflow-x: auto; border: var(--ins-border-1) solid var(--ins-color-line); padding: var(--ins-space-2); }
+  @media print { .screen { display: none; } .sheet { border: 0; padding: 0; overflow: visible; } .both { display: block; } }
+</style>
+
+<h1>Code and marks</h1>
+
+<h2>On paper, imitated</h2>
+<div class="both">
+  <div><h3>Before</h3><div class="sheet before">
+    <p>The quince <mark>ripens after it is picked</mark>, in a cool room.</p>
+    <pre><code>tabularius import ./quince/2026/cones/orchard.csv --columns variety,picked,crate,weight --sort weight --limit 40</code></pre>
+  </div></div>
+  <div><h3>After</h3><div class="sheet after">
+    <p>The quince <mark>ripens after it is picked</mark>, in a cool room.</p>
+    <pre><code>tabularius import ./quince/2026/cones/orchard.csv --columns variety,picked,crate,weight --sort weight --limit 40</code></pre>
+  </div></div>
+</div>
+
+<div class="screen">
+<h2>On a narrow screen: this waits for a ruling</h2>
+<p>A command reads better folded. A drawing made of columns does not.</p>
+<div class="both">
+  <div><h3>Before</h3><div class="narrow before">
+    <pre><code>tabularius import ./quince/2026/orchard.csv --sort weight --limit 40</code></pre>
+    <pre><code>variety    crate   weight   picked
+Vranja     12      8.0      12 October
+Champion   7       12.5     3 October</code></pre>
+  </div></div>
+  <div><h3>After</h3><div class="narrow after">
+    <pre><code>tabularius import ./quince/2026/orchard.csv --sort weight --limit 40</code></pre>
+    <pre><code>variety    crate   weight   picked
+Vranja     12      8.0      12 October
+Champion   7       12.5     3 October</code></pre>
+  </div></div>
+</div>
+</div>
+</html>

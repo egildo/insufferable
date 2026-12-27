@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disclosure, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal. Lift the rules to the end of src/components/disclosure.css, without “.after”, which is only this page's way of
+     showing both, and with t(insufferable.ins.disclosure.open.paddingBlockEnd) in place of the custom property.
+     They are not in an @scope: Firefox 155 does not apply ::details-content inside one. -->
+<style id="proposed">
+  @layer ins.components {
+    .after details :target {
+      scroll-margin-block-start: 8rem;
+    }
+
+    @media print {
+      .after details:not([open])::details-content {
+        content-visibility: visible;
+        padding-block-end: var(--ins-disclosure-open-padding-block-end, var(--ins-space-3));
+      }
+    }
+  }
+</style>
+
+<!-- This page's own layout, and an imitation of paper. -->
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: var(--ins-space-4); }
+  .window { block-size: 20rem; overflow: auto; padding: var(--ins-space-2); border: var(--ins-border-1) solid var(--ins-color-line); }
+  .room { block-size: 30rem; }
+  .after .paper details:not([open])::details-content { content-visibility: visible; padding-block-end: var(--ins-space-3); }
+</style>
+
+<h1>Disclosure</h1>
+<p>Each pair holds the same markup. First the kit as it is, then the proposal.</p>
+
+<h2>A link into a closed fold</h2>
+<p>Press the link in each box. In the first the passage arrives without its title.</p>
+<div class="both"><div class="before">
+  <div class="window">
+    <p>With a sheep's cheese, make <a href="#spain">the Spanish one</a>.</p>
+    <p>Quinces are hard and sour raw, and turn rose-red and fragrant when cooked long.</p>
+    <p>In Portugal the paste is <em>marmelada</em>, in Italy <em>cotognata</em>, in Spain <em>membrillo</em>.</p>
+    <details><summary>Portugal</summary><div id="portugal"><p>Cook the quinces whole, then peel them.</p></div></details>
+    <details><summary>Spain</summary><div id="spain"><p>Peel first. Cook with one glass of water, blend, then add the sugar.</p></div></details>
+    <div class="room"></div>
+  </div>
+</div></div>
+
+<h2>On paper, imitated</h2>
+<p>Print this page to see the true one.</p>
+<div class="both"><div class="before">
+  <div class="paper">
+    <details><summary>Portugal</summary><p>Cook the quinces whole, then peel them.</p></details>
+    <details><summary>Italy</summary>Simmer the quarters with lemon.</details>
+    <details open><summary>Spain</summary><p>Peel first. Cook with one glass of water, blend, then add the sugar.</p></details>
+  </div>
+</div></div>
+
+<script>
+  // The second is a copy of the first, so the content is the same by construction. Only the names of its passages differ.
+  for (const before of document.querySelectorAll('.before')) {
+    const after = before.cloneNode(true);
+    after.className = 'after';
+    for (const named of after.querySelectorAll('[id]')) named.id += '-after';
+    for (const link of after.querySelectorAll('a[href^="#"]')) link.setAttribute('href', `${link.getAttribute('href')}-after`);
+    before.after(after);
+  }
+</script>
+</html>

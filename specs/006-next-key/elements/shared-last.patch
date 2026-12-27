@@ -1,0 +1,115 @@
+diff --git a/manual.md b/manual.md
+index 1ff2ac2..079ce1a 100644
+--- a/manual.md
++++ b/manual.md
+@@ -20,7 +20,7 @@ The position has a price, and it is better named than hidden: **the kit leans on
+ 
+ ## 2. The page
+ 
+-**One stylesheet, three layers.** `insufferable.css` declares `@layer ins.tokens, ins.base, ins.components;` and puts every rule in one of them. Tokens declare the custom properties; base styles the page's text by element name; components style every element and part. An app's own stylesheet comes after, **unlayered**. The cascade gives an unlayered rule priority over every layered one, whatever their specificity, so an app's `:root { --ins-color-accent: … }` or `button { border-radius: 0 }` wins without `!important` and without knowing the layers' order. If an app wants to take part in the layering instead, it may declare a layer of its own after `ins.components`; nothing in the kit minds.
++**One stylesheet, four layers.** `insufferable.css` declares `@layer ins.tokens, ins.base, ins.components, ins.last;` and puts every rule in one of them. Tokens declare the custom properties; base styles the page's text by element name; components style every element and part; the last holds two rules for all of them, that `hidden` hides, and that in forced colours only the focused control has a ring. An app's own stylesheet comes after, **unlayered**. The cascade gives an unlayered rule priority over every layered one, whatever their specificity, so an app's `:root { --ins-color-accent: … }` or `button { border-radius: 0 }` wins without `!important` and without knowing the layers' order. If an app wants to take part in the layering instead, it may declare a layer of its own after `ins.last`; nothing in the kit minds.
+ 
+ **Bare HTML.** The base layer sets the page's text, the headings, small print and code, by element name and nothing else. A page written as a document, `h1`, `p`, `ul`, `table`, `details`, reads in the house type with no class on anything. Paragraphs and lists keep the browser's own margins: the base sets no line length, no vertical rhythm beyond the headings, because those are the page's to set. The starter page `insufferable init` writes shows the habit: the only CSS of its own is layout, a `max-width` and a margin.
+ 
+diff --git a/specs.md b/specs.md
+index 6008129..19821e8 100644
+--- a/specs.md
++++ b/specs.md
+@@ -150,6 +150,7 @@ insufferable/
+ │   ├── dates.ts                     the calendar's arithmetic, as pure functions
+ │   ├── color.ts                     OKLCH to hex, contrast, and the pairs of roles the theme owes a ratio
+ │   ├── base.css                     the page's text, in the house fonts
++│   ├── last.css                     what holds for every element: `hidden` hides, and one focus ring in forced colours
+ │   └── components/                  one stylesheet per element, a component file for FigCraft, and a module where it needs script
+ ├── scripts/
+ │   ├── build.mjs                    the system's build: dist/insufferable.css, dist/fonts.css, dist/fonts/, and an app's layout
+@@ -253,7 +254,7 @@ The scheme is the element's `color-scheme`. The theme modifier is written with `
+ 
+ ### Theming an app
+ 
+-An app themes insufferable with its own CSS after the stylesheet. The stylesheet's rules are in the layers `ins.tokens`, `ins.base` and `ins.components`, and an unlayered rule beats every layered one, so an app's `:root` rule wins with no `!important` and no knowledge of the order; an app that lives in a shadow root writes the same rule on `:host`, in a stylesheet adopted after this one. It sets a role, and everything that reads the role follows, since every element's token refers to a role and never a literal.
++An app themes insufferable with its own CSS after the stylesheet. The stylesheet's rules are in the layers `ins.tokens`, `ins.base`, `ins.components` and `ins.last`, and an unlayered rule beats every layered one, so an app's `:root` rule wins with no `!important` and no knowledge of the order; an app that lives in a shadow root writes the same rule on `:host`, in a stylesheet adopted after this one. It sets a role, and everything that reads the role follows, since every element's token refers to a role and never a literal.
+ 
+ ```css
+ :root {
+diff --git a/src/index.css b/src/index.css
+index 38c6e70..7571a7d 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -1,6 +1,6 @@
+ /*
+- * The design system's stylesheet, in three layers. The token layer declares; the
+- * base and the components read. The base sets the page's text in the house
++ * The design system's stylesheet, in four layers. The token layer declares; the
++ * base and the components read; the last holds for every element at once. The base sets the page's text in the house
+  * fonts, whose faces the build writes in at the top. A component's states are parts of its token group, nested in
+  * the component's own rule by `@apply`. An app's own rules come after this
+  * sheet, unlayered.
+@@ -9,7 +9,7 @@
+  * polyfill ignores a layered `@mixin`. The build inlines each `@import` as a
+  * block of its layer.
+  */
+-@layer ins.tokens, ins.base, ins.components;
++@layer ins.tokens, ins.base, ins.components, ins.last;
+ 
+ /*HOUSE_FONTS*/
+ 
+@@ -58,3 +58,5 @@
+ @import './components/empty.css' layer(ins.components);
+ @import './components/drawer.css' layer(ins.components);
+ @import './components/calendar.css' layer(ins.components);
++
++@import './last.css' layer(ins.last);
+diff --git a/src/last.css b/src/last.css
+new file mode 100644
+index 0000000..a436dec
+--- /dev/null
++++ b/src/last.css
+@@ -0,0 +1,28 @@
++/*
++ * last: the two rules that hold for every element at once. Their layer comes after the components', so neither has
++ * to outrank a component's own selector. An app's unlayered rule still wins over both.
++ */
++
++/* The kit gives many elements a display of their own, and any author's display outranks the browser's [hidden]. What
++   is `until-found` stays the browser's: it hides the words and keeps the box, so that Find in page can open it. */
++[hidden]:not([hidden='until-found' i]) {
++  display: none;
++}
++
++/* The kit keeps a clear outline on every control, so that the focus ring can fade in. Forced colours paint a clear
++   outline as a solid one, and every control would then look focused. Three controls need a word of their own: a tree
++   shows its ring on the row's words, the splitter's has no style at rest in the browser's own sheet, and a busy
++   button's words are clear, and Firefox draws its ring in the colour of the words. */
++@media (forced-colors: active) {
++  :not(:focus-visible, :has(:focus-visible), [role='treeitem']:focus-visible > span, :user-invalid, [aria-invalid='true']) {
++    outline-style: none;
++  }
++
++  insufferable-splitter:focus-visible {
++    outline-style: solid;
++  }
++
++  button[aria-busy='true']:focus-visible {
++    color: initial;
++  }
++}
+diff --git a/test/build.test.ts b/test/build.test.ts
+index 59f2458..2011623 100644
+--- a/test/build.test.ts
++++ b/test/build.test.ts
+@@ -136,6 +136,14 @@ test('the stylesheet lives in a shadow root as well as in a document', () => {
+   assert.doesNotMatch(system.replaceAll(':root, :host', ''), /:root|(^|[\s,}])html\b/);
+ });
+ 
++test('what holds for every element comes after every element', () => {
++  const system = readFileSync('dist/insufferable.css', 'utf8');
++  assert.match(system, /^@layer ins\.tokens, ins\.base, ins\.components, ins\.last;/m);
++  const last = system.slice(system.indexOf('@layer ins.last {'));
++  assert.match(last, /\[hidden\]:not\(\[hidden='until-found' i\]\) \{\s*display: none;/);
++  assert.match(last, /@media \(forced-colors: active\) \{\s*:not\([^{]+\) \{\s*outline-style: none;/);
++});
++
+ test('fonts.css holds every face the stylesheet declares, and nothing else', () => {
+   const faces = (text: string) => text.match(/@font-face \{[^}]+\}/g)?.map((face) => face.replace(/\s+/g, ' ')) ?? [];
+   for (const dir of ['dist', quince]) {

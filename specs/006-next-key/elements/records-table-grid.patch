@@ -1,0 +1,52 @@
+diff --git a/src/components/table.md b/src/components/table.md
+index de4a392..615b46f 100644
+--- a/src/components/table.md
++++ b/src/components/table.md
+@@ -61,3 +61,3 @@ With `grid`, also:
+ - **On what takes the focus in each cell,** the cell or its one control: `tabindex`, `0` on the tab stop and `-1` on the others. Taking `grid` away takes back the role and each `tabindex` it wrote.
+-- **The focus,** when the row, the cell or the control that had it goes: to the same column of the row that took its place, or of the last row.
++- **The focus,** when the row, the cell or the control that had it goes: to the same column of the row that took its place, or of the last row. Someone already in the table when the script or `grid` arrives keeps their place, and the arrows go on from there.
+ 
+@@ -116,2 +116,6 @@ At an edge the focus stays. Enter and Space are the control's own: they open a l
+ 
++Give each control a column of its own. In a cell with two, the arrows stop at the cell and each control is a Tab stop again. A control that is `disabled` is passed over, and its cell takes the focus; one with `aria-disabled="true"` is reached, still sends its press, and the app refuses it and says why.
++
++A column hidden with `hidden` on its cells is always noticed. One hidden from a stylesheet, by a class or a query, is noticed when the element's own size changes with it. In a pane of a set width it may not, and the column can then take the one Tab stop with it: write `hidden` there. In Chromium, whoever stands on a cell as a query hides its column loses the focus. The next Tab enters the grid again, but if the column was the last it passes the grid by, and Shift+Tab enters.
++
+ ## Focus
+diff --git a/src/components/table.ts b/src/components/table.ts
+index 4c26a60..84623ab 100644
+--- a/src/components/table.ts
++++ b/src/components/table.ts
+@@ -72,2 +72,4 @@ export class InsTable extends HTMLElement {
+   #observer = new MutationObserver(() => this.#sync());
++  /** A width can hide the column that holds the one tab stop, and Tab would then pass the table by. */
++  #resize = new ResizeObserver(() => { if (this.#cell && !this.#cell.checkVisibility()) this.#sync(); });
+   /** The grid's cell that holds the tab stop, and where it was when last seen, for when it goes. */
+@@ -91,2 +93,3 @@ export class InsTable extends HTMLElement {
+     this.#sync();
++    this.#resize.observe(this);
+   }
+@@ -100,2 +103,3 @@ export class InsTable extends HTMLElement {
+     this.#observer.disconnect();
++    this.#resize.disconnect();
+     this.#held = false;
+@@ -195,2 +199,9 @@ export class InsTable extends HTMLElement {
+     const grid = this.#grid;
++    // Whoever is already inside, when the script or `grid` arrives, keeps her place.
++    const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
++    const focused = active && grid.flat().find((cell) => cell.contains(active));
++    if (focused) {
++      this.#cell = focused;
++      this.#held = true;
++    }
+     const row = grid.findIndex((cells) => cells.includes(this.#cell!));
+@@ -217,5 +228,5 @@ export class InsTable extends HTMLElement {
+     if (!this.#held) return;
+-    const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
+-    const fell = !active || active === document.body;
+-    if (this.#cell && (fell || (this.contains(active) && (!active.checkVisibility() || active.matches(':disabled'))))) this.#focus(this.#cell);
++    // Asked of the document: in a shadow root, `active` is also null when the focus is elsewhere in the page.
++    const fell = !document.activeElement || document.activeElement === document.body;
++    if (this.#cell && (fell || (active && this.contains(active) && (!active.checkVisibility() || active.matches(':disabled'))))) this.#focus(this.#cell);
+   }

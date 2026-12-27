@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A row's header, three ways</title>
+<link rel="stylesheet" href="../../../../dist/insufferable.css">
+<style>
+  body { margin: 0; padding: var(--ins-space-3); max-inline-size: 40rem }
+  :root:has(#dark:checked) { color-scheme: dark }
+  :root:has(#light:checked) { color-scheme: light }
+  section { margin-block-end: var(--ins-space-6) }
+  insufferable-table, section > div { margin-block-end: var(--ins-space-4); overflow-x: auto }
+  /* B and C: what `th` would look like if the header's mixin were not applied to a row's header. */
+  :is(#b, #c) th[scope=row] {
+    color: var(--ins-color-text-1);
+    border-block-end-color: var(--ins-color-line);
+    font: var(--ins-typography-body);
+    letter-spacing: var(--ins-typography-body-letter-spacing);
+  }
+  #c th[scope=row] { font-weight: var(--ins-font-weight-medium) }
+</style>
+<p>Colours: <label><input type="radio" name="scheme" checked> as the system</label> <label><input type="radio" name="scheme" id="light"> light</label> <label><input type="radio" name="scheme" id="dark"> dark</label></p>
+<section id="a"><h2>A. As shipped</h2></section>
+<section id="b"><h2>B. A cell: text colour, body style, the cell's line</h2></section>
+<section id="c"><h2>C. The same, in medium weight</h2></section>
+
+<template>
+  <insufferable-table class="store">
+    <table>
+      <caption>Quinces in store</caption>
+      <thead><tr>
+        <th scope="col"><input type="checkbox" aria-label="Select all"></th>
+        <th scope="col" aria-sort="ascending"><button type="button">Variety</button></th>
+        <th scope="col" aria-sort="none"><button type="button">Picked</button></th>
+        <th scope="col" class="numeric" aria-sort="none"><button type="button">Kilograms</button></th>
+      </tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" aria-label="Select Champion"></td><th scope="row">Champion</th><td>3 October</td><td><data value="12">12</data></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select Meech's Prolific" checked></td><th scope="row">Meech’s Prolific, from the old wall behind the press house</th><td>8 October</td><td><data value="4">4</data></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select Vranja"></td><th scope="row">Vranja</th><td>12 October</td><td><data value="9">9</data></td></tr>
+      </tbody>
+      <tfoot><tr><td></td><th scope="row">Total</th><td></td><td><data value="25">25</data></td></tr></tfoot>
+    </table>
+  </insufferable-table>
+
+  <div dir="rtl" lang="ar">
+    <table class="rtl">
+      <caption>السفرجل في المخزن</caption>
+      <thead><tr><th scope="col">الصنف</th><th scope="col" class="numeric">كيلوغرام</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">فرانيا</th><td><data value="9">٩</data></td></tr>
+        <tr><th scope="row">شامبيون</th><td><data value="12">١٢</data></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    <table class="states">
+      <caption>A state table, as on the pages in dev/</caption>
+      <thead><tr><th scope="col">Variant</th><th scope="col">At rest</th><th scope="col"><code>disabled</code></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Outlined</th><td><button>Save</button></td><td><button disabled>Save</button></td></tr>
+        <tr><th scope="row"><code>solid</code></th><td><button class="solid">Save</button></td><td><button class="solid" disabled>Save</button></td></tr>
+        <tr><th scope="row"><code>plain</code></th><td><button class="plain">Save</button></td><td><button class="plain" disabled>Save</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    <table class="keys">
+      <caption>A list of keys, as in practical-pig</caption>
+      <tbody>
+        <tr><th scope="row"><kbd>f</kbd></th><td>Fit the drawing to the window</td></tr>
+        <tr><th scope="row"><kbd>Esc</kbd></th><td>Clear the selection</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    <table class="properties">
+      <caption>One record's properties</caption>
+      <tbody>
+        <tr><th scope="row">Variety</th><td>Vranja</td></tr>
+        <tr><th scope="row">Picked</th><td>12 October</td></tr>
+        <tr><th scope="row">Kilograms</th><td>9</td></tr>
+      </tbody>
+    </table>
+  </div>
+</template>
+<script>
+  for (const section of document.querySelectorAll('section')) section.append(document.querySelector('template').content.cloneNode(true))
+</script>
+<script type="module" src="../../../../dist/components/table.js"></script>

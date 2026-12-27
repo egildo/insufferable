@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagination, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<script type="module" src="../../../dist/components/icon.js"></script>
+
+<!-- The proposal, inside the @scope, which is only this page's way of showing both.
+     The first two rules are what the build writes from the two new token groups: edit tokens/pagination.tokens.json, not the sheet.
+     The last two go into src/components/pagination.css. -->
+<style id="proposed">
+  @layer ins.components {
+    @scope (.after) {
+      ul.pagination > li > :is(a, button):where([aria-current=page]):where(:hover) {
+        --_ins-pagination-item-background-color: var(--ins-color-accent);
+      }
+
+      ul.pagination > li > :is(a, button):where([aria-current=page]):where(:disabled, [aria-disabled=true]) {
+        --_ins-pagination-item-color: var(--ins-color-text-disabled);
+        --_ins-pagination-item-background-color: var(--ins-color-line);
+      }
+
+      ul.pagination > li > :is(a, button) {
+        inline-size: auto;
+      }
+
+      @media (forced-colors: active) {
+        ul.pagination > li > [aria-current=page] {
+          text-decoration: underline 3px;
+        }
+      }
+    }
+  }
+</style>
+
+<!-- This page's own layout, and two imitations: a held pointer, and forced colours. -->
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: var(--ins-space-4); }
+  .before .held [aria-current=page] { --_ins-pagination-item-background-color: var(--ins-color-fill); }
+  .before .held.down [aria-current=page] { --_ins-pagination-item-background-color: var(--ins-color-fill-deep); }
+  .forced { padding: var(--ins-space-2); background: Canvas; }
+  .forced ul.pagination > li > a { background: none; color: LinkText; }
+  .after .forced [aria-current=page] { text-decoration: underline 3px; }
+</style>
+
+<h1>Pagination</h1>
+<p>Each pair holds the same markup. First the kit as it is, then the proposal. The rows are live: point at them and press.</p>
+
+<h2>The pointer rests on the current page</h2>
+<div class="both"><div class="before">
+  <ul class="pagination held"><li><a href="?p=1">1</a></li><li><a href="?p=2">2</a></li><li><a href="?p=3" aria-current="page">3</a></li><li><a href="?p=4">4</a></li></ul>
+</div></div>
+
+<h2>It is pressed</h2>
+<div class="both"><div class="before">
+  <ul class="pagination held down"><li><a href="?p=1">1</a></li><li><a href="?p=2">2</a></li><li><a href="?p=3" aria-current="page">3</a></li><li><a href="?p=4">4</a></li></ul>
+</div></div>
+
+<h2>The whole row waits for the next page</h2>
+<div class="both"><div class="before">
+  <ul class="pagination"><li><button type="button" aria-disabled="true">1</button></li><li><button type="button" aria-disabled="true">2</button></li><li><button type="button" aria-disabled="true" aria-current="page">3</button></li><li><button type="button" aria-disabled="true">4</button></li></ul>
+</div></div>
+
+<h2>Buttons, with their arrows, over the same row of links</h2>
+<div class="both"><div class="before">
+  <ul class="pagination"><li><button type="button" aria-label="Previous page"><insufferable-icon name="chevron-left"></insufferable-icon></button></li><li><button type="button">1</button></li><li><button type="button" aria-current="page">2</button></li><li><button type="button" aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></button></li></ul>
+  <br>
+  <ul class="pagination"><li><a href="?p=1" aria-label="Previous page"><insufferable-icon name="chevron-left"></insufferable-icon></a></li><li><a href="?p=1">1</a></li><li><a href="?p=2" aria-current="page">2</a></li><li><a href="?p=3" aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></a></li></ul>
+</div></div>
+
+<h2>In forced colours, imitated</h2>
+<p>The true mode is in the browser's developer tools, under Rendering, “forced-colors: active”.</p>
+<div class="both"><div class="before">
+  <div class="forced"><ul class="pagination"><li><a href="?p=1">1</a></li><li><a href="?p=2">2</a></li><li><a href="?p=3" aria-current="page">3</a></li><li><a href="?p=4">4</a></li></ul></div>
+</div></div>
+
+<script>
+  // The second is a copy of the first, so the content is the same by construction.
+  for (const before of document.querySelectorAll('.before')) {
+    const after = before.cloneNode(true);
+    after.className = 'after';
+    before.after(after);
+  }
+</script>
+</html>

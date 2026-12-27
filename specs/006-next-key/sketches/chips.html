@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chips, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<script type="module" src="../../../dist/components/icon.js"></script>
+
+<!-- The proposal, inside the @scope, which is only this page's way of showing both.
+     In src/components/chips.css the first declaration goes into the rule “& > li”; the second rule follows it, as “& > li > :is(code, span)”. -->
+<style id="proposed">
+  @layer ins.components {
+    @scope (.after) {
+      ul.chips > li {
+        min-inline-size: 0;
+      }
+
+      ul.chips > li > :is(code, span) {
+        min-inline-size: 0;
+        overflow-wrap: break-word;
+      }
+    }
+  }
+</style>
+
+<!-- This page's own layout. The boxes are 280 px wide, as a pane is. -->
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; gap: var(--ins-space-3); }
+  .line { display: flex; gap: var(--ins-space-2); inline-size: 280px; }
+  .rejected .chips > li { overflow-wrap: anywhere; }
+  .box { inline-size: 280px; padding: var(--ins-space-2); border: var(--ins-border-1) solid var(--ins-color-line); }
+</style>
+
+<h1>Chips</h1>
+<p>Each pair holds the same markup. Above, the kit as it is; below, with the proposal.</p>
+
+<h2>Values with no place to break</h2>
+<p>Above, the second and third values run out of the pane, and their buttons with them. Each value stands in a <code>code</code> or a <code>span</code>.</p>
+<div class="both"><div class="before">
+  <div class="box"><ul class="chips" id="long" aria-label="Declarations">
+    <li><code>hyphens: none</code> <button type="button" commandfor="long" command="--remove" value="hyphens" aria-label="Remove hyphens"><insufferable-icon name="x"></insufferable-icon></button></li>
+    <li><code>src:url(https://example.org/fonts/quince-variable.woff2)</code> <button type="button" commandfor="long" command="--remove" value="src" aria-label="Remove src"><insufferable-icon name="x"></insufferable-icon></button></li>
+    <li><span>Quittenverarbeitungsgenossenschaftsversammlung</span> <button type="button" commandfor="long" command="--remove" value="Quittenverarbeitungsgenossenschaft" aria-label="Remove Quittenverarbeitungsgenossenschaftsversammlung"><insufferable-icon name="x"></insufferable-icon></button></li>
+  </ul></div>
+</div></div>
+
+<h2>Short values</h2>
+<p>Nothing moves.</p>
+<div class="both"><div class="before">
+  <div class="box"><ul class="chips" id="short" aria-label="Fruit">
+    <li>Quince <button type="button" commandfor="short" command="--remove" value="Quince" aria-label="Remove Quince"><insufferable-icon name="x"></insufferable-icon></button></li>
+    <li>Medlar <button type="button" commandfor="short" command="--remove" value="Medlar" aria-label="Remove Medlar"><insufferable-icon name="x"></insufferable-icon></button></li>
+    <li>Rowan <button type="button" commandfor="short" command="--remove" value="Rowan" aria-label="Remove Rowan"><insufferable-icon name="x"></insufferable-icon></button></li>
+    <li>Serviceberry <button type="button" commandfor="short" command="--remove" value="Serviceberry" aria-label="Remove Serviceberry"><insufferable-icon name="x"></insufferable-icon></button></li>
+  </ul></div>
+</div></div>
+
+<h2>Short values beside a long text</h2>
+<p>Nothing moves here either. The simpler cure, <code>overflow-wrap: anywhere</code> on the chip, would set “Quince” one letter to a line, as in the third row.</p>
+<div class="both"><div class="before">
+  <div class="line"><p>Picked late in the season from the old orchard by the river, and kept in the cellar until the frost had gone</p><ul class="chips" id="line" aria-label="Fruit"><li>Quince <button type="button" commandfor="line" command="--remove" value="Quince" aria-label="Remove Quince"><insufferable-icon name="x"></insufferable-icon></button></li></ul></div>
+</div></div>
+<div class="line rejected"><p>Picked late in the season from the old orchard by the river, and kept in the cellar until the frost had gone</p><ul class="chips" id="rejected" aria-label="Fruit"><li>Quince <button type="button" commandfor="rejected" command="--remove" value="Quince" aria-label="Remove Quince"><insufferable-icon name="x"></insufferable-icon></button></li></ul></div>
+
+<script>
+  // The lower one is a copy of the upper, so the content is the same by construction.
+  for (const before of document.querySelectorAll('.before')) {
+    const after = before.cloneNode(true);
+    after.className = 'after';
+    for (const named of after.querySelectorAll('[id]')) named.id += '-after';
+    for (const button of after.querySelectorAll('[commandfor]')) button.setAttribute('commandfor', `${button.getAttribute('commandfor')}-after`);
+    before.after(after);
+  }
+</script>
+</html>

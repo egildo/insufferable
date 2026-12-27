@@ -188,6 +188,7 @@ The questions may come in any order. The hint may stand above its field, inside 
 - **`checkValidity()` called only to know**, to enable a button or save a draft. It writes every reason, though nobody was refused. Ask `form.matches(':valid')` instead.
 - **A server's message without the class `why`.** It is taken for a hint and never leaves.
 - **A required field nobody can see**, in a closed panel. The form [does not go, and the page may say nothing](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#interactively-validate-the-constraints) (read).
+- **`aria-invalid` on a `fieldset` of checkboxes.** The script knows a `fieldset` of radio buttons only, and stops with an error at this one. Mark the boxes themselves. In a segmented control the words would land inside the row of segments, like one more choice: another reason to use radio buttons there (both read in the script).
 - **“At least one of these”, with checkboxes.** HTML has no such constraint. Put a rule of your own on the first box, as for the dates (not tried).
 
 Without script the browser still refuses each wrong answer, but two dates in the wrong order are sent. The server checks everything again in any case.

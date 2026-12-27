@@ -1,0 +1,497 @@
+diff --git a/dev/breadcrumb.html b/dev/breadcrumb.html
+index 1ad7e88..aa44979 100644
+--- a/dev/breadcrumb.html
++++ b/dev/breadcrumb.html
+@@ -12,29 +12,29 @@
+ <p><code>&lt;nav aria-label="Breadcrumb"&gt;</code> holding an <code>&lt;ol class="breadcrumb"&gt;</code>. The page itself is last, with <code>aria-current="page"</code>.</p>
+ <nav aria-label="Breadcrumb">
+   <ol class="breadcrumb">
+-    <li><a href="#">Notebook</a></li>
+-    <li><a href="#">Recipes</a></li>
+-    <li><a href="#">Preserves</a></li>
+-    <li><a href="#" aria-current="page">Quince paste</a></li>
++    <li><a href="index.html">Notebook</a></li>
++    <li><a href="index.html">Recipes</a></li>
++    <li><a href="index.html">Preserves</a></li>
++    <li><a href="breadcrumb.html" aria-current="page">Quince paste</a></li>
+   </ol>
+ </nav>
+ 
+ <h2>Right to left</h2>
+ <nav aria-label="Breadcrumb" dir="rtl" lang="ar">
+   <ol class="breadcrumb">
+-    <li><a href="#">الدفتر</a></li>
+-    <li><a href="#">الوصفات</a></li>
+-    <li><a href="#" aria-current="page">معجون السفرجل</a></li>
++    <li><a href="index.html">الدفتر</a></li>
++    <li><a href="index.html">الوصفات</a></li>
++    <li><a href="breadcrumb.html" aria-current="page">معجون السفرجل</a></li>
+   </ol>
+ </nav>
+ 
+ <h2>Narrow</h2>
+ <nav aria-label="Breadcrumb" class="narrow">
+   <ol class="breadcrumb">
+-    <li><a href="#">Notebook</a></li>
+-    <li><a href="#">Recipes</a></li>
+-    <li><a href="#">Preserves</a></li>
+-    <li><a href="#" aria-current="page">Quince paste</a></li>
++    <li><a href="index.html">Notebook</a></li>
++    <li><a href="index.html">Recipes</a></li>
++    <li><a href="index.html">Preserves</a></li>
++    <li><a href="breadcrumb.html" aria-current="page">Quince paste</a></li>
+   </ol>
+ </nav>
+ 
+@@ -42,10 +42,10 @@
+ <p>A name longer than the line wraps within itself, and the trail never runs past the page.</p>
+ <nav aria-label="Breadcrumb, long names">
+   <ol class="breadcrumb">
+-    <li><a href="#">The recipes saved for the whole kitchen, as the family wrote them</a></li>
+-    <li><a href="#">Preserves, jams and the things kept in jars through the winter</a></li>
+-    <li><a href="#">/Volumes/dev/Codeberg/insufferable/src/components/breadcrumb.css</a></li>
+-    <li><a href="#" aria-current="page">Quince paste with a very long and unbroken name: Marmellata_di_cotogne_della_nonna_Esempia</a></li>
++    <li><a href="index.html">The recipes saved for the whole kitchen, as the family wrote them</a></li>
++    <li><a href="index.html">Preserves, jams and the things kept in jars through the winter</a></li>
++    <li><a href="index.html">/Volumes/dev/Codeberg/insufferable/src/components/breadcrumb.css</a></li>
++    <li><a href="breadcrumb.html" aria-current="page">Quince paste with a very long and unbroken name: Marmellata_di_cotogne_della_nonna_Esempia</a></li>
+   </ol>
+ </nav>
+ </html>
+diff --git a/dev/index.html b/dev/index.html
+index 0b5781a..453b227 100644
+--- a/dev/index.html
++++ b/dev/index.html
+@@ -393,7 +393,7 @@
+     <h3><a href="pagination.html">Pagination</a></h3>
+     <nav aria-label="Pagination">
+       <ul class="pagination">
+-        <li><a href="#pagination" aria-label="Previous page" aria-disabled="true"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
++        <li><a role="link" aria-disabled="true" aria-label="Previous page"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
+         <li><a href="#pagination" aria-current="page">1</a></li>
+         <li><a href="#pagination">2</a></li>
+         <li><a href="#pagination">3</a></li>
+diff --git a/dev/pagination.html b/dev/pagination.html
+index 7767996..dc45654 100644
+--- a/dev/pagination.html
++++ b/dev/pagination.html
+@@ -12,23 +12,23 @@
+ <p><code>&lt;nav aria-label="Pagination"&gt;</code> holding a <code>&lt;ul class="pagination"&gt;</code>. An item is a link, or a button where the app swaps the page itself. The current page has <code>aria-current="page"</code>.</p>
+ <nav aria-label="Pagination">
+   <ul class="pagination">
+-    <li><a href="#" aria-label="Previous page" aria-disabled="true"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
+-    <li><a href="#" aria-current="page">1</a></li>
+-    <li><a href="#">2</a></li>
+-    <li><a href="#">3</a></li>
+-    <li><a href="#">4</a></li>
+-    <li><a href="#" aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></a></li>
++    <li><a role="link" aria-disabled="true" aria-label="Previous page"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
++    <li><a href="?p=1" aria-current="page">1</a></li>
++    <li><a href="?p=2">2</a></li>
++    <li><a href="?p=3">3</a></li>
++    <li><a href="?p=4">4</a></li>
++    <li><a href="?p=2" aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></a></li>
+   </ul>
+ </nav>
+ 
+ <h2>Buttons</h2>
+ <nav aria-label="Pagination, as buttons">
+   <ul class="pagination">
+-    <li><button aria-label="Previous page"><insufferable-icon name="chevron-left"></insufferable-icon></button></li>
+-    <li><button>1</button></li>
+-    <li><button aria-current="page">2</button></li>
+-    <li><button>3</button></li>
+-    <li><button aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></button></li>
++    <li><button type="button" aria-label="Previous page"><insufferable-icon name="chevron-left"></insufferable-icon></button></li>
++    <li><button type="button">1</button></li>
++    <li><button type="button" aria-current="page">2</button></li>
++    <li><button type="button">3</button></li>
++    <li><button type="button" aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></button></li>
+   </ul>
+ </nav>
+ 
+@@ -36,17 +36,29 @@
+ <p>Three-digit pages keep their width, and the row wraps in a narrow page rather than run past it.</p>
+ <nav aria-label="Pagination, many pages">
+   <ul class="pagination">
+-    <li><a href="#" aria-label="Previous page"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
+-    <li><a href="#">1</a></li>
+-    <li><a href="#">98</a></li>
+-    <li><a href="#">99</a></li>
+-    <li><a href="#" aria-current="page">100</a></li>
+-    <li><a href="#">101</a></li>
+-    <li><a href="#">102</a></li>
+-    <li><a href="#">999</a></li>
+-    <li><a href="#">1000</a></li>
+-    <li><a href="#">1001</a></li>
+-    <li><a href="#" aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></a></li>
++    <li><a href="?p=99" aria-label="Previous page"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
++    <li><a href="?p=1">1</a></li>
++    <li><a href="?p=98">98</a></li>
++    <li><a href="?p=99">99</a></li>
++    <li><a href="?p=100" aria-current="page">100</a></li>
++    <li><a href="?p=101">101</a></li>
++    <li><a href="?p=102">102</a></li>
++    <li><a href="?p=999">999</a></li>
++    <li><a href="?p=1000">1000</a></li>
++    <li><a href="?p=1001">1001</a></li>
++    <li><a href="?p=101" aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></a></li>
++  </ul>
++</nav>
++
++<h2>Right to left</h2>
++<p>The page swaps the two icons, since the stylesheet does not turn them.</p>
++<nav aria-label="Pagination, right to left" dir="rtl" lang="ar">
++  <ul class="pagination">
++    <li><a href="?p=1" aria-label="الصفحة السابقة"><insufferable-icon name="chevron-right"></insufferable-icon></a></li>
++    <li><a href="?p=1">1</a></li>
++    <li><a href="?p=2" aria-current="page">2</a></li>
++    <li><a href="?p=3">3</a></li>
++    <li><a href="?p=3" aria-label="الصفحة التالية"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
+   </ul>
+ </nav>
+ </html>
+diff --git a/src/components/breadcrumb.md b/src/components/breadcrumb.md
+index 782940f..520dbd0 100644
+--- a/src/components/breadcrumb.md
++++ b/src/components/breadcrumb.md
+@@ -7,12 +7,13 @@ A trail of where the page sits: `<nav aria-label="Breadcrumb">` holding an `<ol
+   <ol class="breadcrumb">
+     <li><a href="/notebook">Notebook</a></li>
+     <li><a href="/notebook/recipes">Recipes</a></li>
+-    <li><a href="#" aria-current="page">Quince paste</a></li>
++    <li><a href="/notebook/recipes/quince-paste" aria-current="page">Quince paste</a></li>
+   </ol>
+ </nav>
+ ```
+ 
+-- **The page itself is last,** `aria-current="page"`, in the text colour and a medium weight (`ins.breadcrumb.page`), with no underline.
++- **The page itself is last,** `aria-current="page"`, in the text colour and a medium weight (`ins.breadcrumb.page`), with no underline. It is a link to its own address, or a `span`, and is drawn alike. The link loads the page again, and without whatever the address carried beyond it, such as a query: where that matters, write the `span`.
++- **The trail draws only `page`.** A trail of things that are not pages marks its present step `aria-current="true"`, and the app draws that mark.
+ - **The mark between two steps** is the tree's chevron (a glyph of the icon font, `ins.breadcrumbSeparator`), drawn by the stylesheet with empty alternative text so nobody hears it, and mirrored right to left. It sits at the end of its step, so a trail that wraps never starts a line with one.
+ - **A long name wraps within itself,** at any letter when it has no space (a path, a long title), so a trail never runs past the page: checked at 320 px.
+ - **No script.**
+diff --git a/src/components/disclosure.css b/src/components/disclosure.css
+index c9f32ad..340588b 100644
+--- a/src/components/disclosure.css
++++ b/src/components/disclosure.css
+@@ -65,3 +65,8 @@ details > summary:dir(rtl)::before {
+ details[open] > summary:dir(rtl)::before {
+   rotate: -45deg;
+ }
++
++/* A link brings its target to the top of the window: the room keeps the summary above it in view. */
++details :target {
++  scroll-margin-block-start: 8rem;
++}
+diff --git a/src/components/disclosure.md b/src/components/disclosure.md
+index 227e6e2..b10148e 100644
+--- a/src/components/disclosure.md
++++ b/src/components/disclosure.md
+@@ -12,6 +12,17 @@ The native `<details>` and its `<summary>`: a line that opens to show what it ho
+ - **The platform does the rest:** it opens and closes the details on a click, Enter or Space, works without script, and keeps at most one open in a group that shares a `name`.
+ - **The selectors are the element names,** `details` and `details > summary`, as every native element is styled, in the components layer, so an app's own unlayered rules win over them.
+ 
++- **A link into it opens it,** when the `id` is on something after the `summary`. On the details, the summary or a heading in the summary, the link arrives and opens nothing. Put it on the first thing after the summary, or near it: farther in, the passage is in view and the summary is not.
++- **A shared `name` closes what somebody was reading.** Give it only where two are never wanted together.
++- **What a field needs is not kept in it.** A description read from inside a closed details may be lost, and a required field in one stops the form with no sign. Keep both outside, or open the details when the form is refused:
++
++  ```js
++  form.addEventListener('invalid', ({ target }) => {
++    for (let fold = target.closest('details'); fold; fold = fold.parentElement.closest('details')) fold.open = true;
++    target.offsetHeight; // WebKit gives the field the focus only once the open details has been laid out
++  }, true);
++  ```
++
+ Its page is [`dev/disclosure.html`](../../dev/disclosure.html), which links back here.
+ 
+ ## Writes
+@@ -39,6 +50,7 @@ Closed, the summary alone, in an edge of `color.line` at `border.1` (1 px) with
+ - **Under the pointer** (`:hover`), the summary takes the accent, `color.accent`, as a link does, to show that it opens; the chevron takes it too.
+ - **Grouped.** A details that follows another lies over its edge by `border.1` (1 px), by a negative margin, so that two that touch show one rule and not two; one that is set apart, by a gap or by anything between them, is not pulled out of its place by more than that pixel. A details inside another keeps its own edge, inside the outer one's padding, so no two rules meet. Opening one moves nothing sideways in itself: if the page then needs a scrollbar, the page's width changes by the bar's, and the app avoids that by reserving the gutter on the root, `scrollbar-gutter: stable`.
+ - **Closed,** the chevron points at the line's end; **open,** down. Right to left the same square turns the other way, since its edges are on the other side, and the chevron points at the left.
++- **Linked to,** what the link names stops short of the top of the window, so that a summary just above it stays in view. Under a header that stays in place, give the box that scrolls a `scroll-padding`, which adds to this room; a `scroll-margin` of the app's own replaces it.
+ - **Open** (`[open]`), it shows what it holds and keeps `space.3` (13 px) below it, so that its edge does not touch the text.
+ 
+ ## Keyboard
+diff --git a/src/components/pagination.css b/src/components/pagination.css
+index a428790..def63ff 100644
+--- a/src/components/pagination.css
++++ b/src/components/pagination.css
+@@ -3,7 +3,7 @@
+  * with an item for each page: a link where each page is an address, a button
+  * where the app swaps the page itself. The current page has
+  * `aria-current="page"` and takes the accent; a page out of reach has
+- * `aria-disabled="true"`. The previous and next items hold an icon and are named
++ * `aria-disabled="true"`, and as a link no `href`. The previous and next items hold an icon and are named
+  * by `aria-label`. The element keeps no state: it is the app that says which
+  * page is current. The page numbers are tabular figures, so that every digit
+  * takes the same width and the row does not move as the current page changes;
+@@ -24,6 +24,7 @@ ul.pagination {
+     align-items: center;
+     justify-content: center;
+     box-sizing: border-box;
++    inline-size: auto;
+     margin: 0;
+     padding-block: 0;
+     border: 0;
+@@ -33,4 +34,11 @@ ul.pagination {
+     text-decoration: none;
+     @apply --ins-pagination-item;
+   }
++
++  /* Forced colours take the ground away, so the current page is underlined there. */
++  @media (forced-colors: active) {
++    & > li > [aria-current=page] {
++      text-decoration: underline 3px;
++    }
++  }
+ }
+diff --git a/src/components/pagination.md b/src/components/pagination.md
+index 6514762..b70d837 100644
+--- a/src/components/pagination.md
++++ b/src/components/pagination.md
+@@ -5,7 +5,7 @@ Pages of a list: `<nav aria-label="Pagination">` holding a `<ul class="paginatio
+ ```html
+ <nav aria-label="Pagination">
+   <ul class="pagination">
+-    <li><a href="?p=1" aria-label="Previous page" aria-disabled="true"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
++    <li><a role="link" aria-disabled="true" aria-label="Previous page"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
+     <li><a href="?p=1" aria-current="page">1</a></li>
+     <li><a href="?p=2">2</a></li>
+     <li><a href="?p=2" aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></a></li>
+@@ -14,8 +14,9 @@ Pages of a list: `<nav aria-label="Pagination">` holding a `<ul class="paginatio
+ ```
+ 
+ - **A link or a button** per page: a link where each page is an address, a button where the app swaps the page itself. Both are drawn alike (`ins.paginationItem`), square at `size.control` (34 px), a wash under the pointer. The numbers are tabular figures of the sans, so every digit has the same width and the row does not move as the current page changes. The row wraps at the page's edge, so a three-digit page keeps its room: checked at 320 px.
+-- **The current page** has `aria-current="page"` and takes the accent, with the text on it 7.9:1 in light and 8.4:1 in dark. It is the app that says which page is current: the element keeps no state, and which pages to show, ellipsis included, is the app's.
+-- **A page out of reach** is `aria-disabled="true"` and goes grey.
+-- **Right to left.** The previous and next icons are the app's to choose; the stylesheet does not turn them.
++- **The current page** has `aria-current="page"` and takes the accent, with the text on it 7.9:1 in light and 8.4:1 in dark, and keeps it under the pointer. In forced colours it is underlined. It is the app that says which page is current: the element keeps no state, and which pages to show, ellipsis included, is the app's.
++- **A page out of reach** is `aria-disabled="true"` and goes grey, which stops nothing by itself. A link loses its `href` too, and takes `role="link"` so that it keeps its name: with an `href` it is still followed. A button keeps `aria-disabled` and the app ignores its press: `disabled` on the button just pressed would drop the focus.
++- **The address of a page keeps the rest of the question:** in the results for quince, `?q=quince&p=2`.
++- **Right to left.** The previous and next icons are the app's to choose, and the stylesheet does not turn them: swap the two, `chevron-right` for the previous page and `chevron-left` for the next.
+ 
+ Not built: the choice of which pages to show and the ellipsis between them, which are the app's; previous and next icons that turn right to left.
+diff --git a/src/components/tabs.css b/src/components/tabs.css
+index c3bc22e..9b0b034 100644
+--- a/src/components/tabs.css
++++ b/src/components/tabs.css
+@@ -3,8 +3,8 @@
+  * a tab that cannot be chosen is `disabled` or `aria-disabled="true"`. The
+  * selected tab's line sits on the strip's own line. The tabs keep to one line
+  * each, so a strip too narrow for them scrolls along itself, never the page;
+- * the browser brings the focused tab into view, and its ring, drawn inside,
+- * is not cut. The strip's line is the group's inset shadow and not its border,
++ * the element brings the focused tab wholly into view, and its ring, drawn
++ * inside, is not cut. The strip's line is the group's inset shadow and not its border,
+  * since a scrolling box cuts at its padding edge what a border would lend the
+  * selected tab to draw on.
+  *
+@@ -41,3 +41,18 @@ insufferable-tabs.pill > button {
+   border-block-end-style: none;
+   @apply --ins-tabs-pill-tab;
+ }
++
++/*
++ * Forced colours paint the clear line under every tab, and take away the pill's ground. So there only the selected
++ * tab keeps its line, the others the room of it, and the selected pill is underlined.
++ */
++@media (forced-colors: active) {
++  insufferable-tabs:not(.pill) > button:not([aria-selected=true]) {
++    border-block-end-style: none;
++    margin-block-end: t(insufferable.ins.tabs.tab.borderBlockEndWidth);
++  }
++
++  insufferable-tabs.pill > button[aria-selected=true] {
++    text-decoration: underline 3px;
++  }
++}
+diff --git a/src/components/tabs.md b/src/components/tabs.md
+index 4d20671..5119957 100644
+--- a/src/components/tabs.md
++++ b/src/components/tabs.md
+@@ -4,23 +4,25 @@
+ 
+ ```html
+ <insufferable-tabs aria-label="Fruit">
+-  <button aria-controls="apple">Apple</button>
+-  <button aria-controls="pear">Pear</button>
++  <button type="button" aria-controls="apple">Apple</button>
++  <button type="button" aria-controls="pear">Pear</button>
+ </insufferable-tabs>
+ <div id="apple">An apple.</div>
+ <div id="pear">A pear.</div>
+ ```
+ 
++A panel is for a view of the page that nobody links to, searches or prints. A link to something in a panel that is not in front changes the address and shows nothing. A passage that needs a link is a heading or a [disclosure](./disclosure.md), and a place with an address of its own is a link.
++
+ Its page is [`dev/tabs.html`](../../dev/tabs.html), which links back here.
+ 
+ ## Writes
+ 
+ - **On itself:** `role="tablist"`, and an `id`, `ins-tabs-` and a number, when it has none, so that its tabs can name it.
+-- **On each tab,** a button that is its direct child: `role="tab"`; `commandfor`, naming the element, unless the tab names its own target; `command="--select"` unless the tab names another command; an attribute the app wrote stands, so a tab pointed elsewhere sends its command there, and the element's default does not run for it, while a `commandfor` a tab list wrote is its own, so a tab moved into another list is pointed at that one; `aria-selected`, `"true"` on the selected tab and `"false"` on the others; and the roving `tabindex`, `0` on the selected tab, or on the first enabled one when the selected tab cannot be chosen, and `-1` on the rest.
+-- **On a tab whose panel is found,** an `id`, the element's id, `-tab-` and its index, when it has none.
++- **On each tab,** a button that is its direct child: `role="tab"`; `type="button"` unless it has a `type`, since inside a form a button with a command and no type does nothing; `commandfor`, naming the element, unless the tab names its own target; `command="--select"` unless the tab names another command; an attribute the app wrote stands, so a tab pointed elsewhere sends its command there, and the element's default does not run for it, while a `commandfor` a tab list wrote is its own, so a tab moved into another list is pointed at that one; `aria-selected`, `"true"` on the selected tab and `"false"` on the others; and the roving `tabindex`, `0` on the selected tab, or on the first enabled one when the selected tab cannot be chosen, and `-1` on the rest.
++- **On a tab whose panel is found,** an `id`, the element's id, `-tab-` and its index, or the next number that nothing else has taken, when it has none.
+ - **On each panel:** `role="tabpanel"`; `aria-labelledby`, naming its tab; `tabindex="0"` unless it has a `tabindex`; and `hidden` on every panel but the selected tab's, which it takes away from that one.
+ 
+-It writes these at once, again whenever the app adds or removes a tab or writes one of the attributes it reads, and after each choice.
++It writes these at once, again whenever the app adds or removes a tab or writes `aria-selected`, `aria-controls`, `disabled`, `aria-disabled` or `hidden` on one, and after each choice. It does not watch the panels: one that arrives later, or a new element put in place of an old one, is found at the next of these.
+ 
+ ## Reads
+ 
+@@ -33,7 +35,8 @@ It writes these at once, again whenever the app adds or removes a tab or writes
+   </insufferable-tabs>
+   ```
+ 
+-- **On each tab:** `aria-selected`, which says which one is in front; `disabled` or `aria-disabled="true"`, which takes it out of the walk and the command's default; `aria-controls`, the id of its panel, looked up in the element's own tree, the document or the shadow root; and whether it has a `command`. It watches `aria-selected`, `aria-controls`, `disabled` and `aria-disabled` on the tabs, and the tabs coming and going, so an app that writes them is followed. A panel a tab no longer names is left as it stands.
++- **On each tab:** `aria-selected`, which says which one is in front; `disabled`, `hidden` or `aria-disabled="true"`, which takes it out of the walk and the command's default; `aria-controls`, the id of its panel, looked up in the element's own tree, the document or the shadow root; and whether it has a `command`. It watches `aria-selected`, `aria-controls`, `disabled`, `aria-disabled` and `hidden` on the tabs, and the tabs coming and going, so an app that writes them is followed. A panel a tab no longer names is left as it stands: an app that takes a tab away, or points it at another panel, takes the old panel away too, and puts the focus on the tab now selected if it was on the one that went.
++- **`hidden` on a panel** is the element's to write. An app's own `display` on a panel outranks it, so write that on the panel `:not([hidden])`.
+ - **Its direction,** `:dir(rtl)`, for the arrows.
+ - **A count** after a tab's name is a `<data>`: see [Count](./count.md).
+ - **The platform's own states:** `:hover`, `:focus-visible` and `:disabled`.
+@@ -56,25 +59,26 @@ Pill tabs: no strip, the pills `space.1` (5 px) apart; a pill is round, `radius.
+ - **Selected** (`aria-selected="true"`): on a strip, the first text colour, `color.text.1`, and the line under it in the accent, `color.accent`, drawn over the strip's line. As a pill, the accent, `color.accent`, on the accent's tint, `color.accentTint`.
+ - **Under the pointer** (`:hover`): on a strip, the first text colour; a pill takes the fill, `color.fill`, and a selected pill keeps its tint, since the fill would take away the mark of the selection.
+ - **Disabled,** by `disabled` or `aria-disabled="true"`: the disabled text, `color.text.disabled`, in its place; a disabled pill has no ground, even under the pointer.
++- **In forced colours,** where the browser takes the grounds away and paints every clear line, only the selected tab of a strip keeps its line, and the selected pill is underlined.
+ - **Selected and disabled:** on a strip it keeps the accent's line; a pill keeps a ground in the edge's grey, `color.line`, with the disabled text, so the choice still shows.
+ 
+ ## Keyboard
+ 
+ After the WAI-ARIA tabs pattern, with automatic activation:
+ 
+-- **Tab** reaches the list at one tab, the selected one, or the first enabled one when the selected tab cannot be chosen; Tab again goes on to the panel, which is in the tab order.
++- **Tab** reaches the list at one tab, the selected one, or the first enabled one when the selected tab cannot be chosen; Tab again goes on in the document's order, where the panel is a stop.
+ - **Right and Left** move to the next and the previous tab, and wrap; right to left, Left is the next and Right the previous.
+ - **Home and End** go to the first and the last enabled tab.
+ - A disabled tab is passed over. The tab the key lands on is focused and clicked, so it sends `--select` and the keyboard's choice reaches the app as a command like any other.
+ - **Enter and Space** are the button's own: they click the focused tab.
+ 
+-Up and Down do nothing.
++Up and Down do nothing. A key with Alt, Control or Command is the browser's, and is left alone, as is one that somebody has already cancelled. The element cancels the keys it uses, so an app with keys of its own asks `event.defaultPrevented` first.
+ 
+ ## Focus
+ 
+ One tab stop, held by the selected tab. From the keyboard (`:focus-visible`) the ring is drawn inside the tab, since the strip would cut one outside: an outline of `ring.width` (2 px) in `ring.color`, the accent, at `ring.inset` (-2 px). The outline is always there and clear at rest, so focus changes only its colour. Each panel takes focus too, by its `tabindex="0"`, and draws no ring of the element's.
+ 
+-**A strip too narrow for its tabs scrolls along itself,** since a tab keeps to one line: the page never moves sideways (checked at phone widths, down to the narrowest). The browser brings a focused tab in view only when none of it shows, and a tab half in view would keep its ring cut, so on focus the element scrolls the tab wholly in, `scrollIntoView` with `inline: 'nearest'`: the one thing here that CSS cannot do. The strip's scrollbar is thin, and its overscroll stays inside it.
++**A strip too narrow for its tabs scrolls along itself,** since a tab keeps to one line: the page never moves sideways (checked at phone widths, down to the narrowest). The browser brings a focused tab in view only when none of it shows, and a tab half in view would keep its ring cut, so on focus the element moves the strip's own scroll by what is missing: the one thing here that CSS cannot do. It does not use `scrollIntoView`, which would move the page as well. The strip's scrollbar is thin, and its overscroll stays inside it.
+ 
+ ## Right to left
+ 
+@@ -96,8 +100,8 @@ The strip's own line, `line` on `surface`, is 1.28:1 in light and 1.68:1 in dark
+ 
+ ## Without script
+ 
+-Every panel shows and the buttons do nothing. The tabs are drawn as tabs, and nothing marks one as selected. The strip still scrolls, but a tab half in view stays so.
++Every panel shows and the buttons do nothing. The tabs are drawn as tabs, and nothing marks one as selected. The strip still scrolls, but a tab half in view stays so. Two things in the markup matter then. Inside a form, a tab without `type="button"` sends the form. And `hidden` written on a panel by hand stays, so write it only where the panel's content comes from a script too.
+ 
+ ## Not built
+ 
+-Manual activation, a vertical tab list.
++Manual activation, a vertical tab list, a tab chosen by the page's address.
+diff --git a/src/components/tabs.ts b/src/components/tabs.ts
+index 736ecc9..7c187e0 100644
+--- a/src/components/tabs.ts
++++ b/src/components/tabs.ts
+@@ -21,7 +21,7 @@
+  */
+ 
+ import { commands } from '../commands.ts';
+-import { nextIndex } from '../keys.ts';
++import { nextIndex, notOurs } from '../keys.ts';
+ 
+ let count = 0;
+ 
+@@ -45,7 +45,7 @@ function aim(button: Element, id: string) {
+   aimed.set(button, id);
+ }
+ 
+-const isEnabled = (tab: HTMLButtonElement) => !tab.disabled && tab.getAttribute('aria-disabled') !== 'true';
++const isEnabled = (tab: HTMLButtonElement) => !tab.disabled && !tab.hidden && tab.getAttribute('aria-disabled') !== 'true';
+ 
+ export class InsTabs extends HTMLElement {
+   #observer = new MutationObserver(() => this.#sync());
+@@ -60,7 +60,7 @@ export class InsTabs extends HTMLElement {
+       childList: true,
+       subtree: true,
+       attributes: true,
+-      attributeFilter: ['aria-selected', 'aria-controls', 'aria-disabled', 'disabled'],
++      attributeFilter: ['aria-selected', 'aria-controls', 'aria-disabled', 'disabled', 'hidden'],
+     });
+     this.#sync();
+   }
+@@ -81,6 +81,13 @@ export class InsTabs extends HTMLElement {
+     return id ? (this.getRootNode() as Document | ShadowRoot).getElementById(id) : null;
+   }
+ 
++  /** A name for a tab that has none: its place, or the next number that nothing in the tree has taken. */
++  #freeId(from: number) {
++    const root = this.getRootNode() as Document | ShadowRoot;
++    while (root.getElementById(`${this.id}-tab-${from}`)) from++;
++    return `${this.id}-tab-${from}`;
++  }
++
+   /** Writes roles, wiring, the tab stop and the panels from `aria-selected`. */
+   #sync() {
+     set(this, 'role', 'tablist');
+@@ -94,17 +101,20 @@ export class InsTabs extends HTMLElement {
+     tabs.forEach((tab, index) => {
+       set(tab, 'role', 'tab');
+       aim(tab, this.id);
++      // Inside a form, a button with a command and no type does nothing at all.
++      if (!tab.hasAttribute('type')) tab.setAttribute('type', 'button');
+       if (!tab.hasAttribute('command')) tab.setAttribute('command', commands.select);
+       set(tab, 'aria-selected', String(index === selected));
+       set(tab, 'tabindex', index === stop ? '0' : '-1');
+ 
+       const panel = this.#panelOf(tab);
+       if (!panel) return;
+-      if (!tab.id) tab.id = `${this.id}-tab-${index}`;
++      if (!tab.id) tab.id = this.#freeId(index);
+       set(panel, 'role', 'tabpanel');
+       set(panel, 'aria-labelledby', tab.id);
+       if (!panel.hasAttribute('tabindex')) panel.tabIndex = 0;
+-      panel.hidden = index !== selected;
++      // Not `panel.hidden =`, which writes even when nothing changes: a panel inside the strip would wake the observer for ever.
++      panel.toggleAttribute('hidden', index !== selected);
+     });
+   }
+ 
+@@ -132,6 +142,7 @@ export class InsTabs extends HTMLElement {
+   };
+ 
+   #onKeydown = (event: KeyboardEvent) => {
++    if (notOurs(event)) return;
+     const tabs = this.#tabs;
+     const current = tabs.indexOf(event.target as HTMLButtonElement);
+     if (current < 0) return;
+diff --git a/tokens/pagination.tokens.json b/tokens/pagination.tokens.json
+index 810e34d..52b9323 100644
+--- a/tokens/pagination.tokens.json
++++ b/tokens/pagination.tokens.json
+@@ -62,6 +62,21 @@
+           },
+           "backgroundColor": {
+             "$value": "{ins.color.accent}"
++          },
++          "hover": {
++            "$description": "The current page under the pointer keeps the accent: the fill would take away its mark, and the text on it.",
++            "backgroundColor": {
++              "$value": "{ins.color.accent}"
++            }
++          },
++          "disabled": {
++            "$description": "The current page of a row that cannot be used, as while the next page loads, keeps a ground in the edge's grey, so that it still reads as the current one, and its text is disabled.",
++            "color": {
++              "$value": "{ins.color.text.disabled}"
++            },
++            "backgroundColor": {
++              "$value": "{ins.color.line}"
++            }
+           }
+         },
+         "disabled": {

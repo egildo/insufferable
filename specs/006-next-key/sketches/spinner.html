@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spinner, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal. Lift what is inside the @scope into src/components/progress.css. The scope is only this page's way of showing both. -->
+<style id="proposed">
+  @layer ins.components {
+    @scope (.after) {
+      progress.spinner {
+        flex: none;
+      }
+
+      @media (forced-colors: active) {
+        progress.spinner {
+          border-block-end-style: none;
+        }
+      }
+    }
+  }
+</style>
+
+<!-- This page's own layout. The rules for .forced imitate what forced colours take away: every ground. -->
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ins-space-4); }
+  .stack { display: grid; gap: var(--ins-space-2); }
+  .wait { display: flex; gap: var(--ins-space-2); align-items: center; }
+  .tight { inline-size: 10rem; }
+  .forced :is(.before, .after) progress.spinner { border-color: currentColor; }
+</style>
+
+<h1>Spinner</h1>
+<p>Each pair holds the same markup. On the left, the kit as it is; on the right, with the proposed rules. The ring is hidden from assistive technology and the words beside it say what is waited for.</p>
+<label><input type="checkbox" id="forced" data-media="forced-colors"> As if colours were forced (an imitation; the left as Chromium draws it)</label>
+
+<h2>In a row with room</h2>
+<div class="both"><div class="before">
+  <p class="wait"><progress class="spinner" aria-hidden="true"></progress> Reading the pantry</p>
+</div></div>
+
+<h2>In a tight row</h2>
+<p>In Firefox both are round.</p>
+<div class="both"><div class="before">
+  <p class="wait tight"><progress class="spinner" aria-hidden="true"></progress> Reading the pantry, the cellar and the shelf above the door</p>
+</div></div>
+
+<script>
+  // The right side is a copy of the left, so the content is the same by construction.
+  for (const before of document.querySelectorAll('.before')) {
+    const after = before.cloneNode(true);
+    after.classList.replace('before', 'after');
+    before.after(after);
+  }
+  // A box turns a media query on by hand, in the kit's sheet and in the proposal alike. The kit's sheet can be read only from a server.
+  const media = [];
+  const walk = (rules) => { for (const rule of rules) { if (rule.media) media.push([rule, rule.media.mediaText]); if (rule.cssRules) walk(rule.cssRules); } };
+  for (const sheet of document.styleSheets) try { walk(sheet.cssRules); } catch { document.querySelector('h1').insertAdjacentHTML('afterend', '<p role="note">The boxes below work only from a server: run <code>python3 -m http.server</code> at the root of the kit, and open this page from there.</p>'); }
+  for (const box of document.querySelectorAll('input[data-media]')) box.onchange = () => {
+    document.body.classList.toggle(box.id, box.checked);
+    for (const [rule, text] of media) if (text.includes(box.dataset.media)) rule.media.mediaText = box.checked ? 'all' : text;
+  };
+</script>
+</html>

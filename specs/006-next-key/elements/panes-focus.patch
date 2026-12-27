@@ -1,0 +1,103 @@
+diff --git a/src/components/shell.md b/src/components/shell.md
+index 45801e8..c29476f 100644
+--- a/src/components/shell.md
++++ b/src/components/shell.md
+@@ -38,7 +38,7 @@ The page loads three scripts: the toolbar's, which opens and closes the panes, t
+ 
+ - **A phone, a sheet.** Below `size.shellPhone` (610 px) the same popover is drawn as a sheet from the bottom, the full width, at most 85% of the window's height, its lower corners square.
+ - **The widths are read from the tokens** and shown to CSS as custom states, `:state(narrow)` and `:state(phone)`, the platform's own way for an element to show a state that is not ARIA's: a container query cannot read a custom property.
+-- **Going narrow, the open panes close,** so an overlay does not cover the main pane unasked; going wide, they open as they were, except that a pane open over the others takes its side's place. The element writes `aria-expanded` on their dock buttons for it, and the docks follow.
++- **Going narrow, the open panes close,** so an overlay does not cover the main pane unasked, except the one that holds the focus. It lies over the main pane at once, with the caret and the letters where they were, and when it closes its dock button takes the focus. A splitter that holds the focus gives it to the same button. Going wide, they open as they were, except that a pane open over the others takes its side's place. The element writes `aria-expanded` on their dock buttons for it, and the docks follow.
+ - **What stays out of a side pane.** A modal `dialog`: write it after the shell, because a pane that closes takes the dialog out of sight and leaves the page inert. A `required` field, unless the page opens its pane when the field is refused: in a closed pane it stops the form without a word.
+ - **Without script** it is the row at every width.
+ 
+diff --git a/src/components/shell.ts b/src/components/shell.ts
+index 0496ee4..394f410 100644
+--- a/src/components/shell.ts
++++ b/src/components/shell.ts
+@@ -12,9 +12,11 @@
+  * custom property.
+  *
+  * Going narrow, the panes that were open close, so the overlay does not cover
+- * the main pane unasked; going wide again, they open as they were, except that
+- * a pane open over the others takes its side's place. The element writes
+- * `aria-expanded` on their dock buttons for it, which the docks follow.
++ * the main pane unasked, except the one that holds the focus: it opens over
++ * the main pane at once, and its dock takes the focus when it closes. Going
++ * wide again, they open as they were, except that a pane open over the others
++ * takes its side's place. The element writes `aria-expanded` on their dock
++ * buttons for it, which the docks follow.
+  *
+  * Without script it is the row at every width.
+  */
+@@ -57,10 +59,36 @@ export class InsShell extends HTMLElement {
+     return [...(this.getRootNode() as Document | ShadowRoot).querySelectorAll<HTMLButtonElement>(`button[aria-controls="${pane.id}"][aria-expanded]`)];
+   }
+ 
++  /** The dock's button for a pane, which takes the focus when the pane goes. */
++  #dockOf(pane: HTMLElement) {
++    return this.#buttonsOf(pane).find((button) => button.closest('insufferable-toolbar'));
++  }
++
++  get #active() {
++    return (this.getRootNode() as Document | ShadowRoot).activeElement as HTMLElement | null;
++  }
++
++  /**
++   * A pane over the main pane closes with the focus in it. The platform gives the focus back to what had it at the
++   * opening, which may be a field of this very pane: then it goes to the dock.
++   */
++  #onBeforetoggle = (event: Event) => {
++    const pane = event.currentTarget as HTMLElement;
++    if ((event as ToggleEvent).newState !== 'closed' || !pane.hasAttribute('popover') || !pane.contains(this.#active)) return;
++    pane.addEventListener('toggle', () => {
++      const active = this.#active;
++      if (!active || active === document.body || pane.contains(active)) this.#dockOf(pane)?.focus();
++    }, { once: true });
++  };
++
++  #measured = false;
++
+   #fit() {
+     const width = this.getBoundingClientRect().width;
+     const narrow = width < this.#width('--ins-size-shell-narrow');
+     const phone = width < this.#width('--ins-size-shell-phone');
++    const first = !this.#measured;
++    this.#measured = true;
+     const states = this.#states;
+     phone ? states.add('phone') : states.delete('phone');
+     if (narrow === states.has('narrow')) return;
+@@ -77,19 +105,32 @@ export class InsShell extends HTMLElement {
+       }
+     }
+ 
++    const active = this.#active;
+     for (const pane of this.#panes) {
+       const buttons = this.#buttonsOf(pane);
+       if (narrow) {
+         // A dock whose script comes later has not hidden its closed panes yet: its button's word counts too.
+         // Only the dock's button: a toolbar writes no other, so another may say `false` of an open pane.
+         if (!pane.hidden && !buttons.some((button) => button.closest('insufferable-toolbar') && button.getAttribute('aria-expanded') === 'false')) this.#open.add(pane.id);
++        const dock = this.#dockOf(pane);
++        // Not at the first measurement: nobody has typed yet, and the focus may only be an `autofocus`.
++        const held = !first && !!dock && pane.contains(active);
++        pane.addEventListener('beforetoggle', this.#onBeforetoggle);
+         set(pane, 'popover', 'auto');
+-        for (const button of buttons) set(button, 'aria-expanded', 'false');
++        if (held) pane.showPopover({ source: dock } as ShowPopoverOptions);
++        // Written even where it says the same, so that the dock looks at its panes again and hears this one close.
++        for (const button of buttons) button.setAttribute('aria-expanded', String(held && button === dock));
++        // Opening puts the focus on an `autofocus` in the pane, and closes a menu that was open there.
++        if (held) (active!.checkVisibility() ? active! : dock).focus({ preventScroll: true });
++        // The splitter goes with the row: the pane closes, and its dock takes the focus.
++        if (active?.matches('insufferable-splitter') && active.getAttribute('aria-controls') === pane.id) dock?.focus();
+       } else {
++        const held = pane.matches(':popover-open') && pane.contains(active);
+         pane.removeAttribute('popover');
+         const open = this.#open.has(pane.id);
+         pane.hidden = !open;
+         for (const button of buttons) set(button, 'aria-expanded', String(open));
++        if (held) active!.focus({ preventScroll: true });
+       }
+     }
+     if (!narrow) this.#open.clear();

@@ -1,0 +1,53 @@
+diff --git a/dev/page.js b/dev/page.js
+index ac0e86a..b951354 100644
+--- a/dev/page.js
++++ b/dev/page.js
+@@ -91,18 +91,18 @@ document.addEventListener('command', (event) => {
+   log(`command ${event.command} from "${named(event.source)}" to #${event.target.id}`);
+ }, { capture: true });
+ 
+-// Under every sample, its markup, read from the element as it stands, so a change to it shows at once. What an
+-// element writes on itself once it runs, an icon's `aria-hidden` among it, is shown as well: it is the page.
+-for (const sample of document.querySelectorAll('[data-sample]')) {
++// Under every sample, its markup as this page's own file has it: what a reader is meant to copy. What an element
++// writes once it runs, a name or a `commandfor` among it, belongs to this one element, and would point a copy at it.
++const written = fetch(location.href).then((page) => page.text())
++  .then((text) => new DOMParser().parseFromString(text, 'text/html').querySelectorAll('[data-sample]'));
++for (const [index, sample] of document.querySelectorAll('[data-sample]').entries()) {
+   const details = document.createElement('details');
+   details.innerHTML = '<summary>Markup</summary><pre><code></code></pre>';
+   const code = details.querySelector('code');
+-  const draw = () => {
+-    const lines = sample.outerHTML.replaceAll(' data-sample=""', '').split('\n');
++  written.then((samples) => {
++    const lines = samples[index].outerHTML.replaceAll(' data-sample=""', '').split('\n');
+     const indent = lines.at(-1).match(/^\s*/)[0];
+     code.textContent = lines.map((line) => (line.startsWith(indent) ? line.slice(indent.length) : line)).join('\n');
+-  };
+-  draw();
+-  new MutationObserver(draw).observe(sample, { attributes: true, childList: true, subtree: true, characterData: true });
++  });
+   sample.after(details);
+ }
+diff --git a/specs.md b/specs.md
+index 19821e8..295418c 100644
+--- a/specs.md
++++ b/specs.md
+@@ -82,7 +82,7 @@ An element's page is `dev/<element>.html`, named as its stylesheet. It links the
+ <section id="events">…</section>
+ ```
+ 
+-- **Eight sections, in this order:** anatomy, variants, states, long text, right to left, composition, events, and the markup. The page writes the first seven. The frame draws the eighth, under every element marked `data-sample`, from that element as it stands in the page, so the markup shown is never a copy that drifts. A section with nothing to show says so in one sentence.
++- **Eight sections, in this order:** anatomy, variants, states, long text, right to left, composition, events, and the markup. The page writes the first seven. The frame draws the eighth, under every element marked `data-sample`, from the page's own file, so the markup shown is never a copy that drifts, and never holds what a script wrote. A section with nothing to show says so in one sentence.
+ - **The anatomy** shows the element once, its parts named, then twice more, in a box of class `light` and a box of class `dark`, so the two schemes are seen side by side whatever the page's own.
+ - **The variants** show one of each class the element reads.
+ - **The states** are a table: the variants down, the attribute states across, each cell the element as an app writes it. No class, attribute or rule imitates hover, press or focus; those are the reader's to try.
+@@ -101,7 +101,7 @@ The frame is `dev/page.css` and `dev/page.js`, written once, so that a page is i
+ - a heading for each section, from its id, but for a section the page has named already, as a tab names its panel;
+ - a box under a state table wider than the page, which scrolls sideways and, while the table is wider, is a region named by the section's heading that takes focus, so that a keyboard scrolls it too;
+ - the event log;
+-- the markup under each sample;
++- the markup under each sample, as the page's file has it;
+ - the classes a page may use: `row`, `stack`, `fill` with `stack` for a column whose items take its width, as a bar's must, `light`, `dark` and `narrow`. The space around a row or a column gives way to the kit's own rules, so a card or an empty state that holds one keeps its children's margins at nothing.
+ 
+ Without its script a page still shows its sections; it loses the header, the headings and the space they open between sections, the log and the markup.

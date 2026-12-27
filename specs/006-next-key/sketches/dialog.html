@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialog and drawer, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal. Lift what is inside the layer into src/components/dialog.css, and the rule for the drawer into src/components/drawer.css.
+     The paddings are t(insufferable.ins.dialog.padding) and t(insufferable.ins.drawer.padding) there. -->
+<style id="proposed">
+  @layer ins.components {
+    dialog > header :is(h1, h2, h3, h4) {
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-height: 30rem) {
+      dialog > header,
+      dialog > footer,
+      dialog > form > footer {
+        position: static;
+      }
+
+      dialog {
+        scroll-padding-block: var(--ins-dialog-padding);
+      }
+
+      dialog.drawer {
+        scroll-padding-block: var(--ins-drawer-padding);
+      }
+    }
+  }
+</style>
+
+<!-- This page's own layout. -->
+<style>
+  body { max-inline-size: 62rem; margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: flex; flex-wrap: wrap; gap: var(--ins-space-4); }
+  figure { margin: 0; }
+  figcaption { margin-block-end: var(--ins-space-1); color: var(--ins-color-text-2); }
+  iframe { display: block; border: 1px dashed var(--ins-color-text-2); }
+</style>
+
+<h1>Dialog and drawer</h1>
+<p>Each dashed box is a window of its own, with the dialog open and scrolled a little. Scroll inside each.</p>
+
+<h2>A page at 400%</h2>
+<p>The window is 320 by 256 px. Before, the title and the actions stay in place and leave no room for a field between them. After, they scroll with the rest.</p>
+<template data-title="A page at 400%" data-size="320 256" data-scroll="110">
+  <dialog class="" aria-labelledby="t">
+    <header><h2 id="t">What to do with the quinces that fell from the old tree</h2><button type="button" class="plain" aria-label="Close">×</button></header>
+    <form method="dialog">
+      <label>Title <input name="title" value="Quince paste"></label>
+      <label>Notes <textarea name="notes" rows="3">Cook it long.</textarea></label>
+      <label>Serves <input name="serves" value="8"></label>
+      <footer><button type="button" class="plain">Keep it for later</button> <button class="solid">Save</button></footer>
+    </form>
+  </dialog>
+</template>
+
+<h2>A phone on its side</h2>
+<p>Before, the title and the actions take half the height.</p>
+<template data-title="A phone on its side" data-size="640 320" data-scroll="90">
+  <dialog class="" aria-labelledby="t">
+    <header><h2 id="t">What to do with the quinces that fell from the old tree</h2><button type="button" class="plain" aria-label="Close">×</button></header>
+    <form method="dialog">
+      <label>Title <input name="title" value="Quince paste"></label>
+      <label>Notes <textarea name="notes" rows="3">Cook it long.</textarea></label>
+      <label>Serves <input name="serves" value="8"></label>
+      <footer><button type="button" class="plain">Keep it for later</button> <button class="solid">Save</button></footer>
+    </form>
+  </dialog>
+</template>
+
+<h2>The drawer, in the same low window</h2>
+<p>The drawer takes its title and its actions from the dialog.</p>
+<template data-title="The drawer, in the same low window" data-size="640 320" data-scroll="90">
+  <dialog class="drawer" aria-labelledby="t">
+    <header><h2 id="t">What to do with the quinces that fell from the old tree</h2><button type="button" class="plain" aria-label="Close">×</button></header>
+    <form method="dialog">
+      <label>Title <input name="title" value="Quince paste"></label>
+      <label>Notes <textarea name="notes" rows="3">Cook it long.</textarea></label>
+      <label>Serves <input name="serves" value="8"></label>
+      <footer><button type="button" class="plain">Keep it for later</button> <button class="solid">Save</button></footer>
+    </form>
+  </dialog>
+</template>
+
+<h2>A word longer than the title’s line</h2>
+<p>Before, the dialog scrolls sideways. After, the word breaks.</p>
+<template data-title="A word longer than the title’s line" data-size="390 600">
+  <dialog aria-labelledby="t">
+    <header><h2 id="t">Grundstücksverkehrsgenehmigungszuständigkeitsübertragungsverordnung</h2><button type="button" class="plain" aria-label="Close">×</button></header>
+    <p>The regulation is in the notebook’s last pages.</p>
+  </dialog>
+</template>
+
+<h2>An ordinary window</h2>
+<p>Nothing moves.</p>
+<template data-title="An ordinary window" data-size="640 560">
+  <dialog class="" aria-labelledby="t">
+    <header><h2 id="t">What to do with the quinces that fell from the old tree</h2><button type="button" class="plain" aria-label="Close">×</button></header>
+    <form method="dialog">
+      <label>Title <input name="title" value="Quince paste"></label>
+      <label>Notes <textarea name="notes" rows="3">Cook it long.</textarea></label>
+      <label>Serves <input name="serves" value="8"></label>
+      <footer><button type="button" class="plain">Keep it for later</button> <button class="solid">Save</button></footer>
+    </form>
+  </dialog>
+</template>
+
+<script>
+  // Every case is one piece of markup, opened twice, each time in a small window of its own: the kit as it is, then with the proposal added.
+  const proposed = document.getElementById('proposed').textContent;
+  for (const from of document.querySelectorAll('template')) {
+    const both = document.createElement('div');
+    both.className = 'both';
+    for (const when of ['Before', 'After']) {
+      const figure = document.createElement('figure'), caption = document.createElement('figcaption'), frame = document.createElement('iframe');
+      caption.textContent = when;
+      [frame.width, frame.height] = from.dataset.size.split(' ');
+      frame.title = `${from.dataset.title}, ${when.toLowerCase()}`;
+      frame.srcdoc = `<!doctype html><html lang="en"><link rel="stylesheet" href="${document.querySelector('link').href}"><style>${when === 'After' ? proposed : ''}</style><style>body { margin: 0; }</style>${from.innerHTML}`;
+      frame.addEventListener('load', () => {
+        const page = frame.contentDocument, panel = page.querySelector('dialog, [popover]');
+        if (panel.localName === 'dialog') panel.showModal();
+        else panel.showPopover({ source: page.querySelector('[data-opens]') });
+        panel.scrollTop = Number(from.dataset.scroll ?? 0);
+      });
+      figure.append(caption, frame);
+      both.append(figure);
+    }
+    from.after(both);
+  }
+</script>
+</html>

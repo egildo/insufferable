@@ -1,0 +1,288 @@
+diff --git a/README.md b/README.md
+index 564b5df..5a2367c 100644
+--- a/README.md
++++ b/README.md
+@@ -59,7 +59,7 @@ Each element has a document beside its code, `src/components/<element>.md`, and
+ 
+ ## Status
+ 
+-In use, and before 1.0. The elements are checked in Chrome; Firefox and Safari are not checked yet, and the stylesheet leans on the platform of 2026: Invoker Commands, popover, anchor positioning, `light-dark()`, `@scope` and custom states. The kit carries one fallback, the tooltip's, to be deleted when the platform catches up. The [changelog](CHANGELOG.md) has every release.
++In use, and before 1.0. The elements are checked in Chrome; Firefox and Safari are not checked yet, and the stylesheet leans on the platform of 2026: Invoker Commands, popover, anchor positioning, `light-dark()` and custom states. The kit carries one fallback, the tooltip's, to be deleted when the platform catches up. The [changelog](CHANGELOG.md) has every release.
+ 
+ ## Working on it
+ 
+diff --git a/dev/button.html b/dev/button.html
+index c102adc..aea289d 100644
+--- a/dev/button.html
++++ b/dev/button.html
+@@ -12,7 +12,7 @@
+ 
+ <section id="anatomy">
+   <p>The native <code>button</code>, outlined by default.</p>
+-  <button data-sample><insufferable-icon name="mail"></insufferable-icon> Messages <data value="3">3</data></button>
++  <button type="button" data-sample><insufferable-icon name="mail"></insufferable-icon> Messages <data value="3">3</data></button>
+   <dl>
+     <dt>The face</dt>
+     <dd>Its ground, its edge and its corners, at the height of a control.</dd>
+@@ -46,9 +46,9 @@
+ <section id="variants">
+   <p>Outlined by default; <code>class="solid"</code> for the main action, <code>class="plain"</code> for a quiet one.</p>
+   <div class="stack">
+-    <button data-sample>Outlined</button>
+-    <button class="solid" data-sample>Solid</button>
+-    <button class="plain" data-sample>Plain</button>
++    <button type="button" data-sample>Outlined</button>
++    <button type="button" class="solid" data-sample>Solid</button>
++    <button type="button" class="plain" data-sample>Plain</button>
+   </div>
+   <p>An icon sits beside the words.</p>
+   <p class="row">
+@@ -58,7 +58,7 @@
+   </p>
+   <p>A button holding an icon and named by <code>aria-label</code> is the icon button: square.</p>
+   <div class="stack">
+-    <button aria-label="Search" data-sample><insufferable-icon name="search"></insufferable-icon></button>
++    <button type="button" aria-label="Search" data-sample><insufferable-icon name="search"></insufferable-icon></button>
+   </div>
+   <p class="row">
+     <button class="solid" aria-label="Favourite"><insufferable-icon name="heart"></insufferable-icon></button>
+@@ -118,12 +118,13 @@
+ </section>
+ 
+ <section id="long-text">
+-  <p>A label stays on one line: in a narrow box it runs past the edge.</p>
++  <p>A label stays on one line: in a narrow box it runs past the edge. The last one wraps, by the page's own word: <code>white-space: normal; max-inline-size: 100%</code>.</p>
+   <p class="row">
+     <button class="solid">Save the draft and send it to the whole kitchen</button>
+   </p>
+   <div class="narrow">
+     <button class="solid">Save the draft and send it to the whole kitchen</button>
++    <button class="solid" style="white-space: normal; max-inline-size: 100%">Save the draft and send it to the whole kitchen</button>
+   </div>
+ </section>
+ 
+diff --git a/dev/shadow.html b/dev/shadow.html
+index 3bc097a..0813f29 100644
+--- a/dev/shadow.html
++++ b/dev/shadow.html
+@@ -129,16 +129,16 @@
+ 
+   await check('Every element looks as it does in a document', sameLook);
+ 
+-  await check('The tokens reach the root, and the button rules are scoped from the host', () => {
++  await check('The tokens reach the root, and the button rules reach a button and not a tab', () => {
+     const button = kit.querySelector('button.solid');
+     const tab = kit.querySelector('insufferable-tabs > button');
+     const accent = getComputedStyle(button).getPropertyValue('--ins-color-accent');
+     expect(accent, 'no --ins-color-accent on a button in the root');
+     expect(getComputedStyle(button).borderTopStyle === 'solid', `a button's border is ${getComputedStyle(button).borderTopStyle}`);
+-    expect(getComputedStyle(button).whiteSpace === 'nowrap' && getComputedStyle(button).justifyContent === 'center', 'the scoped button rule does not reach a button');
++    expect(getComputedStyle(button).whiteSpace === 'nowrap' && getComputedStyle(button).justifyContent === 'center', 'the button rule does not reach a button');
+     const [mine, theirs] = [getComputedStyle(tab), reference.contentWindow.getComputedStyle(reference.contentDocument.querySelector('insufferable-tabs > button'))];
+     expect(mine.borderTopStyle === theirs.borderTopStyle && mine.paddingInlineStart === theirs.paddingInlineStart, 'a tab is drawn as a button');
+-    return `--ins-color-accent is ${accent.trim().slice(0, 60)}; a tab keeps its own look (the scope's limit holds)`;
++    return `--ins-color-accent is ${accent.trim().slice(0, 60)}; a tab keeps its own look`;
+   });
+ 
+   await check('The host is the page: it takes either scheme, and a heading takes the display style', () => {
+diff --git a/manual.md b/manual.md
+index 4debc34..f5419a9 100644
+--- a/manual.md
++++ b/manual.md
+@@ -16,7 +16,7 @@ What it refuses, and what the refusal buys:
+ - **ARIA is the selector.** A tab is selected because it has `aria-selected="true"`, and the stylesheet draws it selected because it has `aria-selected="true"`. One attribute carries both the meaning and the look, so the two cannot drift apart, and a state class, `.is-selected`, `.active`, has nothing left to do.
+ - **The references are the specifications**, [MDN](https://developer.mozilla.org/) for how the platform behaves today, and the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/) for a widget's keyboard and roles. Another design system's habit is prior art, worth a look, never the reference. When the kit and a browser disagree, the kit checks the specification before it writes a workaround, and most of the time the disagreement was the kit's.
+ 
+-The position has a price, and it is better named than hidden: **the kit leans on the platform of 2026.** Invoker Commands, the `popover` attribute, anchor positioning, `light-dark()`, `@scope`, custom states, `@starting-style`. Chrome has all of them. Firefox and Safari have most, and the kit is not yet checked in either. The kit carries exactly one fallback, the tooltip's, and the rule for it is written in the element: it stands until the platform has the feature everywhere, and is then deleted. A fallback kept past its day is the beginning of a framework.
++The position has a price, and it is better named than hidden: **the kit leans on the platform of 2026.** Invoker Commands, the `popover` attribute, anchor positioning, `light-dark()`, custom states, `@starting-style`. Chrome has all of them. Firefox and Safari have most, and the kit is not yet checked in either. The kit carries exactly one fallback, the tooltip's, and the rule for it is written in the element: it stands until the platform has the feature everywhere, and is then deleted. A fallback kept past its day is the beginning of a framework.
+ 
+ ## 2. The page
+ 
+diff --git a/src/components/button.css b/src/components/button.css
+index 996b5e5..c885ac5 100644
+--- a/src/components/button.css
++++ b/src/components/button.css
+@@ -13,38 +13,40 @@
+  * stands still, an arc on a track, is the cue where motion is reduced.
+  *
+  * A tab, a menu item, a sortable column's title and a calendar's day are buttons too, styled by
+- * their own element: `@scope … to (…)` keeps these rules out of all of them, so none has to undo
+- * the others. The scope starts at the root of the app's tree: the document's, or its shadow root's host.
++ * their own element: the `:not()` keeps these rules out of all of them, so none has to undo the
++ * others, and the `:where()` keeps it from weighing, so the rule weighs what `button` does. It is
++ * not an `@scope … to (…)`, which Firefox does not match in a shadow root (Mozilla's bug 2023867).
+  */
+ 
+-@scope (:root, :host) to (insufferable-tabs, insufferable-menu, th[aria-sort], insufferable-calendar td) {
+-  button {
+-    display: inline-flex;
+-    align-items: center;
+-    justify-content: center;
+-    margin: 0;
+-    padding-block: 0;
+-    border-style: solid;
+-    outline-style: solid;
+-    white-space: nowrap;
+-    @apply --ins-button;
++button:where(:not(:is(insufferable-tabs, insufferable-menu, th[aria-sort], insufferable-calendar td) *)) {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  margin: 0;
++  padding-block: 0;
++  border-style: solid;
++  outline-style: solid;
++  white-space: nowrap;
++  @apply --ins-button;
+ 
+-    /* The display above would outrank the browser's own [hidden]. */
+-    &[hidden] {
+-      display: none;
+-    }
++  /* The display above would outrank the browser's own [hidden]. */
++  &[hidden] {
++    display: none;
+   }
+ 
+-  button[aria-label]:has(> insufferable-icon) {
++  /* A row short of room takes it from the words beside, not from the square. */
++  &[aria-label]:has(> insufferable-icon) {
++    flex: none;
+     @apply --ins-button-icon;
+   }
+ 
+-  button[aria-busy='true'] {
++  &[aria-busy='true'] {
+     position: relative;
+     @apply --ins-button-busy;
+ 
++    /* Clear, not hidden: what is hidden leaves the button's name. */
+     & > * {
+-      visibility: hidden;
++      opacity: 0;
+     }
+ 
+     &::after {
+@@ -54,6 +56,8 @@
+       margin: auto;
+       box-sizing: border-box;
+       border-style: solid;
++      /* In forced colours Firefox draws an edge as clear as the text is, and the button's is clear. */
++      color: initial;
+       animation: ins-spin linear infinite;
+       @apply --ins-spinner;
+       @apply --ins-button-busy-ring;
+@@ -69,8 +73,33 @@
+   }
+ 
+   @media (prefers-reduced-motion: reduce) {
+-    button[aria-busy='true']::after {
++    &[aria-busy='true']::after {
+       animation: none;
+     }
+   }
++
++  /* Forced colours leave one colour for every edge, so a shape says it: a ring with a side missing is seen to turn,
++     and a toggle that is on has a second edge inside the first. */
++  @media (forced-colors: active) {
++    &[aria-busy='true']::after {
++      border-block-end-style: none;
++    }
++
++    &[aria-pressed='true'] {
++      position: relative;
++
++      &::before {
++        content: '';
++        position: absolute;
++        inset: calc(2 * t(insufferable.ins.button.borderWidth));
++        border: calc(2 * t(insufferable.ins.button.borderWidth)) solid currentColor;
++        border-radius: inherit;
++      }
++
++      /* While it is busy its text is clear, and Firefox would draw this edge as clear. */
++      &[aria-busy='true']::before {
++        color: initial;
++      }
++    }
++  }
+ }
+diff --git a/src/components/button.md b/src/components/button.md
+index b111c7a..6cd12c1 100644
+--- a/src/components/button.md
++++ b/src/components/button.md
+@@ -3,10 +3,11 @@
+ The native `<button>`. Its keyboard, focus and form behaviour are the platform's; the stylesheet draws it, and no script is involved.
+ 
+ ```html
+-<button>Keep it</button>
++<button type="button">Keep it</button>
+ ```
+ 
+-- **A tab, a menu item, a sortable column's title and a calendar's day are buttons too,** and each is drawn by its own element. The button's rules sit in `@scope (:root, :host) to (insufferable-tabs, insufferable-menu, th[aria-sort], insufferable-calendar td)`, so they reach none of them, and no element has to undo them. The scope starts at the root of the tree the app lives in: the document's, or the host of its shadow root.
++- **A tab, a menu item, a sortable column's title and a calendar's day are buttons too,** and each is drawn by its own element. The button's selector leaves out every button inside `insufferable-tabs`, `insufferable-menu`, `th[aria-sort]` and `insufferable-calendar td`, so its rules reach none of them, and no element has to undo them. It does so inside a `:where()`, so it weighs what `button` weighs, in a document and in a shadow root alike.
++- **Write `type="button"`** on every button that does not submit a form. Without it a button in a form submits, and one with a `command` does nothing. The samples here write it, since what is copied may land in a form.
+ - **A count** after its name is a `<data>`: see [Count](./count.md).
+ 
+ Its page is [`dev/button.html`](../../dev/button.html), which links back here.
+@@ -20,16 +21,16 @@ None. The stylesheet draws the button, and nothing sets an attribute or a proper
+ - **The variant, as its class:** outlined by default, `solid` for the main action, drawn in the ink, `color.ink`, with `color.onInk` on it: near-black with a light label in light, the reverse in dark. The accent marks what is selected, and a pressed toggle, not the main action. `plain` is for a quiet one.
+ 
+   ```html
+-  <button class="solid">Discard</button>
+-  <button class="plain">Cancel</button>
++  <button type="button" class="solid">Discard</button>
++  <button type="button" class="plain">Cancel</button>
+   ```
+ 
+ - **`aria-pressed`,** which makes it a toggle button; `"true"` is pressed.
+ - **`disabled`, or `aria-disabled="true"`.**
+-- **`aria-label` with an icon inside,** which makes it an icon button: a button that holds an `<insufferable-icon>` and is named by `aria-label`, which an icon alone needs anyway, `button[aria-label]:has(> insufferable-icon)`. It is square, `ins.button.icon`: as wide as it is tall, `size.control` (34 px), with no padding. Pressed, it takes the accent as any button does: a wash, as other tools draw it, would fall under the 3:1 a state's mark wants.
++- **`aria-label` with an icon inside,** which makes it an icon button: a button that holds an `<insufferable-icon>` and is named by `aria-label`, which an icon alone needs anyway, `button[aria-label]:has(> insufferable-icon)`. It is square, `ins.button.icon`: as wide as it is tall, `size.control` (34 px), with no padding, and it keeps that width in a row short of room. Pressed, it takes the accent as any button does: a wash, as other tools draw it, would fall under the 3:1 a state's mark wants.
+ 
+   ```html
+-  <button class="plain" aria-label="Close"><insufferable-icon name="x"></insufferable-icon></button>
++  <button type="button" class="plain" aria-label="Close"><insufferable-icon name="x"></insufferable-icon></button>
+   ```
+ 
+ - **The platform's own states:** `:hover`, `:active`, `:focus-visible` and `:disabled`.
+@@ -43,16 +44,23 @@ Nothing of its own. A button sends what the platform's button sends: `click`; a
+ 
+ Outlined: the text colour, `color.text.1`, on the surface, `color.surface`, with an edge of `color.lineStrong` at `border.1` (1 px) and corners of `radius.1` (8 px). It is `size.control` (34 px) tall at least, as a field is, so the two sit on one line; its padding along the line is `space.3` (13 px), and an icon inside sits beside the words, `space.2` (8 px) apart. Its words are in the label style, `typography.label`, centred, on one line, and it keeps no margin.
+ 
++**A long label** runs past a narrow box, since a button that could wrap would break short labels in every crowded table and row. The page that has the long label lets that one button wrap, and writes `&shy;` where one very long word may break.
++
++```html
++<button type="button" style="white-space: normal; max-inline-size: 100%">Save the draft and send it to the whole kitchen</button>
++```
++
+ ## States
+ 
+ - **Under the pointer** (`:hover`), the outlined and the plain button take the fill, `color.fill`; the solid one takes the strong ink, `color.inkStrong`, a step toward the page, and a pressed one the strong accent, `color.accentStrong`. The outlined button keeps its edge; the plain one shows none.
+ - **Held down** (`:active`), a button goes one step on from under the pointer: the outlined and the plain one to the deep fill, `color.fillDeep`, where hover is the fill; the solid one back to the ink, `color.ink`, where hover is the strong ink; a pressed one to the deep accent, `color.accentDeep`, where hover is the strong one. A menu item and a segment do the same; links, tabs, the disclosure and the listbox's options do not.
+-- **A toggle button** has `aria-pressed`; pressed (`"true"`) it takes the accent's ground and the text on it, `color.accent` and `color.onAccent`, in any variant, the strong accent under the pointer and the deep one held down. The fill would be 1.06:1 against the page in light and 1.26:1 in dark, under the 3:1 a state's mark wants.
++- **A toggle button** has `aria-pressed`; pressed (`"true"`) it takes the accent's ground and the text on it, `color.accent` and `color.onAccent`, in any variant, the strong accent under the pointer and the deep one held down. In forced colours, where every ground is the system's, a second edge inside the first says it. The fill would be 1.06:1 against the page in light and 1.26:1 in dark, under the 3:1 a state's mark wants.
+ - **Disabled,** by `disabled` or `aria-disabled="true"`, it keeps its shape and loses its contrast: the disabled text, `color.text.disabled`, and nothing changes under the pointer. The outlined button stays on the surface with a light edge, `color.line`; the solid one gives up the ink for the fill, edge and ground, so it no longer reads as the way forward; the plain one stays clear.
+ - **Hidden,** by `hidden`, it is not drawn: the stylesheet says so itself, since the display it gives a button would outrank the platform's.
+ - **Pressed and disabled,** it keeps a grey ground, the deep fill, with the light edge and the disabled text, so the state still shows while nothing answers the pointer.
+ 
+-- **Busy** (`aria-busy="true"`): the button keeps its words, its icon and its width, and does not draw them; a ring, the spinner's own size and turn, stands over the middle (`ins.button.busy`, `ins.button.busy.ring`, the solid button's own in `ins.button.busy.ring.solid`, and a pressed toggle's in `ins.button.busy.ring.pressed`, the arc in the text on the accent). The width is the same before, during and after the work, and the words come back where they were. Where motion is reduced the ring stands still, an arc on a track. The attribute is the platform's `aria-busy`; the app sets it and takes it off, and a button that should not be pressed twice is also `aria-disabled`: busy alone does not stop a click. Words written bare in the button are hidden by their colour, which forced colours set, so there they show under the ring; words in a `span` are hidden in every mode.
++- **Busy** (`aria-busy="true"`): the button keeps its words, its icon and its width, and does not draw them; a ring, the spinner's own size and turn, stands over the middle (`ins.button.busy`, `ins.button.busy.ring`, the solid button's own in `ins.button.busy.ring.solid`, and a pressed toggle's in `ins.button.busy.ring.pressed`, the arc in the text on the accent). The width is the same before, during and after the work, and the words come back where they were. Where motion is reduced the ring stands still, an arc on a track. The attribute is the platform's `aria-busy`; the app sets it and takes it off. It does not stop a click: the app's handler returns at once when the work has already begun. Do not add `aria-disabled` for that: it stops nothing, and it greys the ring. While it waits the button keeps its name. In forced colours the ring has a side missing, so that it is seen to turn; there, in Chrome, words written bare in the button show under it, since they are hidden by their colour, and words in a `span` do not.
++- **A form's `reset()`** gives back the fields and leaves `aria-pressed`, `aria-busy` and `aria-disabled` as they are: they are the app's.
+ 
+ ## Keyboard
+ 
+diff --git a/test/build.test.ts b/test/build.test.ts
+index 59f2458..c6702a1 100644
+--- a/test/build.test.ts
++++ b/test/build.test.ts
+@@ -132,7 +132,8 @@ test('the stylesheet lives in a shadow root as well as in a document', () => {
+   // The tokens and the page's text are on the root of either tree, and nothing is left that only a document's root matches.
+   assert.match(system, /@layer defaults \{\s*:root, :host \{\s*--ins-/);
+   assert.match(system, /@layer ins\.base \{\s*:root, :host \{\s*color-scheme/);
+-  assert.match(system, /@scope \(:root, :host\) to/);
++  // Firefox matches nothing in a scope that starts at a host and has a limit.
++  assert.doesNotMatch(system, /@scope[^{]*:host[^{]*\) to/);
+   assert.doesNotMatch(system.replaceAll(':root, :host', ''), /:root|(^|[\s,}])html\b/);
+ });
+ 

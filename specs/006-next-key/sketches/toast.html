@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal. Lift what is inside the @scope to the end of src/components/toast.css. Print this page to see it. -->
+<style id="proposed">
+  @layer ins.components {
+    @scope (.after) {
+      @media print {
+        .toasts {
+          display: none;
+        }
+      }
+    }
+  }
+</style>
+
+<!-- This page's own layout. Each box stands for a window: `contain` keeps the toast, which is fixed, inside it. -->
+<style>
+  body { max-inline-size: 860px; margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ins-space-4); }
+  .both > div { contain: layout; min-block-size: 340px; border: var(--ins-border-1) solid var(--ins-color-line); padding: var(--ins-space-2); }
+</style>
+
+<h1>Toast</h1>
+
+<h2>On paper</h2>
+<p>The same page twice. On the screen they are alike. Printed, the right one has no message over its text.</p>
+<div class="both">
+  <div class="before"><p>Peel the quinces and core them. Cook them slowly, stir often, and let the paste set overnight.</p><div class="toasts" role="status"><div class="toast"><p>Quince paste saved.</p></div></div></div>
+  <div class="after"><p>Peel the quinces and core them. Cook them slowly, stir often, and let the paste set overnight.</p><div class="toasts" role="status"><div class="toast"><p>Quince paste saved.</p></div></div></div>
+</div>
+
+<h2>A refusal, and a removal, if the author rules for no buttons and no failure in a toast</h2>
+<p>The same news. On the left, as the kit's page shows it today: both leave by themselves, and Undo leaves with its message. On the right, each stays beside its subject. No rule changes: the parts are the kit's.</p>
+<div class="both">
+  <div>
+    <label>Batch <input value="Quince paste"></label>
+    <p><button type="button" class="solid">Save the batch</button></p>
+    <ul><li>Membrillo</li></ul>
+    <div class="toasts" role="status">
+      <div class="toast danger"><p>Not saved: the notebook is full.</p><button type="button" class="plain">Dismiss</button></div>
+      <div class="toast"><p>Quince jelly removed.</p><button type="button" class="plain">Undo</button></div>
+    </div>
+  </div>
+  <div>
+    <label>Batch <input value="Quince paste"></label>
+    <p><button type="button" class="solid">Save the batch</button></p>
+    <div role="note" class="danger"><p>Not saved: the notebook is full.</p></div>
+    <ul><li>Membrillo</li><li>Removed: Quince jelly. <button type="button" class="plain">Restore Quince jelly</button></li></ul>
+  </div>
+</div>
+</html>

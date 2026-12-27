@@ -1,0 +1,725 @@
+diff --git a/dev/calendar.html b/dev/calendar.html
+index dd003aa..c7d5efd 100644
+--- a/dev/calendar.html
++++ b/dev/calendar.html
+@@ -18,5 +18,29 @@
+   <insufferable-calendar id="ar" lang="ar" dir="rtl" value="2026-11-12" previous="الشهر السابق" next="الشهر التالي"></insufferable-calendar>
+ </div>
+ 
++<h2>Beside a date field</h2>
++<p>The field holds the answer and goes with the form; the month helps to find it. The page joins the two.</p>
++<form class="stack" id="picking">
++  <label>Pick on <input type="date" name="on" id="on" min="2026-11-01" max="2026-12-31"></label>
++  <insufferable-calendar id="month" month="2026-11" min="2026-11-01" max="2026-12-31" previous="Previous month" next="Next month">
++    <p>Type the date in the field above.</p>
++  </insufferable-calendar>
++</form>
++
++<script type="module">
++  const on = document.getElementById('on'), month = document.getElementById('month');
++  const follow = () => {
++    const day = on.validity.valid ? on.value : '';
++    month.setAttribute('value', day);
++    if (day) month.setAttribute('month', day.slice(0, 7));
++  };
++  follow();
++  addEventListener('pageshow', follow); // Chromium gives a date back only now
++  on.addEventListener('change', follow);
++  month.addEventListener('command', ({ command, source }) => {
++    if (command === '--select' && source.ariaDisabled !== 'true') on.value = source.value;
++  });
++</script>
++
+ <h2>What the app hears</h2>
+ </html>
+diff --git a/dev/combobox.html b/dev/combobox.html
+index 2791865..358b172 100644
+--- a/dev/combobox.html
++++ b/dev/combobox.html
+@@ -19,8 +19,8 @@
+ <p>A text field with suggestions under it, for a value the person may also write themselves: the platform's own <code>&lt;input list&gt;</code> and <code>&lt;datalist&gt;</code>, drawn by the element. To pick one from a fixed list, use a <code>&lt;select&gt;</code>. Type “pe”, or press <kbd>↓</kbd>.</p>
+ 
+ <div class="stack">
+-  <insufferable-combobox results="{n} results" empty="No matches">
+-    <label>Variety <input list="variety" name="variety" placeholder="Champion"></label>
++  <insufferable-combobox results="Results: {n}">
++    <label>Variety <input list="variety" name="variety" placeholder="Champion" aria-describedby="variety-hint"></label>
+     <datalist id="variety">
+       <option value="Champion">
+       <option value="Vranja">
+@@ -30,6 +30,7 @@
+       <option value="Smyrna" disabled>
+       <option value="Ekmek">
+     </datalist>
++    <small id="variety-hint">A name that is not in the list is welcome.</small>
+   </insufferable-combobox>
+ 
+   <insufferable-combobox results="{n} risultati" empty="Nessun risultato" lang="it">
+diff --git a/dev/index.html b/dev/index.html
+index 0b5781a..b0dac86 100644
+--- a/dev/index.html
++++ b/dev/index.html
+@@ -350,7 +350,7 @@
+ 
+   <section id="combobox">
+     <h3><a href="combobox.html">Combobox</a></h3>
+-    <insufferable-combobox results="{n} results" empty="No matches">
++    <insufferable-combobox results="Results: {n}">
+       <label>Variety <input list="variety" name="variety" placeholder="Champion"></label>
+       <datalist id="variety">
+         <option value="Champion">
+diff --git a/dev/listbox.html b/dev/listbox.html
+index c167530..25a3276 100644
+--- a/dev/listbox.html
++++ b/dev/listbox.html
+@@ -59,7 +59,7 @@
+ </section>
+ 
+ <section id="variants">
+-  <p>No class: a list of one choice is a <code>select</code> with <code>size</code> above 1; a list of several is one with <code>multiple</code>, chosen with Shift and the platform's modifier. Groups are the platform's <code>optgroup</code>.</p>
++  <p>No class: a list of one choice is a <code>select</code> with <code>size</code> above 1; a list of several is one with <code>multiple</code>. One plain arrow, letter or click can replace the whole set, so for several prefer checkboxes in a <code>fieldset</code>. Groups are the platform's <code>optgroup</code>.</p>
+   <div class="stack">
+     <label data-sample>Several
+       <select multiple size="6">
+@@ -188,17 +188,23 @@
+ </section>
+ 
+ <section id="composition">
+-  <p>Beside a field and the form's buttons, in a form that reads its value.</p>
++  <p>Beside a field and the form's buttons, in a form that reads its value. One choice is a list; several are checkboxes, which one key cannot clear.</p>
+   <form class="stack" id="basket">
+     <label>Name <input name="name" placeholder="Quince"></label>
+     <label>Fruit
+-      <select name="fruit" multiple size="4">
++      <select name="fruit" size="4">
+         <option selected>Apple</option>
+         <option>Pear</option>
+         <option>Quince</option>
+         <option>Medlar</option>
+       </select>
+     </label>
++    <fieldset>
++      <legend>Packed in</legend>
++      <label><input type="checkbox" name="packing" value="Straw" checked> Straw</label>
++      <label><input type="checkbox" name="packing" value="Paper" checked> Paper</label>
++      <label><input type="checkbox" name="packing" value="Crate"> Crate</label>
++    </fieldset>
+     <p class="row">
+       <button type="reset" class="plain">Clear</button>
+       <button class="solid">Add to the basket</button>
+@@ -207,7 +213,7 @@
+ </section>
+ 
+ <section id="events">
+-  <p>No element and no command: the platform's own <code>change</code>, and the form's own value, which the page writes.</p>
++  <p>No element and no command: the platform's own <code>change</code>, and the form's own value, which the page writes. Press one plain arrow in Several: in Firefox and Safari the two choices become one.</p>
+   <form class="row" id="fruit">
+     <label>One fruit
+       <select name="one" size="5">
+diff --git a/dev/slider.html b/dev/slider.html
+index bfb9e62..4e8d74a 100644
+--- a/dev/slider.html
++++ b/dev/slider.html
+@@ -12,8 +12,7 @@
+ <p>The native <code>&lt;input type="range"&gt;</code>: a track and a round thumb, its keyboard and value the platform's. Try the arrows.</p>
+ <div class="stack fill">
+   <label>Volume <input type="range" min="0" max="100" value="40"></label>
+-  <label>Sugar, in grams <input type="range" min="0" max="1000" step="50" value="800" list="marks"></label>
+-  <datalist id="marks"><option value="0"></option><option value="500"></option><option value="1000"></option></datalist>
++  <label>Sugar, in grams <input type="range" min="0" max="1000" step="50" value="800"></label>
+   <label>Disabled <input type="range" value="60" disabled></label>
+ </div>
+ 
+diff --git a/src/components/calendar.css b/src/components/calendar.css
+index c777174..af6290c 100644
+--- a/src/components/calendar.css
++++ b/src/components/calendar.css
+@@ -52,8 +52,7 @@ insufferable-calendar {
+     box-sizing: border-box;
+     margin: 0;
+     padding: 0;
+-    border-style: solid;
+-    outline-style: solid;
++    border-style: none;
+     font-variant-numeric: tabular-nums;
+     cursor: default;
+     position: relative;
+@@ -62,9 +61,16 @@ insufferable-calendar {
+     /* The rows touch, so the focus ring on a day's edge lies over its neighbours' edges: the day in focus is drawn
+        above them, and no neighbour's ground covers its ring. */
+     &:focus-visible {
++      outline-style: solid;
+       z-index: 1;
+     }
+ 
++    /* Only a marked day has a border: today a fine one, the chosen day a clear one twice as thick, which shows where
++       colours are forced and the fill is not drawn. The focus ring has no clear stroke at rest, which would box every day there. */
++    &:is([aria-current=date], [aria-selected=true] > *) {
++      border-style: solid;
++    }
++
+     /* Today's ring is the border, which a chosen day's fill would cover to its edge. The chosen
+        day that is also today draws a second ring inside its fill, in the colour of its text, so
+        that the two marks are both seen and the fill keeps the size of the others. */
+diff --git a/src/components/calendar.md b/src/components/calendar.md
+index 2c214c2..c51ab1e 100644
+--- a/src/components/calendar.md
++++ b/src/components/calendar.md
+@@ -6,12 +6,40 @@ A month of days, one of them chosen: `<insufferable-calendar>`. The date picker
+ <insufferable-calendar value="2026-11-02" previous="Previous month" next="Next month"></insufferable-calendar>
+ ```
+ 
+-- **To pick a date in a form, use `<input type="date">`:** the platform draws and keeps it. The calendar is for a month that is on the page, to look at and to choose from; with a popover, an app composes a date picker from the two.
+-- **The element draws it.** A heading with the month's name between two buttons, and a table of the weeks under the weekdays, a day to a cell, a button in each. Without script there is nothing to see, since the markup is the element's own, as the combobox's list is.
++- **To pick a date in a form, use `<input type="date">`:** the platform draws and keeps it. The calendar is for a month that is on the page, to look at and to choose from; to find a date by its place in the week, put the month beside the field, as below.
++- **The element draws it.** A heading with the month's name between two buttons, and a table of the weeks under the weekdays, a day to a cell, a button in each. What an app writes inside is seen until the script arrives, and is then replaced: write a sentence there, and keep a field outside.
+ - **Attributes in.** `value` is the chosen date, `YYYY-MM-DD`; `month` is the month shown, `YYYY-MM`, the value's when it is not set and today's when there is no value; `min` and `max` bound the days that can be chosen, a day outside them being `aria-disabled`; `firstday` is the first day of the week, 1 Monday to 7 Sunday, the language's when it is not set. The language is the nearest `lang`: the month, the weekdays and the numerals are written in it by `Intl`, and the weeks follow its week info.
+ - **The words are the app's.** `previous` and `next` name the two buttons; the element ships none, and warns once in the console when they are missing.
+-- **Commands out.** A day sends `--select`, with its date in its `value`; the two buttons send `--show`, with the month they lead to, `YYYY-MM`. Unless the app cancels the command, the element writes `value`, or `month`. An app that owns the state cancels and writes the attributes itself; the element draws again.
+-- **The keyboard** follows the Authoring Practices: the arrows move a day or a week (Left and Right follow the reading direction), Home and End go to the week's ends, Page Up and Page Down a month, with Shift a year; Enter and Space choose. Only the focused day is in the tab order. A move into the neighbouring month goes through `--show` as the button's click does, so an app that owns the month hears it; a move by a year writes `month` itself. The rules are pure functions in `dates.ts`, tested.
+-- **It writes:** `role="grid"` on the table and `aria-labelledby` naming the heading, `aria-selected` on each cell, `aria-current="date"` on today, the weekday's full name as `abbr` on its heading, and a full date as each day's `aria-label`, so a screen reader says the weekday and the month, not a bare number. The heading is a polite live region, so a change of month is announced.
+-- **The look.** A day is a button the size of a control: the fill under the pointer, the accent for the chosen day, a fine ring in the accent for today (`border.1`, 1 px), a quiet colour for a day out of range. The three marks of a day do not share a stroke: today is the border, the chosen day the fill, and focus the outline, `ring.width` (2 px) in `ring.color`, on the day's edge, `ring.edge` (0 px): the rows touch, so a ring outside would reach into the days above and below, and the day in focus is drawn above its neighbours so that none of them covers it. A chosen day that is also today keeps its ring, which the fill covers to the edge, and gains a second inside the fill, in the colour of the text on it, `border.1` thick, so both are seen; the fill is not made smaller to leave a gap. All three on one day read as a fill, a ring inside it and a ring on its edge. The table's own cell rules, the line under a row and the padding, are taken off inside it.
++- **Commands out.** A day sends `--select`, with its date in its `value`; the two buttons send `--show`, with the month they lead to, `YYYY-MM`. A day out of range and a month button that leads nowhere send theirs too, and the element ignores them: an app that listens looks at `source.ariaDisabled` first. Unless the app cancels the command, the element writes `value`, or `month`. An app that owns the state cancels and writes the attributes itself; the element draws again.
++- **The keyboard** follows the Authoring Practices: the arrows move a day or a week (Left and Right follow the reading direction), Home and End go to the week's ends, Page Up and Page Down a month, with Shift a year; Enter and Space choose. One day is in the tab order, the one the focus last reached. A month button keeps the focus when it is pressed. A move into the neighbouring month goes through `--show` as the button's click does, so an app that owns the month hears it; a move by a year writes `month` itself, and no app can refuse it. A `value` that the page writes moves the mark, and not the tab stop. The rules are pure functions in `dates.ts`, tested.
++- **It writes:** `role="grid"` on the table and `aria-labelledby` naming the heading, `aria-selected` on each cell, `aria-current="date"` on today, the weekday's full name as `abbr` on its heading, and a full date as each day's `aria-label`, so a screen reader says the weekday and the month, not a bare number. The heading is a polite live region, so that a change of month can be announced; no screen reader has been heard.
++- **The look.** A day is a button the size of a control: the fill under the pointer, the accent for the chosen day, a fine ring in the accent for today (`border.1`, 1 px), a quiet colour for a day out of range. The three marks of a day do not share a stroke: today is the border, the chosen day the fill, and focus the outline, `ring.width` (2 px) in `ring.color`, on the day's edge, `ring.edge` (0 px): the rows touch, so a ring outside would reach into the days above and below, and the day in focus is drawn above its neighbours so that none of them covers it. A chosen day that is also today keeps its ring, which the fill covers to the edge, and gains a second inside the fill, in the colour of the text on it, `border.1` thick, so both are seen; the fill is not made smaller to leave a gap. Where colours are forced and no fill is drawn, only the marked days have a box: today a fine one, the chosen day one twice as thick, and a day that is both two fine ones. All three on one day read as a fill, a ring inside it and a ring on its edge. The table's own cell rules, the line under a row and the padding, are taken off inside it.
+ - **Not built:** a range, several chosen days, a week number, a day that carries something (a dot, a count), a year and a month list to jump by, other calendars than the Gregorian (`Intl` writes them, but the grid is Gregorian's), and a day outside the month drawn dimmed in the first and last week: the cells before the first and after the last day of the month are empty, so a day of another month is not on the grid to be mistaken for one of this.
++
++## Beside a date field
++
++The field holds the answer and goes with the form. The page joins the two, and an app that saves on `change` saves here too, since writing the field from a script sends none. A `reset` of the form empties the field and leaves the month as it was: a page with a reset button follows that too.
++
++```html
++<form>
++  <p><label>Pick on <input type="date" name="on" id="on" min="2026-11-01" max="2026-12-31" required></label></p>
++  <insufferable-calendar id="month" month="2026-11" min="2026-11-01" max="2026-12-31" previous="Previous month" next="Next month">
++    <p>Type the date in the field above.</p>
++  </insufferable-calendar>
++</form>
++
++<script type="module">
++  const on = document.getElementById('on'), month = document.getElementById('month')
++  const follow = () => {
++    const day = on.validity.valid ? on.value : ''
++    month.setAttribute('value', day)
++    if (day) month.setAttribute('month', day.slice(0, 7))
++  }
++  follow()
++  addEventListener('pageshow', follow) // Chromium gives a date back only now
++  on.addEventListener('change', follow)
++  month.addEventListener('command', ({ command, source }) => {
++    if (command === '--select' && source.ariaDisabled !== 'true') on.value = source.value
++  })
++</script>
++```
+diff --git a/src/components/calendar.ts b/src/components/calendar.ts
+index e9eff65..15bd62a 100644
+--- a/src/components/calendar.ts
++++ b/src/components/calendar.ts
+@@ -8,8 +8,8 @@
+  *   <insufferable-calendar value="2026-11-02" previous="Previous month" next="Next month"></insufferable-calendar>
+  *
+  * The element draws a heading with the month's name between two buttons, and a table of the weeks,
+- * a day to a cell, a button in each. Without script there is nothing to see: the markup is the
+- * element's own.
++ * a day to a cell, a button in each. What stands inside it is seen until the script arrives, and is
++ * then replaced.
+  *
+  * Attributes in: `value` is the chosen date, `YYYY-MM-DD`; `month` is the month shown, `YYYY-MM`,
+  * which is the value's when it is not set, and today's when there is no value; `min` and `max`
+@@ -125,7 +125,10 @@ export class InsCalendar extends HTMLElement {
+     const [min, max] = [this.#date('min'), this.#date('max')];
+     const [value, now, first] = [this.#value, today(), this.#firstDay];
+     const lang = this.#lang;
+-    const hadFocus = this.contains((this.getRootNode() as Document | ShadowRoot).activeElement);
++    const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
++    const hadFocus = this.contains(active);
++    // Which part of the heading has the focus, if one has: its two buttons stand round the name.
++    const part = [...this.querySelectorAll('header > *')].findIndex((child) => child === active);
+ 
+     const stop = this.#stop(month);
+     const title = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+@@ -189,7 +192,9 @@ export class InsCalendar extends HTMLElement {
+     }
+ 
+     this.replaceChildren(heading, table);
+-    if (hadFocus) this.#button(stop)?.focus();
++    // A month button keeps the focus, so that a second press turns another month and never chooses a day.
++    if (part >= 0) (heading.children[part] as HTMLElement).focus();
++    else if (hadFocus) this.#button(stop)?.focus();
+   }
+ 
+   #button(date: string) {
+@@ -206,7 +211,9 @@ export class InsCalendar extends HTMLElement {
+ 
+   #onFocusin = (event: FocusEvent) => {
+     const button = event.target;
+-    if (button instanceof HTMLButtonElement && button.closest('td')) this.#focus = button.value;
++    if (!(button instanceof HTMLButtonElement) || !button.closest('td')) return;
++    this.#focus = button.value;
++    for (const day of this.querySelectorAll<HTMLButtonElement>('td > button')) day.tabIndex = day === button ? 0 : -1;
+   };
+ 
+   #onKeydown = (event: KeyboardEvent) => {
+diff --git a/src/components/combobox.css b/src/components/combobox.css
+index 97b0fc7..cc9e59b 100644
+--- a/src/components/combobox.css
++++ b/src/components/combobox.css
+@@ -23,6 +23,11 @@ insufferable-combobox > ul[role=listbox] {
+   border-style: solid;
+   @apply --ins-combobox;
+ 
++  /* An app may empty the options and fill them when an answer comes: the list waits open, and shows nothing. */
++  &:empty {
++    visibility: hidden;
++  }
++
+   /* An option is one line, cut short where the list ends; the active one wraps, so a key that reaches it shows it whole. */
+   & > li {
+     overflow: hidden;
+@@ -31,7 +36,12 @@ insufferable-combobox > ul[role=listbox] {
+     cursor: default;
+     @apply --ins-combobox-option;
+ 
++    /* The clear border shows only where colours are forced, which paint every border: there it is the one mark of the
++       active option. It takes its width from the padding, so becoming active moves nothing. */
+     &[aria-selected=true] {
++      border-style: solid;
++      padding-block: calc(t(insufferable.ins.combobox.option.paddingBlock) - t(insufferable.ins.combobox.option.borderWidth));
++      padding-inline: calc(t(insufferable.ins.combobox.option.paddingInline) - t(insufferable.ins.combobox.option.borderWidth));
+       white-space: normal;
+       overflow-wrap: anywhere;
+     }
+diff --git a/src/components/combobox.md b/src/components/combobox.md
+index e5dabed..a7e8cc1 100644
+--- a/src/components/combobox.md
++++ b/src/components/combobox.md
+@@ -3,18 +3,19 @@
+ A text field with suggestions under it, for a value the person may also write themselves: `<insufferable-combobox>` holding an `<input>` that names a `<datalist>`. An editable combobox with list autocomplete, as the WAI-ARIA Authoring Practices describe it (https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
+ 
+ ```html
+-<insufferable-combobox results="{n} results" empty="No matches">
+-  <label>Variety <input list="variety" name="variety"></label>
++<insufferable-combobox results="Results: {n}">
++  <label>Variety <input list="variety" name="variety" aria-describedby="variety-hint"></label>
+   <datalist id="variety"><option value="Champion"><option value="Vranja"></datalist>
+ </insufferable-combobox>
++<small id="variety-hint">A name that is not in the list is welcome.</small>
+ ```
+ 
+ - **To pick one from a fixed list, use a `<select>`:** the platform draws and keeps it, and the field's customizable look (`appearance: base-select`) already styles it. The combobox is for the other case, a value that is free.
+-- **Without script it is the platform's own datalist.** With script, the element reads the options, takes the `list` attribute off the field, and draws its own list: a popover under the field, as wide as the field, on the menu's raised surface (`ins.combobox`), flipping above when there is no room. It puts the attribute back if the element is removed.
+-- **Focus stays in the field.** The option a key has reached is `aria-selected` and the field's `aria-activedescendant`; it takes the accent (`ins.comboboxOption`), and the option under the pointer the fill. The element writes `role="combobox"`, `aria-autocomplete="list"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`, and `autocomplete="off"` so the browser's own list does not cover this one.
++- **Without script it is the platform's own datalist.** With script, the element reads the options, takes the `list` attribute off the field, and draws its own list: a popover under the field, as wide as the field, on the menu's raised surface (`ins.combobox`), flipping above when there is no room. It puts the attribute back if the element is removed. The roles and `autocomplete="off"` stay on the field, and an app that keeps the field takes them off.
++- **Focus stays in the field.** The option a key has reached is `aria-selected` and the field's `aria-activedescendant`; it takes the accent (`ins.comboboxOption`), and the option under the pointer the fill. The element writes `role="combobox"`, `aria-autocomplete="list"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`, and `autocomplete="off"` so the browser's own list does not cover this one, whatever the app had written there: a name or an address the browser could fill in does not belong in a combobox. In forced colours, which draw no ground, the active option has a box.
+ - **A long option stays in the list.** The list is at most as wide as the room from the field to the window's edge (`max-inline-size`), so a long option never widens the page. An option is one line, cut short with an ellipsis where the list ends; the active one, which a key has reached, wraps, so that it is read whole without script. The popover stays reachable under zoom: it flips above the field when there is no room below, and scrolls past the measure.
+-- **The keyboard.** Down and Up open the list and move the active option, wrapping and passing over a disabled one; Alt with an arrow opens or closes it without moving; Enter chooses the active option, and is the form's when there is none; Escape closes the list, then empties the field; Tab closes it and moves on; Home, End and the caret are the field's. The rules are pure functions in `keys.ts`, tested.
+-- **Filtering.** The element narrows the datalist by what is typed, in any case and with or without accents (`matches`, tested), over the option's text and its value. An app that narrows the options itself, from a server, says `filter="none"` and rewrites the datalist; the element follows, also while the list is open.
+-- **Events out are the platform's.** `input` while the person types; when an option is chosen, `input` then `change`, with the value in the field's `.value`. The element keeps no state: the field's value is the value, and the app owns the rest. It speaks as an input does, as the splitter does, since a command could not carry a value.
+-- **The words are the app's.** `results` is the phrase announced as the list changes, `{n}` for the number; `empty` is the line shown when nothing matches. The element ships no words, so an app in another language is never half in English. With none, nothing is announced and an empty list is not shown, which is a gap an app should not leave. One phrase has one form: a language with plural forms sets the attribute as the count changes.
++- **The keyboard.** Down and Up open the list and move the active option, wrapping and passing over a disabled one; Alt with an arrow opens or closes it without moving; Enter chooses the active option; with none it closes the list, and the key is still the form's; Escape closes the list, then empties the field; Tab closes it and moves on; Home, End and the caret are the field's. A key that the app has cancelled, a key of an input method, a chord with Control or Command, and Shift with an arrow are left alone. A `readonly` field is offered nothing. The rules are pure functions in `keys.ts`, tested.
++- **Filtering.** The element narrows the datalist by what is typed, in any case and with or without accents (`matches`, tested), over the option's text and its value. An app that narrows the options itself, from a server, says `filter="none"` and rewrites the datalist; the element follows, also while the list is open. The option a key has reached stays reached if it is still there. If it has gone, the next Enter closes the list and does nothing else, so that a key meant for an option never sends the form. An option that is `disabled` is shown, passed over and not counted, so an app may write a line such as “The first 20 of 312” as one.
++- **Events out are the platform's.** `input` while the person types; when an option is chosen, `input` then `change`, with the value in the field's `.value`. The element keeps no state: the field's value is the value, and the app owns the rest. It speaks as an input does, as the splitter does, since a command could not carry a value. The browser sends `change` too when the person leaves a word they typed: a choice has `event.isTrusted` false.
++- **The words are the app's.** `results` is the phrase announced as the list changes, `{n}` for the number; `empty` is the line shown when nothing matches. It lies over whatever comes next, and a click there reaches the line and not the button, so prefer a hint under the field. The element ships no words, so an app in another language is never half in English. With none, nothing is announced and an empty list is not shown, which is a gap an app should not leave. One phrase has one form: a language with plural forms sets the attribute as the count changes.
+ - **Not built:** option groups and rich options (a datalist cannot hold them), multi-select and a tag input (compose chips beside the field, in the app), creating an option, a strict mode that refuses a value that is not listed, and virtual scrolling. Whether the platform will grow an editable combobox of its own is open (Open UI's explainer, https://open-ui.org/components/combobox.explainer); when it does, this element becomes a stylesheet.
+diff --git a/src/components/combobox.ts b/src/components/combobox.ts
+index bf06dd8..95df152 100644
+--- a/src/components/combobox.ts
++++ b/src/components/combobox.ts
+@@ -8,7 +8,7 @@
+  *
+  * The markup is native: an `<input>` that names a `<datalist>`, inside the element.
+  *
+- *   <insufferable-combobox results="{n} results" empty="No matches">
++ *   <insufferable-combobox results="Results: {n}">
+  *     <label>Fruit <input list="fruit" name="fruit"></label>
+  *     <datalist id="fruit"><option value="Apple"><option value="Pear"></datalist>
+  *   </insufferable-combobox>
+@@ -22,7 +22,7 @@
+  * and the element follows. `results` is the phrase announced as the list
+  * changes, `{n}` for the number, and `empty` the line shown when nothing
+  * matches. They are the app's words: with none, nothing is announced and an empty
+- * list is not shown. A datalist option that is `disabled` cannot be chosen.
++ * list is not shown. A datalist option that is `disabled` is shown, and cannot be chosen.
+  *
+  * Events out, as the platform's own text field sends them: `input` while the
+  * person types, and `input` then `change` when an option is chosen, with the
+@@ -31,7 +31,7 @@
+  *
+  * The keyboard: Down and Up open the list and move the active option, and wrap;
+  * Alt with an arrow opens or closes it without moving; Enter chooses the active
+- * option, and is the form's when there is none; Escape closes the list, then
++ * option; with none it closes the list and is still the form's; Escape closes the list, then
+  * empties the field; Tab closes it and moves on. Home, End and the caret are
+  * the field's.
+  *
+@@ -77,6 +77,8 @@ export class InsCombobox extends HTMLElement {
+   /** The choices shown now, as indexes into `#choices`. */
+   #shown: number[] = [];
+   #active = -1;
++  /** True when the app has taken away the option a key had reached: the next Enter does nothing but close. */
++  #gone = false;
+   /** True while the element itself writes the field's value, so that its own `input` is not heard as typing. */
+   #writing = false;
+ 
+@@ -101,6 +103,8 @@ export class InsCombobox extends HTMLElement {
+     this.removeEventListener('focusout', this.#onFocusout);
+     this.#observer.disconnect();
+     this.#datalistObserver.disconnect();
++    // Forgotten, so that an element put back elsewhere listens to its datalist again.
++    this.#datalist = null;
+     this.#close();
+     // Without the element, the field is the platform's again.
+     if (this.#input && this.#listId) this.#input.setAttribute('list', this.#listId);
+@@ -110,7 +114,20 @@ export class InsCombobox extends HTMLElement {
+ 
+   #datalistObserver = new MutationObserver(() => {
+     this.#read();
+-    if (this.#isOpen) this.#render();
++    // A shut list is drawn again when it opens. Until then nothing is shown, so no index outlives its choice.
++    if (!this.#isOpen) {
++      this.#shown = [];
++      return;
++    }
++    const was = this.#list.querySelector<HTMLElement>('[aria-selected]');
++    this.#render();
++    if (!was) return;
++    this.#active = this.#shown.findIndex((index) => {
++      const choice = this.#choices[index];
++      return !choice.disabled && choice.value === was.dataset.value && choice.text === was.textContent;
++    });
++    this.#gone = this.#active < 0;
++    this.#mark();
+   });
+ 
+   get #isOpen() {
+@@ -146,9 +163,9 @@ export class InsCombobox extends HTMLElement {
+     this.#read();
+   }
+ 
+-  /** The datalist's options as choices. */
++  /** The datalist's options as choices. Not from its `options`, which in Firefox leaves out the disabled ones. */
+   #read() {
+-    this.#choices = [...(this.#datalist?.options ?? [])].map((option) => ({
++    this.#choices = [...(this.#datalist?.querySelectorAll('option') ?? [])].map((option) => ({
+       value: option.value,
+       text: option.label || option.textContent?.trim() || option.value,
+       disabled: option.disabled,
+@@ -168,6 +185,7 @@ export class InsCombobox extends HTMLElement {
+         const item = document.createElement('li');
+         item.id = `${this.#id}-option-${position}`;
+         item.setAttribute('role', 'option');
++        item.dataset.value = choice.value;
+         item.textContent = choice.text;
+         if (choice.disabled) item.setAttribute('aria-disabled', 'true');
+         return item;
+@@ -181,11 +199,11 @@ export class InsCombobox extends HTMLElement {
+       line.textContent = empty;
+       this.#list.append(line);
+     }
+-    this.#announce(this.#shown.length);
++    this.#announce(this.#shown.filter((index) => !this.#choices[index].disabled).length);
+     this.#mark();
+   }
+ 
+-  /** The count, in the app's words, for the status line. */
++  /** The count of what can be chosen, in the app's words, for the status line. */
+   #announce(total: number) {
+     const phrase = this.getAttribute('results');
+     this.#status.textContent = phrase && total ? phrase.replace('{n}', String(total)) : '';
+@@ -230,7 +248,8 @@ export class InsCombobox extends HTMLElement {
+   #accept(position: number) {
+     const input = this.#input;
+     const choice = this.#choices[this.#shown[position]];
+-    if (!input || !choice || choice.disabled) return;
++    if (!input || input.readOnly || !choice || choice.disabled) return;
++    this.#gone = false;
+     this.#write(choice.value);
+     input.dispatchEvent(new Event('change', { bubbles: true }));
+     this.#close();
+@@ -249,6 +268,7 @@ export class InsCombobox extends HTMLElement {
+ 
+   #onInput = (event: Event) => {
+     if (this.#writing || event.target !== this.#input) return;
++    this.#gone = false;
+     this.#render();
+     this.#open();
+     if (!this.#list.childElementCount) this.#close();
+@@ -256,7 +276,19 @@ export class InsCombobox extends HTMLElement {
+ 
+   #onKeydown = (event: KeyboardEvent) => {
+     const input = this.#input;
+-    if (event.target !== input || !input) return;
++    // A field that may only be read keeps its value, so it is offered nothing.
++    if (event.target !== input || !input || input.readOnly) return;
++    // Not the element's: a key already cancelled, a key of an input method, a chord with Control or Command, and
++    // Shift with an arrow, which selects text.
++    if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
++    if (event.ctrlKey || event.metaKey || (event.shiftKey && event.key.startsWith('Arrow'))) return;
++    if (this.#gone && event.key === 'Enter') {
++      this.#gone = false;
++      event.preventDefault();
++      this.#close();
++      return;
++    }
++    if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Escape') this.#gone = false;
+     // Opening on Down shows what the field's text matches, not what was last shown.
+     if (!this.#isOpen && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) this.#render();
+     const action = comboboxAction(event.key, event.altKey, {
+@@ -266,7 +298,8 @@ export class InsCombobox extends HTMLElement {
+       hasText: input.value !== '',
+     });
+     if (!action) return;
+-    if (event.key !== 'Tab') event.preventDefault();
++    // Enter with no option reached only shuts the list: the key stays the form's.
++    if (event.key !== 'Tab' && !(event.key === 'Enter' && action.accept === undefined)) event.preventDefault();
+     if (action.accept !== undefined) this.#accept(action.accept);
+     if (action.clear) {
+       this.#write('');
+@@ -281,7 +314,9 @@ export class InsCombobox extends HTMLElement {
+   };
+ 
+   #onFocusout = (event: FocusEvent) => {
+-    if (!this.contains(event.relatedTarget as Node | null)) this.#close();
++    if (this.contains(event.relatedTarget as Node | null)) return;
++    this.#gone = false;
++    this.#close();
+   };
+ 
+   #onClick = (event: MouseEvent) => {
+diff --git a/src/components/listbox.css b/src/components/listbox.css
+index 0b1987a..6f86593 100644
+--- a/src/components/listbox.css
++++ b/src/components/listbox.css
+@@ -1,7 +1,7 @@
+ /*
+  * listbox: the native `<select>` drawn as a list, with `size` above 1 or
+- * `multiple`. The platform keeps the choice, walks it with the arrows (and
+- * Shift and the platform's modifier for several), and gives the form its value.
++ * `multiple`. The platform keeps the choice, walks it with the arrows (in a list
++ * of several, one plain arrow may replace the set), and gives the form its value.
+  * The select is a field, styled by the field's rule; its options are rows, the
+  * chosen ones, `:checked`, in the accent. The platform makes the list `size`
+  * rows tall, so the list measures its content box, where the field measures its
+@@ -10,8 +10,11 @@
+ 
+ select:is([multiple], [size]:not([size='1'])) {
+   box-sizing: content-box;
+-  max-inline-size: 100%;
++  /* No wider than its box. Firefox has no `stretch`, so there the padding is taken off by hand; the edge is inside it. */
++  max-inline-size: calc(100% - 2 * t(insufferable.ins.field.paddingInline));
+   max-inline-size: stretch;
++  /* A field may shrink below its content; a list may not. Safari cuts a chosen option there, with no way to reach its end. */
++  min-inline-size: auto;
+ }
+ 
+ select:is([multiple], [size]:not([size='1'])) option {
+diff --git a/src/components/listbox.md b/src/components/listbox.md
+index a779dcf..28e5fc9 100644
+--- a/src/components/listbox.md
++++ b/src/components/listbox.md
+@@ -18,6 +18,8 @@ Its page is [`dev/listbox.html`](../../dev/listbox.html), which links back here.
+ 
+ None. The platform keeps the choice; the stylesheet draws it.
+ 
++**For several, use checkboxes** in a [`fieldset`](./choice.md), which may scroll if they are many. In a list of several, `multiple`, one plain arrow or one letter replaces the whole set with a single option, and so does a plain click. Only Chromium with this stylesheet keeps the set. A set that took ten presses to make should not hang on one.
++
+ ## Reads
+ 
+ - **`size` above 1, or `multiple`,** `select:is([multiple], [size]:not([size='1']))`. No class.
+@@ -27,13 +29,13 @@ None. The platform keeps the choice; the stylesheet draws it.
+ 
+ ## Sends
+ 
+-Nothing of its own. **The platform does the rest:** the choice, one or several (`multiple`, with Shift and the platform's modifier), the arrows, the form's value, `change`.
++Nothing of its own. **The platform does the rest:** the choice, one or several (`multiple`), the arrows, the form's value, `change`.
+ 
+ ## Default
+ 
+ The list is a field: its ground, edge and corners. **Exactly `size` rows show.** The platform makes the list `size` rows of its own height, so an option has no room above or below, `space.0` (0 px), and the list measures its content box where the field measures its border box: its padding and edge then add to the rows instead of hiding one. An option is a row in `color.text.1` on no ground, with `space.2` (8 px) along the line and corners of `radius.1` (8 px).
+ 
+-**A long option stays in its box.** The list is at most as wide as the space it stands in (`max-inline-size`), so a long option no longer widens the page. An option is one line, cut short where the list ends; one that is chosen or has focus wraps, so that it can be read whole without script, and a key that reaches it shows it. A list that takes `size` rows shows fewer while a wrapped option is in it, and scrolls, as the platform's does. The platform's own list, where the browser has no customizable select, clips each option at its edge and does not wrap.
++**A long option stays in its box.** The list is at most as wide as the space it stands in (`max-inline-size`), so in Chromium and Firefox a long option does not widen the page. Two cases remain. In Safari's engine the list grows to its longest option: held narrower, it would cut that option with no way to scroll to its end. And a box that takes its width from the list, such as a table cell or a float, still grows with it in Firefox and Safari's engine. For long options, prefer radio buttons in a `fieldset`, whose words wrap in every browser. An option is one line, cut short where the list ends; one that is chosen or has focus wraps, so that it can be read whole without script, and a key that reaches it shows it. A list that takes `size` rows shows fewer while a wrapped option is in it, and scrolls, as the platform's does. The platform's own list, where the browser has no customizable select, clips each option at its edge and does not wrap; in Safari's engine it does not scroll sideways either.
+ 
+ ## States
+ 
+@@ -45,7 +47,7 @@ The list is a field: its ground, edge and corners. **Exactly `size` rows show.**
+ 
+ ## Keyboard
+ 
+-The platform's: the arrows move the choice, and in a list of several Shift and the platform's modifier extend it. **Where the platform lets an option take focus,** as Chrome's customizable select does, the arrows move focus and Space or Enter chooses.
++The platform's: the arrows move the choice. In a list of several a plain arrow or a letter replaces the set, and Shift or the platform's modifier extends it. **Where the platform lets an option take focus,** as Chrome's customizable select does, the arrows move focus, and Space or Enter chooses; in a list of several, Space or a plain click adds or takes away one option and leaves the others.
+ 
+ ## Focus
+ 
+@@ -74,7 +76,7 @@ The disabled text owes nothing: WCAG exempts an inactive control.
+ 
+ ## Without script
+ 
+-The same. The list, its choice and its keys are the platform's.
++The same. The list, its choice and its keys are the platform's. Without this stylesheet Chrome's list is the ordinary one, and its arrows move the choice.
+ 
+ ## Not built
+ 
+diff --git a/src/components/slider.css b/src/components/slider.css
+index d12404a..97b63b2 100644
+--- a/src/components/slider.css
++++ b/src/components/slider.css
+@@ -17,15 +17,18 @@ input[type=range] {
+   @apply --ins-slider;
+ 
+   &::-webkit-slider-runnable-track {
++    outline-style: solid;
+     @apply --ins-slider-track;
+   }
+ 
+   &::-moz-range-track {
++    outline-style: solid;
+     @apply --ins-slider-track;
+   }
+ 
+   &::-webkit-slider-thumb {
+     appearance: none;
++    outline-style: solid;
+     border: 0;
+     background-color: currentColor;
+     margin-block-start: calc((t(insufferable.ins.slider.track.blockSize) - t(insufferable.ins.slider.thumb.blockSize)) / 2);
+@@ -33,8 +36,22 @@ input[type=range] {
+   }
+ 
+   &::-moz-range-thumb {
++    outline-style: solid;
+     border: 0;
+     background-color: currentColor;
+     @apply --ins-slider-thumb;
+   }
++
++  /* Where colours are forced, no background is drawn and every outline is: the clear outlines are then the slider. The
++     track is an empty tube and the thumb a full disc. The thumb of one that cannot move is an empty ring in Chromium and
++     a disc in the system's grey in Firefox. */
++  &:enabled::-webkit-slider-thumb {
++    outline-width: calc(t(insufferable.ins.slider.thumb.blockSize) / 2);
++    outline-offset: calc(t(insufferable.ins.slider.thumb.blockSize) / -2);
++  }
++
++  &:enabled::-moz-range-thumb {
++    outline-width: calc(t(insufferable.ins.slider.thumb.blockSize) / 2);
++    outline-offset: calc(t(insufferable.ins.slider.thumb.blockSize) / -2);
++  }
+ }
+diff --git a/src/components/slider.md b/src/components/slider.md
+index d4fedc1..f5debe5 100644
+--- a/src/components/slider.md
++++ b/src/components/slider.md
+@@ -3,12 +3,15 @@
+ The native `<input type="range">`: a track (`ins.slider.track`) and a round thumb (`ins.slider.thumb`) in the accent. Horizontal only.
+ 
+ ```html
+-<label>Volume <input type="range" min="0" max="100" value="40"></label>
++<p><label for="volume">Volume</label> <input type="range" id="volume" min="0" max="100" value="40"> <output for="volume">40</output></p>
+ ```
+ 
+ - **The platform does the rest:** the value, the arrows, Home and End, Page Up and Down, `step`, `input` and `change`, the form's value.
+-- **The thumb takes the input's colour** (`currentColor`), so the hover (`accentStrong`) and the disabled (`lineStrong`) are the input's own states. The thumb against the page is 5.1:1 in light and 5.8:1 in dark.
++- **The figure is the page's.** An `output` after the slider, outside its label, which may hold one control only. The slider takes the whole line, so the figure stands under it; in a flex row it stands beside. The page's script writes it, at the start too. If the exact figure matters, use a text field.
++- **No `list`.** The marks of a `datalist` are not drawn here, and in Chromium they still pull the pointer.
++- **The thumb takes the input's colour** (`currentColor`), so the hover (`accentStrong`) and the disabled (`lineStrong`) are the input's own states. The thumb against the page is 7.70:1 in light and 8.37:1 in dark.
+ - **The focus ring is round the input,** not the thumb, since a thumb is not an element a stylesheet can ring in every engine.
++- **Forced colours** draw no ground, so the slider is drawn there by outlines that are clear otherwise: the track an empty tube, the thumb a full disc. The thumb of a disabled slider is an empty ring in Chromium and a disc in the system's grey in Firefox.
+ - **The track is not filled.** The engines do not all draw a filled part, and a bar filled in one and not in another would say two things.
+ 
+ - **Measuring is not adjusting.** Only the slider has a thumb. The meter and the progress bar are a track and a bar, with no handle, no pointer cursor and no focus ring, so nothing on them looks draggable; their pages show them at 0, 50 and 100 and on a raised surface. The track is the line colour, 1.3:1 against the raised surface in light and 1.3:1 in dark: quiet on purpose, since the value's colour and length carry the measure and the number is written beside it. The tracks do not read `sunk`, which is lighter than the line in light (1.16:1 on the raised surface).
+diff --git a/src/keys.ts b/src/keys.ts
+index 90a7245..84d9369 100644
+--- a/src/keys.ts
++++ b/src/keys.ts
+@@ -252,7 +252,8 @@ export function comboboxAction(key: string, alt: boolean, state: ComboboxState):
+       return previous < 0 ? null : { active: previous };
+     }
+     case 'Enter':
+-      return open && active >= 0 ? { accept: active, open: false, active: -1 } : null;
++      if (!open) return null;
++      return active >= 0 ? { accept: active, open: false, active: -1 } : { open: false, active: -1 };
+     case 'Escape':
+       // Once to close the list, again to empty the field.
+       if (open) return { open: false, active: -1 };
+diff --git a/test/keys.test.ts b/test/keys.test.ts
+index bd1ea10..9ff7e10 100644
+--- a/test/keys.test.ts
++++ b/test/keys.test.ts
+@@ -108,7 +108,7 @@ test('Alt with an arrow opens or closes the list without moving the active optio
+ 
+ test('Enter chooses the active option, and is the form\'s when there is none', () => {
+   assert.deepEqual(comboboxAction('Enter', false, { ...showing, active: 2 }), { accept: 2, open: false, active: -1 });
+-  assert.equal(comboboxAction('Enter', false, showing), null);
++  assert.deepEqual(comboboxAction('Enter', false, showing), { open: false, active: -1 });
+   assert.equal(comboboxAction('Enter', false, closed), null);
+ });
+ 
+diff --git a/tokens/calendar.tokens.json b/tokens/calendar.tokens.json
+index 4ffee46..8ef43d3 100644
+--- a/tokens/calendar.tokens.json
++++ b/tokens/calendar.tokens.json
+@@ -116,6 +116,9 @@
+           "backgroundColor": {
+             "$value": "{ins.color.accent}"
+           },
++          "borderWidth": {
++            "$value": "{ins.border.2}"
++          },
+           "hover": {
+             "$description": "The chosen day under the pointer darkens its accent, as the fill does on the other days.",
+             "backgroundColor": {
+diff --git a/tokens/combobox.tokens.json b/tokens/combobox.tokens.json
+index d078d55..201b535 100644
+--- a/tokens/combobox.tokens.json
++++ b/tokens/combobox.tokens.json
+@@ -43,6 +43,12 @@
+         "paddingInline": {
+           "$value": "{ins.space.3}"
+         },
++        "borderColor": {
++          "$value": "{ins.color.clear}"
++        },
++        "borderWidth": {
++          "$value": "{ins.border.2}"
++        },
+         "borderRadius": {
+           "$value": "{ins.radius.1}"
+         },
+diff --git a/tokens/slider.tokens.json b/tokens/slider.tokens.json
+index b421934..6d21204 100644
+--- a/tokens/slider.tokens.json
++++ b/tokens/slider.tokens.json
+@@ -48,6 +48,15 @@
+         },
+         "backgroundColor": {
+           "$value": "{ins.color.line}"
++        },
++        "outlineColor": {
++          "$value": "{ins.color.clear}"
++        },
++        "outlineWidth": {
++          "$value": "{ins.ring.width}"
++        },
++        "outlineOffset": {
++          "$value": "{ins.ring.inset}"
+         }
+       },
+       "thumb": {
+@@ -60,6 +69,15 @@
+         },
+         "borderRadius": {
+           "$value": "{ins.radius.round}"
++        },
++        "outlineColor": {
++          "$value": "{ins.color.clear}"
++        },
++        "outlineWidth": {
++          "$value": "{ins.ring.width}"
++        },
++        "outlineOffset": {
++          "$value": "{ins.ring.inset}"
+         }
+       }
+     }

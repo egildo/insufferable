@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<script type="module" src="../../../dist/components/icon.js"></script>
+<script type="module" src="../../../dist/components/table.js"></script>
+
+<!-- The proposal, inside the @scope, which is only this page's way of showing both.
+     In src/components/table.css the first rule is not added: the selector “th” of the header's rule becomes
+     “th:not(:where([scope=row]))”, so a row's own header keeps what every cell has, which is written out here.
+     The others go into the three rules that draw the mark; each second line stands after the plain one, for older browsers. -->
+<style id="proposed">
+  @layer ins.components {
+    @scope (.after) {
+      th[scope=row] {
+        color: var(--ins-table-cell-color, var(--ins-color-text-1));
+        border-block-end-color: var(--ins-table-cell-border-block-end-color, var(--ins-color-line));
+        font: var(--ins-table-cell-font, var(--ins-typography-body));
+        letter-spacing: var(--ins-table-cell-font-letter-spacing, var(--ins-typography-body-letter-spacing));
+      }
+
+      insufferable-table th[aria-sort] > button::after {
+        content: '\eb1d';
+        content: '\eb1d' / '';
+      }
+
+      insufferable-table th[aria-sort=ascending] > button::after {
+        content: '\ea25';
+        content: '\ea25' / '';
+      }
+
+      insufferable-table th[aria-sort=descending] > button::after {
+        content: '\ea16';
+        content: '\ea16' / '';
+      }
+    }
+  }
+</style>
+
+<!-- This page's own layout. -->
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ins-space-4); }
+  .both table { inline-size: 100%; }
+</style>
+
+<h1>Table</h1>
+<p>Each pair holds the same markup. On the left, the kit as it is; on the right, with the proposal. The mark beside a title looks the same on both sides: only its reading aloud changes, and the browser's accessibility panel shows it. What the script takes for a row's box cannot be drawn; <a href="../probes/element-records-table.mjs">the probe</a> shows it.</p>
+
+<h2>Records: the header names the thing</h2>
+<div class="both"><div class="before">
+  <insufferable-table>
+    <table>
+      <caption>Quinces in store</caption>
+      <thead><tr><th scope="col"><input type="checkbox" aria-label="Select all"></th><th scope="col" aria-sort="ascending"><button type="button">Variety</button></th><th scope="col" class="numeric" aria-sort="none"><button type="button">Kilograms</button></th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" aria-label="Select Champion"></td><th scope="row">Champion</th><td><data value="12">12</data></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select Meech’s Prolific" checked></td><th scope="row">Meech’s Prolific, from the old wall behind the press house</th><td><data value="4">4</data></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select Vranja"></td><th scope="row">Vranja</th><td><data value="9">9</data></td></tr>
+      </tbody>
+      <tfoot><tr><td></td><th scope="row">Total</th><td><data value="25">25</data></td></tr></tfoot>
+    </table>
+  </insufferable-table>
+</div></div>
+
+<h2>The same, from right to left</h2>
+<div class="both"><div class="before" dir="rtl" lang="ar">
+  <table>
+    <caption>السفرجل في المخزن</caption>
+    <thead><tr><th scope="col">الصنف</th><th scope="col" class="numeric">كيلوغرام</th></tr></thead>
+    <tbody><tr><th scope="row">فرانيا</th><td><data value="9">٩</data></td></tr><tr><th scope="row">شامبيون</th><td><data value="12">١٢</data></td></tr></tbody>
+  </table>
+</div></div>
+
+<h2>Keys: the header is only a label</h2>
+<p>Here the quiet look read well, and this is the price. The markup is the one above, so the kit cannot tell them apart.</p>
+<div class="both"><div class="before">
+  <table>
+    <caption>Keys</caption>
+    <tbody><tr><th scope="row">Escape</th><td>Clear the selection</td></tr><tr><th scope="row">Page Down</th><td>As many rows on as show at once</td></tr></tbody>
+  </table>
+</div></div>
+
+<script>
+  // The right side is a copy of the left, so the content is the same by construction.
+  for (const before of document.querySelectorAll('.before')) {
+    const after = before.cloneNode(true);
+    after.className = 'after';
+    for (const named of after.querySelectorAll('[id]')) named.id += '-after';
+    for (const button of after.querySelectorAll('[commandfor]')) button.setAttribute('commandfor', `${button.getAttribute('commandfor')}-after`);
+    before.after(after);
+  }
+</script>
+</html>

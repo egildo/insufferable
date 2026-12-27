@@ -1,0 +1,389 @@
+diff --git a/dev/card.html b/dev/card.html
+index f41a482..a70bb4b 100644
+--- a/dev/card.html
++++ b/dev/card.html
+@@ -26,31 +26,35 @@
+ <p>In a list that asks for it, <code>class="cards"</code>, cards that follow one another share one rule; above, in a stack with a gap, each keeps its edges. A list of rules, each with its chips, which wrap inside the card and so above its lower rule:</p>
+ <div class="cards">
+   <article class="card" aria-label="Rule #riepilogo p">
+-    <p><code>#riepilogo p</code></p>
++    <p tabindex="-1"><code>#riepilogo p</code></p>
+     <ul class="chips" id="rule-1" aria-label="Declarations of #riepilogo p">
+-      <li><code>hyphens: none</code> <button commandfor="rule-1" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
+-      <li><code>letter-spacing: -0.5pt</code> <button commandfor="rule-1" command="--remove" value="spacing" aria-label="Remove letter-spacing: -0.5pt"><insufferable-icon name="x"></insufferable-icon></button></li>
+-      <li><code>font-feature-settings: "liga" 1</code> <button commandfor="rule-1" command="--remove" value="features" aria-label="Remove font-feature-settings: liga"><insufferable-icon name="x"></insufferable-icon></button></li>
++      <li><code>hyphens: none</code> <button type="button" commandfor="rule-1" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
++      <li><code>letter-spacing: -0.5pt</code> <button type="button" commandfor="rule-1" command="--remove" value="spacing" aria-label="Remove letter-spacing: -0.5pt"><insufferable-icon name="x"></insufferable-icon></button></li>
++      <li><code>font-feature-settings: "liga" 1</code> <button type="button" commandfor="rule-1" command="--remove" value="features" aria-label="Remove font-feature-settings: liga"><insufferable-icon name="x"></insufferable-icon></button></li>
+     </ul>
+   </article>
+   <article class="card" aria-label="Rule .envelope .name">
+-    <p><code>.envelope .name</code></p>
++    <p tabindex="-1"><code>.envelope .name</code></p>
+     <ul class="chips" id="rule-2" aria-label="Declarations of .envelope .name">
+-      <li><code>font-weight: 700</code> <button commandfor="rule-2" command="--remove" value="weight" aria-label="Remove font-weight: 700"><insufferable-icon name="x"></insufferable-icon></button></li>
++      <li><code>font-weight: 700</code> <button type="button" commandfor="rule-2" command="--remove" value="weight" aria-label="Remove font-weight: 700"><insufferable-icon name="x"></insufferable-icon></button></li>
+     </ul>
+   </article>
+   <article class="card" aria-label="Rule .amount">
+-    <p><code>.amount</code></p>
++    <p tabindex="-1"><code>.amount</code></p>
+     <ul class="chips" id="rule-3" aria-label="Declarations of .amount">
+-      <li><code>text-align: end</code> <button commandfor="rule-3" command="--remove" value="align" aria-label="Remove text-align: end"><insufferable-icon name="x"></insufferable-icon></button></li>
++      <li><code>text-align: end</code> <button type="button" commandfor="rule-3" command="--remove" value="align" aria-label="Remove text-align: end"><insufferable-icon name="x"></insufferable-icon></button></li>
+     </ul>
+   </article>
+ </div>
+ <h2>Below the list</h2>
+ <script type="module">
+-  // The app removes the value a command names.
+-  document.addEventListener('command', ({ command, source }) => {
+-    if (command === '--remove') source.closest('li').remove();
++  // The app removes the value a command names, and hands the focus on: after the last, to the rule's name above.
++  document.addEventListener('command', ({ command, source, target }) => {
++    if (command !== '--remove') return;
++    const item = source.closest('li');
++    const next = item.nextElementSibling ?? item.previousElementSibling;
++    item.remove();
++    (next?.querySelector('button') ?? target.previousElementSibling).focus();
+   }, { capture: true });
+ </script>
+ </html>
+diff --git a/dev/chips.html b/dev/chips.html
+index 371c9b1..ed6af0a 100644
+--- a/dev/chips.html
++++ b/dev/chips.html
+@@ -12,8 +12,8 @@
+ <section id="anatomy">
+   <p>A list of removable values, <code>&lt;ul class="chips"&gt;</code>. Each button sends <code>--remove</code> to the list with its value, and the app removes it: this page is the app.</p>
+   <ul class="chips" id="declarations" aria-label="Declarations" data-sample>
+-    <li><code>hyphens: none</code> <button commandfor="declarations" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
+-    <li><code>letter-spacing: -0.5pt</code> <button commandfor="declarations" command="--remove" value="letter-spacing" aria-label="Remove letter-spacing: -0.5pt"><insufferable-icon name="x"></insufferable-icon></button></li>
++    <li><code>hyphens: none</code> <button type="button" commandfor="declarations" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
++    <li><code>letter-spacing: -0.5pt</code> <button type="button" commandfor="declarations" command="--remove" value="letter-spacing" aria-label="Remove letter-spacing: -0.5pt"><insufferable-icon name="x"></insufferable-icon></button></li>
+   </ul>
+   <dl>
+     <dt>The list</dt>
+@@ -29,15 +29,15 @@
+     <div class="light">
+       <p>Light, whatever the page's scheme.</p>
+       <ul class="chips" id="fruit-light" aria-label="Fruit">
+-        <li>Quince <button commandfor="fruit-light" command="--remove" value="quince" aria-label="Remove Quince"><insufferable-icon name="x"></insufferable-icon></button></li>
+-        <li>Medlar <button commandfor="fruit-light" command="--remove" value="medlar" aria-label="Remove Medlar"><insufferable-icon name="x"></insufferable-icon></button></li>
++        <li>Quince <button type="button" commandfor="fruit-light" command="--remove" value="quince" aria-label="Remove Quince"><insufferable-icon name="x"></insufferable-icon></button></li>
++        <li>Medlar <button type="button" commandfor="fruit-light" command="--remove" value="medlar" aria-label="Remove Medlar"><insufferable-icon name="x"></insufferable-icon></button></li>
+       </ul>
+     </div>
+     <div class="dark">
+       <p>Dark, whatever the page's scheme.</p>
+       <ul class="chips" id="fruit-dark" aria-label="Fruit">
+-        <li>Quince <button commandfor="fruit-dark" command="--remove" value="quince" aria-label="Remove Quince"><insufferable-icon name="x"></insufferable-icon></button></li>
+-        <li>Medlar <button commandfor="fruit-dark" command="--remove" value="medlar" aria-label="Remove Medlar"><insufferable-icon name="x"></insufferable-icon></button></li>
++        <li>Quince <button type="button" commandfor="fruit-dark" command="--remove" value="quince" aria-label="Remove Quince"><insufferable-icon name="x"></insufferable-icon></button></li>
++        <li>Medlar <button type="button" commandfor="fruit-dark" command="--remove" value="medlar" aria-label="Remove Medlar"><insufferable-icon name="x"></insufferable-icon></button></li>
+       </ul>
+     </div>
+   </div>
+@@ -52,14 +52,15 @@
+ </section>
+ 
+ <section id="long-text">
+-  <p>A long value stays on one line while the row has room; the row wraps between chips, and in a narrow box a value wraps inside its chip.</p>
++  <p>A long value stays on one line while the row has room; the row wraps between chips, and in a narrow box a value wraps inside its chip. One with no place to break does so too, when it stands in a <code>code</code> or a <code>span</code>.</p>
+   <ul class="chips" id="long" aria-label="Declarations">
+-    <li><code>font-feature-settings: "liga" 1, "kern" 1, "onum" 1</code> <button commandfor="long" command="--remove" value="font-feature-settings" aria-label="Remove font-feature-settings"><insufferable-icon name="x"></insufferable-icon></button></li>
+-    <li><code>hyphens: none</code> <button commandfor="long" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
++    <li><code>font-feature-settings: "liga" 1, "kern" 1, "onum" 1</code> <button type="button" commandfor="long" command="--remove" value="font-feature-settings" aria-label="Remove font-feature-settings"><insufferable-icon name="x"></insufferable-icon></button></li>
++    <li><code>hyphens: none</code> <button type="button" commandfor="long" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
+   </ul>
+   <div class="narrow">
+     <ul class="chips" id="long-narrow" aria-label="Fruit">
+-      <li>Quinces that fell before they were ripe <button commandfor="long-narrow" command="--remove" value="fallen" aria-label="Remove Quinces that fell before they were ripe"><insufferable-icon name="x"></insufferable-icon></button></li>
++      <li>Quinces that fell before they were ripe <button type="button" commandfor="long-narrow" command="--remove" value="fallen" aria-label="Remove Quinces that fell before they were ripe"><insufferable-icon name="x"></insufferable-icon></button></li>
++      <li><span>Quittenverarbeitungsgenossenschaftsversammlungsprotokoll</span> <button type="button" commandfor="long-narrow" command="--remove" value="minutes" aria-label="Remove Quittenverarbeitungsgenossenschaftsversammlungsprotokoll"><insufferable-icon name="x"></insufferable-icon></button></li>
+     </ul>
+   </div>
+ </section>
+@@ -67,8 +68,8 @@
+ <section id="rtl">
+   <div dir="rtl" lang="ar">
+     <ul class="chips" id="rtl-fruit" aria-label="الفاكهة">
+-      <li>سفرجل <button commandfor="rtl-fruit" command="--remove" value="quince" aria-label="إزالة سفرجل"><insufferable-icon name="x"></insufferable-icon></button></li>
+-      <li>زعرور <button commandfor="rtl-fruit" command="--remove" value="medlar" aria-label="إزالة زعرور"><insufferable-icon name="x"></insufferable-icon></button></li>
++      <li>سفرجل <button type="button" commandfor="rtl-fruit" command="--remove" value="quince" aria-label="إزالة سفرجل"><insufferable-icon name="x"></insufferable-icon></button></li>
++      <li>زعرور <button type="button" commandfor="rtl-fruit" command="--remove" value="medlar" aria-label="إزالة زعرور"><insufferable-icon name="x"></insufferable-icon></button></li>
+     </ul>
+   </div>
+ </section>
+@@ -78,19 +79,19 @@
+   <div class="stack" data-sample>
+     <label>Fruit <input name="fruit" placeholder="Add a fruit"></label>
+     <ul class="chips" id="picked" aria-label="Fruit">
+-      <li>Quince <button commandfor="picked" command="--remove" value="quince" aria-label="Remove Quince"><insufferable-icon name="x"></insufferable-icon></button></li>
+-      <li>Medlar <button commandfor="picked" command="--remove" value="medlar" aria-label="Remove Medlar"><insufferable-icon name="x"></insufferable-icon></button></li>
+-      <li>Rowan <button commandfor="picked" command="--remove" value="rowan" aria-label="Remove Rowan"><insufferable-icon name="x"></insufferable-icon></button></li>
++      <li>Quince <button type="button" commandfor="picked" command="--remove" value="quince" aria-label="Remove Quince"><insufferable-icon name="x"></insufferable-icon></button></li>
++      <li>Medlar <button type="button" commandfor="picked" command="--remove" value="medlar" aria-label="Remove Medlar"><insufferable-icon name="x"></insufferable-icon></button></li>
++      <li>Rowan <button type="button" commandfor="picked" command="--remove" value="rowan" aria-label="Remove Rowan"><insufferable-icon name="x"></insufferable-icon></button></li>
+     </ul>
+   </div>
+ </section>
+ 
+ <section id="events">
+-  <p>The command <code>--remove</code>, which the frame writes to the log. The app hears it at the root, removes the value and moves the focus to the next button, or the one before, since the one that had it is gone. Every list on this page answers so.</p>
++  <p>The command <code>--remove</code>, which the frame writes to the log. The app hears it at the root, removes the value and moves the focus to the next button, or the one before, or the field above, since the one that had it is gone. A held Enter removes one. Every list on this page answers so, save that one with no field above gives no place after its last chip.</p>
+   <ul class="chips" id="heard" aria-label="Fruit">
+-    <li>Quince <button commandfor="heard" command="--remove" value="quince" aria-label="Remove Quince"><insufferable-icon name="x"></insufferable-icon></button></li>
+-    <li>Medlar <button commandfor="heard" command="--remove" value="medlar" aria-label="Remove Medlar"><insufferable-icon name="x"></insufferable-icon></button></li>
+-    <li>Rowan <button commandfor="heard" command="--remove" value="rowan" aria-label="Remove Rowan"><insufferable-icon name="x"></insufferable-icon></button></li>
++    <li>Quince <button type="button" commandfor="heard" command="--remove" value="quince" aria-label="Remove Quince"><insufferable-icon name="x"></insufferable-icon></button></li>
++    <li>Medlar <button type="button" commandfor="heard" command="--remove" value="medlar" aria-label="Remove Medlar"><insufferable-icon name="x"></insufferable-icon></button></li>
++    <li>Rowan <button type="button" commandfor="heard" command="--remove" value="rowan" aria-label="Remove Rowan"><insufferable-icon name="x"></insufferable-icon></button></li>
+   </ul>
+ </section>
+ 
+@@ -102,10 +103,15 @@
+   document.addEventListener('command', ({ command, source, target }) => {
+     if (command !== '--remove') return;
+     const item = source.closest('li');
+-    const next = item.nextElementSibling ?? item.previousElementSibling;
++    const next = item.nextElementSibling ?? item.previousElementSibling ?? target.previousElementSibling;
+     item.remove();
+     log(`removed "${source.value}" from #${target.id}`);
+-    next?.querySelector('button')?.focus();
++    next?.querySelector('button, input')?.focus();
++  }, { capture: true });
++
++  // A held Enter would empty the list, and then press on in the field.
++  document.addEventListener('keydown', (event) => {
++    if (event.repeat && event.key === 'Enter' && event.target.closest('.chips button, [name=fruit]')) event.preventDefault();
+   }, { capture: true });
+ </script>
+ </html>
+diff --git a/dev/demo.html b/dev/demo.html
+index 4f98d80..f10ddc3 100644
+--- a/dev/demo.html
++++ b/dev/demo.html
+@@ -45,10 +45,10 @@
+ </insufferable-tabs>
+ 
+ <article id="recipes">
+-  <h2>Quince paste <small class="tag">Draft</small></h2>
++  <h2 tabindex="-1">Quince paste <small class="tag">Draft</small></h2>
+   <ul class="chips" id="labels" aria-label="Labels">
+-    <li>Preserve <button commandfor="labels" command="--remove" value="preserve" aria-label="Remove Preserve"><insufferable-icon name="x"></insufferable-icon></button></li>
+-    <li>Autumn <button commandfor="labels" command="--remove" value="autumn" aria-label="Remove Autumn"><insufferable-icon name="x"></insufferable-icon></button></li>
++    <li>Preserve <button type="button" commandfor="labels" command="--remove" value="preserve" aria-label="Remove Preserve"><insufferable-icon name="x"></insufferable-icon></button></li>
++    <li>Autumn <button type="button" commandfor="labels" command="--remove" value="autumn" aria-label="Remove Autumn"><insufferable-icon name="x"></insufferable-icon></button></li>
+   </ul>
+   <p>Quinces are hard and sour raw, and turn rose-red and fragrant when cooked long. In Spain the paste is <em>membrillo</em>, eaten with Manchego; in Italy it is <em>cotognata</em>, cut into squares and rolled in sugar.</p>
+ 
+@@ -139,9 +139,13 @@
+ </section>
+ 
+ <script type="module">
+-  // The app: it removes a label the chip list asks it to.
+-  document.addEventListener('command', (event) => {
+-    if (event.command === '--remove') event.source.closest('li').remove();
++  // The app: it removes a label the chip list asks it to, and hands the focus on: after the last, to the heading above.
++  document.addEventListener('command', ({ command, source, target }) => {
++    if (command !== '--remove') return;
++    const item = source.closest('li');
++    const next = item.nextElementSibling ?? item.previousElementSibling;
++    item.remove();
++    (next?.querySelector('button') ?? target.previousElementSibling).focus();
+   }, { capture: true });
+ </script>
+ 
+diff --git a/dev/index.html b/dev/index.html
+index 0b5781a..92be070 100644
+--- a/dev/index.html
++++ b/dev/index.html
+@@ -176,8 +176,8 @@
+   <section id="chips">
+     <h3><a href="chips.html">Chips</a></h3>
+     <ul class="chips" id="declarations" aria-label="Declarations">
+-      <li><code>hyphens: none</code> <button commandfor="declarations" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
+-      <li><code>font-size: 11pt</code> <button commandfor="declarations" command="--remove" value="font-size" aria-label="Remove font-size: 11pt"><insufferable-icon name="x"></insufferable-icon></button></li>
++      <li><code>hyphens: none</code> <button type="button" commandfor="declarations" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
++      <li><code>font-size: 11pt</code> <button type="button" commandfor="declarations" command="--remove" value="font-size" aria-label="Remove font-size: 11pt"><insufferable-icon name="x"></insufferable-icon></button></li>
+     </ul>
+   </section>
+ 
+diff --git a/dev/shell.html b/dev/shell.html
+index 9e92260..7f20e83 100644
+--- a/dev/shell.html
++++ b/dev/shell.html
+@@ -108,7 +108,7 @@
+       <hgroup><h3>Rules</h3><p>3, in the sheet's order</p></hgroup>
+       <p><code>#riepilogo p</code> <small class="tag">By name</small></p>
+       <ul class="chips" id="decls" aria-label="Declarations of #riepilogo p">
+-        <li><code>hyphens: none</code> <button commandfor="decls" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
++        <li><code>hyphens: none</code> <button type="button" commandfor="decls" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
+       </ul>
+       <hgroup><h3>Amend</h3><p>the caret's block</p></hgroup>
+       <fieldset class="choices">
+diff --git a/dev/studio.html b/dev/studio.html
+index 7029895..afc8dd7 100644
+--- a/dev/studio.html
++++ b/dev/studio.html
+@@ -131,13 +131,13 @@
+       <article class="card" aria-label="Rule #riepilogo p">
+         <p><code>#riepilogo p</code> <small class="tag">By name</small></p>
+         <ul class="chips" id="decls" aria-label="Declarations of #riepilogo p">
+-          <li><code>hyphens: none</code> <button commandfor="decls" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
++          <li><code>hyphens: none</code> <button type="button" commandfor="decls" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
+         </ul>
+       </article>
+       <article class="card" aria-label="Rule .envelope .name">
+         <p><code>.envelope .name</code> <small class="status warn">Orphan</small></p>
+         <ul class="chips" id="decls2" aria-label="Declarations of .envelope .name">
+-          <li><code>font-weight: 700</code> <button commandfor="decls2" command="--remove" value="weight" aria-label="Remove font-weight: 700"><insufferable-icon name="x"></insufferable-icon></button></li>
++          <li><code>font-weight: 700</code> <button type="button" commandfor="decls2" command="--remove" value="weight" aria-label="Remove font-weight: 700"><insufferable-icon name="x"></insufferable-icon></button></li>
+         </ul>
+       </article>
+ 
+diff --git a/examples/app/index.html b/examples/app/index.html
+index 9b5aec3..0002d7d 100644
+--- a/examples/app/index.html
++++ b/examples/app/index.html
+@@ -42,10 +42,10 @@
+ </quince-tabs>
+ 
+ <article id="recipes">
+-  <h2>Quince paste <small class="tag">Draft</small></h2>
++  <h2 tabindex="-1">Quince paste <small class="tag">Draft</small></h2>
+   <ul class="chips" id="labels" aria-label="Labels">
+-    <li>Preserve <button commandfor="labels" command="--remove" value="preserve" aria-label="Remove Preserve"><quince-icon name="x"></quince-icon></button></li>
+-    <li>Autumn <button commandfor="labels" command="--remove" value="autumn" aria-label="Remove Autumn"><quince-icon name="x"></quince-icon></button></li>
++    <li>Preserve <button type="button" commandfor="labels" command="--remove" value="preserve" aria-label="Remove Preserve"><quince-icon name="x"></quince-icon></button></li>
++    <li>Autumn <button type="button" commandfor="labels" command="--remove" value="autumn" aria-label="Remove Autumn"><quince-icon name="x"></quince-icon></button></li>
+   </ul>
+   <p>Quinces are hard and sour raw, and turn rose-red and fragrant when cooked long. In Spain the paste is <em>membrillo</em>, eaten with Manchego; in Italy it is <em>cotognata</em>, cut into squares and rolled in sugar.</p>
+ 
+@@ -138,9 +138,13 @@
+ </section>
+ 
+ <script type="module">
+-  // The app: it removes a label the chip list asks it to.
+-  document.addEventListener('command', (event) => {
+-    if (event.command === '--remove') event.source.closest('li').remove();
++  // The app: it removes a label the chip list asks it to, and hands the focus on: after the last, to the heading above.
++  document.addEventListener('command', ({ command, source, target }) => {
++    if (command !== '--remove') return;
++    const item = source.closest('li');
++    const next = item.nextElementSibling ?? item.previousElementSibling;
++    item.remove();
++    (next?.querySelector('button') ?? target.previousElementSibling).focus();
+   }, { capture: true });
+ </script>
+ 
+diff --git a/manual.md b/manual.md
+index 4debc34..d7bd806 100644
+--- a/manual.md
++++ b/manual.md
+@@ -113,7 +113,7 @@ A tooltip is never where a person learns something they need: the control keeps
+ 
+ **Composing.** Elements compose because none of them owns anything:
+ 
+-- **A tag input** is `ul.chips` beside an `insufferable-combobox`. The combobox's `change` adds a chip; the chip's `--remove` takes it away. The app owns the list.
++- **A tag input** is `ul.chips` beside an `insufferable-combobox`. A suggestion taken, or Enter, adds a chip. Leaving the field does not, so not every `change` adds one: a click on Save would only make a chip. The chip's `--remove` takes it away. The app owns the list.
+ - **An inspector** is `fieldset.properties`, its rows sharing one grid, each row a mark, a label, a field, a unit and a reset; a conflict is a callout in the row with two buttons that send `--accept` and `--dismiss`.
+ - **A master–detail** is a shell with a tree in a side pane and the document in the main pane. The tree's `--select` sets what the main pane shows; the dock's `--expand` opens and closes the panes.
+ - **A wizard** is a dialog whose body swaps and whose footer's buttons are the steps; the kit does not build it, because a wizard's state is the app's and nothing in it needs a keyboard of its own.
+diff --git a/src/components/card.css b/src/components/card.css
+index 949e405..4bb8915 100644
+--- a/src/components/card.css
++++ b/src/components/card.css
+@@ -20,6 +20,11 @@
+   border-style: solid;
+   @apply --ins-card;
+ 
++  /* A card is a grid, which would grow to the longest word of a list of chips. */
++  & > ul.chips {
++    min-inline-size: 0;
++  }
++
+   & > * {
+     margin: 0;
+   }
+diff --git a/src/components/chips.css b/src/components/chips.css
+index 74cce48..fbad808 100644
+--- a/src/components/chips.css
++++ b/src/components/chips.css
+@@ -1,6 +1,6 @@
+ /*
+  * chips: `<ul class="chips">`, a list of removable values. Each item is its
+- * text and a button holding an icon, named by what it removes
++ * text, in a `<code>` or a `<span>` where it may be long, and a button holding an icon, named by what it removes
+  * (`aria-label="Remove hyphens: none"`). The button sends `--remove` to the
+  * list (`commandfor` its id) with its `value`, and the app, hearing it at the
+  * root, removes the value. There is no default: a list that removes its own
+@@ -19,9 +19,17 @@ ul.chips {
+     display: inline-flex;
+     align-items: center;
+     border-style: solid;
++    min-inline-size: 0;
+     @apply --ins-chips-chip;
+   }
+ 
++  /* A long value breaks where it must, so its button stays in reach. Not `anywhere`: beside a long text that would
++     set a short value one letter to a line. */
++  & > li > :is(code, span) {
++    min-inline-size: 0;
++    overflow-wrap: break-word;
++  }
++
+   & > li > button {
+     display: inline-grid;
+     place-items: center;
+diff --git a/src/components/chips.md b/src/components/chips.md
+index b650851..8015a07 100644
+--- a/src/components/chips.md
++++ b/src/components/chips.md
+@@ -5,13 +5,14 @@ A list of removable values: `<ul class="chips">`, each item its text and a butto
+ ```html
+ <ul class="chips" id="declarations" aria-label="Declarations">
+   <li><code>hyphens: none</code>
+-    <button commandfor="declarations" command="--remove" value="hyphens"
++    <button type="button" commandfor="declarations" command="--remove" value="hyphens"
+             aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
+ </ul>
+ ```
+ 
+-- **It is a list,** so it is announced with its count, and each value with its place.
++- **It is a list,** and Chromium counts its items. WebKit keeps a list without bullets as a list only inside a `<nav>` or with `role="list"`: write the role where the number matters. No screen reader has been heard on either.
+ - **Each button is named by what it removes,** in `aria-label`, since every one draws the same ×. The removal is said by the button, its shape and its name, and not by colour: in grey it still reads as a cross in a circle at the chip's end, and a screen reader hears "Remove hyphens: none". Its target is the circle of `size.icon` (21 px), clear of every other target in the list, which meets the target-size success criterion of WCAG 2.2 (2.5.8) by its spacing.
++- **A value that may be long** stands in a `<code>` or a `<span>`, and breaks inside its chip wherever it must, in the page, a pane or a card. A flex row, a `<fieldset>` and a table cell grow to their longest word instead, and there the page sets the limit: a `min-inline-size` of its own on the list in the row, `min-inline-size: 0` on the fieldset, `table-layout: fixed` and a width on the table. Bare text with no space, no hyphen and no slash runs out of the chip and takes the button with it.
+ - **A chip that does not fit wraps within the list,** between chips, and a list in a card or a pane wraps above the card's lower rule, since the card pads it (`ins.card`).
+ - **No default and no script.** A list that removed its own items would hold state the app owns, and nothing in it needs a keyboard of its own: the buttons are in the tab order.
+ 
+@@ -30,7 +31,27 @@ None.
+ 
+ ## Sends
+ 
+-The command `--remove`, from each button to the list (`commandfor` its id), with the value in the button's `value`. The app, hearing it at the root, removes the value, and moves the focus to the next button or the one before, since the one that had it is gone.
++The command `--remove`, from each button to the list (`commandfor` its id), with the value in the button's `value`. Each button says `type="button"`: without it, a button with a command does nothing inside a form.
++
++The app, hearing the command at the root, removes the value and names the next place for the focus, since the one that had it is gone: the next button, or the one before, or, after the last chip, the field that adds. A held Enter would empty the list, and then send the form from the field, so its repeats are ignored in both:
++
++```js
++addEventListener('keydown', (event) => {
++  if (event.repeat && event.key === 'Enter' && (event.target === field || event.target.closest('.chips button'))) event.preventDefault()
++}, true)
++
++document.addEventListener('command', ({ command, source }) => {
++  if (command !== '--remove') return
++  const list = source.closest('.chips')
++  const place = [...list.querySelectorAll('button')].indexOf(source)
++  remove(source.value) // the app's own; it may refuse, and then says why
++  if (source.isConnected) return
++  const left = document.getElementById(list.id)?.querySelectorAll('button') ?? []
++  ;(left[place] ?? left[place - 1] ?? field).focus()
++}, true)
++```
++
++`remove` and `field` are the app's. With no field that adds, the place is the list's heading, with `tabindex="-1"`. An app that draws the list again keeps its `id`. One whose answer comes later makes the listener `async`, awaits `remove`, and leaves the focus alone if the person has gone elsewhere by then.
+ 
+ ## Default
+ 

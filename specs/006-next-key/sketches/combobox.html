@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combobox, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal, drawn with the scales. The rules to build, on the element's own tokens, are in elements/values.patch. -->
+<style id="proposed">
+  @layer ins.components {
+    @scope (.after) {
+      insufferable-combobox > ul[role=listbox] > li[aria-selected=true] {
+        border: var(--ins-border-2) solid var(--ins-color-clear);
+        padding-block: calc(var(--ins-space-2) - var(--ins-border-2));
+        padding-inline: calc(var(--ins-space-3) - var(--ins-border-2));
+      }
+    }
+  }
+</style>
+
+<!-- This page's own layout and its imitation of forced colours: grounds go, and every edge and outline is drawn, clear or not. -->
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ins-space-4); align-items: start; }
+  .both > ::before { display: block; margin-block-end: var(--ins-space-2); font: var(--ins-typography-label); }
+  .before::before { content: 'Before'; }
+  .after::before { content: 'After'; }
+  .forced { padding: var(--ins-space-3); background: Canvas; color: CanvasText; }
+  .forced * { color: CanvasText !important; border-color: CanvasText !important; background: Canvas !important; box-shadow: none !important; }
+  form insufferable-combobox { position: relative; }
+  form ul.over { position: absolute; position-area: none; inset: 100% 0 auto; z-index: 1; }
+</style>
+
+<h1>Combobox</h1>
+<p>The list is drawn here without the script, with Chinese quince as the option a key has reached. The other repairs are of behaviour, and have nothing to look at.</p>
+
+<h2>In forced colours, imitated</h2>
+<p>Enter would choose the second option. The true mode is in the browser's developer tools, under Rendering, “forced-colors: active”.</p>
+<div class="both"><div class="before"><div class="forced">
+  <insufferable-combobox>
+    <label>Variety <input value="ch"></label>
+    <ul role="listbox" aria-label="Varieties"><li role="option">Champion</li><li role="option" aria-selected="true">Chinese quince</li><li role="option">Cherry</li></ul>
+  </insufferable-combobox>
+</div></div></div>
+
+<h2>In the kit's own colours</h2>
+<p>No pixel differs.</p>
+<div class="both"><div class="before">
+  <insufferable-combobox>
+    <label>Variety <input value="ch"></label>
+    <ul role="listbox" aria-label="Varieties"><li role="option">Champion</li><li role="option" aria-selected="true">Chinese quince</li><li role="option">Cherry</li></ul>
+  </insufferable-combobox>
+</div></div>
+
+<h2>The example in the document</h2>
+<p>With <code>empty</code>, the line lies over the button, and a click meant for the button reaches the line. A hint covers nothing.</p>
+<div class="both"><div class="before" data-own>
+  <form onsubmit="return false">
+    <insufferable-combobox>
+      <label>Variety <input value="Medlar"></label>
+      <ul role="listbox" aria-label="Varieties" class="over"><li class="empty" role="presentation">No matches</li></ul>
+    </insufferable-combobox>
+    <p><button type="button">Add the batch</button></p>
+  </form></div><div class="after">
+  <form onsubmit="return false">
+    <insufferable-combobox>
+      <label>Variety <input value="Medlar" aria-describedby="free"></label>
+    </insufferable-combobox>
+    <small id="free">A name that is not in the list is welcome.</small>
+    <p><button type="button">Add the batch</button></p>
+  </form></div></div>
+
+<script>
+  // The right side is a copy of the left, so the content is the same by construction.
+  for (const before of document.querySelectorAll('.before:not([data-own])')) {
+    const after = before.cloneNode(true);
+    after.className = 'after';
+    before.after(after);
+  }
+</script>
+</html>

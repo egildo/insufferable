@@ -1,0 +1,262 @@
+diff --git a/dev/callout.html b/dev/callout.html
+index c147017..a89e3f3 100644
+--- a/dev/callout.html
++++ b/dev/callout.html
+@@ -110,15 +110,11 @@
+     </div>
+     <p class="row"><button class="solid">Save</button></p>
+   </form>
+-  <p>The same warning at the three severities that carry it, in a callout, a toast and a log line. Each says so in its words as well as its colour: the toast and the callout in what they tell, the log line in its status, which has its shape.</p>
++  <p>The same warning in the two places that carry it, a callout and a log line. Each says so in more than its colour: the callout in what it tells, the log line in its status, which has its shape.</p>
+   <div class="stack fill" data-sample>
+     <div role="alert" class="warn">
+       <p>Changed elsewhere to <data value="131.04">131,04 €</data></p>
+     </div>
+-    <div class="toast warn" role="alert">
+-      <p>Changed elsewhere to 131,04 €. Your value, 130,72 €, was kept.</p>
+-      <button class="plain">Take theirs</button>
+-    </div>
+     <ol class="log">
+       <li><time datetime="10:38">10:38</time> <small class="status warn">Warning</small> <span>Changed elsewhere to 131,04 €</span></li>
+     </ol>
+diff --git a/dev/index.html b/dev/index.html
+index e6d5b04..8dd511f 100644
+--- a/dev/index.html
++++ b/dev/index.html
+@@ -430,8 +430,8 @@
+   <section id="toast">
+     <h3><a href="toast.html">Toast</a></h3>
+     <p class="row">
+-      <button id="toast-saved">Save the recipe</button>
+-      <button id="toast-failed">Fail to save</button>
++      <button type="button" id="toast-saved">Save the recipe</button>
++      <button type="button" id="toast-copied">Copy the recipe</button>
+     </p>
+   </section>
+ </section>
+@@ -439,27 +439,19 @@
+ <div class="toasts" role="status"></div>
+ 
+ <script type="module">
+-  // The app: it puts each toast in, and takes it out when its time is up or its close button asks.
++  // The app: one message at a time, for six seconds.
+   const region = document.querySelector('.toasts');
+-  let count = 0;
+-  function toast(text, { danger = false, undo = false } = {}) {
++  let timer;
++  function toast(text) {
+     const item = document.createElement('div');
+-    item.className = danger ? 'toast danger' : 'toast';
+-    item.id = `toast-${++count}`;
+-    if (danger) item.setAttribute('role', 'alert');
+-    item.innerHTML = `<p></p>${undo ? '<button class="plain">Undo</button>' : ''}<button class="plain" aria-label="Dismiss" commandfor="${item.id}" command="--dismiss"><insufferable-icon name="x"></insufferable-icon></button>`;
+-    item.querySelector('p').textContent = text;
+-    region.append(item);
+-    let timer = setTimeout(() => item.remove(), danger ? 12000 : 6000);
+-    const stop = () => clearTimeout(timer);
+-    const start = () => (timer = setTimeout(() => item.remove(), 3000));
+-    item.addEventListener('pointerenter', stop); item.addEventListener('focusin', stop);
+-    item.addEventListener('pointerleave', start); item.addEventListener('focusout', start);
++    item.className = 'toast';
++    item.append(document.createElement('p'));
++    item.firstChild.textContent = text;
++    region.replaceChildren(item);
++    clearTimeout(timer);
++    timer = setTimeout(() => region.replaceChildren(), 6000);
+   }
+-  document.addEventListener('command', (event) => {
+-    if (event.command === '--dismiss') event.source.closest('.toast').remove();
+-  }, { capture: true });
+-  document.getElementById('toast-saved').onclick = () => toast('Quince paste saved.', { undo: true });
+-  document.getElementById('toast-failed').onclick = () => toast('The recipe could not be saved. The notebook is full.', { danger: true });
++  document.getElementById('toast-saved').onclick = () => toast('Quince paste saved.');
++  document.getElementById('toast-copied').onclick = () => toast('Copied the recipe, 12 lines.');
+ </script>
+ </html>
+diff --git a/dev/toast.html b/dev/toast.html
+index 08e58f6..be78775 100644
+--- a/dev/toast.html
++++ b/dev/toast.html
+@@ -6,42 +6,33 @@
+ <link rel="stylesheet" href="../dist/insufferable.css">
+ <link rel="stylesheet" href="page.css">
+ <link rel="help" href="../src/components/toast.md">
+-<script type="module" src="../dist/components/icon.js"></script>
+ <script type="module" src="page.js"></script>
+ 
+-<p>A message that comes and goes without being asked for. The region is in the page from the start, empty, so that what is put into it is announced. The app puts each toast in and takes it out: here, a few lines of script after the markup.</p>
++<p>A short word that something was done, for a press that is out of view or gone. The region is in the page from the start, empty, so that what is put into it is announced. The app puts the toast in, in place of the last, and takes it out.</p>
+ 
+ <p class="row">
+-  <button id="saved">Save the recipe</button>
+-  <button id="warned">Save over a change</button>
+-  <button id="failed">Fail to save</button>
++  <button type="button" id="saved">Save the recipe</button>
++  <button type="button" id="copied">Copy the recipe</button>
+ </p>
+ 
++<p>It holds nothing to press and no failure, since it leaves by itself. The two buttons here are in view only to raise one; a page whose button is in view says it beside the button instead. What must be known or answered is <a href="callout.html#events">a callout</a>, which stays.</p>
++
+ <div class="toasts" role="status"></div>
+ 
+ <script type="module">
+-  // The app: it owns the list and the time-out, and stops the time-out while the pointer or the focus is on the toast.
++  // The app: one message at a time, for six seconds.
+   const region = document.querySelector('.toasts');
+-  let count = 0;
+-  function toast(text, { danger = false, warn = false, undo = false } = {}) {
++  let timer;
++  function toast(text) {
+     const item = document.createElement('div');
+-    item.className = danger ? 'toast danger' : warn ? 'toast warn' : 'toast';
+-    item.id = `toast-${++count}`;
+-    if (danger || warn) item.setAttribute('role', 'alert');
+-    item.innerHTML = `<p></p>${undo ? '<button class="plain">Undo</button>' : ''}<button class="plain" aria-label="Dismiss" commandfor="${item.id}" command="--dismiss"><insufferable-icon name="x"></insufferable-icon></button>`;
+-    item.querySelector('p').textContent = text;
+-    region.append(item);
+-    let timer = setTimeout(() => item.remove(), danger ? 12000 : 6000);
+-    const stop = () => clearTimeout(timer);
+-    const start = () => (timer = setTimeout(() => item.remove(), 3000));
+-    item.addEventListener('pointerenter', stop); item.addEventListener('focusin', stop);
+-    item.addEventListener('pointerleave', start); item.addEventListener('focusout', start);
++    item.className = 'toast';
++    item.append(document.createElement('p'));
++    item.firstChild.textContent = text;
++    region.replaceChildren(item);
++    clearTimeout(timer);
++    timer = setTimeout(() => region.replaceChildren(), 6000);
+   }
+-  document.addEventListener('command', (event) => {
+-    if (event.command === '--dismiss') event.source.closest('.toast').remove();
+-  }, { capture: true });
+-  saved.onclick = () => toast('Quince paste saved.', { undo: true });
+-  warned.onclick = () => toast('Changed elsewhere to 131,04 €. The value was kept as it is here. Take theirs to change it.', { warn: true, undo: true });
+-  failed.onclick = () => toast('The recipe could not be saved. The notebook is full.', { danger: true });
++  saved.onclick = () => toast('Quince paste saved.');
++  copied.onclick = () => toast('Copied the recipe, 12 lines.');
+ </script>
+ </html>
+diff --git a/manual.md b/manual.md
+index b693e5e..1b64e0e 100644
+--- a/manual.md
++++ b/manual.md
+@@ -101,7 +101,7 @@ The kit is small on purpose, and some of the restraint is the point. Before reac
+ 
+ A tooltip is never where a person learns something they need: the control keeps its own name, and a touch screen may never show the hint.
+ 
+-**A message.** A `div[role=note]` is a note in the flow, part of the page. A `div[role=alert]` is one that appears after an action and must be announced. A toast is a message that comes without being asked, into a region that is in the page from the start, `div.toasts[role=status]`, so that what is put into it is announced politely. The app puts a toast in and takes it out, and the time-out is the app's, stopped while the pointer or focus is on it.
++**A message.** A `div[role=note]` is a note in the flow, part of the page. A `div[role=alert]` is one that appears after an action and must be announced. A toast is a short word that something was done, for a press that is out of view or gone. It goes into a region that is in the page from the start, `div.toasts[role=status]`, so that it is announced politely. The app puts it in, in place of the last, and takes it out. It holds nothing to press and no failure: those stay, in a callout.
+ 
+ **Things that hold things.** A `section.card` is a surface with a hairline. A `section.empty` is a place with nothing in it yet, dashed. A `div.skeleton` stands where content will be, hidden from assistive technology, inside a region that says `aria-busy="true"`. An `insufferable-shell` is an application: a dock, side panes, a main pane, each pane a landmark, a splitter between two of them, and below a width the side panes open over the main one as popovers.
+ 
+diff --git a/specs.md b/specs.md
+index 58d0c02..21b99b1 100644
+--- a/specs.md
++++ b/specs.md
+@@ -493,7 +493,7 @@ A short hint beside the control that explains it: `<insufferable-tooltip popover
+ 
+ ### Toast
+ 
+-A message that comes and goes without being asked for: a region, `<div class="toasts" role="status">`, and its items, `<div class="toast">`. Its document is [`src/components/toast.md`](./src/components/toast.md).
++A short word that something was done, for a press that is out of view or gone: a region, `<div class="toasts" role="status">`, and its items, `<div class="toast">`. Its document is [`src/components/toast.md`](./src/components/toast.md).
+ 
+ ### Combobox
+ 
+@@ -537,7 +537,7 @@ A command is named after the ARIA state it sets, as a verb: `aria-selected` give
+ | `--press` | a toggle button in a toolbar | `aria-pressed` on the button, turned over |
+ | `--expand` | a tree node, a disclosure button in a toolbar | `aria-expanded` on the node, turned over |
+ | `--remove` | a chip's button | nothing: it asks the app to remove the value, and has no default |
+-| `--dismiss` | a toast's close button, a conflict's "Keep mine" | nothing: it asks the app to put the notice away, and has no default |
++| `--dismiss` | a conflict's "Keep mine" | nothing: it asks the app to put the notice away, and has no default |
+ | `--accept` | a notice's button, a conflict's "Take theirs" | nothing: it asks the app to take the value the notice offers, and has no default |
+ | `--sort` | a sortable column's button | `aria-sort` on its header, `none` on the others, and the rows in that order |
+ | `--show` | a calendar's month buttons | the calendar's `month`, from the button's `value` |
+diff --git a/src/commands.ts b/src/commands.ts
+index a9de201..046bc50 100644
+--- a/src/commands.ts
++++ b/src/commands.ts
+@@ -25,7 +25,7 @@ export const commands = {
+   show: '--show',
+   /** Asks the app to take the other value a notice offers, a conflict's: the one changed elsewhere. No default. */
+   accept: '--accept',
+-  /** Asks the app to dismiss the sending notice, a toast or a conflict's: it keeps what it has. No default. */
++  /** Asks the app to dismiss the sending notice, such as a conflict's: it keeps what it has. No default. */
+   dismiss: '--dismiss',
+ } as const;
+ 
+diff --git a/src/components/callout.md b/src/components/callout.md
+index 602330e..fb6d1e9 100644
+--- a/src/components/callout.md
++++ b/src/components/callout.md
+@@ -8,7 +8,7 @@ A note set apart from the text around it, styled by its role. There is no native
+ 
+ - **It holds any flow content,** paragraphs, lists, an icon, a link; its first and last child sit flush with its edges.
+ - **Its words say its kind.** Without colour, in forced colours or in grey, the three kinds are one drawing: write "Not saved: the notebook is full", not "The notebook is full". Where several must be told apart at a glance, begin with an empty [status](./status.md) mark, whose shape remains: `<p><small class="status danger"></small> Not saved: the notebook is full.</p>`.
+-- **The warning is drawn in three places,** and each says it in words and not in colour alone: the callout, whose bar is `color.warn` and whose words say what changed and to what; the toast, whose `class="warn"` bar is the same colour on the raised surface; and the log's line, whose status draws a triangle as well as the amber. The composition section of the page draws the three together. In grey the callout and the toast are told from a plain one by their words, and the log line by its triangle.
++- **The warning is drawn in two places,** and each says it in words and not in colour alone: the callout, whose bar is `color.warn` and whose words say what changed and to what; and the log's line, whose status draws a triangle as well as the amber. The composition section of the page draws the two together. In grey the callout is told from a plain one by its words, and the log line by its triangle.
+ 
+ Its page is [`dev/callout.html`](../../dev/callout.html), which links back here.
+ 
+diff --git a/src/components/toast.css b/src/components/toast.css
+index 963951a..c764835 100644
+--- a/src/components/toast.css
++++ b/src/components/toast.css
+@@ -1,14 +1,11 @@
+ /*
+  * toast: a message that comes and goes without being asked for. `<div class="toasts"
+  * role="status">` is the region: it sits in the page from the start, empty, so
+- * that what is put into it is announced, politely; a toast that must interrupt
+- * is `role="alert"`. It is fixed to a corner of the window, its toasts one
+- * above another, and lets the pointer through everywhere but on a toast.
+- * A toast is a `<div class="toast">` holding its words and, where it can be
+- * undone or closed, buttons; `class="warn"` is a warning and `class="danger"` an error. The app puts
+- * each toast in, and takes it out when its time is up, or when its close
+- * button sends `--dismiss`: the stylesheet keeps no state, and a time-out must
+- * stop while the pointer or the focus is on the toast. A toast comes in with a
++ * that what is put into it is announced, politely. It is fixed to a corner of
++ * the window, and lets the pointer through everywhere but on a toast.
++ * A toast is a `<div class="toast">` holding its words, and nothing to press.
++ * The app puts it in, in place of the last, and takes it out when its time is
++ * up: the stylesheet keeps no state. A toast comes in with a
+  * short fade and rise, which stands still where motion is reduced. On paper the
+  * region is not drawn.
+  *
+diff --git a/src/components/toast.md b/src/components/toast.md
+index 67c326b..686b720 100644
+--- a/src/components/toast.md
++++ b/src/components/toast.md
+@@ -1,23 +1,22 @@
+ # Toast
+ 
+-A message that comes and goes without being asked for: a region, `<div class="toasts" role="status">`, and its items, `<div class="toast">`.
++A short word that something was done, for a press that is out of view or gone: a region, `<div class="toasts" role="status">`, and what it holds, `<div class="toast">`.
+ 
+ ```html
+ <div class="toasts" role="status"></div>
+-<!-- the app puts one in: -->
+-<div class="toast" id="saved">
+-  <p>Quince paste saved.</p>
+-  <button class="plain">Undo</button>
+-  <button class="plain" aria-label="Dismiss" commandfor="saved" command="--dismiss"><insufferable-icon name="x"></insufferable-icon></button>
+-</div>
++<!-- the app puts one in, in place of the last: -->
++<div class="toast"><p>Quince paste saved.</p></div>
+ ```
+ 
+-- **The region sits in the page from the start, empty,** so that what is put into it is announced, politely. A toast that must interrupt is `role="alert"`, `class="warn"` makes it a warning and `class="danger"` an error.
+-- **No element, and no state.** The app puts each toast in and takes it out, as it does a chip. The time-out is the app's, and it must stop while the pointer or focus is on the toast (WCAG 2.2.1). The close button sends `--dismiss`, which the app hears at the root.
+-- **Placement:** fixed to the end corner of the window (`ins.toast.region`), `size.measure.2` (322 px) wide, its toasts one above another, and the region lets the pointer through everywhere but on a toast.
+-- **The surface** is the card's raised colour with the menu's shadow and a bar at the start, in the accent, the warning or the danger (`ins.toast`). The bar is colour alone, so a warning or an error says so in its words as well, as the log's line does with its status: "Changed elsewhere to 131,04 €", not a bare "Conflict". The bar owes 3:1 on the raised colour: the warning's holds 5.18 in light and 5.07 in dark, the danger's 5.71 in both.
++- **It may be missed, so nothing may depend on it.** Its words are for what the page shows or keeps elsewhere. Where the button is in view, a line beside it says the same nearer and covers nothing.
++- **Nothing to press, and no failure.** An Undo would leave with its message, and take the focus with it. What must be answered, undone or known for the next step is a [callout](./callout.md) beside its subject, which stays. News about the whole page, "This page is out of date", goes in a line at its head that does not scroll away.
++- **The region sits in the page from the start, empty,** so that what is put into it is announced, politely.
++- **One at a time.** The next message replaces the last. Piled up, the first ones leave the window at the top, where no wheel brings them back.
++- **No element, and no state.** The app puts the toast in and takes it out. The time-out is the app's; the page uses six seconds.
++- **Placement:** fixed to the end corner of the window (`ins.toast.region`), `size.measure.2` (322 px) wide, and the region lets the pointer through everywhere but on a toast.
++- **The surface** is the card's raised colour with the menu's shadow and a bar at the start in the accent (`ins.toast`). `class="warn"` and `class="danger"` still colour the bar, for apps that have them; do not write new ones.
+ - **Not on paper.** A fixed region would print on every sheet, over the text.
+ - **Not in the top layer.** A menu open over it covers it, and a modal dialog makes everything outside the dialog inert, a toast included: a toast a dialog raises goes in a region inside that dialog.
+ - **Motion:** a toast comes in with a fade and a short rise, `motion.medium` (233 ms), from `@starting-style`. It leaves at once, since the app removes it. Where motion is reduced, it simply appears.
+ 
+-Not built: a toast in the top layer; a limit on how many show at once; the time-out, which is the app's.
++Not built: a toast in the top layer; the time-out, and the removal of the last message, which are the app's.

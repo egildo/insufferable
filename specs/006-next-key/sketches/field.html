@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal. The layers and the @scope are only this page's way of showing both.
+     The first two rules go into src/components/field.css, the first as two declarations of the field's own rule.
+     The last belongs to the ring's layer in forced colours, whoever writes it. -->
+<style id="proposed">
+  @layer ins.tokens, ins.base, ins.components, ins.forced;
+
+  @layer ins.components {
+    @scope (.after) {
+      :where(input:not([type=checkbox], [type=radio], [type=range], [type=color], [type=file], [type=hidden], [type=button], [type=submit], [type=reset], [type=image])),
+      textarea,
+      select {
+        min-inline-size: 0;
+        max-inline-size: 100%;
+      }
+
+      input[type=file] {
+        min-inline-size: 0;
+        max-inline-size: 100%;
+      }
+    }
+  }
+
+  @layer ins.forced {
+    @scope (.after) {
+      @media (forced-colors: active) {
+        :is(input, select, textarea):is(:user-invalid, [aria-invalid=true], [role=radiogroup][aria-invalid=true] [type=radio]):not(:focus-visible) {
+          outline-style: dashed;
+        }
+      }
+    }
+  }
+</style>
+
+<!-- This page's own layout, and an imitation of forced colours. The true mode is in the browser's developer tools, under Rendering. -->
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; gap: var(--ins-space-2); align-items: start; }
+  .both > * { min-inline-size: 0; }
+  .box { box-sizing: border-box; border: 1px dashed var(--ins-color-line-strong); margin-block-end: var(--ins-space-3); }
+  .forced { padding: var(--ins-space-3); background: Canvas; color: CanvasText; }
+  .forced :is(input, select) { color: CanvasText; background-color: Canvas; border-color: CanvasText; outline-color: transparent; }
+  .forced :is(input, select):is(:focus-visible, .focused, [aria-invalid=true]) { outline-color: CanvasText; }
+  .after .forced :is(input, select)[aria-invalid=true]:not(:focus-visible, .focused) { outline-style: dashed; }
+</style>
+
+<h1>Field</h1>
+<p>Each pair holds the same markup. Above, the kit as it is; below, with the proposal.</p>
+
+<h2>In a phone's width, 320 px</h2>
+<p>The box is dashed. Firefox and WebKit let a long season out of it; Chromium does not.</p>
+<div class="both"><div class="before"><div class="box" style="inline-size: 320px">
+  <label>Season <select name="season"><option>Late autumn, after the first hard frost, the quinces stored down in the cellar</option><option>Winter</option></select></label>
+</div></div></div>
+
+<h2>In a narrow pane, 180 px</h2>
+<div class="both"><div class="before"><div class="box" style="inline-size: 180px">
+  <label>Name <input name="name" value="Quince"></label>
+  <label>Notes <textarea name="notes">Hard and sour raw.</textarea></label>
+  <label>Photo <input name="photo" type="file"></label>
+</div></div></div>
+
+<h2>The price: a row of 200 px that cannot wrap</h2>
+<p>As it is, the row runs past its edge. With the proposal it stays, and the fields shrink until they cannot be read. Such a row should wrap.</p>
+<div class="both"><div class="before"><div style="display: flex; gap: 8px; inline-size: 200px; border-inline-end: 1px dashed">
+  <input name="day" type="date" aria-label="Day"><select name="when" aria-label="Season"><option>Autumn</option></select><button type="button">Add this variety</button>
+</div></div></div>
+
+<h2>Refused, in forced colours, imitated</h2>
+<p>The ring's own rule is taken as built on both sides: what has no focus has no ring. The third field has the focus.</p>
+<div class="both"><div class="before"><div class="forced">
+  <label>Name, refused <input name="n1" value="Quince" aria-invalid="true"></label><br>
+  <label>Grower, refused <input name="n2" value="Paola" aria-invalid="true"></label><br>
+  <label>Crates, in focus <input name="n3" value="8" class="focused"></label><br>
+  <label>Season <select name="n4"><option>Winter</option></select></label>
+</div></div></div>
+
+<script>
+  // The right side is a copy of the left, so the content is the same by construction.
+  for (const before of document.querySelectorAll('.before')) {
+    const after = before.cloneNode(true);
+    after.className = 'after';
+    for (const input of after.querySelectorAll('[name]')) input.name += '-after';
+    for (const one of after.querySelectorAll('[id]')) one.id += '-after';
+    for (const one of after.querySelectorAll('[aria-describedby]')) one.setAttribute('aria-describedby', `${one.getAttribute('aria-describedby')}-after`);
+    before.after(after);
+  }
+</script>
+</html>

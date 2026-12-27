@@ -1,0 +1,222 @@
+diff --git a/dev/tooltip.html b/dev/tooltip.html
+index 019db57..42e5397 100644
+--- a/dev/tooltip.html
++++ b/dev/tooltip.html
+@@ -13,7 +13,7 @@
+ <section id="anatomy">
+   <p>A hint beside the control that names it with <code>interestfor</code>, hidden until the pointer rests on the control or the keyboard reaches it: try it on the button.</p>
+   <p data-sample>
+-    <button class="plain" aria-label="Search" interestfor="search-hint"><insufferable-icon name="search"></insufferable-icon></button>
++    <button type="button" class="plain" aria-label="Search" interestfor="search-hint"><insufferable-icon name="search"></insufferable-icon></button>
+     <insufferable-tooltip id="search-hint" popover="hint">Search the notebook</insufferable-tooltip>
+   </p>
+   <dl>
+@@ -28,15 +28,15 @@
+     <div class="light">
+       <p>Light, whatever the page's scheme.</p>
+       <p>
+-        <button class="plain" aria-label="Settings" interestfor="settings-light"><insufferable-icon name="settings"></insufferable-icon></button>
+-        <insufferable-tooltip id="settings-light" popover="hint">Settings</insufferable-tooltip>
++        <button type="button" class="plain" aria-label="Settings" interestfor="settings-light"><insufferable-icon name="settings"></insufferable-icon></button>
++        <insufferable-tooltip id="settings-light" popover="hint">Settings of this notebook</insufferable-tooltip>
+       </p>
+     </div>
+     <div class="dark">
+       <p>Dark, whatever the page's scheme.</p>
+       <p>
+-        <button class="plain" aria-label="Settings" interestfor="settings-dark"><insufferable-icon name="settings"></insufferable-icon></button>
+-        <insufferable-tooltip id="settings-dark" popover="hint">Settings</insufferable-tooltip>
++        <button type="button" class="plain" aria-label="Settings" interestfor="settings-dark"><insufferable-icon name="settings"></insufferable-icon></button>
++        <insufferable-tooltip id="settings-dark" popover="hint">Settings of this notebook</insufferable-tooltip>
+       </p>
+     </div>
+   </div>
+@@ -53,7 +53,7 @@
+ <section id="long-text">
+   <p>A long hint wraps at a narrow line. It sits on the top layer and takes its place from its control, so a narrow box holds the control and not the hint.</p>
+   <div class="narrow">
+-    <button interestfor="print-hint"><insufferable-icon name="printer"></insufferable-icon> Print</button>
++    <button type="button" interestfor="print-hint"><insufferable-icon name="printer"></insufferable-icon> Print</button>
+     <insufferable-tooltip id="print-hint" popover="hint">Print the recipe on one page, with the notes, the list of what to buy and the times for each step, in the order they come</insufferable-tooltip>
+   </div>
+ </section>
+@@ -61,7 +61,7 @@
+ <section id="rtl">
+   <div dir="rtl" lang="ar">
+     <p>
+-      <button class="plain" aria-label="بحث" interestfor="rtl-hint"><insufferable-icon name="search"></insufferable-icon></button>
++      <button type="button" class="plain" aria-label="بحث" interestfor="rtl-hint"><insufferable-icon name="search"></insufferable-icon></button>
+       <insufferable-tooltip id="rtl-hint" popover="hint">ابحث في الدفتر</insufferable-tooltip>
+     </p>
+   </div>
+@@ -70,11 +70,11 @@
+ <section id="composition">
+   <p>On a row of icon buttons, each already named, where the hint adds the words a sighted reader would otherwise guess.</p>
+   <p class="row" data-sample>
+-    <button class="plain" aria-label="Bold" interestfor="bold-hint"><insufferable-icon name="bold"></insufferable-icon></button>
++    <button type="button" class="plain" aria-label="Bold" interestfor="bold-hint"><insufferable-icon name="bold"></insufferable-icon></button>
+     <insufferable-tooltip id="bold-hint" popover="hint">Bold</insufferable-tooltip>
+-    <button class="plain" aria-label="Italic" interestfor="italic-hint"><insufferable-icon name="italic"></insufferable-icon></button>
++    <button type="button" class="plain" aria-label="Italic" interestfor="italic-hint"><insufferable-icon name="italic"></insufferable-icon></button>
+     <insufferable-tooltip id="italic-hint" popover="hint">Italic</insufferable-tooltip>
+-    <button class="plain" aria-label="Undo" interestfor="undo-hint"><insufferable-icon name="arrow-back-up"></insufferable-icon></button>
++    <button type="button" class="plain" aria-label="Undo" interestfor="undo-hint"><insufferable-icon name="arrow-back-up"></insufferable-icon></button>
+     <insufferable-tooltip id="undo-hint" popover="hint">Undo the last change</insufferable-tooltip>
+   </p>
+ </section>
+@@ -82,7 +82,7 @@
+ <section id="events">
+   <p>A hint is a popover, so the platform sends <code>toggle</code> on it as it shows and hides; it does not bubble, and the app hears it at the root in the capture phase. Rest the pointer on this button, or Tab to it.</p>
+   <p>
+-    <button interestfor="heard-hint">Save</button>
++    <button type="button" interestfor="heard-hint">Save</button>
+     <insufferable-tooltip id="heard-hint" popover="hint">Save the recipe</insufferable-tooltip>
+   </p>
+ </section>
+diff --git a/src/components/tooltip.css b/src/components/tooltip.css
+index f42c1c5..8e78485 100644
+--- a/src/components/tooltip.css
++++ b/src/components/tooltip.css
+@@ -30,6 +30,13 @@ insufferable-tooltip {
+   }
+ }
+ 
++/* Forced colours take the ground away, and the hint would have no edge. */
++@media (forced-colors: active) {
++  insufferable-tooltip {
++    border: 1px solid;
++  }
++}
++
+ :where([interestfor]) {
+   @apply --ins-tooltip-trigger;
+ }
+diff --git a/src/components/tooltip.md b/src/components/tooltip.md
+index 8773137..95a39d9 100644
+--- a/src/components/tooltip.md
++++ b/src/components/tooltip.md
+@@ -3,13 +3,15 @@
+ A short hint beside the control that explains it: `<insufferable-tooltip popover="hint">`, named by `interestfor` on the control.
+ 
+ ```html
+-<button class="plain" aria-label="Search" interestfor="search-hint"><insufferable-icon name="search"></insufferable-icon></button>
++<button type="button" class="plain" aria-label="Search" interestfor="search-hint"><insufferable-icon name="search"></insufferable-icon></button>
+ <insufferable-tooltip id="search-hint" popover="hint">Search the notebook</insufferable-tooltip>
+ ```
+ 
+-- **Never where a person learns something they need.** The control keeps its own name; a tooltip adds to it, and a touch screen may never show it.
+-- **Where the platform has hints** (`interestfor` and `popover="hint"`, in Chrome since 142), it shows and hides the tooltip, with the delays of the control's `interest-delay`, and the element only writes the roles.
+-- **Where it has not,** the element is the fallback: the tooltip becomes a manual popover, and the element shows it, with the same delays, when the pointer rests on the control or focus reaches it, and hides it when either leaves or on Escape. A touch is ignored. This is the only fallback code the kit carries; it stands there until the platform has the feature in every browser, and is then deleted.
++- **Never where a person learns something they need.** The control keeps its own name; a tooltip adds to it, and a touch screen may never show it. So it says more than the name: a hint of the same words is heard twice. “Nothing to undo” is a reason, and a reason goes where everyone reads it.
++- **Not on a `disabled` button.** Neither the keyboard nor Chromium's pointer finds the hint there. With `aria-disabled="true"` both do.
++- **On buttons and links.** The platform's `interestfor` is theirs alone; a field has its own hint: see [Field](./field.md).
++- **Where the platform has `interestfor`** (in Chrome since 142), it shows and hides the tooltip, with the delays of the control's `interest-delay`, and the element only writes the roles.
++- **Where it has not,** the element is the fallback: the element shows the tooltip, with the same delays, when the pointer rests on the control or the keyboard reaches it, and hides it when either leaves or on Escape. The pointer may go on to the hint and rest there. A touch is ignored. As a hint it closes nothing else, and one Escape closes it and leaves the dialog or the menu under it. This is the only fallback code the kit carries; it stands there until the platform has the feature in every browser, and is then deleted.
+ - **Light DOM,** as every element: the control finds the tooltip by id in the same tree.
+ 
+ Its page is [`dev/tooltip.html`](../../dev/tooltip.html), which links back here.
+@@ -18,14 +20,14 @@ Its page is [`dev/tooltip.html`](../../dev/tooltip.html), which links back here.
+ 
+ - **`role="tooltip"`** on itself, unless it has a role already.
+ - **`aria-describedby`** on each control that names it, adding its id to any already there, so a screen reader hears the hint as the control's description.
+-- **`popover`:** `popover="manual"` where the platform has no hints, so that the element can show it; `popover="hint"` where the platform has them and the attribute is missing.
++- **`popover="hint"`** when it has no `popover`. A browser that does not know the hint kind reads it as a manual popover.
+ 
+ ## Reads
+ 
+ - **`interestfor`** on the controls, naming the tooltip by its `id`.
+ - **No class.** It has one look.
+ - **On each control, its two delays,** `interest-delay-start` and `interest-delay-end`, which the platform reads, from the custom properties the fallback reads too.
+-- **The tokens:** the group `ins.tooltip`, in `tokens/tooltip.tokens.json`, and its part `ins.tooltip.trigger`, written on every control with `interestfor`: `motion.slow` (377 ms) before showing, so that a pointer passing over does not flash it, and `motion.fast` (144 ms) before hiding, so that the pointer may cross the gap to it.
++- **The tokens:** the group `ins.tooltip`, in `tokens/tooltip.tokens.json`, and its part `ins.tooltip.trigger`, written on every control with `interestfor`: `motion.slow` (377 ms) before showing, so that a pointer passing over does not flash it, and `motion.fast` (144 ms) before hiding, so that the pointer may cross the gap to it. A slow one does not make it, in Chromium either.
+ 
+ ## Sends
+ 
+@@ -33,7 +35,7 @@ Nothing of its own. As a popover it sends the platform's `beforetoggle` and `tog
+ 
+ ## Default
+ 
+-Hidden. Shown, it is the inverse of the page: the text colour, `color.text.1`, for its ground and the page's, `color.surface`, for its words, so it keeps the page's contrast in either scheme and is never taken for part of it. It is small, in `typography.small`, its corners `radius.1` (8 px), padded `space.1` (5 px) above and below and `space.2` (8 px) along the line, at most `size.measure.1` (199 px) wide, the whole box with its padding, so that its words run a little narrower. It sits under its control, centred, `space.1` (5 px) apart, and flips above when there is no room. Near the window's edge it stays inside, `space.2` (8 px) from it (`ins.tooltip.edge`), and is no wider than the window less those two gaps; a word too long to fit breaks, and a chord of keys wraps between its keys. No transition: it appears at once.
++Hidden. Shown, it is the inverse of the page: the text colour, `color.text.1`, for its ground and the page's, `color.surface`, for its words, so it keeps the page's contrast in either scheme and is never taken for part of it. It is small, in `typography.small`, its corners `radius.1` (8 px), padded `space.1` (5 px) above and below and `space.2` (8 px) along the line, at most `size.measure.1` (199 px) wide, the whole box with its padding, so that its words run a little narrower. It sits under its control, centred, `space.1` (5 px) apart, and flips above when there is no room. Near the window's edge it stays inside, `space.2` (8 px) from it (`ins.tooltip.edge`), and is no wider than the window less those two gaps; a word too long to fit breaks, and a chord of keys wraps between its keys. No transition: it appears at once. In forced colours, where its ground is taken away, it has an edge.
+ 
+ ## States
+ 
+@@ -41,7 +43,7 @@ Hidden and shown, both the platform's, reached by interest: the pointer resting
+ 
+ ## Keyboard
+ 
+-Focus on the control shows the hint after its delay, and Escape hides it; the platform does both, or the element where the platform has no hints.
++Focus on the control, where the browser would ring it (`:focus-visible`), shows the hint after its delay, and Escape hides it; the platform does both, or the element where the platform has no hints.
+ 
+ ## Focus
+ 
+@@ -61,7 +63,7 @@ The pairs it forms, in light and in dark, measured on the hex values of the buil
+ 
+ ## Without script
+ 
+-Where the platform has hints, it shows and hides the tooltip without script, but nothing writes `role="tooltip"` or `aria-describedby`, so a screen reader does not hear the hint. Where it has not, `popover="hint"` is a value it does not know, the tooltip stays hidden, and nothing shows it.
++Where the platform has hints, it shows and hides the tooltip without script, but nothing writes `role="tooltip"` or `aria-describedby`, so a screen reader does not hear the hint. Where it has not, the tooltip stays hidden.
+ 
+ ## Not built
+ 
+diff --git a/src/components/tooltip.ts b/src/components/tooltip.ts
+index de43ade..b9f3210 100644
+--- a/src/components/tooltip.ts
++++ b/src/components/tooltip.ts
+@@ -10,12 +10,12 @@
+  *   <button interestfor="save-hint" aria-label="Save">...</button>
+  *   <insufferable-tooltip id="save-hint" popover="hint">Save the recipe</insufferable-tooltip>
+  *
+- * Where the platform has both (`interestfor` and `popover="hint"`), it does
++ * Where the platform has `interestfor`, it does
+  * all the showing and hiding, with the delays in the control's own custom
+  * properties, and the element only writes the roles. Where it has not, the
+  * element listens for the pointer resting and for focus on the controls that
+- * name it, with the same delays, and shows the tooltip itself; Escape hides it
+- * as it would a popover. Touch is the platform's long press, or nothing.
++ * name it, with the same delays, and shows the tooltip itself, while the pointer
++ * rests on the control or on the hint; Escape hides it as it would a popover. Touch is the platform's long press, or nothing.
+  *
+  * It writes: `role="tooltip"`, and `aria-describedby` on each control that
+  * names it, so a screen reader hears the hint as the control's description.
+@@ -24,12 +24,8 @@
+  * same tree.
+  */
+ 
+-/** Whether the platform shows a hint popover for a control that names it. */
+-const native = (() => {
+-  const probe = document.createElement('div');
+-  probe.setAttribute('popover', 'hint');
+-  return 'interestForElement' in HTMLButtonElement.prototype && probe.popover === 'hint';
+-})();
++/** Whether the platform shows a tooltip for a control that names it. */
++const native = 'interestForElement' in HTMLButtonElement.prototype;
+ 
+ /** A duration custom property of the control, in milliseconds. */
+ function delay(control: Element, property: string) {
+@@ -44,8 +40,8 @@ export class InsTooltip extends HTMLElement {
+   connectedCallback() {
+     this.#root = this.getRootNode() as Document | ShadowRoot;
+     if (!this.hasAttribute('role')) this.setAttribute('role', 'tooltip');
+-    // A browser without the hint kind reads `popover="hint"` as no popover at all, so it becomes a manual one.
+-    if (!native || !this.hasAttribute('popover')) this.setAttribute('popover', native ? 'hint' : 'manual');
++    // A browser that does not know the hint kind reads it as a manual popover, which only the listener for Escape closes.
++    if (!this.hasAttribute('popover')) this.setAttribute('popover', 'hint');
+     this.#describe();
+     if (native) return;
+     for (const type of ['pointerover', 'pointerout', 'focusin', 'focusout']) this.#root.addEventListener(type, this.#onEvent as EventListener);
+@@ -90,10 +86,13 @@ export class InsTooltip extends HTMLElement {
+   }
+ 
+   #onEvent = (event: Event) => {
+-    const control = this.#controlOf(event);
++    // The hint counts as its control's own place, so that the pointer may rest on it.
++    const control = this.contains(event.target as Node) ? this.#controls[0] : this.#controlOf(event);
+     if (!control) return;
+     // The pointer resting is a mouse's or a pen's: a touch has no hover to rest.
+     if (event instanceof PointerEvent && event.pointerType === 'touch') return;
++    // The keyboard reached it, and not a tap or a dialog giving the focus back after one.
++    if (event.type === 'focusin' && !control.matches(':focus-visible')) return;
+     const entering = event.type === 'pointerover' || event.type === 'focusin';
+     if (entering) this.#show(control, delay(control, '--ins-tooltip-trigger-interest-delay-start'));
+     else this.#hide(delay(control, '--ins-tooltip-trigger-interest-delay-end'));

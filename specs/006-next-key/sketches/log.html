@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal. Lift what is inside the @scope into src/components/log.css, nested in ol.log as "& > li > ...". -->
+<style id="proposed">
+  @layer ins.components {
+    @scope (.after) {
+      ol.log > li > :not(time, small.status) {
+        grid-column: 3;
+        min-inline-size: 0;
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+</style>
+
+<!-- This page's own layout. -->
+<style>
+  body { max-inline-size: 700px; margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; grid-template-columns: 300px 300px; gap: var(--ins-space-4); }
+  .both > div { min-inline-size: 0; overflow: auto; border: var(--ins-border-1) solid var(--ins-color-line); padding: var(--ins-space-1); }
+</style>
+
+<h1>Log</h1>
+<p>Each pair holds the same lines, in a box 300 px wide. On the left, the kit as it is; on the right, with the proposed rule.</p>
+
+<h2>Some lines have a mark, some do not</h2>
+<div class="both"><div class="before">
+  <ol class="log">
+    <li><time datetime="10:38">10:38</time> <small class="status ok">Done</small> <span>Printed 2 pages</span></li>
+    <li><time datetime="10:41">10:41</time> <span>Mira noted Quince jelly</span></li>
+    <li><time datetime="10:42">10:42</time> <span>Page 2 could not be drawn because the image it asks for is not in the folder any more</span></li>
+  </ol>
+</div></div>
+
+<h2>A path. The box on the left scrolls sideways</h2>
+<div class="both"><div class="before">
+  <ol class="log">
+    <li><time datetime="10:37">10:37</time> <small class="status danger">Failed</small> <span>Not found: <code>/Volumes/notebook/recipes/quince-paste/labels-for-the-second-batch.pdf</code></span></li>
+  </ol>
+</div></div>
+
+<h2>A button left outside the words: it no longer widens the time. Its place is still inside the span</h2>
+<div class="both"><div class="before">
+  <ol class="log">
+    <li><time datetime="10:44">10:44</time> <small class="status warn">Warning</small> <span>Label 7 did not print</span> <button type="button" class="plain">Print again</button></li>
+  </ol>
+</div></div>
+
+<h2>Unchanged: a mark on every line</h2>
+<div class="both"><div class="before">
+  <ol class="log">
+    <li><time datetime="10:38">10:38</time> <small class="status warn">Warning</small> <span>Source Sans 3 not embedded</span></li>
+    <li><time datetime="10:42">10:42</time> <small class="status ok">Done</small> <span>Printed 2 pages</span></li>
+  </ol>
+</div></div>
+
+<script>
+  // The right side is a copy of the left, so the content is the same by construction.
+  for (const before of document.querySelectorAll(".before")) {
+    const after = before.cloneNode(true);
+    after.className = "after";
+    before.after(after);
+  }
+</script>
+</html>

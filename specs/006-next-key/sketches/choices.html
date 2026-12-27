@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choice rows, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal. The layers and the @scope are only this page's way of showing both.
+     Both rules go into src/components/choices.css: the first is one declaration of the description's own rule. -->
+<style id="proposed">
+  @layer ins.components {
+    @scope (.after) {
+      fieldset.choices > label > small {
+        overflow-wrap: anywhere;
+      }
+
+      fieldset.choices > label:has(> input:disabled) > small {
+        color: inherit;
+      }
+    }
+  }
+</style>
+
+<!-- This page's own layout, and an imitation of forced colours. The true mode is in the browser's developer tools, under Rendering. -->
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; gap: var(--ins-space-2); align-items: start; }
+  .both > * { min-inline-size: 0; }
+  .box { box-sizing: border-box; border: 1px dashed var(--ins-color-line-strong); margin-block-end: var(--ins-space-3); }
+  .forced { padding: var(--ins-space-3); background: Canvas; color: CanvasText; }
+</style>
+
+<h1>Choice rows</h1>
+<p>Each pair holds the same markup. Above, the kit as it is; below, with the proposal.</p>
+
+<h2>In a pane, 240 px</h2>
+<p>The third selector has nowhere to break. The second row cannot be chosen.</p>
+<div class="both"><div class="before"><div class="box" style="inline-size: 240px">
+  <fieldset class="choices">
+    <legend>Amend</legend>
+    <label><input type="radio" name="scope" value="this" checked> <span>This paragraph</span> <small><code>#riepilogo-s1-p2</code></small> <data value="1">1</data></label>
+    <label><input type="radio" name="scope" value="everywhere" disabled> <span>Everywhere</span> <small><code>section &gt; p</code></small> <data value="9">9</data></label>
+    <label><input type="radio" name="scope" value="class"> <span>By class</span> <small><code>section.paragrafi_introduttivi_della_sottosezione</code></small> <data value="4">4</data></label>
+  </fieldset>
+</div></div></div>
+
+<h2>Unchanged, and already built: rows of checkboxes</h2>
+<div class="both"><div class="before">
+  <fieldset class="choices">
+    <legend>Take with it</legend>
+    <label><input type="checkbox" name="with" value="notes" checked> <span>The notes</span> <small>Under the paragraphs</small> <data value="3">3</data></label>
+    <label><input type="checkbox" name="with" value="figures" checked> <span>The figures</span> <small>With their captions</small> <data value="2">2</data></label>
+    <label><input type="checkbox" name="with" value="tables"> <span>The tables</span> <small>With their headings</small> <data value="1">1</data></label>
+  </fieldset>
+</div></div>
+
+<h2>The price: rows beside prose, 360 px</h2>
+<p>The prose takes more of the width, and an ordinary selector is cut inside a word. As it is, it breaks after a hyphen.</p>
+<div class="both"><div class="before"><div style="display: flex; gap: 8px; inline-size: 360px">
+  <fieldset class="choices">
+    <legend>Amend</legend>
+    <label><input type="radio" name="beside" value="this" checked> <span>This paragraph</span> <small><code>#riepilogo-s1-p2</code></small> <data value="1">1</data></label>
+    <label><input type="radio" name="beside" value="name"> <span>By name</span> <small><code>#riepilogo-s1 p</code></small> <data value="4">4</data></label>
+  </fieldset>
+  <span>The shelf by the north wall, where the quinces are kept until they turn from green to yellow and scent the room, and then for a week more.</span>
+</div></div></div>
+
+<script>
+  // The right side is a copy of the left, so the content is the same by construction.
+  for (const before of document.querySelectorAll('.before')) {
+    const after = before.cloneNode(true);
+    after.className = 'after';
+    for (const input of after.querySelectorAll('[name]')) input.name += '-after';
+    for (const one of after.querySelectorAll('[id]')) one.id += '-after';
+    for (const one of after.querySelectorAll('[aria-describedby]')) one.setAttribute('aria-describedby', `${one.getAttribute('aria-describedby')}-after`);
+    before.after(after);
+  }
+</script>
+</html>

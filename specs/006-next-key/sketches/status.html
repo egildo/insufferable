@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal. In src/components/status.css it is nested in small.status, inside @media print, (forced-colors: active). -->
+<style id="proposed">
+  @layer ins.components {
+    /* Here the two imitations stand for the media query. */
+    :is(.paper, .forced) .after small.status:not(.off) {
+      border-width: calc(var(--ins-status-inline-size, var(--ins-size-dot)) / 2);
+    }
+  }
+</style>
+
+<!-- This page's own layout, and two imitations: a printer that leaves out grounds, and forced colours, which leave them out and paint every border in the text's colour. -->
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ins-space-4); }
+  .both p { margin: 0; }
+  .paper small.status, .forced small.status { background: none; }
+  .forced small.status { border-color: currentColor; }
+  .large small.status { zoom: 4; }
+</style>
+
+<h1>Status</h1>
+<p>Each pair holds the same marks: none, <code>ok</code>, <code>warn</code>, <code>danger</code>, <code>off</code>, <code>new</code>. On the left, the kit as it is; on the right, with the proposed rule.</p>
+
+<h2>On the screen: nothing changes</h2>
+<div class="both "><div class="before">
+  <p class="large"><small class="status"></small> <small class="status ok"></small> <small class="status warn"></small> <small class="status danger"></small> <small class="status off"></small> <small class="status new"></small></p>
+  <p><small class="status"></small> <small class="status ok"></small> <small class="status warn"></small> <small class="status danger"></small> <small class="status off"></small> <small class="status new"></small></p>
+</div></div>
+
+<h2>On paper, where the printer leaves out grounds (imitated)</h2>
+<div class="both paper"><div class="before">
+  <p class="large"><small class="status"></small> <small class="status ok"></small> <small class="status warn"></small> <small class="status danger"></small> <small class="status off"></small> <small class="status new"></small></p>
+  <p><small class="status"></small> <small class="status ok"></small> <small class="status warn"></small> <small class="status danger"></small> <small class="status off"></small> <small class="status new"></small></p>
+</div></div>
+
+<h2>In forced colours (imitated)</h2>
+<div class="both forced"><div class="before">
+  <p class="large"><small class="status"></small> <small class="status ok"></small> <small class="status warn"></small> <small class="status danger"></small> <small class="status off"></small> <small class="status new"></small></p>
+  <p><small class="status"></small> <small class="status ok"></small> <small class="status warn"></small> <small class="status danger"></small> <small class="status off"></small> <small class="status new"></small></p>
+</div></div>
+
+<h2>In use: the word only in the mark, as the studio's files have it</h2>
+<div class="both forced"><div class="before">
+  <p><small class="status ok">Synced</small> <code>tokens.css</code></p>
+  <p><small class="status off">Not used</small> <code>page.css</code></p>
+</div></div>
+
+<h2>The document's example</h2>
+<p>They look alike. Select and copy each line: the first gives the word twice, as a screen reader's tree does, and the second once.</p>
+<p><small class="status ok">Synced</small> Synced</p>
+<p><small class="status ok"></small> Synced</p>
+
+<script>
+  // The right side is a copy of the left, so the content is the same by construction.
+  for (const before of document.querySelectorAll(".before")) {
+    const after = before.cloneNode(true);
+    after.className = "after";
+    before.after(after);
+  }
+</script>
+</html>

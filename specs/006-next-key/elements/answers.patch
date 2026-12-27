@@ -1,0 +1,504 @@
+diff -ru a/dev/choice.html b/dev/choice.html
+--- a/dev/choice.html
++++ b/dev/choice.html
+@@ -102,9 +102,14 @@
+   </p>
+   <p class="row">
+     <label><input type="checkbox" aria-invalid="true"> Ripe, <code>aria-invalid="true"</code></label>
+-    <label><input type="radio" name="state-invalid" aria-invalid="true"> Baked</label>
+     <label><input type="checkbox" role="switch" aria-invalid="true"> Sound</label>
+   </p>
++  <fieldset role="radiogroup" aria-invalid="true" aria-describedby="cook-why">
++    <legend>How will you cook it?</legend>
++    <label><input type="radio" name="state-invalid" value="baked"> Baked</label>
++    <label><input type="radio" name="state-invalid" value="stewed"> Stewed</label>
++    <small id="cook-why">Choose one. The mark is on the group, <code>role="radiogroup"</code>.</small>
++  </fieldset>
+ </section>
+ 
+ <section id="long-text">
+@@ -151,10 +156,10 @@
+       <label><input type="radio" name="cooking"> Stewed</label>
+     </div>
+   </fieldset>
+-  <p>A switch beside a field and a button, on one line.</p>
++  <p>A checkbox beside a field and a button, on one line: it waits for Search, so it is not a switch.</p>
+   <p class="row">
+     <input type="search" aria-label="Search the recipes" placeholder="Quince">
+-    <label><input type="checkbox" role="switch" checked> In season</label>
++    <label><input type="checkbox" checked> In season</label>
+     <button class="solid">Search</button>
+   </p>
+ </section>
+diff -ru a/dev/choices.html b/dev/choices.html
+--- a/dev/choices.html
++++ b/dev/choices.html
+@@ -22,6 +22,17 @@
+   </fieldset>
+ </form>
+ 
++<p>With checkboxes, for a choice of several: each is a tab stop, and Space turns it.</p>
++
++<form>
++  <fieldset class="choices">
++    <legend>Take with it</legend>
++    <label><input type="checkbox" name="with" value="notes" checked> <span>The notes</span> <small>Under the paragraphs</small> <data value="3">3</data></label>
++    <label><input type="checkbox" name="with" value="figures" checked> <span>The figures</span> <small>With their captions</small> <data value="2">2</data></label>
++    <label><input type="checkbox" name="with" value="links" disabled> <span>The links</span> <small>There are none here</small> <data value="0">0</data></label>
++  </fieldset>
++</form>
++
+ <p>In a narrow box a long title and a description wrap in their own column, and the radio button and the count stay level with the first line of the title.</p>
+ 
+ <form class="narrow">
+@@ -29,6 +40,7 @@
+     <legend>Un emendamento</legend>
+     <label><input type="radio" name="narrow" value="a" checked> <span>Tutti i paragrafi di questa sottosezione, per nome e per posizione</span> <small><code>#riepilogo &gt; section:nth-of-type(1) p, #appendice &gt; section p</code></small> <data value="12">12</data></label>
+     <label><input type="radio" name="narrow" value="b"> <span>Solo questo</span> <small><code>#riepilogo-s1-p2</code></small> <data value="1">1</data></label>
++    <label><input type="radio" name="narrow" value="c"> <span>Tutti quelli della classe</span> <small><code>section.paragrafi_introduttivi_della_sottosezione</code></small> <data value="4">4</data></label>
+   </fieldset>
+ </form>
+ </html>
+diff -ru a/dev/demo.html b/dev/demo.html
+--- a/dev/demo.html
++++ b/dev/demo.html
+@@ -111,13 +111,13 @@
+ 
+   <h3>Add a variety</h3>
+   <form class="stack">
+-    <label>Name <input placeholder="Portugal"></label>
+-    <label>Kilograms <input type="number" value="25" aria-invalid="true" aria-describedby="most"></label>
+-    <small id="most">The pantry holds 20 kilograms at most.</small>
+-    <label>Season <select><option>Autumn</option><option>Winter</option></select></label>
+-    <label><input type="checkbox" checked> Ripe</label>
+-    <label><input type="checkbox"> For paste</label>
+-    <label><input type="checkbox" role="switch" checked> Remind me to use it</label>
++    <label>Name <input name="name" placeholder="Portugal"></label>
++    <label>Kilograms <input name="kilograms" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" title="Digits, and at most two decimals" value="12.5" aria-describedby="decimals"></label>
++    <small id="decimals">With at most two decimals: 1.5 or 1,5.</small>
++    <label>Season <select name="season"><option>Autumn</option><option>Winter</option></select></label>
++    <label><input type="checkbox" name="ripe" checked> Ripe</label>
++    <label><input type="checkbox" name="paste"> For paste</label>
++    <label><input type="checkbox" name="remind" checked> Remind me to use it</label>
+     <button class="solid">Add</button>
+   </form>
+ </section>
+diff -ru a/dev/field.html b/dev/field.html
+--- a/dev/field.html
++++ b/dev/field.html
+@@ -112,6 +112,8 @@
+   <div class="narrow">
+     <label>The name of the fruit as the grower wrote it on the crate <input value="Cydonia oblonga, the common quince"></label>
+     <label>Notes <textarea rows="3">Hard and sour raw; cooked slowly with sugar, it turns pink and fragrant.</textarea></label>
++    <label>Season <select><option>Late autumn, after the first hard frost</option><option>Winter</option></select></label>
++    <label>Photo <input type="file"></label>
+   </div>
+ </section>
+ 
+diff -ru a/dev/segmented.html b/dev/segmented.html
+--- a/dev/segmented.html
++++ b/dev/segmented.html
+@@ -103,7 +103,7 @@
+ </section>
+ 
+ <section id="long-text">
+-  <p>The group grows with its words; in a narrow box the segments narrow instead, and their words wrap.</p>
++  <p>The group grows with its words; in a narrow box a segment that does not fit takes the next row.</p>
+   <fieldset class="segmented">
+     <legend>Sort</legend>
+     <label><input type="radio" name="long" checked> By the day the crate came in</label>
+@@ -115,8 +115,16 @@
+       <label><input type="radio" name="long-narrow" checked> By the day the crate came in</label>
+       <label><input type="radio" name="long-narrow"> By grower</label>
+     </fieldset>
++    <fieldset class="segmented">
++      <legend>Format</legend>
++      <label><input type="radio" name="five" checked> Names</label>
++      <label><input type="radio" name="five"> Lines</label>
++      <label><input type="radio" name="five"> CSV</label>
++      <label><input type="radio" name="five"> Refs</label>
++      <label><input type="radio" name="five"> Ids</label>
++    </fieldset>
+   </div>
+-  <p>A segment's words wrap, to three lines or more, and the segments keep one height with their ground to the edge: the checked one stays visible and the radio keeps its tab stop. Arrow between them. At a phone's narrowest width the group stays within the page.</p>
++  <p>A segment longer than the group wraps its words, to three lines or more, and its ground stays whole: the checked one stays visible and the radio keeps its tab stop. Arrow between them. At a phone's narrowest width the group stays within the page.</p>
+   <fieldset class="segmented">
+     <legend>Delivery</legend>
+     <label><input type="radio" name="wrap" checked> By the day the crate came in, newest first, then by the grower's name as written on it</label>
+diff -ru a/examples/app/index.html b/examples/app/index.html
+--- a/examples/app/index.html
++++ b/examples/app/index.html
+@@ -109,13 +109,13 @@
+ 
+   <h3>Add a variety</h3>
+   <form class="pantry">
+-    <label>Name <input placeholder="Portugal"></label>
+-    <label>Kilograms <input type="number" value="25" aria-invalid="true" aria-describedby="most"></label>
+-    <small id="most">The pantry holds 20 kilograms at most.</small>
+-    <label>Season <select><option>Autumn</option><option>Winter</option></select></label>
+-    <label><input type="checkbox" checked> Ripe</label>
+-    <label><input type="checkbox"> For paste</label>
+-    <label><input type="checkbox" role="switch" checked> Remind me to use it</label>
++    <label>Name <input name="name" placeholder="Portugal"></label>
++    <label>Kilograms <input name="kilograms" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" title="Digits, and at most two decimals" value="12.5" aria-describedby="decimals"></label>
++    <small id="decimals">With at most two decimals: 1.5 or 1,5.</small>
++    <label>Season <select name="season"><option>Autumn</option><option>Winter</option></select></label>
++    <label><input type="checkbox" name="ripe" checked> Ripe</label>
++    <label><input type="checkbox" name="paste"> For paste</label>
++    <label><input type="checkbox" name="remind" checked> Remind me to use it</label>
+     <button class="solid">Add</button>
+   </form>
+ </section>
+diff -ru a/manual.md b/manual.md
+--- a/manual.md
++++ b/manual.md
+@@ -87,7 +87,7 @@
+ 
+ **A date in a form is `input type="date"`.** The calendar is a month on the page, to look at and to choose from. A date picker is the two composed: a field, a button beside it with `commandfor` naming a popover, and a calendar inside the popover whose `--select` the app hears and writes into the field.
+ 
+-**One choice among a few, visible at once:** radios. As a `fieldset.segmented` they are joined segments, as a `fieldset.choices` they are rows with a title and a description. Both are the platform's radio group, and the stylesheet does the rest; neither has an element or a command.
++**One choice among a few, visible at once:** radios. As a `fieldset.segmented` they are joined segments, as a `fieldset.choices` they are rows with a title and a description. Both are the platform's radio group, and the stylesheet does the rest; neither has an element or a command. The rows take checkboxes too, for a choice of several.
+ 
+ **Something that opens over the page.** Five things do, and the choice is the meaning:
+ 
+diff -ru a/specs.md b/specs.md
+--- a/specs.md
++++ b/specs.md
+@@ -437,7 +437,7 @@
+ 
+ ### Choice rows
+ 
+-A radio group drawn as rows: `<fieldset class="choices">` holding `<label>`s, each its `<input type="radio">`, a title in a `<span>`, what the choice reaches in a `<small>`, and a count. Its document is [`src/components/choices.md`](./src/components/choices.md).
++A group of radio buttons or of checkboxes drawn as rows: `<fieldset class="choices">` holding `<label>`s, each its `<input>`, a title in a `<span>`, what the choice reaches in a `<small>`, and a count. Its document is [`src/components/choices.md`](./src/components/choices.md).
+ 
+ ### Property rows
+ 
+diff -ru a/src/components/choice.css b/src/components/choice.css
+--- a/src/components/choice.css
++++ b/src/components/choice.css
+@@ -12,7 +12,8 @@
+  *
+  * The switch is the input itself, with no extra markup: its track is the
+  * background, its thumb a circle in the surface colour, at the start and, checked,
+- * at the end. Right to left, it is mirrored.
++ * at the end. Right to left, it is mirrored. Forced colours paint no gradient,
++ * so there the platform draws its own checkbox, unmirrored, whose tick is on.
+  */
+ 
+ label:has(> input:is([type=checkbox], [type=radio])) {
+@@ -50,5 +51,13 @@
+ 
+   &:dir(rtl) {
+     scale: -1 1;
++  }
++
++  @media (forced-colors: active) {
++    appearance: auto;
++
++    &:dir(rtl) {
++      scale: none;
++    }
+   }
+ }
+diff -ru a/src/components/choice.md b/src/components/choice.md
+--- a/src/components/choice.md
++++ b/src/components/choice.md
+@@ -3,11 +3,13 @@
+ The native `<input type="checkbox">` and `<input type="radio">`, drawn by the platform in the accent (`accent-color`), and the switch: a checkbox with `role="switch"`.
+ 
+ ```html
+-<label><input type="checkbox" checked> Ripe</label>
+-<label><input type="radio" name="cook"> Baked</label>
++<label><input type="checkbox" name="ripe" checked> Ripe</label>
++<label><input type="radio" name="cook" value="baked"> Baked</label>
+ <label><input type="checkbox" role="switch"> Notifications</label>
+ ```
+ 
++Use a switch for what takes effect at once, outside a form. What waits for a button is a checkbox.
++
+ Its page is [`dev/choice.html`](../../dev/choice.html), which links back here.
+ 
+ ## Writes
+@@ -18,9 +20,9 @@
+ 
+ - **The kind, as the platform's input type:** `checkbox` or `radio`; and `role="switch"` on a checkbox, which is both what it means and what draws it. Safari's `switch` attribute is not used: only Safari has it. No class.
+ - **Checked is `:checked`,** the selection axis.
+-- **`disabled`, or `aria-disabled="true"`,** which greys the label and the switch's track. The checkbox's and the radio button's own box is the platform's, and greys only for `disabled`.
++- **`disabled`, or `aria-disabled="true"`,** which greys the label and the switch's track. The checkbox's and the radio button's own box is the platform's, and greys only for `disabled`. An `aria-disabled` one still turns: the app turns it back.
+ - **A label holding one,** `label:has(> input:is([type=checkbox], [type=radio]))`, which sits it beside its words.
+-- **`aria-invalid="true"`, or the platform's `:user-invalid`,** which rings a checkbox or a radio button in the danger colour and turns a switch's edge to it.
++- **`aria-invalid="true"`, or the platform's `:user-invalid`,** which rings a checkbox or a radio button in the danger colour and turns a switch's edge to it. A refused question of radio buttons is marked once, on its group: `aria-invalid="true"` on a `fieldset` with `role="radiogroup"` rings each of its radio buttons.
+ - **`indeterminate`,** the checkbox's third state, a property only script sets; the platform draws it.
+ - **The platform's own state** `:focus-visible`.
+ - **The tokens:** the groups `ins.choice`, `ins.checkbox` and `ins.switch`, in `tokens/choice.tokens.json`, and nothing outside them. Each of their tokens is an alias of a role or a scale.
+@@ -38,8 +40,9 @@
+ ## States
+ 
+ - **Checked**, the switch's track and edge take the accent, `color.accent`, and its thumb moves to the end. The checkbox and the radio button are the platform's, in the accent.
+-- **Invalid**, `aria-invalid="true"` or `:user-invalid`: a checkbox or a radio button, whose own edge the platform draws and no stylesheet can colour, takes a ring of `ring.width` (2 px) in `color.danger`, `ring.outset` (2 px) outside it, at rest; a switch's track edge turns to `color.danger`. From the keyboard the ring is the accent's, so the place of the keyboard is not lost. The message that says why is the app's, beside the label, named by `aria-describedby`.
++- **Invalid**, `aria-invalid="true"` or `:user-invalid`: a checkbox or a radio button, whose own edge the platform draws and no stylesheet can colour, takes a ring of `ring.width` (2 px) in `color.danger`, `ring.outset` (2 px) outside it, at rest; a switch's track edge turns to `color.danger`. The browser rings every radio button of a refused question, and so does the mark on the group. From the keyboard the ring is the accent's, so the place of the keyboard is not lost. The message that says why is the app's, beside the label, named by `aria-describedby`.
+ - **Disabled**, a label greys with its input, to `color.text.disabled`. The switch's track and edge turn light, `color.line`, on or off.
++- **In forced colours** a drawn thumb is not painted, so the switch is the platform's own checkbox, a tick when it is on. It is still a switch by its role.
+ 
+ ## Keyboard
+ 
+diff -ru a/src/components/choicerow.component.kdl b/src/components/choicerow.component.kdl
+--- a/src/components/choicerow.component.kdl
++++ b/src/components/choicerow.component.kdl
+@@ -6,7 +6,8 @@
+ // code, and the code computes to the monospace at the small size, which is the code style.
+ // The radio button and the count are level with the title's first line, not with the middle of the row, as the stylesheet
+ // has them; a drawing sets the radio button's offset by hand if the title wraps.
+-// Not drawn: a description in plain words, which the web sets in the small style.
++// Not drawn: a description in plain words, which the web sets in the small style; the description of a disabled row,
++// which the web greys with the row; a row that holds a checkbox.
+ component ChoiceRow tokens="{ins.choices.option}"
+ description "One choice drawn as a row: a radio button, a title, what it reaches and a count. Checked, the accent's tint."
+ 
+diff -ru a/src/components/choices.css b/src/components/choices.css
+--- a/src/components/choices.css
++++ b/src/components/choices.css
+@@ -1,9 +1,10 @@
+ /*
+- * choices: a radio group drawn as rows, `<fieldset class="choices">` holding
+- * `<label>`s, each its `<input type="radio">`, a title in a `<span>`, a
+- * description in a `<small>` and, at the end, a count. The platform keeps one
+- * checked, moves it with the arrows and gives the group one tab stop; the
+- * checked row sits on the accent's tint. The legend names the group.
++ * choices: a group of radio buttons or checkboxes drawn as rows,
++ * `<fieldset class="choices">` holding `<label>`s, each its `<input>`, a title
++ * in a `<span>`, a description in a `<small>` and, at the end, a count. The
++ * platform keeps the choice and its keys; a checked row sits on the accent's
++ * tint. The legend names the group. A description breaks where it must, since
++ * a selector may have no other place to, and greys with its row.
+  *
+  * The mark and the count are level with the title's first line, as a choice's mark is with its
+  * label's, and the description sits under the title, in the same column, so that a wrapped one
+@@ -35,7 +36,12 @@
+ 
+   & > label > small {
+     grid-area: description;
++    overflow-wrap: anywhere;
+     @apply --ins-choices-option-description;
++  }
++
++  & > label:has(> input:disabled) > small {
++    color: inherit;
+   }
+ 
+   & > label > data {
+diff -ru a/src/components/choices.md b/src/components/choices.md
+--- a/src/components/choices.md
++++ b/src/components/choices.md
+@@ -1,17 +1,16 @@
+ # Choice rows
+ 
+-A radio group drawn as rows: `<fieldset class="choices">` holding `<label>`s, each its `<input type="radio">`, a title in a `<span>`, what the choice reaches in a `<small>`, and a count. It is the segmented control's pattern, rows instead of segments.
++A group of radio buttons or of checkboxes drawn as rows: `<fieldset class="choices">` holding `<label>`s, each its `<input>`, a title in a `<span>`, what the choice reaches in a `<small>`, and a count. It is the segmented control's pattern, rows instead of segments.
+ 
+ ```html
+ <fieldset class="choices">
+   <legend>Amend</legend>
+-  <label><input type="radio" name="scope" checked> <span>This paragraph</span>
++  <label><input type="radio" name="scope" value="this" checked> <span>This paragraph</span>
+     <small><code>#riepilogo-s1-p2</code></small> <data value="1">1</data></label>
+ </fieldset>
+ ```
+ 
+-- **The platform does the choice:** one checked, the arrows move it, one tab stop, the form's value.
+-- **The row is the label,** so a click anywhere on it chooses. Its states are its input's, read with `:has(> input:checked)` and `:has(> input:disabled)`: checked, the accent's tint (the description on it 4.8:1 in light, 6:1 in dark); disabled, grey; checked and disabled, the line's grey.
+-- **The layout** is a grid on the label: the radio button, the title over the description, the count at the end. The radio button and the count are level with the title's first line, and the description is in the title's column, so a title or a description that wraps stays in that column and is indented to the title, never under the radio button; a long one does not move the radio button to the middle of the row.
+-
+-Not built: rows of checkboxes, for a choice of several.
++- **The platform does the choice.** Radio buttons: one checked, the arrows move it, one tab stop. Checkboxes: several, each a tab stop, turned by Space. The form sends the values.
++- **The row is the label,** so a click anywhere on it chooses. Its states are its input's, read with `:has(> input:checked)` and `:has(> input:disabled)`: checked, the accent's tint (the description on it 4.8:1 in light, 6:1 in dark); disabled, grey, its description too; checked and disabled, the line's grey.
++- **The layout** is a grid on the label: the mark, the title over the description, the count at the end. The mark and the count are level with the title's first line, and the description is in the title's column, so a title or a description that wraps stays in that column and is indented to the title, never under the mark; a long one does not move the mark to the middle of the row, and a selector with no place to break is broken rather than widening the group.
++- **The row's name is all its words,** title, description and count, in that order. So put the words that tell the rows apart in the title.
+diff -ru a/src/components/field.css b/src/components/field.css
+--- a/src/components/field.css
++++ b/src/components/field.css
+@@ -13,6 +13,10 @@
+  * the button beside it, where the edge added to the padding would make it two
+  * pixels taller. A textarea's first line sits where an input's line does.
+  *
++ * A field is never wider than what holds it: Firefox and WebKit would let a
++ * select's longest option widen the page. A file input, which the platform
++ * draws, keeps the same rule.
++ *
+  * A disabled field's placeholder greys with its value, which it inherits.
+  */
+ 
+@@ -20,12 +24,19 @@
+ textarea,
+ select {
+   box-sizing: border-box;
++  min-inline-size: 0;
++  max-inline-size: 100%;
+   margin: 0;
+   border-style: solid;
+   outline-style: solid;
+   @apply --ins-field;
+   padding-block: calc(t(insufferable.ins.field.paddingBlock) - t(insufferable.ins.field.borderWidth));
+   padding-inline: calc(t(insufferable.ins.field.paddingInline) - t(insufferable.ins.field.borderWidth));
++}
++
++input[type=file] {
++  min-inline-size: 0;
++  max-inline-size: 100%;
+ }
+ 
+ ::placeholder {
+diff -ru a/src/components/field.md b/src/components/field.md
+--- a/src/components/field.md
++++ b/src/components/field.md
+@@ -3,10 +3,13 @@
+ The native `<input>` that takes text, `<textarea>` and `<select>`, each named by a `<label>`.
+ 
+ ```html
+-<label>Email <input type="email" required></label>
+-<label>Season <select><option>Autumn</option><option>Winter</option></select></label>
++<label>Email <input type="email" name="email" required aria-describedby="email-hint"></label>
++<small id="email-hint">Used only for the receipt.</small>
++<label>Season <select name="season"><option>Autumn</option><option>Winter</option></select></label>
+ ```
+ 
++A field without a `name` is not sent. A hint stands after the label, in view, tied by `aria-describedby`; inside the label it would become part of the field's name. A measure, 1,5 or 1.5, is a text field with `inputmode="decimal"` and a `pattern`, since a number field may send 1,5 as 15. It is sent as typed, comma or point, and the app reads both.
++
+ Its page is [`dev/field.html`](../../dev/field.html), which links back here.
+ 
+ ## Writes
+@@ -35,10 +38,13 @@
+ 
+ **A label holding its field** stacks above it, `space.1` (5 px) apart, in the label style, `typography.label`, in `color.text.1`.
+ 
++**A field is never wider than what holds it,** a file input included: a select with a long option narrows to a phone, where Firefox and WebKit would widen the page. In a crowded table a field inside its own label gives way to the words beside it; there, name the field with `aria-label`, or give it a `min-inline-size`. A row of fields that cannot wrap squeezes them until they cannot be read; let it wrap.
++
+ ## States
+ 
+ - **Invalid**, by `:user-invalid` or `aria-invalid="true"`: the edge turns `danger`, `color.danger`.
+ - **Disabled**, by `disabled` or `aria-disabled="true"`: a grey fill, `color.fill`, grey text, `color.text.disabled`, and a light edge, `color.line`. `aria-disabled` only draws it: the field still takes typing, and the app refuses it. The placeholder greys with the value, `color.text.disabled`.
++- **Held**, by `readonly`: drawn as any other. It is reached, copied and sent, and not typed in, so the words beside it say why. A `select` has no `readonly`.
+ 
+ ## Keyboard
+ 
+@@ -72,4 +78,4 @@
+ 
+ ## Not built
+ 
+-A message under a field that says why it is refused: the app writes it beside the field as it likes. Sizes.
++A message under a field that says why it is refused: the app writes it beside the field, names it in `aria-describedby`, and takes away the words and `aria-invalid` when the answer changes. A button in place of the file input: the page writes one that calls the hidden input's `click()`. Sizes.
+diff -ru a/src/components/segmented.css b/src/components/segmented.css
+--- a/src/components/segmented.css
++++ b/src/components/segmented.css
+@@ -8,15 +8,16 @@
+  * group clips the segments to its rounded corners. The legend names the group
+  * and is hidden: a fieldset's border breaks around a visible one. The group is
+  * the legend's containing block, since a hidden legend placed against the page
+- * would lie past a scrolling box that holds the group and widen the page. A
+- * segment's words wrap, and the segments stay as tall as the tallest, their
+- * ground to the edge, so the joined edges and the checked mark hold at three
+- * lines as at one.
++ * would lie past a scrolling box that holds the group and widen the page.
++ * Segments that do not fit take the next row, whole, and one longer than the
++ * group wraps its words; the segments of a row stay as tall as the tallest.
++ * Forced colours paint no ground, so there each segment shows its radio button.
+  */
+ 
+ fieldset.segmented {
+   position: relative;
+   display: inline-flex;
++  flex-wrap: wrap;
+   min-inline-size: 0;
+   max-inline-size: 100%;
+   margin: 0;
+@@ -48,5 +49,16 @@
+     margin: 0;
+     appearance: none;
+     opacity: 0;
++
++    @media (forced-colors: active) {
++      position: static;
++      appearance: auto;
++      opacity: 1;
++    }
+   }
++}
++
++/* A crowded table would otherwise make its cell as narrow as one segment, and stack them. */
++:is(td, th) fieldset.segmented {
++  flex-wrap: nowrap;
+ }
+diff -ru a/src/components/segmented.md b/src/components/segmented.md
+--- a/src/components/segmented.md
++++ b/src/components/segmented.md
+@@ -10,6 +10,8 @@
+ </fieldset>
+ ```
+ 
++One segment is `checked` in the markup: a control left empty and refused shows nothing, and a reset returns to that one. Where the segments do not say by themselves what is asked, write the question beside the control and name the group by it, with `aria-labelledby`.
++
+ Its page is [`dev/segmented.html`](../../dev/segmented.html), which links back here.
+ 
+ ## Writes
+@@ -30,7 +32,7 @@
+ 
+ ## Default
+ 
+-The group is one edge of `color.lineStrong` at `border.1` (1 px), with corners of `radius.1` (8 px), no padding and no gap: the segments touch, and the group clips them to its corners. A segment's words are in the label style, `typography.label`, in `color.text.1` on no ground, with `space.2` (8 px) across the line and `space.3` (13 px) along it. The group grows with its words, up to the width of its box; with no room, the segments narrow and their words wrap, to three lines or more. The segments stay as tall as the tallest and their ground reaches the edge, so the checked one stays whole and the edges stay joined; the radio buttons keep their place, so the arrows still move the choice. The legend's containing block is the group, so that where a scrolling box holds it, the hidden legend does not widen the page.
++The group is one edge of `color.lineStrong` at `border.1` (1 px), with corners of `radius.1` (8 px), no padding and no gap: the segments touch, and the group clips them to its corners. A segment's words are in the label style, `typography.label`, in `color.text.1` on no ground, with `space.2` (8 px) across the line and `space.3` (13 px) along it. The group grows with its words, up to the width of its box; with no room, the segments that do not fit take the next row, and one longer than the group wraps its words; in a table cell they keep one row, and it is the table that grows. The segments of a row stay as tall as the tallest; the radio buttons keep their place, so the arrows still move the choice. The legend's containing block is the group, so that where a scrolling box holds it, the hidden legend does not widen the page.
+ 
+ ## States
+ 
+@@ -38,6 +40,7 @@
+ - **Under the pointer** a segment shows the fill, `color.fill`, and the checked one the strong accent, `color.accentStrong`.
+ - **Held down** (`:active`) a segment takes the deep fill, `color.fillDeep`, as a button does, and the checked one the deep accent, `color.accentDeep`.
+ - **Disabled**, a segment keeps no ground and greys its words, `color.text.disabled`; a checked one that is disabled, as in a disabled fieldset, keeps the line's grey ground, `color.line`, so the choice still shows.
++- **In forced colours** no ground is painted, so each segment shows its radio button, and the platform's dot marks the choice. A disabled group greys the radio buttons and not the words.
+ 
+ ## Keyboard
+ 
+@@ -74,4 +77,4 @@
+ 
+ ## Not built
+ 
+-Sizes. A visible legend: the group's name is hidden, and a label shown beside it is the page's. A single word longer than its segment: it is not broken, and the group clips it.
++Sizes. A visible legend: the group's name is hidden, and a label shown beside it is the page's. A single word longer than the group: it is not broken, and the group clips it. A refused look: a segmented control starts with a choice.
+diff -ru a/tokens/choice.tokens.json b/tokens/choice.tokens.json
+--- a/tokens/choice.tokens.json
++++ b/tokens/choice.tokens.json
+@@ -31,6 +31,17 @@
+     },
+     "checkbox": {
+       "$description": "A native checkbox or radio button, drawn by the platform in the accent.",
++      "$extensions": {
++        "com.toghen": {
++          "css": {
++            "parts": {
++              "validity": {
++                "invalid": ":is(:user-invalid, [aria-invalid=true], [role=radiogroup][aria-invalid=true] [type=radio])"
++              }
++            }
++          }
++        }
++      },
+       "accentColor": {
+         "$value": "{ins.color.accent}"
+       },
+diff -ru a/tokens/choices.tokens.json b/tokens/choices.tokens.json
+--- a/tokens/choices.tokens.json
++++ b/tokens/choices.tokens.json
+@@ -1,12 +1,12 @@
+ {
+   "ins": {
+     "choices": {
+-      "$description": "Choice rows: fieldset class=choices holding labels, each a radio button, a title, a description in small and a count. The checked row sits on the accent's tint.",
++      "$description": "Choice rows: fieldset class=choices holding labels, each a radio button or a checkbox, a title, a description in small and a count. The checked row sits on the accent's tint.",
+       "gap": {
+         "$value": "{ins.space.1}"
+       },
+       "option": {
+-        "$description": "One row: a label holding its radio button. Its states are its input's.",
++        "$description": "One row: a label holding its radio button or checkbox. Its states are its input's.",
+         "$extensions": {
+           "com.toghen": {
+             "css": {

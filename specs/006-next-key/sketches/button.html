@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<script type="module" src="../../../dist/components/icon.js"></script>
+
+<!-- The proposal. The @scope is only this page's way of showing both.
+     In src/components/button.css the same declarations stand inside the button's own rule, whose selector changes too;
+     that change cannot be seen here except in Firefox, in the last pair. The whole change is notes/elements/button.patch. -->
+<style id="proposed">
+  @layer ins.components {
+    @scope (.after) {
+      button[aria-busy='true'] > * {
+        visibility: visible;
+        opacity: 0;
+      }
+
+      button[aria-busy='true']::after {
+        color: initial;
+      }
+
+      button[aria-label]:has(> insufferable-icon) {
+        flex: none;
+      }
+
+      @media (forced-colors: active) {
+        button[aria-busy='true']::after {
+          border-block-end-style: none;
+        }
+
+        button[aria-pressed='true'] {
+          position: relative;
+
+          &::before {
+            content: '';
+            position: absolute;
+            inset: calc(2 * var(--ins-border-1));
+            border: calc(2 * var(--ins-border-1)) solid currentColor;
+            border-radius: inherit;
+          }
+        }
+      }
+    }
+  }
+</style>
+
+<!-- This page's own layout, and one imitation: forced colours, the after with the same shapes. -->
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ins-space-4); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--ins-space-2); }
+  .head { display: flex; align-items: center; justify-content: space-between; inline-size: 16rem; }
+  .head h3 { margin: 0; white-space: nowrap; }
+  .forced { padding: var(--ins-space-2); background: Canvas; }
+  .forced button { color: ButtonText !important; background: ButtonFace !important; border-color: ButtonBorder !important; }
+  .forced button::after { border-color: ButtonText !important; }
+  .after .forced button[aria-busy]::after { border-block-end-style: none; }
+  .after .forced button[aria-pressed='true'] { position: relative; }
+  .after .forced button[aria-pressed='true']::before { content: ''; position: absolute; inset: 2px; border: 2px solid ButtonText; border-radius: inherit; }
+</style>
+
+<h1>Button</h1>
+<p>Each pair holds the same markup. On the left, the kit as it is; on the right, with the proposal.</p>
+
+<h2>What is it called while it waits?</h2>
+<p>The two look alike. The difference is in the name, which the browser's accessibility inspector shows: on the left the title, on the right the word.</p>
+<div class="both"><div class="before">
+  <button type="button" title="What is running" aria-busy="true"><insufferable-icon name="info-circle"></insufferable-icon> <span>Status</span></button>
+</div></div>
+
+<h2>A close button beside a title that wants the whole row</h2>
+<div class="both"><div class="before">
+  <div class="head"><h3>Discard the draft and all of it?</h3><button type="button" class="plain" aria-label="Close"><insufferable-icon name="x"></insufferable-icon></button></div>
+</div></div>
+
+<h2>In forced colours, imitated</h2>
+<p>Bold and its icon are pressed, Italic and its icon are not, and the last button waits. The true mode is in the browser's developer tools, under Rendering, “forced-colors: active”.</p>
+<div class="both"><div class="before">
+  <div class="forced row">
+    <button type="button" aria-pressed="true">Bold</button>
+    <button type="button" aria-pressed="false">Italic</button>
+    <button type="button" class="plain" aria-label="Bold" aria-pressed="true"><insufferable-icon name="bold"></insufferable-icon></button>
+    <button type="button" class="plain" aria-label="Italic" aria-pressed="false"><insufferable-icon name="italic"></insufferable-icon></button>
+    <button type="button" aria-busy="true"><span>Save</span></button>
+  </div>
+</div></div>
+
+<h2>One long label, wrapped by the page</h2>
+<p>Not part of the change. The two declarations are the page's own, on the button that needs them.</p>
+<div style="inline-size: 12rem"><button type="button" class="solid" style="white-space: normal; max-inline-size: 100%">Save the draft and send it to the whole kitchen</button></div>
+
+<h2>In a shadow root</h2>
+<p>In Firefox, the button on the left is the browser's own. Elsewhere the two are alike. This pair fetches the stylesheet, so it needs a server.</p>
+<div class="both"><div id="shipped-root"></div><div id="proposed-root"></div></div>
+
+<script type="module">
+  // The right side is a copy of the left, so the content is the same by construction.
+  for (const before of document.querySelectorAll('.before')) {
+    const after = before.cloneNode(true);
+    after.className = 'after';
+    before.after(after);
+  }
+
+  // The scope's limit becomes a :not() that weighs nothing; the scope itself is left with no limit, which Firefox accepts.
+  const css = await (await fetch('../../../dist/insufferable.css')).text();
+  const limit = 'insufferable-tabs, insufferable-menu, th[aria-sort], insufferable-calendar td';
+  const proposed = css.replace(`@scope (:root, :host) to (${limit}) {\n    button {`, `@scope (:root, :host) {\n    button:where(:not(:is(${limit}) *)) {`);
+  for (const [id, text] of [['shipped-root', css], ['proposed-root', proposed]]) {
+    const root = document.getElementById(id).attachShadow({ mode: 'open' });
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(text);
+    root.adoptedStyleSheets = [sheet];
+    root.innerHTML = '<button type="button">Keep it</button>';
+  }
+</script>
+</html>

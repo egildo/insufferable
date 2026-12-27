@@ -1,0 +1,32 @@
+diff --git a/dev/card.html b/dev/card.html
+index f41a482..2d1cb21 100644
+--- a/dev/card.html
++++ b/dev/card.html
+@@ -14,6 +14,6 @@
+   <article class="card" aria-labelledby="quince">
+-    <h2 id="quince">Quince paste</h2>
++    <h2 id="quince"><a href="#quince">Quince paste</a></h2>
+     <p>Quinces are hard and sour raw, and turn rose-red and fragrant when cooked long.</p>
+     <p class="row"><small class="tag">Preserve</small> <small class="tag">Autumn</small></p>
+-    <p class="row"><button class="solid">Open</button> <button>Share</button></p>
++    <p class="row"><button type="button" id="share-quince" aria-labelledby="share-quince quince">Share</button></p>
+   </article>
+diff --git a/src/components/card.md b/src/components/card.md
+index 3b46aec..b3ad8c6 100644
+--- a/src/components/card.md
++++ b/src/components/card.md
+@@ -15,4 +15,12 @@ A surface that holds its own content: `<section class="card">`, `<article class=
+ - **A heading after a card keeps a gap** (`ins.card.followed`), since the card's own children carry no margin to leave one.
+-- **A card that stands for a region** is named by its heading, `aria-labelledby`.
+-- **Not interactive.** A card that is a link or a button is a link or a button that holds a card's content; that is the app's.
++- **Which element.** One of many of a kind is an `<article>`. A part of the page that you would list in its contents is a `<section>`, named by its heading with `aria-labelledby`. Anything else is a `<div>`. Where it matters how many there are, put each card in the item of a list, `<ul>`, `<li>`, `<article class="card">`: the items are counted, and the cards do not join. The page takes off the list's bullets, its indent and its margin, and then writes `role="list"`, since WebKit does not count a list without bullets.
++- **The title is the link.** A card is not itself a link or a button. When it has something else to press, only its title can be the link, since a button may not stand inside one; and forty buttons called “Share” need forty names, each made of its own word and the title:
++
++```html
++<article class="card" aria-labelledby="paste">
++  <h2 id="paste"><a href="/recipes/paste">Quince paste</a></h2>
++  <p>Set hard, cut in squares.</p>
++  <p><button type="button" id="share-paste" aria-labelledby="share-paste paste">Share</button></p>
++</article>
++```
+ 

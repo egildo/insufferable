@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popover, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal. Lift what is inside the layer into src/components/popover.css.
+     The gap and the width are t(insufferable.ins.popover.marginBlock) and t(insufferable.ins.popover.maxInlineSize) there. -->
+<style id="proposed">
+  @layer ins.components {
+    :is(div, section)[popover] {
+      overflow-wrap: anywhere;
+      inline-size: max-content;
+      max-inline-size: min(var(--ins-popover-max-inline-size, var(--ins-size-measure-3)), calc(100dvw - 2 * var(--ins-popover-margin-block, var(--ins-space-1))));
+      max-block-size: calc(100dvh - 2 * var(--ins-popover-margin-block, var(--ins-space-1)));
+    }
+
+    @supports (position-area: block-end) {
+      :is(div, section)[popover] {
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, block-end, block-start;
+      }
+    }
+  }
+</style>
+
+<!-- This page's own layout. -->
+<style>
+  body { max-inline-size: 62rem; margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: flex; flex-wrap: wrap; gap: var(--ins-space-4); }
+  figure { margin: 0; }
+  figcaption { margin-block-end: var(--ins-space-1); color: var(--ins-color-text-2); }
+  iframe { display: block; border: 1px dashed var(--ins-color-text-2); }
+</style>
+
+<h1>Popover</h1>
+<p>Each dashed box is a window of its own, with the popover already open.</p>
+
+<h2>A phone, the button in the middle</h2>
+<p>Before, the panel is squeezed into the room on one side of its button. After, it stands across it.</p>
+<template data-title="A phone, the button in the middle" data-size="390 420">
+  <div style="position: absolute; inset-inline-start: 170px; inset-block-start: 8px"><button type="button" data-opens>Batch?</button></div>
+  <div popover="manual" role="group" aria-labelledby="t">
+    <h3 id="t">What a batch is</h3>
+    <p>A batch is what goes into the pan at one time, and it is never more than four kilos of fruit. More than that will not boil fast enough to set.</p>
+    <p>Two batches cooked one after the other keep their colour better than one large one.</p>
+    <button type="button">Show the table</button>
+  </div>
+</template>
+
+<h2>A page at 400%</h2>
+<p>The window is 320 by 256 px. Before, the panel runs out of it. After, it stays inside and scrolls; it covers its button until it closes.</p>
+<template data-title="A page at 400%" data-size="320 256">
+  <div style="position: absolute; inset-inline-start: 130px; inset-block-start: 8px"><button type="button" data-opens>Batch?</button></div>
+  <div popover="manual" role="group" aria-labelledby="t">
+    <h3 id="t">What a batch is</h3>
+    <p>A batch is what goes into the pan at one time, and it is never more than four kilos of fruit. More than that will not boil fast enough to set.</p>
+    <p>Two batches cooked one after the other keep their colour better than one large one.</p>
+    <button type="button">Show the table</button>
+  </div>
+</template>
+
+<h2>An ordinary window</h2>
+<p>Nothing moves.</p>
+<template data-title="An ordinary window" data-size="600 320">
+  <div style="position: absolute; inset-inline-start: 8px; inset-block-start: 8px"><button type="button" data-opens>Batch?</button></div>
+  <div popover="manual" role="group" aria-labelledby="t">
+    <h3 id="t">What a batch is</h3>
+    <p>A batch is what goes into the pan at one time, and it is never more than four kilos of fruit. More than that will not boil fast enough to set.</p>
+    <p>Two batches cooked one after the other keep their colour better than one large one.</p>
+    <button type="button">Show the table</button>
+  </div>
+</template>
+
+<script>
+  // Every case is one piece of markup, opened twice, each time in a small window of its own: the kit as it is, then with the proposal added.
+  const proposed = document.getElementById('proposed').textContent;
+  for (const from of document.querySelectorAll('template')) {
+    const both = document.createElement('div');
+    both.className = 'both';
+    for (const when of ['Before', 'After']) {
+      const figure = document.createElement('figure'), caption = document.createElement('figcaption'), frame = document.createElement('iframe');
+      caption.textContent = when;
+      [frame.width, frame.height] = from.dataset.size.split(' ');
+      frame.title = `${from.dataset.title}, ${when.toLowerCase()}`;
+      frame.srcdoc = `<!doctype html><html lang="en"><link rel="stylesheet" href="${document.querySelector('link').href}"><style>${when === 'After' ? proposed : ''}</style><style>body { margin: 0; }</style>${from.innerHTML}`;
+      frame.addEventListener('load', () => {
+        const page = frame.contentDocument, panel = page.querySelector('dialog, [popover]');
+        if (panel.localName === 'dialog') panel.showModal();
+        else panel.showPopover({ source: page.querySelector('[data-opens]') });
+        panel.scrollTop = Number(from.dataset.scroll ?? 0);
+      });
+      figure.append(caption, frame);
+      both.append(figure);
+    }
+    from.after(both);
+  }
+</script>
+</html>

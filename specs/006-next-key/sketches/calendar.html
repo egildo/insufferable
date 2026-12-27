@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal, drawn with the scales. The rules to build, on the calendar's own tokens, are in elements/values.patch. -->
+<style id="proposed">
+  @layer ins.components {
+    @scope (.after) {
+      insufferable-calendar td > button { border-style: none; }
+      insufferable-calendar td > button:is([aria-current=date], [aria-selected=true] > *) { border-style: solid; }
+      insufferable-calendar [aria-selected=true] > button:not([aria-current=date]) { border-width: var(--ins-border-2); }
+    }
+  }
+</style>
+
+<!-- This page's own layout and its imitation of forced colours: grounds go, and every edge and outline is drawn, clear or not. -->
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ins-space-4); align-items: start; }
+  .both > ::before { display: block; margin-block-end: var(--ins-space-2); font: var(--ins-typography-label); }
+  .before::before { content: 'Before'; }
+  .after::before { content: 'After'; }
+  .forced { padding: var(--ins-space-3); background: Canvas; }
+  .forced * { color: CanvasText !important; border-color: CanvasText !important; background: Canvas !important; }
+</style>
+
+<h1>Calendar</h1>
+<p>Drawn here without the script. The 15th is chosen and the 27th is today. The change of keys has nothing to look at.</p>
+
+<h2>In forced colours, imitated</h2>
+<p>With the shared rule for the focus ring taken as built. The true mode is in the browser's developer tools, under Rendering, “forced-colors: active”.</p>
+<div class="both"><div class="before"><div class="forced">
+  <insufferable-calendar><header><button type="button" class="plain" aria-label="Previous month">‹</button><h2>December 2026</h2><button type="button" class="plain" aria-label="Next month">›</button></header><table role="grid"><thead><tr><th scope=col>M</th><th scope=col>T</th><th scope=col>W</th><th scope=col>T</th><th scope=col>F</th><th scope=col>S</th><th scope=col>S</th></tr></thead><tbody><tr><td></td><td role="gridcell" aria-selected="false"><button type="button">1</button></td><td role="gridcell" aria-selected="false"><button type="button">2</button></td><td role="gridcell" aria-selected="false"><button type="button">3</button></td><td role="gridcell" aria-selected="false"><button type="button">4</button></td><td role="gridcell" aria-selected="false"><button type="button">5</button></td><td role="gridcell" aria-selected="false"><button type="button">6</button></td></tr><tr><td role="gridcell" aria-selected="false"><button type="button">7</button></td><td role="gridcell" aria-selected="false"><button type="button">8</button></td><td role="gridcell" aria-selected="false"><button type="button">9</button></td><td role="gridcell" aria-selected="false"><button type="button">10</button></td><td role="gridcell" aria-selected="false"><button type="button">11</button></td><td role="gridcell" aria-selected="false"><button type="button">12</button></td><td role="gridcell" aria-selected="false"><button type="button">13</button></td></tr><tr><td role="gridcell" aria-selected="false"><button type="button">14</button></td><td role="gridcell" aria-selected="true"><button type="button">15</button></td><td role="gridcell" aria-selected="false"><button type="button">16</button></td><td role="gridcell" aria-selected="false"><button type="button">17</button></td><td role="gridcell" aria-selected="false"><button type="button">18</button></td><td role="gridcell" aria-selected="false"><button type="button">19</button></td><td role="gridcell" aria-selected="false"><button type="button">20</button></td></tr><tr><td role="gridcell" aria-selected="false"><button type="button">21</button></td><td role="gridcell" aria-selected="false"><button type="button">22</button></td><td role="gridcell" aria-selected="false"><button type="button">23</button></td><td role="gridcell" aria-selected="false"><button type="button">24</button></td><td role="gridcell" aria-selected="false"><button type="button">25</button></td><td role="gridcell" aria-selected="false"><button type="button">26</button></td><td role="gridcell" aria-selected="false"><button type="button" aria-current=date>27</button></td></tr><tr><td role="gridcell" aria-selected="false"><button type="button">28</button></td><td role="gridcell" aria-selected="false"><button type="button">29</button></td><td role="gridcell" aria-selected="false"><button type="button">30</button></td><td role="gridcell" aria-selected="false"><button type="button">31</button></td><td></td><td></td><td></td></tr></tbody></table></insufferable-calendar>
+</div></div></div>
+
+<h2>In the kit's own colours</h2>
+<p>No pixel differs.</p>
+<div class="both"><div class="before">
+  <insufferable-calendar><header><button type="button" class="plain" aria-label="Previous month">‹</button><h2>December 2026</h2><button type="button" class="plain" aria-label="Next month">›</button></header><table role="grid"><thead><tr><th scope=col>M</th><th scope=col>T</th><th scope=col>W</th><th scope=col>T</th><th scope=col>F</th><th scope=col>S</th><th scope=col>S</th></tr></thead><tbody><tr><td></td><td role="gridcell" aria-selected="false"><button type="button">1</button></td><td role="gridcell" aria-selected="false"><button type="button">2</button></td><td role="gridcell" aria-selected="false"><button type="button">3</button></td><td role="gridcell" aria-selected="false"><button type="button">4</button></td><td role="gridcell" aria-selected="false"><button type="button">5</button></td><td role="gridcell" aria-selected="false"><button type="button">6</button></td></tr><tr><td role="gridcell" aria-selected="false"><button type="button">7</button></td><td role="gridcell" aria-selected="false"><button type="button">8</button></td><td role="gridcell" aria-selected="false"><button type="button">9</button></td><td role="gridcell" aria-selected="false"><button type="button">10</button></td><td role="gridcell" aria-selected="false"><button type="button">11</button></td><td role="gridcell" aria-selected="false"><button type="button">12</button></td><td role="gridcell" aria-selected="false"><button type="button">13</button></td></tr><tr><td role="gridcell" aria-selected="false"><button type="button">14</button></td><td role="gridcell" aria-selected="true"><button type="button">15</button></td><td role="gridcell" aria-selected="false"><button type="button">16</button></td><td role="gridcell" aria-selected="false"><button type="button">17</button></td><td role="gridcell" aria-selected="false"><button type="button">18</button></td><td role="gridcell" aria-selected="false"><button type="button">19</button></td><td role="gridcell" aria-selected="false"><button type="button">20</button></td></tr><tr><td role="gridcell" aria-selected="false"><button type="button">21</button></td><td role="gridcell" aria-selected="false"><button type="button">22</button></td><td role="gridcell" aria-selected="false"><button type="button">23</button></td><td role="gridcell" aria-selected="false"><button type="button">24</button></td><td role="gridcell" aria-selected="false"><button type="button">25</button></td><td role="gridcell" aria-selected="false"><button type="button">26</button></td><td role="gridcell" aria-selected="false"><button type="button" aria-current=date>27</button></td></tr><tr><td role="gridcell" aria-selected="false"><button type="button">28</button></td><td role="gridcell" aria-selected="false"><button type="button">29</button></td><td role="gridcell" aria-selected="false"><button type="button">30</button></td><td role="gridcell" aria-selected="false"><button type="button">31</button></td><td></td><td></td><td></td></tr></tbody></table></insufferable-calendar>
+</div></div>
+
+<script>
+  // The right side is a copy of the left, so the content is the same by construction.
+  for (const before of document.querySelectorAll('.before')) {
+    const after = before.cloneNode(true);
+    after.className = 'after';
+    before.after(after);
+  }
+</script>
+</html>

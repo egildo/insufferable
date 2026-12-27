@@ -1,0 +1,63 @@
+# Handed over: keep-this-beside-me
+
+What the Opus lead of this recipe reported when it finished, copied from the log of the run. The [recipe](../../recipes/keep-this-beside-me.md) went through a review afterwards, so where they differ the recipe wins. Paths are from `specs/006-next-key/`.
+
+The recipe is repaired: recipes/keep-this-beside-me.md. It is now 2,226 words without code, up from 1,962, because the strangers' gaps needed words. That is over the 1,800 guide.
+
+**The deciding fact is unchanged:** does the person need the page while they read or write in the panel? If they do, nothing may lie over it unasked: an `aside` in the flow, or a pane of the shell. If they do not, a modal dialog drawn as the drawer. The near miss is putting a panel away (hiding keeps everything) against throwing it away (removing or replacing may lose words).
+
+**What the strangers found.** I reran both of their probes and their failures came out again. These are repaired in the printed page, and in the specimens wherever they hold the same code:
+- **Heading under a header that stays:** the script now asks what is drawn where the heading should be, not only whether it is inside the window. The page must still clear its own bars, and the recipe says how. Tried with a bar at the top and one at the bottom, wide and narrow.
+- **Another button in a row:** only a button that controls the panel opens it.
+- **The same batch listed twice, or the list drawn again:** notes are kept by the batch's address, so the note survives. After a redraw Close goes to the filter instead of dropping the focus. It still does not find the row, and the recipe says so.
+- **A row hidden by CSS:** Close asks whether the row is drawn. The drawer now prints the one rule that filters.
+- **Narrowing while typing:** the note is brought back into view (30 of 30 loads in each engine, 0 of 30 without the lines).
+- **Two closed panes with empty required fields:** Save opens the pane of the first such field only.
+- **Smaller ones:** a click in WebKit now leaves the focus on the button, the filter no longer matches the word 'Show', and a very long name no longer runs past the window.
+- **The shell could not be built from the text:** the builder's guess failed because his dock was a plain `nav`, while the kit's toolbar is what opens the pane. The recipe now prints the shell's whole body and names the scripts it needs. My probe builds a page from that print alone, on the kit as shipped, and Close, Wider and the empty-Name case work at the widths where they apply.
+
+**Where the recipe now says it ends:**
+- By keyboard, the note of batch 3 of 25 is 46 presses of Tab away. If people open the panel mostly to write, take them to its heading at every width (reasoned, not run at wide width).
+- Enter in a filter inside a form sends the form, so keep the filter outside.
+- Showing another record and returning keeps the words, not the caret or undo.
+
+**Recommended, and the price:** an `aside` with `hidden` on an ordinary page, for a short script and a journey down and back on a narrow screen. In the shell, the pane that holds the focus opens over the document when the window narrows, for fifteen lines in the built `shell.js` and one Escape for the person. Narrower and Wider stay in the page's markup.
+
+**Evidence:** the final runs of the specimen probe and the shell probe pass in Playwright's Chromium 153, Firefox 155 and WebKit 26.6. The probes for width, travel, the three ways, closing and the WebKit states were not rerun; I did not change what they test. Installed Safari, a phone, screen readers and input methods are untested. `dist/` was only read, and nothing was committed.
+
+**The strangers' two probes now stop with an error**, because they test the earlier text. I left them as their record. Most of their cases, including every break, are now in the specimen probe.
+
+**Files changed, under :** recipes/keep-this-beside-me.md, recipes/keep-this-beside-me.html, recipes/keep-this-beside-me-shell.html, probes/recipe-keep-this-beside-me-specimen.mjs. The 30-load count of the narrowing repair came from a temporary script that is not in the folder; the specimen probe checks the same thing once per page.
+
+For the author:
+
+- When the window narrows, may the side pane that holds the focus stay open over the document? This amends the ruling of 30 October, 'The narrow shell'. Recommendation: yes, opened at once as an ordinary popover, with Escape going to its dock button. It keeps the focus, word and caret in the three engines. Price: fifteen lines in the built shell.js, and at 900 px 322 of the document's 714 px are covered until one Escape, even for someone who had only chosen something in the pane. If that proves the common case, limit it to a focused field.
+- Do Wider and Narrower belong to the splitter, or to each page's markup? WCAG 2.5.7 (level AA) requires a way without dragging, and today a click on the splitter moves nothing. Recommendation: page markup now, shown in the shell's example, and part of the splitter once a second app writes them. Price: until then each app carries about ten lines, and practical-pig and tabularius lack the alternative.
+- Should the shell's example have a skip link? Recommendation: no. On dev/shell.html it saved one press of Tab, and the way back to the structure was two. If an app wants one, it must use the recipe's click handler, because a plain link overwrites the state that tabularius and practical-pig keep after the #. Count again on practical-pig, whose panes hold more controls.
+- When a panel opens beside a list, should the focus stay on the row or go to the panel? Recommendation: stay, because the person goes on with the list. Price: by keyboard the note of batch 3 of 25 is 46 presses of Tab away. Where an app's people open the panel mostly to write, take them to its heading at every width; that is one word changed in the recipe's script.
+
+For the elements:
+
+- Shell, change (waiting on the author): show the pane that holds the focus as a popover in the same step as narrowing, send Escape to its dock button, and keep the field focused on widening. The five replacements are in probes/recipe-keep-this-beside-me-lead-shell.mjs, run beside the shipped shell in three engines and rerun after this repair. Remaining flaw: a pane opened by its button still sends `change` on a half-written word when the window widens. The narrowing scout also saw WebKit move a contenteditable caret to the start after a refocus; that was not tried on this version.
+- Shell, repair (independent of the ruling): keep `this.#internals.states` in a field. In Playwright's WebKit 26.6 a set read afresh had forgotten its contents in 59 of 60 loads, a held one in 0 of 60, and `:state()` in CSS was never lost. This explains the shell staying narrow after widening (reasoned). Evidence: probes/recipe-keep-this-beside-me-lead-states.mjs. Installed Safari unknown.
+- Shell, documentation: a field in a hidden pane still belongs to its form. A filled one is sent, and an empty required one stops Submit with only a console message. Add the recipe's `invalid` listener to the example, in its repaired form: it must act on the form's first invalid field only. The earlier version opened every pane in turn, and below 987 px the last one closed the one that mattered; in WebKit the focus stayed on Save. Evidence: the breaker's note, notes/recipes/keep-this-beside-me-broken.md, for the failure, and probes/recipe-keep-this-beside-me-specimen.mjs, 'two panes', for the repair, on the shipped shell.
+- Shell and toolbar, documentation: say in shell.md that the toolbar script is what opens and closes the panes. shell.md shows the dock as a toolbar and says 'its dock opens it', but a stranger working from the recipe wrote a plain `nav` of disclosure buttons, and nothing opened or closed. Evidence: notes/recipes/keep-this-beside-me-built.md, and `showPopover` and `--expand` in src/components/toolbar.ts.
+- Toolbar, repair: Escape in a pane opened by its dock button makes the toolbar call `showPopover` while the popover is closing, which throws a page error in all three engines. The focus still reaches the button. Evidence: probes/recipe-keep-this-beside-me-lead-shell.mjs, 'opened by its button, Escape', seen again in this rerun.
+- Splitter, change or compose: a click or tap moves nothing, yet sends `change` (`#onPointerup` in src/components/splitter.ts). Setting `.value` sends nothing, so buttons must send `input` and `change` themselves. Steps of 20 are 58 px, five from narrowest (233 px) to widest (521 px). Do not disable a button at its limit, since the focus then drops. Evidence: probes/recipe-keep-this-beside-me-width.mjs.
+- dev/shell.html, repair: the Styles pane and its splitter have no accessible name, because `styles-title` does not exist. Moving that id to the tabs strip names both; `aria-label` on the pane names only the pane. Evidence: probes/recipe-keep-this-beside-me-travel.mjs, case names.
+- dev/studio.html, repair: Close Styles names no target. The recipe's Close presses the dock's button, respects a refusal, and then focuses that button; tested wide and narrow, the refusal at wide width on the altered shell only. The fault itself comes from the map and was not rechecked here.
+- Drawer, documentation: drawer.md recommends a drawer opened with `show()` for a panel the page can be read beside. The map saw it cover the records at 390 px. A plain dialog opened with `show()` took the focus from the list at every width, and its Close returned to the first row after a second had been pressed. Point to an `aside` instead. Evidence: probes/recipe-keep-this-beside-me-ways.mjs.
+
+For its neighbours:
+
+- Put me back where I was: ask `opener.checkVisibility()` before returning the focus. It is false when the row is filtered out, hidden by a rule of CSS, or no longer in the page, so one test covers all three. Asking only for `hidden` dropped the focus to the body when CSS did the filtering (observed by the builder, repaired and observed here).
+- Put me back where I was: when a popover is closed by Escape, Chromium and WebKit still name the hidden field as `document.activeElement` at the `toggle` event; only Firefox already says body. A test for 'the focus is on the body' therefore misses the loss at that moment. Ask whether the person was inside at `beforetoggle`.
+- Put me back where I was: in WebKit, a drawer opened by a mouse click returns the focus to the body, not to its button (observed by the builder). This recipe links there for the cure, which that recipe already gives.
+- Any recipe that asks 'can the person see it?': a rectangle inside the window may still lie under a sticky header. `document.elementFromPoint` answers the real question. `scroll-padding-block` must be a little more than the bar: set to exactly its height, WebKit left a sliver of the heading under the bottom bar (observed).
+- Take it away, and let me have it back: replacing a panel's contents with the next record loses what was typed unless it is kept for each record. Keep it by the record's address and not on the row, or a second copy of the row or a redraw loses it. The words come back, the caret and undo do not. Hiding loses nothing, except undo in Firefox. BelType writes first and asks only about text the document could not take (read).
+- I pressed it. Did it take?: the note in this recipe's page lives only as long as the page, and the recipe sends the reader there for sending it. A Submit stopped by a field in a closed pane also looks like a press that did nothing.
+- It said no: the `invalid` event fires for every refused field, so a handler that opens, scrolls or moves anything must act for the form's first invalid field only. That recipe also has an `invalid` listener and mentions a required field in a closed panel.
+- A place, an answer or a view: a plain link to a fragment overwrites the state that tabularius and practical-pig keep after the #. Tabularius then loses the selection at once; practical-pig loses the view on reload (observed on copies of that code).
+- Map, 'What is left when the place goes?': two statements need amending. The `showPopover` error on Escape also occurs in Playwright's WebKit. The return to the dock after Escape, which the row says 'still has to be written', now exists in a tested form.
+- Any element that keeps its memory in custom states and reads `internals.states` afresh is exposed to the same WebKit fault. I checked only the shell, so phase 2 should search src/components for other uses.
+- For the integrator: notes/recipes/keep-this-beside-me-built.mjs and probes/recipe-keep-this-beside-me-break.mjs test the earlier text and now stop with an error. I did not edit them.

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal. The first two rules go into src/components/shell.css, in the ins.components layer. Of the first only the
+     selector is new: it takes the place of `insufferable-shell > main.pane ~ aside.pane:popover-open`, and the values stay as
+     they are written there. The last is a line an app with a pane at each side writes itself. -->
+<style id="proposed">
+  @layer ins.components {
+    insufferable-shell > :where(main.pane) ~ aside.pane:popover-open {
+      inset-inline-start: auto;
+      inset-inline-end: calc(var(--ins-space-3) + var(--ins-size-dock) + 2 * var(--ins-space-1) + 2 * var(--ins-border-1) + var(--ins-space-3));
+    }
+
+    insufferable-toolbar.dock {
+      max-block-size: 100%;
+      overflow: auto;
+    }
+  }
+
+  insufferable-shell { --ins-size-shell-narrow: 74rem; }
+</style>
+
+<!-- This page's own layout. -->
+<style>
+  body { max-inline-size: 72rem; margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: flex; flex-wrap: wrap; gap: var(--ins-space-4); }
+  .both figure { margin: 0; }
+  iframe { display: block; border: var(--ins-border-1) solid var(--ins-color-line); }
+</style>
+
+<h1>Shell</h1>
+<p>Each pair is one page, in two small windows, drawn at half its size or a little more. First the kit as it is, then the proposal. This page needs a server, because the shell's script does not run from a file.</p>
+<noscript>These pictures are live windows, and need JavaScript.</noscript>
+
+<h2>A pane at each side, in a window 1013 px wide</h2>
+<p>The document is what she came to read. In the second window the panes wait behind their buttons, as they do in any narrow window.</p>
+<div class="both" data-width="1013" data-height="560" data-scale="0.52"></div>
+
+<h2>Ten buttons in a dock, in a window 420 px high</h2>
+<p>The second dock scrolls.</p>
+<div class="both" data-width="900" data-height="420" data-scale="0.58" data-dock="10"></div>
+
+<h2>The pane of the far side, on a phone</h2>
+<p>A sheet is as wide as the screen.</p>
+<div class="both" data-width="390" data-height="560" data-scale="0.7" data-press="styles"></div>
+
+<h2>The window was made narrow while she was typing</h2>
+<p>This one waits on the author, and is made by the script, not by the rules above. The second window imitates it: the pane she types in lies over the document, and the caret is still in the field.</p>
+<div class="both" data-width="860" data-height="560" data-scale="0.6" data-after="structure"></div>
+
+<template id="page">
+  <style>
+    html, body { block-size: 100%; margin: 0; max-inline-size: none; overflow: hidden; }
+    insufferable-shell { block-size: 100%; }
+  </style>
+  <insufferable-shell>
+    <insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Left panes">
+      <button type="button" aria-expanded="true" aria-controls="structure"><insufferable-icon name="list-tree"></insufferable-icon> Structure</button>
+    </insufferable-toolbar>
+    <aside class="pane" id="structure" aria-labelledby="structure-title">
+      <header><h2 id="structure-title">Structure <data value="3">3</data></h2></header>
+      <label>Name of the chapter <input id="name" value="The second bru"></label>
+      <p>Quince paste</p><p>Cotognata</p><p>Membrillo</p>
+    </aside>
+    <insufferable-splitter aria-controls="structure" aria-label="Structure"></insufferable-splitter>
+    <main class="pane" aria-labelledby="doc-title">
+      <header><h1 id="doc-title">Quince paste</h1></header>
+      <p>Peel the quinces and core them. Keep the peel and the cores, tied in a cloth: they hold what makes the paste set. Boil all of it until a fork goes through.</p>
+      <p>Weigh the pulp, and add as much sugar, or a little less. Stir over a low flame until the spoon leaves a road behind it.</p>
+    </main>
+    <insufferable-splitter aria-controls="styles" aria-label="Styles"></insufferable-splitter>
+    <aside class="pane" id="styles" aria-labelledby="styles-title">
+      <header><h2 id="styles-title">Styles</h2></header>
+      <label>Size of the text <input value="11"></label>
+      <label>Space between lines <input value="14.63"></label>
+    </aside>
+    <insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Right panes">
+      <button type="button" aria-expanded="true" aria-controls="styles"><insufferable-icon name="palette"></insufferable-icon> Styles</button>
+    </insufferable-toolbar>
+  </insufferable-shell>
+</template>
+
+<script type="module">
+  const proposed = document.getElementById('proposed').outerHTML
+  const page = document.getElementById('page').innerHTML
+  const kit = '<link rel="stylesheet" href="../../../dist/insufferable.css">'
+  const scripts = ['toolbar', 'splitter', 'shell', 'icon'].map((name) => `<script type="module" src="../../../dist/components/${name}.js"><\/script>`).join('')
+
+  function drop(sheet, words) {
+    for (let n = sheet.cssRules.length; n--;) {
+      const rule = sheet.cssRules[n]
+      if (rule.selectorText?.endsWith(words)) sheet.deleteRule(n)
+      else if (rule.cssRules && !rule.selectorText) drop(rule, words)
+    }
+  }
+
+  for (const both of document.querySelectorAll('.both')) {
+    const { width, height, scale, dock, press, after } = both.dataset
+    for (const side of ['Before', 'After']) {
+      const frame = document.createElement('iframe')
+      Object.assign(frame, { width, height, title: `${side}: ${both.previousElementSibling.previousElementSibling.textContent}` })
+      frame.style.zoom = scale
+      frame.srcdoc = `<!doctype html><html lang="en">${kit}${side === 'After' ? proposed : ''}${page}${scripts}`
+      frame.addEventListener('load', async () => {
+        const inside = frame.contentDocument
+        // The kit still holds the selector that the proposal replaces: the second window goes without it.
+        if (side === 'After') drop(inside.styleSheets[0], 'main.pane ~ aside.pane:popover-open')
+        for (let n = 2; n <= Number(dock ?? 0); n++) {
+          const button = inside.querySelector('.dock button').cloneNode(true)
+          button.setAttribute('aria-expanded', 'false')
+          button.setAttribute('aria-controls', `other-${n}`)
+          button.lastChild.data = ` Pane ${n}`
+          inside.querySelector('.dock').append(button)
+        }
+        await new Promise((done) => setTimeout(done, 300))
+        const open = press ?? (side === 'After' && after)
+        if (open) inside.querySelector(`button[aria-controls="${open}"]`).click()
+      })
+      const figure = document.createElement('figure')
+      figure.append(Object.assign(document.createElement('figcaption'), { textContent: side }), frame)
+      both.append(figure)
+    }
+  }
+</script>
+</html>

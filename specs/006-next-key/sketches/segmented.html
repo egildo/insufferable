@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segmented control, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal. The layers and the @scope are only this page's way of showing both.
+     All in src/components/segmented.css. The first rule is one declaration of fieldset.segmented; the second is a rule of its own;
+     the third goes inside the rule for the inputs. -->
+<style id="proposed">
+  @layer ins.components {
+    @scope (.after) {
+      fieldset.segmented {
+        flex-wrap: wrap;
+      }
+
+      :is(td, th) fieldset.segmented {
+        flex-wrap: nowrap;
+      }
+
+      @media (forced-colors: active) {
+        fieldset.segmented > label > input {
+          position: static;
+          appearance: auto;
+          opacity: 1;
+        }
+      }
+    }
+  }
+</style>
+
+<!-- This page's own layout, and an imitation of forced colours. The true mode is in the browser's developer tools, under Rendering. -->
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ins-space-4); align-items: start; }
+  .both > * { min-inline-size: 0; }
+  .box { box-sizing: border-box; border: 1px dashed var(--ins-color-line-strong); margin-block-end: var(--ins-space-3); }
+  .forced { padding: var(--ins-space-3); background: Canvas; color: CanvasText; }
+  .forced fieldset.segmented { border-color: CanvasText; }
+  .forced fieldset.segmented > label { background: Canvas; color: CanvasText; }
+  .after .forced fieldset.segmented > label > input { position: static; appearance: auto; opacity: 1; }
+</style>
+
+<h1>Segmented control</h1>
+<p>Each pair holds the same markup. On the left, the kit as it is; on the right, with the proposal.</p>
+
+<h2>In the smallest side pane, 207 px</h2>
+<p>The five formats of practical-pig's Hand back pane.</p>
+<div class="both"><div class="before"><div class="box" style="inline-size: 207px">
+  <fieldset class="segmented"><legend>Format</legend>
+    <label><input type="radio" name="fmt" checked> Names</label><label><input type="radio" name="fmt"> Lines</label><label><input type="radio" name="fmt"> CSV</label><label><input type="radio" name="fmt"> Refs</label><label><input type="radio" name="fmt"> Ids</label>
+  </fieldset>
+</div></div></div>
+
+<h2>In German, 296 px</h2>
+<div class="both"><div class="before"><div class="box" style="inline-size: 296px" lang="de">
+  <fieldset class="segmented"><legend>Ansicht</legend>
+    <label><input type="radio" name="de"> Tagesansicht</label><label><input type="radio" name="de"> Wochenansicht</label><label><input type="radio" name="de" checked> Monatsansicht</label>
+  </fieldset>
+</div></div></div>
+
+<h2>The price: two sentences, 200 px</h2>
+<p>They stood side by side, each on two lines. Now they stand one over the other.</p>
+<div class="both"><div class="before"><div class="box" style="inline-size: 200px">
+  <fieldset class="segmented"><legend>Sort</legend>
+    <label><input type="radio" name="sort" checked> By the day the crate came in</label><label><input type="radio" name="sort"> By grower</label>
+  </fieldset>
+</div></div></div>
+
+<h2>Unchanged: List and Grid</h2>
+<div class="both"><div class="before">
+  <fieldset class="segmented"><legend>View</legend>
+    <label><input type="radio" name="view" checked> List</label><label><input type="radio" name="view"> Grid</label>
+  </fieldset>
+</div></div>
+
+<h2>Unchanged: in a crowded table</h2>
+<p>Without the rule for a cell, List would stand over Grid here.</p>
+<div class="both"><div class="before">
+  <table><tbody><tr><th scope="row">Pantry</th><td><fieldset class="segmented"><legend>View</legend>
+    <label><input type="radio" name="cell" checked> List</label><label><input type="radio" name="cell"> Grid</label>
+  </fieldset></td><td>The shelf by the north wall, where the quinces are kept until they turn from green to yellow and scent the room, and then for a week more.</td></tr></tbody></table>
+</div></div>
+
+<h2>In forced colours, imitated</h2>
+<div class="both"><div class="before"><div class="forced">
+  <fieldset class="segmented"><legend>View</legend>
+    <label><input type="radio" name="f1"> List</label><label><input type="radio" name="f1" checked> Grid</label><label><input type="radio" name="f1"> Map</label>
+  </fieldset>
+  <fieldset class="segmented" disabled><legend>View, unavailable</legend>
+    <label><input type="radio" name="f2"> List</label><label><input type="radio" name="f2" checked> Grid</label><label><input type="radio" name="f2"> Map</label>
+  </fieldset>
+</div></div></div>
+
+<script>
+  // The right side is a copy of the left, so the content is the same by construction.
+  for (const before of document.querySelectorAll('.before')) {
+    const after = before.cloneNode(true);
+    after.className = 'after';
+    for (const input of after.querySelectorAll('[name]')) input.name += '-after';
+    for (const one of after.querySelectorAll('[id]')) one.id += '-after';
+    for (const one of after.querySelectorAll('[aria-describedby]')) one.setAttribute('aria-describedby', `${one.getAttribute('aria-describedby')}-after`);
+    before.after(after);
+  }
+</script>
+</html>

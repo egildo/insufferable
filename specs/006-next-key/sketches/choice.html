@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkbox, radio, switch, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal. The layers and the @scope are only this page's way of showing both.
+     The first rule is what the build writes when tokens/choice.tokens.json gives ins.checkbox its own word for refused:
+     edit the tokens, not the sheet. The second goes inside the switch's rule in src/components/choice.css. -->
+<style id="proposed">
+  @layer ins.tokens, ins.base, ins.components, ins.forced;
+
+  @layer ins.components {
+    @scope (.after) {
+      input:is([type=checkbox], [type=radio]):not([role=switch]):where([role=radiogroup][aria-invalid=true] [type=radio]):where(:not(:focus-visible)) {
+        --_ins-checkbox-outline-color: var(--ins-checkbox-invalid-outline-color, var(--ins-color-danger));
+      }
+
+      @media (forced-colors: active) {
+        input[type=checkbox][role=switch] {
+          appearance: auto;
+
+          &:dir(rtl) {
+            scale: none;
+          }
+        }
+      }
+    }
+  }
+</style>
+
+<!-- This page's own layout, and an imitation of forced colours. The true mode is in the browser's developer tools, under Rendering. -->
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ins-space-4); align-items: start; }
+  .both > * { min-inline-size: 0; }
+  .box { box-sizing: border-box; border: 1px dashed var(--ins-color-line-strong); margin-block-end: var(--ins-space-3); }
+  .forced { padding: var(--ins-space-3); background: Canvas; color: CanvasText; }
+  small.why { display: block; color: var(--ins-color-danger); }
+  .forced label { color: CanvasText; }
+  .forced input[role=switch] { background: Canvas; border-color: CanvasText; }
+  .after .forced input[role=switch] { appearance: auto; scale: none; }
+</style>
+
+<h1>Checkbox, radio, switch</h1>
+<p>Each pair holds the same markup. On the left, the kit as it is; on the right, with the proposal.</p>
+
+<h2>Refused by the server</h2>
+<p>The mark is on the group, as the recipe writes it. The field beside it shows its own.</p>
+<div class="both"><div class="before">
+  <p><label>Name <input name="name" value="Orchard row 3" aria-invalid="true" aria-describedby="name-why"></label><small class="why" id="name-why">That name is already in the notebook.</small></p>
+  <fieldset role="radiogroup" aria-invalid="true" aria-describedby="how-why">
+    <legend>How will you cook it?</legend>
+    <label><input type="radio" name="how" value="baked"> Baked</label>
+    <label><input type="radio" name="how" value="jam"> Jam</label>
+    <small class="why" id="how-why">Jam is full this week.</small>
+  </fieldset>
+</div></div>
+
+<h2>The switch in forced colours, imitated</h2>
+<div class="both"><div class="before"><div class="forced">
+  <label><input type="checkbox" role="switch"> Sound</label>
+  <label><input type="checkbox" role="switch" checked> Notifications</label>
+  <label><input type="checkbox" role="switch" checked disabled> Location</label>
+  <span dir="rtl"><label><input type="checkbox" role="switch" checked> الإشعارات</label></span>
+</div></div></div>
+
+<h2>Unchanged: the switch in the kit's own colours</h2>
+<div class="both"><div class="before">
+  <label><input type="checkbox" role="switch"> Sound</label>
+  <label><input type="checkbox" role="switch" checked> Notifications</label>
+</div></div>
+
+<script>
+  // The right side is a copy of the left, so the content is the same by construction.
+  for (const before of document.querySelectorAll('.before')) {
+    const after = before.cloneNode(true);
+    after.className = 'after';
+    for (const input of after.querySelectorAll('[name]')) input.name += '-after';
+    for (const one of after.querySelectorAll('[id]')) one.id += '-after';
+    for (const one of after.querySelectorAll('[aria-describedby]')) one.setAttribute('aria-describedby', `${one.getAttribute('aria-describedby')}-after`);
+    before.after(after);
+  }
+</script>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress, before and after</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+
+<!-- The proposal. Lift what is inside the @scope into src/components/progress.css, as elements/waiting.md says where. The scope is only this page's way of showing both. -->
+<style id="proposed">
+  @layer ins.components {
+    @scope (.after) {
+      progress:not(.spinner):indeterminate::-moz-progress-bar {
+        background: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        progress:not(.spinner):indeterminate,
+        progress.spinner {
+          animation: none;
+          background-position: 50% 0;
+        }
+      }
+
+      @media (forced-colors: active) {
+        progress:not(.spinner) {
+          forced-color-adjust: none;
+          forced-color-adjust: preserve-parent-color;
+          border: 1px solid;
+          background-color: initial;
+          color: inherit;
+
+          &::-webkit-progress-value {
+            background-color: currentColor;
+          }
+
+          &::-moz-progress-bar {
+            background-color: currentColor;
+          }
+        }
+      }
+    }
+  }
+</style>
+
+<!-- This page's own layout. The rules for .forced imitate what forced colours take away: every ground. -->
+<style>
+  body { max-inline-size: var(--ins-size-measure-4); margin-inline: auto; padding: var(--ins-space-3); }
+  .both { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ins-space-4); }
+  .stack { display: grid; gap: var(--ins-space-2); }
+  .forced .before progress { background-color: initial; background-image: none; }
+  .forced .before progress::-webkit-progress-value { background-color: initial; }
+</style>
+
+<h1>Progress</h1>
+<p>Each pair holds the same markup. On the left, the kit as it is; on the right, with the proposed rules. In Firefox, look first at the bar that waits: on the left it is full.</p>
+<label><input type="checkbox" id="still" data-media="prefers-reduced-motion"> As if less motion were asked for</label>
+<label><input type="checkbox" id="forced" data-media="forced-colors"> As if colours were forced (an imitation; the left as Chromium draws it)</label>
+
+<div class="both"><div class="before stack">
+  <label>Waiting for the server <progress></progress></label>
+  <label>0 of 12 labels <progress value="0" max="12"></progress></label>
+  <label>3 of 12 labels <progress value="3" max="12"></progress></label>
+  <label>9 of 12 labels <progress value="9" max="12"></progress></label>
+  <label>12 of 12 labels <progress value="12" max="12"></progress></label>
+</div></div>
+
+<script>
+  // The right side is a copy of the left, so the content is the same by construction.
+  for (const before of document.querySelectorAll('.before')) {
+    const after = before.cloneNode(true);
+    after.classList.replace('before', 'after');
+    before.after(after);
+  }
+  // A box turns a media query on by hand, in the kit's sheet and in the proposal alike. The kit's sheet can be read only from a server.
+  const media = [];
+  const walk = (rules) => { for (const rule of rules) { if (rule.media) media.push([rule, rule.media.mediaText]); if (rule.cssRules) walk(rule.cssRules); } };
+  for (const sheet of document.styleSheets) try { walk(sheet.cssRules); } catch { document.querySelector('h1').insertAdjacentHTML('afterend', '<p role="note">The boxes below work only from a server: run <code>python3 -m http.server</code> at the root of the kit, and open this page from there.</p>'); }
+  for (const box of document.querySelectorAll('input[data-media]')) box.onchange = () => {
+    document.body.classList.toggle(box.id, box.checked);
+    for (const [rule, text] of media) if (text.includes(box.dataset.media)) rule.media.mediaText = box.checked ? 'all' : text;
+  };
+</script>
+</html>

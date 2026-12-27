@@ -1,0 +1,128 @@
+diff --git a/src/components/combobox.md b/src/components/combobox.md
+index a7e8cc1..a0c6b4c 100644
+--- a/src/components/combobox.md
++++ b/src/components/combobox.md
+@@ -14,7 +14,7 @@ A text field with suggestions under it, for a value the person may also write th
+ - **Without script it is the platform's own datalist.** With script, the element reads the options, takes the `list` attribute off the field, and draws its own list: a popover under the field, as wide as the field, on the menu's raised surface (`ins.combobox`), flipping above when there is no room. It puts the attribute back if the element is removed. The roles and `autocomplete="off"` stay on the field, and an app that keeps the field takes them off.
+ - **Focus stays in the field.** The option a key has reached is `aria-selected` and the field's `aria-activedescendant`; it takes the accent (`ins.comboboxOption`), and the option under the pointer the fill. The element writes `role="combobox"`, `aria-autocomplete="list"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`, and `autocomplete="off"` so the browser's own list does not cover this one, whatever the app had written there: a name or an address the browser could fill in does not belong in a combobox. In forced colours, which draw no ground, the active option has a box.
+ - **A long option stays in the list.** The list is at most as wide as the room from the field to the window's edge (`max-inline-size`), so a long option never widens the page. An option is one line, cut short with an ellipsis where the list ends; the active one, which a key has reached, wraps, so that it is read whole without script. The popover stays reachable under zoom: it flips above the field when there is no room below, and scrolls past the measure.
+-- **The keyboard.** Down and Up open the list and move the active option, wrapping and passing over a disabled one; Alt with an arrow opens or closes it without moving; Enter chooses the active option; with none it closes the list, and the key is still the form's; Escape closes the list, then empties the field; Tab closes it and moves on; Home, End and the caret are the field's. A key that the app has cancelled, a key of an input method, a chord with Control or Command, and Shift with an arrow are left alone. A `readonly` field is offered nothing. The rules are pure functions in `keys.ts`, tested.
++- **The keyboard.** Down and Up open the list and move the active option, wrapping and passing over a disabled one; Alt with an arrow opens or closes it without moving; Enter chooses the active option; with none it closes the list, and the key is still the form's; Escape closes an open list and does nothing else, though Chromium and Firefox empty a `type="search"` field themselves once it is closed; Tab closes it and moves on; Home, End and the caret are the field's. A key that the app has cancelled, a key of an input method, a chord with Control or Command, and Shift with an arrow are left alone. A `readonly` field is offered nothing. The rules are pure functions in `keys.ts`, tested.
+ - **Filtering.** The element narrows the datalist by what is typed, in any case and with or without accents (`matches`, tested), over the option's text and its value. An app that narrows the options itself, from a server, says `filter="none"` and rewrites the datalist; the element follows, also while the list is open. The option a key has reached stays reached if it is still there. If it has gone, the next Enter closes the list and does nothing else, so that a key meant for an option never sends the form. An option that is `disabled` is shown, passed over and not counted, so an app may write a line such as “The first 20 of 312” as one.
+ - **Events out are the platform's.** `input` while the person types; when an option is chosen, `input` then `change`, with the value in the field's `.value`. The element keeps no state: the field's value is the value, and the app owns the rest. It speaks as an input does, as the splitter does, since a command could not carry a value. The browser sends `change` too when the person leaves a word they typed: a choice has `event.isTrusted` false.
+ - **The words are the app's.** `results` is the phrase announced as the list changes, `{n}` for the number; `empty` is the line shown when nothing matches. It lies over whatever comes next, and a click there reaches the line and not the button, so prefer a hint under the field. The element ships no words, so an app in another language is never half in English. With none, nothing is announced and an empty list is not shown, which is a gap an app should not leave. One phrase has one form: a language with plural forms sets the attribute as the count changes.
+diff --git a/src/components/combobox.ts b/src/components/combobox.ts
+index 95df152..e9d82a0 100644
+--- a/src/components/combobox.ts
++++ b/src/components/combobox.ts
+@@ -31,8 +31,8 @@
+  *
+  * The keyboard: Down and Up open the list and move the active option, and wrap;
+  * Alt with an arrow opens or closes it without moving; Enter chooses the active
+- * option; with none it closes the list and is still the form's; Escape closes the list, then
+- * empties the field; Tab closes it and moves on. Home, End and the caret are
++ * option; with none it closes the list and is still the form's; Escape closes an open list and
++ * is otherwise not the element's; Tab closes it and moves on. Home, End and the caret are
+  * the field's.
+  *
+  * It writes: on the field `role="combobox"`, `aria-autocomplete="list"`,
+@@ -270,7 +270,9 @@ export class InsCombobox extends HTMLElement {
+     if (this.#writing || event.target !== this.#input) return;
+     this.#gone = false;
+     this.#render();
+-    this.#open();
++    // Chromium and Firefox empty a search field on Escape and say `input`: that opens nothing.
++    const field = event.target as HTMLInputElement;
++    if (field.value || field.type !== 'search') this.#open();
+     if (!this.#list.childElementCount) this.#close();
+   };
+ 
+@@ -295,16 +297,11 @@ export class InsCombobox extends HTMLElement {
+       open: this.#isOpen,
+       active: this.#active,
+       enabled: this.#shown.map((index) => !this.#choices[index].disabled),
+-      hasText: input.value !== '',
+     });
+     if (!action) return;
+     // Enter with no option reached only shuts the list: the key stays the form's.
+     if (event.key !== 'Tab' && !(event.key === 'Enter' && action.accept === undefined)) event.preventDefault();
+     if (action.accept !== undefined) this.#accept(action.accept);
+-    if (action.clear) {
+-      this.#write('');
+-      return;
+-    }
+     if (action.open === false) this.#close();
+     if (action.open === true) this.#open();
+     if (action.active !== undefined && action.open !== false) {
+diff --git a/src/keys.ts b/src/keys.ts
+index 84d9369..35aa8da 100644
+--- a/src/keys.ts
++++ b/src/keys.ts
+@@ -203,19 +203,16 @@ export interface ComboboxState {
+   active: number;
+   /** For each option shown, whether it can be chosen. */
+   enabled: boolean[];
+-  /** Whether the field holds any text. */
+-  hasText: boolean;
+ }
+ 
+ /**
+- * What a key asks of a combobox: show or hide the list (`open`), move the active option (`active`), choose an
+- * option (`accept`), or empty the field (`clear`). Only what changes is present.
++ * What a key asks of a combobox: show or hide the list (`open`), move the active option (`active`), or choose
++ * an option (`accept`). Only what changes is present.
+  */
+ export interface ComboboxAction {
+   open?: boolean;
+   active?: number;
+   accept?: number;
+-  clear?: boolean;
+ }
+ 
+ /** The enabled option a step of `direction` from `active` reaches, wrapping, or -1 when none is enabled. */
+@@ -237,7 +234,7 @@ function stepEnabled(enabled: boolean[], active: number, direction: 1 | -1): num
+  * @param alt whether Alt is held
+  */
+ export function comboboxAction(key: string, alt: boolean, state: ComboboxState): ComboboxAction | null {
+-  const { open, active, enabled, hasText } = state;
++  const { open, active, enabled } = state;
+   switch (key) {
+     case 'ArrowDown': {
+       if (open && alt) return null;
+@@ -255,9 +252,8 @@ export function comboboxAction(key: string, alt: boolean, state: ComboboxState):
+       if (!open) return null;
+       return active >= 0 ? { accept: active, open: false, active: -1 } : { open: false, active: -1 };
+     case 'Escape':
+-      // Once to close the list, again to empty the field.
+-      if (open) return { open: false, active: -1 };
+-      return hasText ? { clear: true } : null;
++      // It closes what was opened. With the list shut the key is the page's: a dialog closes, the word stays.
++      return open ? { open: false, active: -1 } : null;
+     case 'Tab':
+       return open ? { open: false, active: -1 } : null;
+     default:
+diff --git a/test/keys.test.ts b/test/keys.test.ts
+index 9ff7e10..3a327cd 100644
+--- a/test/keys.test.ts
++++ b/test/keys.test.ts
+@@ -89,7 +89,7 @@ test('a splitter goes to its ends, and Enter collapses and restores', () => {
+   assert.equal(splitterValue('a', 40, true, 40), null);
+ });
+ 
+-const closed = { open: false, active: -1, enabled: [true, false, true], hasText: false };
++const closed = { open: false, active: -1, enabled: [true, false, true] };
+ const showing = { ...closed, open: true };
+ 
+ test('a combobox opens on Down at the first option and on Up at the last, passing over a disabled one', () => {
+@@ -112,9 +112,8 @@ test('Enter chooses the active option, and is the form\'s when there is none', (
+   assert.equal(comboboxAction('Enter', false, closed), null);
+ });
+ 
+-test('Escape closes the list, then empties the field', () => {
+-  assert.deepEqual(comboboxAction('Escape', false, { ...showing, hasText: true }), { open: false, active: -1 });
+-  assert.deepEqual(comboboxAction('Escape', false, { ...closed, hasText: true }), { clear: true });
++test('Escape closes an open list, and is not touched once it is closed', () => {
++  assert.deepEqual(comboboxAction('Escape', false, showing), { open: false, active: -1 });
+   assert.equal(comboboxAction('Escape', false, closed), null);
+ });
+ 

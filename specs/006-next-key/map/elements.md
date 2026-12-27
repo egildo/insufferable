@@ -52,7 +52,7 @@ Nineteen recipes used the kit as an app would, and this is what they met. It is 
 
 ## Places
 
-**Tabs.** *Code:* the modified arrows and the type, above; ids made from a position. *Page:* a link into a panel shows nothing ([probe](../probes/recipe-all-or-one-part-panel.mjs)); a late script takes away what is being read ([probe](../probes/recipe-all-or-one-part-late.mjs)); the address may remember a tab and promise no more; a listener asks `defaultPrevented`; `hidden` is never written by hand; the document says the strip scrolls by one method and the code uses another.
+**Tabs.** *Code:* the modified arrows and the type, above; ids made from a position. *Page:* a link into a panel shows nothing ([probe](../probes/recipe-all-or-one-part-panel.mjs)); a late script takes away what is being read ([probe](../probes/recipe-all-or-one-part-late.mjs)); the address may remember a tab and promise no more; a listener asks `defaultPrevented`; `hidden` is written by hand only on a panel that a script fills; the document says the strip scrolls by one method and the code uses another.
 
 **Disclosure.** *Code:* open on paper; `details :target { scroll-margin-block-start: 8rem }`, because a linked passage hides its own title ([probe](../probes/recipe-all-or-one-part-fold.mjs)). *Page:* the `id` goes inside, after the summary; what a shared `name` costs; no field described from inside a closed fold.
 

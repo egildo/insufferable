@@ -166,6 +166,8 @@ The kit has no place for the last line. Until it does, the page adds one rule:
 div.property > small { grid-column: 3 / -1 }
 ```
 
+The rule moves every `small` in the row, a unit beside the value too. If you write units that way, put these words in a `<p>` and aim the rule at that, as [the plan for the kit](../elements/panes.md#properties) does.
+
 Without the rule there is no good place for the words. Last in the row, they fall under the mark and widen that column for every row. Before the reset, they squeeze the value from 144 to 26 px in a 320 px window. With it they stand under the value, and nothing overflowed from 280 to 480 px. A long name squeezes the value with or without them: beside `text-decoration-thickness` it keeps [35 px of the 144](../probes/recipe-whose-value-break-kit.mjs).
 
 A read value has no good row either: its name falls in the mark's column. Put the `dl` before the fieldset.

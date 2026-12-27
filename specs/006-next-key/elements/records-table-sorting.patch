@@ -1,0 +1,43 @@
+diff --git a/src/components/table.md b/src/components/table.md
+index de4a392..b0bdeb4 100644
+--- a/src/components/table.md
++++ b/src/components/table.md
+@@ -19,4 +19,4 @@ To sort and select:
+       <th scope="col"><input type="checkbox" aria-label="Select all"></th>
+-      <th scope="col" aria-sort="none"><button>Variety</button></th>
+-      <th scope="col" aria-sort="none"><button>Kilograms</button></th>
++      <th scope="col" aria-sort="none"><button type="button">Variety</button></th>
++      <th scope="col" aria-sort="none"><button type="button">Kilograms</button></th>
+     </tr></thead>
+@@ -52,3 +52,3 @@ The native table: nothing; the stylesheet draws it.
+ - **On itself:** an `id`, `ins-table-` and a number, when it has none.
+-- **On the sort button** of each header cell in a `thead` that has `aria-sort`, the first `<button>` in it: `commandfor`, naming the element, unless the button names its own target; and `command="--sort"` unless the button names another command. An attribute the app wrote stands, so a button pointed elsewhere sends its command there, and the element's default does not run for it. A `commandfor` a table wrote is its own: a header moved into another table is pointed at that one.
++- **On the sort button** of each header cell in a `thead` that has `aria-sort`, the first `<button>` in it: `commandfor`, naming the element, unless the button names its own target; `command="--sort"` unless the button names another command; and `type="button"` when it has no `type`, since inside a form a button with a command and no type does nothing. Write the type yourself: until the script arrives, a button without it sends the form. An attribute the app wrote stands, so a button pointed elsewhere sends its command there, and the element's default does not run for it. A `commandfor` a table wrote is its own: a header moved into another table is pointed at that one.
+ - **On the header cells,** in the command's default: `aria-sort`, `ascending` and then `descending` at each press on the one that sent it, `none` on the other sortable ones.
+@@ -71,3 +71,3 @@ With `grid`, also:
+ - **In a grid,** which rows and cells show, passing over the others; and the controls in a cell, those that are enabled and not in a menu, a popover or a dialog of the cell.
+-- **On a header cell in a `thead`:** `aria-sort`, which makes its column sortable and says its order, and the `<button>` inside it, which holds its title, as the [Authoring Practices' sortable table](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/) has it; whether the button has a `command`.
++- **On a header cell in a `thead`:** `aria-sort`, which makes its column sortable and says its order, and the `<button>` inside it, which holds its title, as the [Authoring Practices' sortable table](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/) has it; whether the button has a `command`. `aria-sort="none"` is what says that a column sorts: an app that writes the order itself writes `none` on the others and never takes the attribute away, as that example does, or the title loses its mark and is drawn as an ordinary button.
+ - **A cell, when sorting:** the `value` of a `<data>` or the `datetime` of a `<time>` it holds, else its text. Two numbers sort as numbers; any other text in the language of the nearest `lang` around the element, or around the host of its shadow root, or the document's, with digits by value and in any case.
+@@ -85,3 +85,5 @@ With `grid`, also:
+ 
+-Unless the app cancels `--sort`, the element sets `aria-sort` on the header that sent it, `ascending` then `descending` at each press, and `none` on the others, and puts the rows of each `<tbody>` in that order. The sort is stable: rows with the same key keep the order they had. An app that holds its rows elsewhere cancels the command, sorts, and writes `aria-sort` itself.
++Unless the app cancels `--sort`, the element sets `aria-sort` on the header that sent it, `ascending` then `descending` at each press, and `none` on the others, and puts the rows of each `<tbody>` in that order. The sort is stable: rows with the same key keep the order they had. An app that holds its rows elsewhere cancels the command, sorts, and writes `aria-sort` itself. The element does not watch the order: an app that adds a row, moves one or changes a figure in the sorted column writes `aria-sort="none"` on its header, or the mark says what is no longer true.
++
++The first `<data>` or `<time>` in a cell speaks for the whole cell, wherever it stands. Where a date stands under a name, give the name its own: `<data value="Vranja">Vranja</data><br><time datetime="2026-10-12">12 October</time>`. A figure with a separator needs its `<data>` too, since a bare “1,200” sorts before “900”. What is typed in a field is not read, so a column of fields should not sort.
+ 
+diff --git a/src/components/table.ts b/src/components/table.ts
+index 4c26a60..253c908 100644
+--- a/src/components/table.ts
++++ b/src/components/table.ts
+@@ -104,3 +104,4 @@ export class InsTable extends HTMLElement {
+   get #headers() {
+-    return [...this.querySelectorAll<HTMLTableCellElement>('thead th[aria-sort]')];
++    // Not those of another element of this kind inside a cell: its headers are its own.
++    return [...this.querySelectorAll<HTMLTableCellElement>('thead th[aria-sort]')].filter((header) => header.closest(this.localName) === this);
+   }
+@@ -122,2 +123,4 @@ export class InsTable extends HTMLElement {
+       aim(button, this.id);
++      // Inside a form, a button with a command and no type is dead, and in Firefox it takes the Enter meant for Save.
++      if (!button.hasAttribute('type')) button.type = 'button';
+       if (!button.hasAttribute('command')) button.setAttribute('command', commands.sort);

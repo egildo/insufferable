@@ -1,0 +1,611 @@
+diff --git a/dev/page.js b/dev/page.js
+index ac0e86a..6b256ee 100644
+--- a/dev/page.js
++++ b/dev/page.js
+@@ -84,7 +84,7 @@ export function log(text) {
+ // is named, else its own text. A node's own text would be its whole subtree's.
+ const named = (element) =>
+   element.getAttribute('aria-label') ??
+-  element.getRootNode().getElementById(element.getAttribute('aria-labelledby'))?.textContent.trim() ??
++  element.getRootNode().getElementById?.(element.getAttribute('aria-labelledby'))?.textContent.trim() ??
+   element.textContent.trim();
+ 
+ document.addEventListener('command', (event) => {
+diff --git a/dev/properties.html b/dev/properties.html
+index 2b9c218..272d27d 100644
+--- a/dev/properties.html
++++ b/dev/properties.html
+@@ -43,8 +43,9 @@
+     <div class="property">
+       <input type="checkbox" aria-label="Declare importo" checked>
+       <label for="amount">importo</label>
+-      <input id="amount" inputmode="decimal" value="130,72 €" aria-describedby="amount-conflict">
++      <input id="amount" inputmode="decimal" value="130,72 €" aria-describedby="amount-source amount-conflict">
+       <button type="button" class="plain" aria-label="Reset importo"><insufferable-icon name="restore"></insufferable-icon></button>
++      <p id="amount-source"><small>unticked: 128,10 € from <code>.total</code></small></p>
+       <div role="alert" class="warn" id="amount-conflict">
+         <p>Changed elsewhere to <data value="131.04">131,04 €</data></p>
+         <div>
+@@ -73,19 +74,31 @@
+         </div>
+       </div>
+     </div>
++    <div class="property">
++      <label for="measure">max-inline-size</label>
++      <input id="measure" inputmode="decimal" value="120">
++      <small>mm</small>
++    </div>
++    <div class="property">
++      <label for="leaf">page</label>
++      <output id="leaf">1 of 3</output>
++    </div>
+   </fieldset>
+ </form>
+ <script>
+   // The app owns the value: a notice's buttons only ask. It takes the other value, or keeps its own, and removes the notice.
+   document.addEventListener('command', (event) => {
+-    const notice = document.getElementById(event.target.getAttribute('aria-describedby'));
+-    if (!notice?.matches('[role=alert]')) return;
++    const notice = event.source.closest('[role=alert]');
++    if (!notice) return;
+     if (event.command === '--accept') {
+       const data = notice.querySelector('data');
+       event.target.value = event.target.id === 'amount' ? data.textContent : data.value;
+     }
+     if (event.command === '--accept' || event.command === '--dismiss') {
+-      event.target.removeAttribute('aria-describedby');
++      // Only the notice's own id goes: the field may be described by other words too.
++      const others = event.target.getAttribute('aria-describedby').split(' ').filter((id) => id !== notice.id);
++      if (others.length) event.target.setAttribute('aria-describedby', others.join(' '));
++      else event.target.removeAttribute('aria-describedby');
+       notice.remove();
+       event.target.focus();
+     }
+diff --git a/dev/shell.html b/dev/shell.html
+index 9e92260..8e76b56 100644
+--- a/dev/shell.html
++++ b/dev/shell.html
+@@ -23,8 +23,11 @@
+    */
+   html, body { block-size: 100%; }
+   body { display: flex; flex-direction: column; max-inline-size: none; margin: 0; }
+-  body > insufferable-shell { flex: 1; min-block-size: 0; }
++  /* A pane at each side: the shell goes narrow before the main pane would, at the width its document gives. */
++  body > insufferable-shell { flex: 1; min-block-size: 0; --ins-size-shell-narrow: 74rem; }
+   .page { inline-size: 100%; aspect-ratio: 210 / 297; max-inline-size: var(--ins-size-measure-3); margin-inline: auto; border: var(--ins-border-1) solid var(--ins-color-line); color-scheme: light; background-color: var(--ins-color-surface); }
++  /* Over the main pane, the pane has no splitter to move. */
++  .pane[popover] > .width { display: none; }
+   .desk-of-pages { background: var(--ins-color-fill); padding: var(--ins-space-4); border-radius: var(--ins-radius-1); }
+ </style>
+ 
+@@ -39,6 +42,10 @@
+     <header>
+       <h2 id="structure-title">Structure <data value="26">26</data></h2>
+     </header>
++    <p class="width">
++      <button type="button" data-by="-20" aria-label="Narrower: Structure">Narrower</button>
++      <button type="button" data-by="20" aria-label="Wider: Structure">Wider</button>
++    </p>
+     <insufferable-tree aria-labelledby="structure-title">
+       <ul>
+         <li aria-expanded="true">
+@@ -99,7 +106,7 @@
+   <insufferable-splitter aria-controls="styles"></insufferable-splitter>
+   <aside class="pane" id="styles" aria-labelledby="styles-title">
+     <header>
+-      <insufferable-tabs class="pill" aria-label="Styles">
++      <insufferable-tabs id="styles-title" class="pill" aria-label="Styles">
+         <button aria-controls="rules">Local Styles <data value="3">3</data></button>
+         <button aria-controls="values">Values <data value="6">6</data></button>
+       </insufferable-tabs>
+@@ -142,6 +149,16 @@
+     if (event.target.matches('insufferable-splitter')) log(`${event.target.getAttribute('aria-controls')} at ${event.target.value}`);
+   });
+ 
++  // A width without a drag: the two buttons move the splitter, and say so as its own keys do.
++  document.addEventListener('click', ({ target }) => {
++    const step = target.closest('[data-by]');
++    if (!step) return;
++    const splitter = document.querySelector(`insufferable-splitter[aria-controls="${step.closest('.pane').id}"]`);
++    const before = splitter.value;
++    splitter.value += Number(step.dataset.by);
++    if (splitter.value !== before) for (const type of ['input', 'change']) splitter.dispatchEvent(new Event(type, { bubbles: true }));
++  });
++
+   // The app: one pane per side. Opening a dock's button closes the dock's other open one.
+   document.addEventListener('command', (event) => {
+     if (event.command !== '--expand' || !event.target.matches('insufferable-toolbar.dock')) return;
+diff --git a/dev/studio.html b/dev/studio.html
+index 7029895..c5a2627 100644
+--- a/dev/studio.html
++++ b/dev/studio.html
+@@ -123,7 +123,7 @@
+         <button aria-controls="rules">Local Styles <data value="3">3</data></button>
+         <button aria-controls="values">Values <data value="6">6</data></button>
+       </insufferable-tabs>
+-      <button class="plain" aria-label="Close Styles"><insufferable-icon name="x"></insufferable-icon></button>
++      <button type="button" class="plain" commandfor="styles" command="--close" aria-label="Close Styles"><insufferable-icon name="x"></insufferable-icon></button>
+     </header>
+     <p><small>Stands for <code>&lt;amendments-pane&gt;</code> and <code>&lt;store-inspector&gt;</code>.</small></p>
+     <div id="rules" class="cards">
+@@ -264,6 +264,11 @@
+       if (event.source.getAttribute('aria-expanded') === 'true') return;
+       for (const other of event.target.querySelectorAll('button[aria-expanded="true"]')) other.setAttribute('aria-expanded', 'false');
+     }
++    if (event.command === '--close') {
++      const opener = root.querySelector(`button[aria-controls="${event.target.id}"]`);
++      opener.click();
++      opener.focus();
++    }
+     if (event.command === '--scheme') {
+       const dark = event.source.getAttribute('aria-pressed') !== 'true';
+       event.source.setAttribute('aria-pressed', String(dark));
+diff --git a/dev/tree.html b/dev/tree.html
+index 4dba22f..08d9819 100644
+--- a/dev/tree.html
++++ b/dev/tree.html
+@@ -9,7 +9,7 @@
+ <script type="module" src="../dist/components/tree.js"></script>
+ <script type="module" src="page.js"></script>
+ 
+-<p>A document's structure, <code>&lt;insufferable-tree&gt;</code> over nested lists. The arrows move, open and close; Enter or a click selects; typing finds a node. A click on a chevron opens or closes its node. The selected node is the accent's tint with a bar at its start; while the tree has focus it is the full accent, and the ring moves apart from it. Click or press Tab into the first tree to see it, then into the second to see the first let go.</p>
++<p>A document's structure, <code>&lt;insufferable-tree&gt;</code> over nested lists. The arrows move, open and close; Enter, Space or a click selects; typing finds a node. A click on a chevron opens or closes its node. The selected node is the accent's tint with a bar at its start; while the tree has focus it is the full accent, and the ring moves apart from it. Click or press Tab into the first tree to see it, then into the second to see the first let go.</p>
+ 
+ <insufferable-tree aria-label="Structure">
+   <ul>
+diff --git a/src/components/properties.css b/src/components/properties.css
+index c56cdd5..0837da5 100644
+--- a/src/components/properties.css
++++ b/src/components/properties.css
+@@ -39,6 +39,11 @@ fieldset.properties {
+     @apply --ins-properties-name;
+   }
+ 
++  /* A row with no mark: its name still stands under the other names, and its value under the other values. */
++  & > div.property > label:first-child {
++    grid-column: 2;
++  }
++
+   & > div.property > input[type=checkbox] {
+     appearance: none;
+     margin: 0;
+@@ -49,6 +54,15 @@ fieldset.properties {
+     &:checked {
+       background-image: radial-gradient(circle closest-side, currentColor 60%, transparent calc(60% + 0.5px));
+     }
++
++    /* Forced colours drop the dot, and a ticked mark would look like a clear one: the platform's own box takes its place. */
++    @media (forced-colors: active) {
++      &,
++      &:checked {
++        appearance: auto;
++        background-image: none;
++      }
++    }
+   }
+ 
+   & > div.property > :is(input, select):not([type=checkbox]) {
+@@ -64,6 +78,12 @@ fieldset.properties {
+     grid-column: -2;
+   }
+ 
++  /* Where the value comes from, in words: a line of its own, under the value. */
++  & > div.property > p {
++    grid-column: 3 / -1;
++    margin: 0;
++  }
++
+   /* A notice, such as a conflict, is a callout under the row's controls, across every column. */
+   & > div.property > :is([role=note], [role=alert]) {
+     display: flex;
+diff --git a/src/components/shell.css b/src/components/shell.css
+index 6aa239f..22befd7 100644
+--- a/src/components/shell.css
++++ b/src/components/shell.css
+@@ -109,6 +109,8 @@ insufferable-toolbar.dock {
+   flex-direction: column;
+   flex-wrap: nowrap;
+   align-self: start;
++  max-block-size: 100%;
++  overflow: auto;
+   border-style: solid;
+   @apply --ins-dock;
+ 
+@@ -162,6 +164,14 @@ insufferable-splitter {
+     @apply --ins-splitter-grip-long;
+   }
+ 
++  /* Forced colours paint no ground, and every border: the grip is a border there, as wide as it was. */
++  @media (forced-colors: active) {
++    &::before {
++      inline-size: 0;
++      border-inline-start: t(insufferable.ins.splitter.grip.inlineSize) solid;
++    }
++  }
++
+   &[hidden] {
+     display: none;
+   }
+@@ -187,7 +197,9 @@ insufferable-shell > aside.pane:popover-open {
+   }
+ }
+ 
+-insufferable-shell > main.pane ~ aside.pane:popover-open {
++/* The main pane is in :where(), so that the sheet of a phone, below, still wins. */
++
++insufferable-shell > :where(main.pane) ~ aside.pane:popover-open {
+   inset-inline-start: auto;
+   inset-inline-end: calc(t(insufferable.ins.shell.padding) + t(insufferable.ins.dock.button.inlineSize) + 2 * t(insufferable.ins.dock.padding) + 2 * t(insufferable.ins.dock.borderWidth) + t(insufferable.ins.shell.gap));
+ }
+diff --git a/src/components/shell.md b/src/components/shell.md
+index 3a6d83c..45801e8 100644
+--- a/src/components/shell.md
++++ b/src/components/shell.md
+@@ -5,8 +5,8 @@ An application on a desk: `<insufferable-shell>` holding, in a row, a dock, the
+ ```html
+ <insufferable-shell>
+   <insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Left panes">
+-    <button aria-expanded="true" aria-controls="structure"><insufferable-icon name="list-tree"></insufferable-icon> Structure</button>
+-    <button aria-expanded="false" aria-controls="log"><insufferable-icon name="printer"></insufferable-icon> Print log <small class="status new">new</small></button>
++    <button type="button" aria-expanded="true" aria-controls="structure"><insufferable-icon name="list-tree"></insufferable-icon> Structure</button>
++    <button type="button" aria-expanded="false" aria-controls="log"><insufferable-icon name="printer"></insufferable-icon> Print log <small class="status new">new</small></button>
+   </insufferable-toolbar>
+   <aside class="pane" id="structure" aria-labelledby="structure-title">
+     <header><h2 id="structure-title">Structure <data value="26">26</data></h2></header>
+@@ -20,16 +20,26 @@ An application on a desk: `<insufferable-shell>` holding, in a row, a dock, the
+ </insufferable-shell>
+ ```
+ 
++The page loads three scripts: the toolbar's, which opens and closes the panes, the splitter's and the shell's. Every side pane has an `id` and a button in a dock that names it. A pane that no button names cannot be reached once the shell is narrow.
++
+ - **The desk** is the shell's ground, `ins.color.desk`, a step below the surface: the lightest grey in light, black in dark. The panes take the surface, so every control on them keeps the contrast it has on a page.
+ - **The panes are landmarks:** `aside.pane` (complementary) at a side, `main.pane` in the centre, each named by its heading, so a screen reader moves between them. A pane is a rounded surface with a hairline, and scrolls inside. A side pane is `size.measure.2` (322 px) wide; the main pane takes the rest; a hidden pane takes no room.
+ - **The pane's head** is its `<header>`: tabs or a heading, then anything else, and its buttons at the end. Its heading, at whatever level, is in the label style. A path or an address, a `<code>` beside the heading, is in the code style at the small size and the second grey, `ins.pane.head.path`, so that it stays under the heading it names whatever the size of the text around it; it takes the room the heading, the notes (`<small>`) and the buttons leave and ellipsises, and never makes the line break, so a close or a theme control stays where it is. The notes and the buttons do not shrink. It is at least `size.control` (34 px) tall, and when what is in it wraps it grows to hold it and keeps that height while the pane scrolls: it does not shrink back to its least and lie over the content below.
+ - **A group's heading** in a pane is an `<hgroup>`, the platform's element for a heading with a line beside it: the heading in small capitals, in the tag's style, and a `<p>` at the end in small grey. An `hgroup` outside a pane is the document's and keeps its own look.
++- **A low window.** A dock taller than the shell scrolls, when the shell has a height, as in an app of one window's height.
+ - **The dock** is the toolbar, `class="dock"` and vertical, a narrow pane of disclosure buttons, each naming its pane. Each button is its icon over its word in the dock's style, `typography.caption`: `font.size.xs` (11 px), medium, square, `size.dock` (55 px); open, the accent's tint. A status inside a button, `new`, sits at the icon's corner: the dot that says a closed pane has news, read with the button's name.
+ - **One pane per side is the app's.** The dock's default opens and closes each pane on its own, as the APG's accordion may; an app that keeps one pane per side hears `--expand` at the root and closes the others.
+ - **Narrow, a side pane opens over the main pane.** Below `size.shellNarrow` (987 px) the element makes each side pane a popover (`popover="auto"`); its dock opens it, raised, with the raised shadow, between its dock and the far edge, the whole height of the desk, over the shade. The platform closes it on Escape or a click outside, hands focus back to its dock button, and keeps one open at a time; the dock hears it close and says so. Its splitter hides, and the pane takes its own width.
++- **Room for the main pane.** The width at which the shell goes narrow is meant for one side pane. With one, the main pane is at least 466 px wide. With one at each side it falls to 130, and is readable again only at 1180. A page that shows two by default says so in a line of its own CSS, and then keeps 322 px, `size.measure.2`, or more, until somebody widens a pane:
++
++  ```css
++  insufferable-shell { --ins-size-shell-narrow: 74rem; }
++  ```
++
+ - **A phone, a sheet.** Below `size.shellPhone` (610 px) the same popover is drawn as a sheet from the bottom, the full width, at most 85% of the window's height, its lower corners square.
+ - **The widths are read from the tokens** and shown to CSS as custom states, `:state(narrow)` and `:state(phone)`, the platform's own way for an element to show a state that is not ARIA's: a container query cannot read a custom property.
+ - **Going narrow, the open panes close,** so an overlay does not cover the main pane unasked; going wide, they open as they were, except that a pane open over the others takes its side's place. The element writes `aria-expanded` on their dock buttons for it, and the docks follow.
++- **What stays out of a side pane.** A modal `dialog`: write it after the shell, because a pane that closes takes the dialog out of sight and leaves the page inert. A `required` field, unless the page opens its pane when the field is refused: in a closed pane it stops the form without a word.
+ - **Without script** it is the row at every width.
+ 
+ Not built: the docks at phone width, which keep their room on both sides; a modal sheet, which only a `dialog` can be, with its focus held inside; the colour per pane.
+diff --git a/src/components/shell.ts b/src/components/shell.ts
+index 543ff7d..0496ee4 100644
+--- a/src/components/shell.ts
++++ b/src/components/shell.ts
+@@ -26,6 +26,8 @@ function set(element: Element, name: string, value: string) {
+ 
+ export class InsShell extends HTMLElement {
+   #internals = this.attachInternals();
++  /** Kept here, or WebKit may forget which states were set. */
++  #states = this.#internals.states;
+   #observer = new ResizeObserver(() => this.#fit());
+   /** The side panes that were open when the shell went narrow. */
+   #open = new Set<string>();
+@@ -59,7 +61,7 @@ export class InsShell extends HTMLElement {
+     const width = this.getBoundingClientRect().width;
+     const narrow = width < this.#width('--ins-size-shell-narrow');
+     const phone = width < this.#width('--ins-size-shell-phone');
+-    const states = this.#internals.states;
++    const states = this.#states;
+     phone ? states.add('phone') : states.delete('phone');
+     if (narrow === states.has('narrow')) return;
+     narrow ? states.add('narrow') : states.delete('narrow');
+@@ -78,7 +80,9 @@ export class InsShell extends HTMLElement {
+     for (const pane of this.#panes) {
+       const buttons = this.#buttonsOf(pane);
+       if (narrow) {
+-        if (!pane.hidden) this.#open.add(pane.id);
++        // A dock whose script comes later has not hidden its closed panes yet: its button's word counts too.
++        // Only the dock's button: a toolbar writes no other, so another may say `false` of an open pane.
++        if (!pane.hidden && !buttons.some((button) => button.closest('insufferable-toolbar') && button.getAttribute('aria-expanded') === 'false')) this.#open.add(pane.id);
+         set(pane, 'popover', 'auto');
+         for (const button of buttons) set(button, 'aria-expanded', 'false');
+       } else {
+diff --git a/src/components/splitter.md b/src/components/splitter.md
+index 6dc1939..b969bdf 100644
+--- a/src/components/splitter.md
++++ b/src/components/splitter.md
+@@ -11,9 +11,31 @@ The line between two panes that changes their sizes: `<insufferable-splitter>` b
+ - **It writes:** `role="separator"`, `aria-orientation="vertical"`, `aria-valuemin="0"`, `aria-valuemax="100"`, `aria-valuenow`, `tabindex="0"`, and `aria-labelledby` naming its pane's heading, so it takes the pane's name; `hidden` while its pane is hidden or a popover; the pane's `inline-size`, from its value.
+ - **Its value,** 0 to 100, is the pane's width between its `min-inline-size` and its `max-inline-size` (`size.sideMin` (233 px) and `size.measure.3` (521 px)): 0 is the pane at its smallest. A splitter given no value starts from the pane's own width.
+ - **It reads:** `aria-valuenow`, and watches it, so an app that writes it, or `.value`, is followed; its pane's `hidden`.
+-- **It sends** what a range input sends: `input` while the value moves, `change` once it settles, with the value in `.value`. See the contract's exception.
+-- **The keyboard, as the APG lists it:** Left and Right move the splitter by 5 on its scale, so which of them grows the pane depends on which side of it the pane is; Home and End go to the pane's smallest and largest; Enter collapses the pane to its smallest and restores it.
++- **It sends** what a range input sends: `input` while the value moves, `change` once it settles at another value, with the value in `.value`. A press that moves nothing sends nothing, and neither does a script that writes the value. See the contract's exception.
++- **The keyboard, as the APG lists it:** Left and Right move the splitter by 5 on its scale, so which of them grows the pane depends on which side of it the pane is; Home and End go to the pane's smallest and largest; Enter collapses the pane to its smallest and restores it. With Alt, Control or Command they are the browser's.
+ - **The pointer** drags it; the pane follows.
+-- **The look:** the splitter takes over the desk's gap, its negative margins giving the gap back, so panes sit as far apart with a splitter as without. The whole gap, top to bottom, answers the pointer, whatever the pane's width. Its grip is a short line, centred in the gap by auto margins and not by a shift from the inline start edge, which in right to left sat it off the line by its own width: in the strong line's grey, longer and darker under the pointer, longer and in the accent while held or focused.
++- **Without a drag.** WCAG asks that a pointer can do the same [without dragging](https://www.w3.org/TR/WCAG22/#dragging-movements), and the keys do not count. So the page puts two buttons in the pane, and moves the splitter from them:
++
++  ```html
++  <p class="width">
++    <button type="button" data-by="-20" aria-label="Narrower: Structure">Narrower</button>
++    <button type="button" data-by="20" aria-label="Wider: Structure">Wider</button>
++  </p>
++  ```
++
++  ```js
++  document.addEventListener('click', ({ target }) => {
++    const step = target.closest('[data-by]');
++    if (!step) return;
++    const splitter = document.querySelector(`insufferable-splitter[aria-controls="${step.closest('.pane').id}"]`);
++    const before = splitter.value;
++    splitter.value += Number(step.dataset.by);
++    if (splitter.value !== before) for (const type of ['input', 'change']) splitter.dispatchEvent(new Event(type, { bubbles: true }));
++  });
++  ```
++
++  They stand at the pane's edge that stays still, and go when the pane lies over the others: `.pane[popover] > .width { display: none; }`.
++- **What must be there first.** The stylesheet, or the splitter reads a width of nothing and keeps it. Its pane, which it finds when it connects and watches from then on: a page that draws the pane again draws the splitter with it. The pane's smallest and largest widths are lengths, not percentages, and its `flex-shrink` stays 0, or the value and the width part.
++- **The look:** the splitter takes over the desk's gap, its negative margins giving the gap back, so panes sit as far apart with a splitter as without. The whole gap, top to bottom, answers the pointer, whatever the pane's width. Its grip is a short line, centred in the gap by auto margins and not by a shift from the inline start edge, which in right to left sat it off the line by its own width: in the strong line's grey, longer and darker under the pointer, longer and in the accent while held or focused. In forced colours it is a border, since no ground is painted there.
+ 
+ Not built: a horizontal splitter, a fixed one (the APG's two-position kind), F6 between panes.
+diff --git a/src/components/splitter.ts b/src/components/splitter.ts
+index 3311207..876d6fb 100644
+--- a/src/components/splitter.ts
++++ b/src/components/splitter.ts
+@@ -25,7 +25,7 @@
+  * Light DOM, as every element.
+  */
+ 
+-import { splitterValue } from '../keys.ts';
++import { notOurs, splitterValue } from '../keys.ts';
+ 
+ /** Sets an attribute only when it differs, so the observer does not hear the element's own writes twice. */
+ function set(element: Element, name: string, value: string) {
+@@ -36,7 +36,7 @@ export class InsSplitter extends HTMLElement {
+   #observer = new MutationObserver(() => this.#sync());
+   /** The value Enter restores after a collapse. */
+   #restore = 50;
+-  #drag: { x: number; width: number; onLeft: boolean } | null = null;
++  #drag: { from: number; x: number; width: number; onLeft: boolean } | null = null;
+ 
+   connectedCallback() {
+     this.addEventListener('keydown', this.#onKeydown);
+@@ -128,6 +128,7 @@ export class InsSplitter extends HTMLElement {
+   }
+ 
+   #onKeydown = (event: KeyboardEvent) => {
++    if (notOurs(event)) return;
+     const value = this.value;
+     const next = splitterValue(event.key, value, this.#paneOnLeft, this.#restore);
+     if (next === null) return;
+@@ -140,7 +141,7 @@ export class InsSplitter extends HTMLElement {
+     const pane = this.#pane;
+     if (!pane || event.button !== 0) return;
+     this.setPointerCapture(event.pointerId);
+-    this.#drag = { x: event.clientX, width: pane.getBoundingClientRect().width, onLeft: this.#paneOnLeft };
++    this.#drag = { from: this.value, x: event.clientX, width: pane.getBoundingClientRect().width, onLeft: this.#paneOnLeft };
+   };
+ 
+   #onPointermove = (event: PointerEvent) => {
+@@ -151,9 +152,11 @@ export class InsSplitter extends HTMLElement {
+ 
+   #onPointerup = (event: PointerEvent) => {
+     if (!this.#drag) return;
++    const { from } = this.#drag;
+     this.#drag = null;
+     if (this.hasPointerCapture(event.pointerId)) this.releasePointerCapture(event.pointerId);
+-    this.dispatchEvent(new Event('change', { bubbles: true }));
++    // As a range input: a press that left the value where it was has settled nothing.
++    if (this.value !== from) this.dispatchEvent(new Event('change', { bubbles: true }));
+   };
+ }
+ 
+diff --git a/src/components/tree.css b/src/components/tree.css
+index 488b205..cb9b1a0 100644
+--- a/src/components/tree.css
++++ b/src/components/tree.css
+@@ -67,7 +67,7 @@ insufferable-tree li[role=treeitem] {
+   }
+ 
+   &[aria-expanded] > span::before {
+-    content: '\ea61';
++    content: '\ea61' / '';
+   }
+ 
+   /* The chevron of a selected row takes the row's ink, which is the text on the accent when the tree has focus. */
+diff --git a/src/components/tree.md b/src/components/tree.md
+index d653f62..3cc5744 100644
+--- a/src/components/tree.md
++++ b/src/components/tree.md
+@@ -17,11 +17,14 @@ A hierarchical list whose nodes open and close: `<insufferable-tree>` holding a
+ 
+ - **It writes:** `role="tree"` on itself and `none` on the outer list; `treeitem` on each `li`, `group` on each inner `ul`; `aria-labelledby` from each node to its row, so a node is named by its row and not by its children's text too; `aria-selected="false"` on every node not selected; `aria-expanded` on parent nodes only, `false` where the app wrote none, since the pattern says an end node must not carry it; the roving `tabindex`. Level, position and set size are the browser's, computed from the nesting, as the APG's own example shows.
+ - **It reads:** `aria-expanded` and `aria-selected`, and watches them, so an app that writes them is followed.
+-- **It sends:** `--select` when a node is chosen, by a click on its row or Enter, and `--expand` when it is opened or closed, by a click on its chevron or the arrows.
++- **It sends:** `--select` when a node is chosen, by a click on its row, Enter or Space, and `--expand` when it is opened or closed, by a click on its chevron or the arrows.
+ - **A node is an `li`,** which cannot send a command through `commandfor`. So the element builds the same event, `new CommandEvent('command', { command, source })`, with the node as its source, and sends it to itself: the app hears it at the root, in the capture phase, as it hears a tab's. Unless the app cancels it, the element applies it.
+ - **Selection apart from focus.** The arrows move focus and select nothing; the APG warns against selection following focus where selecting does work, as moving a caret does. Focus is a ring on the row, selection the accent's, so both show at once, and the selection reads in two ways. **While the tree has focus** (`:focus-within`) the selected row takes the full accent, `color.accent`, with the text on it, `color.onAccent`; the tag, the code, the count and the chevron take that ink. **While focus is elsewhere** the row keeps the accent's tint, `color.accentTint`, with a bar of the accent, `color.accent`, `border.2` (2 px) wide at its start, the corners on the bar's side square, so that the selection is found again from another pane. The ring is drawn apart from both, inside the row: in the accent on a row that is not selected, in the text on the accent on the selected one, so focus moves down the tree and the selection stays where it was chosen. In forced colours the grounds are dropped and the bar, a border, and the ring, an outline, are kept; the stylesheet names no system colour, which the rules forbid, so `Highlight` is not painted here and a forced-colours page is unchecked.
+-- **The keyboard, as the APG lists it:** down and up move without opening or closing, and stop at the ends; right opens a closed node, moves into an open one, and does nothing on an end node; left closes an open node, or moves to the parent; Home and End go to the first and the last visible node; Enter selects. Right to left, left and right change places. Type-ahead: a character, or several in quick succession, moves to the next node whose name starts with them, wrapping. A node is found by its own name, its row without its tags.
+-- **The look:** the chevron is the row's `::before`, Tabler's `chevron-right`, turned down when its node is open and mirrored right to left; an end node keeps its room, so the names line up. A group sits in by `ins.tree.indent`, with a hairline down its parent's chevron, the guide. A row's last `<code>` sits at its end, and a `<data>` count after it shows only while the node is closed, as the count of its children. A row is as tall as a control, `ins.size.control`, whatever the density: 34 px by default and 29 under the compact overrides, where the row's own padding once made 29.5. The tag and the code step back from the name: the tag in the second text colour with no pill, the code in the code style, `typography.code` (13 px, the size of the text around it), in the second text colour, and the gap between the parts is `space.1` (5 px), so that at a 323 px pane a name such as *Paola Esempio* and its class `.name` both show. A row is one line: a label written in an element of its own, `<span>Paola Esempio</span>`, is cut short with an ellipsis and leaves the tag and the code their room; bare text is clipped, since an ellipsis cannot be drawn on text that is not in an element.
++- **The keyboard, as the APG lists it:** down and up move without opening or closing, and stop at the ends; right opens a closed node, moves into an open one, and does nothing on an end node; left closes an open node, or moves to the parent; Home and End go to the first and the last visible node; Enter and Space select, once however long the key is held. These keys never scroll the page, even where they lead nowhere. With Alt, Control or Command they are the browser's, and a key the app has cancelled is left alone. Right to left, left and right change places. Type-ahead: a character, or several in quick succession, moves to the next node whose name starts with them, wrapping. A space within half a second of the last letter is part of the name, so that *quince p* finds *Quince paste*; an arrow ends the search. A node is found by its own name, its row without its tags.
++- **A control in a row,** a checkbox, a button, a link or a `label`, keeps its own click, its own keys and the focus: ticking the box chooses nothing and folds nothing.
++- **A filter** puts `hidden` on the `li`, and the arrows, the letters and Tab pass it over. A class that hides rows is not seen, and may take the only Tab stop with it. Whoever hides, folds from outside or removes the row that has the focus says where the focus goes.
++- **An app that marks several nodes** cancels `--select`, writes `aria-selected` itself, and writes `aria-multiselectable="true"` on the tree.
++- **The look:** the chevron is the row's `::before`, Tabler's `chevron-right`, turned down when its node is open and mirrored right to left, with an empty text for those who listen, so that it is not read out with the name; an end node keeps its room, so the names line up. A group sits in by `ins.tree.indent`, with a hairline down its parent's chevron, the guide. A row's last `<code>` sits at its end, and a `<data>` count after it shows only while the node is closed, as the count of its children. A row is as tall as a control, `ins.size.control`, whatever the density: 34 px by default and 29 under the compact overrides, where the row's own padding once made 29.5. The tag and the code step back from the name: the tag in the second text colour with no pill, the code in the code style, `typography.code` (13 px, the size of the text around it), in the second text colour, and the gap between the parts is `space.1` (5 px), so that at a 323 px pane a name such as *Paola Esempio* and its class `.name` both show. A row is one line: a label written in an element of its own, `<span>Paola Esempio</span>`, is cut short with an ellipsis and leaves the tag and the code their room; bare text is clipped, since an ellipsis cannot be drawn on text that is not in an element.
+ - **Without script:** the nested lists, all open, with no chevron.
+ 
+ Not built: multi-select, `*` to open every sibling (optional in the pattern), disabled nodes, nodes loaded as they open.
+diff --git a/src/components/tree.ts b/src/components/tree.ts
+index c070856..086570d 100644
+--- a/src/components/tree.ts
++++ b/src/components/tree.ts
+@@ -13,7 +13,7 @@
+  * closed.
+  *
+  * Commands out: a node sends `--select` when it is chosen (a click on its row,
+- * or Enter) and `--expand` when it is opened or closed (a click on its
++ * Enter or Space) and `--expand` when it is opened or closed (a click on its
+  * chevron, or the arrows). A node is an `li`, which cannot send a command
+  * through `commandfor`, so the element builds the same `CommandEvent` and sends
+  * it to itself, with the node as its source: the app hears it at the root, in
+@@ -24,7 +24,7 @@
+  */
+ 
+ import { commands } from '../commands.ts';
+-import { treeAction, typeAhead } from '../keys.ts';
++import { notOurs, treeAction, typeAhead } from '../keys.ts';
+ 
+ let count = 0;
+ 
+@@ -50,7 +50,7 @@ export class InsTree extends HTMLElement {
+       childList: true,
+       subtree: true,
+       attributes: true,
+-      attributeFilter: ['aria-expanded', 'aria-selected'],
++      attributeFilter: ['aria-expanded', 'aria-selected', 'hidden'],
+     });
+     this.#sync();
+   }
+@@ -66,9 +66,16 @@ export class InsTree extends HTMLElement {
+     return [...this.querySelectorAll<HTMLLIElement>(':scope > ul li')];
+   }
+ 
+-  /** The nodes a reader can reach: every node whose ancestors are all open. */
++  /** The nodes a reader can reach: every node whose ancestors are all open, and that no `hidden` takes away. */
+   get #visible() {
+-    return this.#nodes.filter((node) => !node.parentElement?.closest('li[aria-expanded="false"]'));
++    return this.#nodes.filter((node) => !node.closest('li[hidden]') && !node.parentElement?.closest('li[aria-expanded="false"]'));
++  }
++
++  /** A name for a row that nothing else has, from its place on: a number alone is taken again by the next row put there. */
++  #freeId(from: number) {
++    const root = this.getRootNode() as Document | ShadowRoot;
++    while (root.getElementById(`${this.id}-row-${from}`)) from++;
++    return `${this.id}-row-${from}`;
+   }
+ 
+   /** Writes roles, wiring and the tab stop from `aria-expanded` and `aria-selected`. */
+@@ -83,7 +90,7 @@ export class InsTree extends HTMLElement {
+       if (!node.hasAttribute('aria-selected')) node.setAttribute('aria-selected', 'false');
+       const row = rowOf(node);
+       if (row) {
+-        if (!row.id) row.id = `${this.id}-row-${index}`;
++        if (!row.id) row.id = this.#freeId(index);
+         set(node, 'aria-labelledby', row.id);
+       }
+       const group = groupOf(node);
+@@ -133,6 +140,8 @@ export class InsTree extends HTMLElement {
+     const row = (event.target as Element).closest?.('li[role="treeitem"] > span');
+     const node = row?.parentElement;
+     if (!row || !(node instanceof HTMLLIElement) || !this.contains(node)) return;
++    // A control in the row keeps its own click, and the focus: ticking a box chooses nothing.
++    if (row.contains((event.target as Element).closest('a[href], button, input, select, textarea, label'))) return;
+     this.#focus(node);
+     // The chevron is the row's ::before, at its start: a click there opens or closes the node.
+     const box = row.getBoundingClientRect();
+@@ -145,6 +154,7 @@ export class InsTree extends HTMLElement {
+   };
+ 
+   #onKeydown = (event: KeyboardEvent) => {
++    if (notOurs(event)) return;
+     const node = event.target;
+     if (!(node instanceof HTMLLIElement) || node.getAttribute('role') !== 'treeitem') return;
+     const visible = this.#visible;
+@@ -160,17 +170,25 @@ export class InsTree extends HTMLElement {
+       parent: visible.indexOf(each.parentElement?.closest('li') as HTMLLIElement),
+       expanded: groupOf(each) ? each.getAttribute('aria-expanded') === 'true' : undefined,
+     }));
+-    const action = treeAction(key, current, rows);
++    // A space that follows a letter within the half second is part of the name; any other chooses, as Enter does.
++    const searching = key === ' ' && this.#typed !== '' && event.timeStamp - this.#typedAt < 500;
++    const action = searching ? null : treeAction(key, current, rows);
++    // These are the tree's even where they lead nowhere, so the page does not scroll. They end a search.
++    if (['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(key)) {
++      event.preventDefault();
++      this.#typed = '';
++    }
+     if (action) {
+       event.preventDefault();
+       if ('focus' in action) this.#focus(visible[action.focus]);
+       else if ('expand' in action) this.#send(commands.expand, visible[action.expand]);
+-      else this.#send(commands.select, visible[action.select]);
++      else if (!event.repeat) this.#send(commands.select, visible[action.select]);
+       return;
+     }
+ 
+     // Type-ahead: a printable character, alone or in quick succession.
+-    if (event.key.length === 1 && event.key !== ' ' && !event.ctrlKey && !event.metaKey && !event.altKey) {
++    if (event.key.length === 1) {
++      if (searching) event.preventDefault();
+       const now = event.timeStamp;
+       this.#typed = now - this.#typedAt < 500 ? this.#typed + event.key : event.key;
+       this.#typedAt = now;
+diff --git a/src/keys.ts b/src/keys.ts
+index 28d7038..380c8b3 100644
+--- a/src/keys.ts
++++ b/src/keys.ts
+@@ -92,6 +92,7 @@ export function treeAction(key: string, current: number, rows: TreeRow[]): TreeA
+       if (row.expanded === true) return { expand: current };
+       return row.parent >= 0 ? { focus: row.parent } : null;
+     case 'Enter':
++    case ' ':
+       return { select: current };
+     default:
+       return null;
+diff --git a/test/keys.test.ts b/test/keys.test.ts
+index bd1ea10..49e13e1 100644
+--- a/test/keys.test.ts
++++ b/test/keys.test.ts
+@@ -63,8 +63,9 @@ test('left closes an open node, or goes to the parent', () => {
+   assert.equal(treeAction('ArrowLeft', 3, tree), null);
+ });
+ 
+-test('Enter selects', () => {
++test('Enter and Space select', () => {
+   assert.deepEqual(treeAction('Enter', 1, tree), { select: 1 });
++  assert.deepEqual(treeAction(' ', 1, tree), { select: 1 });
+ });
+ 
+ test('type-ahead finds the next name, wrapping', () => {
+diff --git a/src/components/properties.md b/src/components/properties.md
+index e5c4d45..8eee615 100644
+--- a/src/components/properties.md
++++ b/src/components/properties.md
+@@ -1,6 +1,6 @@
+ # Property rows
+ 
+-An inspector: `<fieldset class="properties">` holding a `<legend>` and `div.property` rows. A row is its mark, its name as a `<label>`, the value's control, a unit's `<select>` if it has one, and a reset button.
++An inspector: `<fieldset class="properties">` holding a `<legend>` and `div.property` rows. A row is its mark, its name as a `<label>`, the value's control, a unit's `<select>` if it has one, a reset button, and the words that say where the value comes from. Only the name and the value are needed.
+ 
+ ```html
+ <fieldset class="properties">
+@@ -8,18 +8,21 @@ An inspector: `<fieldset class="properties">` holding a `<legend>` and `div.prop
+   <div class="property">
+     <input type="checkbox" aria-label="Declare font-size" checked>
+     <label for="size">font-size</label>
+-    <input id="size" inputmode="decimal" value="11">
++    <input id="size" inputmode="decimal" value="11" aria-describedby="size-source">
+     <select aria-label="Unit of font-size"><option>pt</option></select>
+     <button type="button" class="plain" aria-label="Reset font-size"><insufferable-icon name="restore"></insufferable-icon></button>
++    <p id="size-source"><small>unticked: 9 pt from <code>body</code></small></p>
+   </div>
+ </fieldset>
+ ```
+ 
+-- **The mark is a checkbox,** drawn as a dot: a ring when clear, filled in the accent when checked. A checked row is one the app will write as a declaration, so the mark is a choice the user makes and undoes, with its own name. The ring is 3.5:1 against the page.
++- **The mark is a checkbox,** drawn as a dot: a ring when clear, filled in the accent when checked. A checked row is one the app will write as a declaration, so the mark is a choice the user makes and undoes, with its own name. The ring is 3.5:1 against the page. In forced colours, which paint no dot, it is the platform's own checkbox.
++- **A row with no mark** keeps its name under the other names and its value under the other values. A value that is only read is an `<output>`; a unit that cannot be changed is a `<small>` after the value.
++- **Where the value comes from** is a `<p>` after the reset, on a line of its own under the value, tied to the control by `aria-describedby`. It is a paragraph and not a bare `<small>`, which stays beside the value as a unit does. Say what holds when the box is clear, and the words stay true in either state.
+ - **The rows share one grid** through `subgrid`, so the names, values and units line up; the reset keeps the last column. A row with no unit does not leave the unit's cell empty: its value spans it, so a long value (a currency amount with its words) has the width the rows with a unit give theirs, and every reset stays at one place. The value is the control that follows the name; a unit, which also comes before the reset, keeps its own column.
+-- **The name is in the code style,** the monospace at the small size, as a property is written.
+-- **The reset is an icon button,** Tabler's `restore`, disabled while the value is the one it would return to. The app enables it.
++- **The name is in the code style,** the monospace at the small size, as a property is written. It takes the room it asks for, before the value does. Beside a unit and a reset, a name of twenty letters leaves its value little room in a pane of `size.measure.2`, and a longer word with no hyphen pushes the row past the pane. An app with such names puts each on a line of its own, and the value under it: `fieldset.properties > div.property > label { grid-column: 2 / -1; overflow-wrap: anywhere; }`, and for what follows the name, `fieldset.properties > div.property > label + * { grid-column-start: 3; }`.
++- **The reset is an icon button,** Tabler's `restore`, disabled while the value is the one it would return to. The app enables it. A button that is disabled while it has the focus drops the focus to nothing, so the app puts the focus on the value first: `value.focus(); reset.disabled = true`.
+ - **The value's controls are the fields,** at their own size until the density is set.
+-- **A notice in a row** is a callout, the last child of `div.property`, across every column, with its words in a `<p>` and its buttons in a `<div>` at the end. A conflict, another writer's value, is `<div role="alert" class="warn">`: "Changed elsewhere to" and the other value in `<data value>`, then **Take theirs**, which sends `--accept`, and **Keep mine**, which sends `--dismiss`. The buttons name the value's control in `commandfor`; the app owns the value, takes or keeps it, removes the notice and drops the control's `aria-describedby`, which names the notice while it shows. The row is in conflict because it holds the notice: nothing else marks it. The notice stays against its field, directly under the control it speaks of, and shows the incoming value with its unit, as the other writer sent it (`131,04 €`, `12 pt`). Its two buttons wrap under the words when the pane is narrow, side by side while there is room, and the group keeps its own gap so that neither crowds the other.
++- **A notice in a row** is a callout, the last child of `div.property`, across every column, with its words in a `<p>` and its buttons in a `<div>` at the end. A conflict, another writer's value, is `<div role="alert" class="warn">`: "Changed elsewhere to" and the other value in `<data value>`, then **Take theirs**, which sends `--accept`, and **Keep mine**, which sends `--dismiss`. The buttons name the value's control in `commandfor`; the app owns the value, takes or keeps it, removes the notice and takes its `id` out of the control's `aria-describedby`, which may name other words too. The row is in conflict because it holds the notice: nothing else marks it. The notice stays against its field, directly under the control it speaks of, and shows the incoming value with its unit, as the other writer sent it (`131,04 €`, `12 pt`). Its two buttons wrap under the words when the pane is narrow, side by side while there is room, and the group keeps its own gap so that neither crowds the other.
+ 
+ Not built: a notice for a value that changes while it is being edited, which is the app's to time.

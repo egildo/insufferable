@@ -1,0 +1,400 @@
+--- a/dev/avatar.html
++++ b/dev/avatar.html
+@@ -17,10 +17,14 @@
+ </p>
+ 
+ <h2>A group</h2>
+-<ul class="avatars" aria-label="Editors: Paola Esempio, Giulio Rossi, Anna Verdi and 2 more">
++<ul class="avatars" aria-label="Editors">
+   <li><span class="avatar" role="img" aria-label="Paola Esempio">PE</span></li>
+   <li><span class="avatar" role="img" aria-label="Giulio Rossi">GR</span></li>
+   <li><span class="avatar" role="img" aria-label="Anna Verdi">AV</span></li>
+-  <li><span class="avatar" aria-hidden="true">+2</span></li>
++  <li><span class="avatar" role="img" aria-label="Marta Bianchi and Luca Neri">+2</span></li>
+ </ul>
++
++<h2>Beside a name</h2>
++<p>The name is written, so the avatar is silent: <code>aria-hidden="true"</code> on the initials, <code>alt=""</code> on a picture.</p>
++<p><span class="avatar" aria-hidden="true">PE</span> Paola Esempio</p>
+ </html>
+--- a/dev/count.html
++++ b/dev/count.html
+@@ -11,7 +11,7 @@
+ <script type="module" src="page.js"></script>
+ 
+ <section id="anatomy">
+-  <p>A number after a control's name: a <code>data</code> whose <code>value</code> a machine can read.</p>
++  <p>A number after a name: a <code>data</code> whose <code>value</code> a machine can read.</p>
+   <button data-sample>Messages <data value="3">3</data></button>
+   <dl>
+     <dt>The name</dt>
+@@ -38,13 +38,16 @@
+ </section>
+ 
+ <section id="variants">
+-  <p>No class: a count reads where it sits. Inside a <code>button</code>, a tab among them, a <code>summary</code>, a <code>label</code>, a <code>legend</code> or a tree row's name it is a count; a <code>data</code> in running text is left alone.</p>
++  <p>No class: a count reads where it sits. Inside a <code>button</code>, a tab among them, a <code>summary</code>, a <code>label</code>, a <code>legend</code>, a heading in a <code>header</code> or a tree row's name it is a count; a <code>data</code> in running text is left alone.</p>
+   <div class="stack">
+     <details data-sample>
+       <summary>Ripe <data value="9">9</data></summary>
+       <p>Nine quinces are ripe.</p>
+     </details>
+     <label data-sample><input type="checkbox"> Unread <data value="12">12</data></label>
++    <section class="pane" data-sample>
++      <header><h3>Structure <data value="26">26</data></h3></header>
++    </section>
+     <p data-sample>The crate holds <data value="26">26</data> quinces.</p>
+   </div>
+ </section>
+@@ -175,6 +178,11 @@
+     <button class="solid">طباعة <data value="12">١٢</data></button>
+     <label><input type="checkbox"> غير مقروء <data value="26">٢٦</data></label>
+   </div>
++  <p>After a name that runs the other way, the count still comes after it.</p>
++  <fieldset>
++    <legend><span lang="ar">سفرجل</span> <data value="37">37</data></legend>
++    <label><input type="checkbox"> Ripe</label>
++  </fieldset>
+ </section>
+ 
+ <section id="composition">
+--- a/dev/demo.html
++++ b/dev/demo.html
+@@ -20,7 +20,6 @@
+   body > header:not(.frame) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ins-space-3); }
+   [role='tabpanel'] { padding-block: var(--ins-space-3); }
+   :is(#pantry, #notes):not([hidden]) { display: grid; gap: var(--ins-space-3); justify-items: start; }
+-  hr { inline-size: 100%; }
+ </style>
+ 
+ <header>
+--- a/dev/divider.html
++++ b/dev/divider.html
+@@ -63,6 +63,12 @@
+ </section>
+ 
+ <section id="composition">
++  <p>In a column whose items keep their own width, it still runs across.</p>
++  <div class="stack" data-sample>
++    <p>Peel the quinces and core them.</p>
++    <hr>
++    <p>The paste keeps for a year.</p>
++  </div>
+   <p>Between the parts of a text, where a new heading would say too much.</p>
+   <div data-sample>
+     <p>Peel the quinces, core them, and cook the pieces in a little water until soft.</p>
+--- a/dev/index.html
++++ b/dev/index.html
+@@ -315,7 +315,7 @@
+ <section id="occasional">
+   <section id="avatar">
+     <h3><a href="avatar.html">Avatar</a></h3>
+-    <ul class="avatars" aria-label="Editors: Paola Esempio, Giulio Rossi and Anna Verdi">
++    <ul class="avatars" aria-label="Editors">
+       <li><span class="avatar" role="img" aria-label="Paola Esempio">PE</span></li>
+       <li><span class="avatar" role="img" aria-label="Giulio Rossi">GR</span></li>
+       <li><span class="avatar" role="img" aria-label="Anna Verdi">AV</span></li>
+--- a/dev/tag.html
++++ b/dev/tag.html
+@@ -12,10 +12,10 @@
+   <p>A kind or a status beside a name, in <code>&lt;small class="tag"&gt;</code>.</p>
+   <p><code>cliente</code> <small class="tag" data-sample>String</small></p>
+   <dl>
+-    <dt>The pill</dt>
+-    <dd>The fill for its ground, its ends round, a little room each side.</dd>
++    <dt>The outline</dt>
++    <dd>A hairline, its ends round, a little room each side. It has no fill, so it takes the ground it is on.</dd>
+     <dt>The words</dt>
+-    <dd>In the capitals' style, small, semibold and tracked; the capitals are the stylesheet's, so the text is written as it reads and is spoken as written.</dd>
++    <dd>In the capitals' style, small, semibold and tracked; the capitals are the stylesheet's, so the source keeps the text as it reads. A browser may still speak and copy them as capitals.</dd>
+   </dl>
+   <div class="row">
+     <div class="light">
+@@ -38,7 +38,7 @@
+ </section>
+ 
+ <section id="long-text">
+-  <p>A tag is a word or two; a longer one stays on one line beside its name, and in a narrow box it breaks between its words.</p>
++  <p>A tag is a word or two; a longer one stays whole and goes under its name when the line has no room for it. In a box narrower than itself it breaks between its words.</p>
+   <p><code>tariffa</code> <small class="tag">Inherited from the parent template</small></p>
+   <div class="narrow">
+     <p><code>tariffa</code> <small class="tag">Inherited from the parent template</small></p>
+--- a/examples/app/index.html
++++ b/examples/app/index.html
+@@ -17,7 +17,6 @@
+   [role='tabpanel'] { padding-block: 1rem; }
+   :is(#pantry, #notes):not([hidden]) { display: grid; gap: 1rem; justify-items: start; }
+   form.pantry { display: grid; gap: 0.75rem; justify-items: start; }
+-  hr { inline-size: 100%; }
+ </style>
+ 
+ <header>
+--- a/guide.md
++++ b/guide.md
+@@ -21,7 +21,7 @@ Link the stylesheet and import the scripts of the elements the page uses.
+ 
+ Most of the system is native markup with a class: `<button class="solid">`, `<div role="note" class="danger">`, `<fieldset class="segmented">`. A custom element, such as `<insufferable-tabs>`, is only there where script is needed, and wraps native markup that works without it. An element takes attributes in and sends commands out, and it never keeps your state: see the element contract in specs.md.
+ 
+-Some are markup alone, with no script. `<small class="tag">String</small>` is a kind beside a name. `<small class="status ok">Synced</small>` is a status mark, `ok`, `warn`, `danger`, `off` or `new`; its word is read and not shown, so write it beside when it should be seen. `<data value="3">3</data>` after the name of a button, a tab, a summary, a label or a legend is a count. `<kbd>Esc</kbd>` is a key, and `<kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd>` a chord. `<hr>` is a break. A row of buttons with one tab stop is `<insufferable-toolbar>`, with its script, `components/toolbar.js`: a button in it with `aria-pressed` toggles, and one with `aria-expanded` and `aria-controls` shows and hides what it names.
++Some are markup alone, with no script. `<small class="tag">String</small>` is a kind beside a name. `<small class="status ok">Synced</small>` is a status mark, `ok`, `warn`, `danger`, `off` or `new`; its word is read and not shown, so write it beside when it should be seen. `<data value="3">3</data>` after the name of a button, a tab, a summary, a label, a legend or a pane's heading is a count. `<kbd>Esc</kbd>` is a key, and `<kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd>` a chord. `<hr>` is a break. A row of buttons with one tab stop is `<insufferable-toolbar>`, with its script, `components/toolbar.js`: a button in it with `aria-pressed` toggles, and one with `aria-expanded` and `aria-controls` shows and hides what it names.
+ 
+ The page follows the system's colour scheme, light or dark, with no script. To choose the scheme in your app, set `color-scheme` on the page or on any container: `html { color-scheme: dark; }`, or `light`, or `light dark` for the system's. Every role follows it, a subtree included, so `<aside style="color-scheme: dark">` is a dark panel on a light page. A switch is your state: it sets that one property, however you keep the choice.
+ 
+--- a/manual.md
++++ b/manual.md
+@@ -130,9 +130,9 @@ Sooner or later an app needs an element the kit has not got. Write it the same w
+ 
+ ```html
+ <quince-listbox aria-label="Editor">
+-  <div aria-selected="true"><span class="avatar" role="img" aria-label="">PE</span> <span>Paola Esempio</span> <small>Owner</small></div>
+-  <div><span class="avatar" role="img" aria-label="">GR</span> <span>Giulio Rossi</span> <small>Reviewer</small></div>
+-  <div aria-disabled="true"><span class="avatar" role="img" aria-label="">MB</span> <span>Marta Bianchi</span> <small>Away</small></div>
++  <div aria-selected="true"><span class="avatar" aria-hidden="true">PE</span> <span>Paola Esempio</span> <small>Owner</small></div>
++  <div><span class="avatar" aria-hidden="true">GR</span> <span>Giulio Rossi</span> <small>Reviewer</small></div>
++  <div aria-disabled="true"><span class="avatar" aria-hidden="true">MB</span> <span>Marta Bianchi</span> <small>Away</small></div>
+ </quince-listbox>
+ ```
+ 
+--- a/specs.md
++++ b/specs.md
+@@ -425,7 +425,7 @@ The native `<dialog>`, with a header, a body and a footer. Its document is [`src
+ 
+ ### Count
+ 
+-A number after a control's name: `<data value="26">26</data>` inside a `button`, a tab, a `summary`, a `label` or a `legend`. Its document is [`src/components/count.md`](./src/components/count.md).
++A number after a name: `<data value="26">26</data>` inside a `button`, a tab, a `summary`, a `label`, a `legend` or a heading in a `header`. Its document is [`src/components/count.md`](./src/components/count.md).
+ 
+ ### Tag
+ 
+--- a/src/components/avatar.css
++++ b/src/components/avatar.css
+@@ -2,7 +2,8 @@
+  * avatar: `<img class="avatar">` for a picture, or `<span class="avatar" role="img" aria-label="Name">PE</span>`
+  * for initials, in a circle the height of a control. A picture fills it, cropped to the middle;
+  * initials sit centred on the accent's tint. The name is `alt` on the picture and `aria-label` on
+- * the initials, so a person is named once, not spelt letter by letter.
++ * the initials, so a person is named once, not spelt letter by letter. Beside the
++ * written name both are silent: `alt=""` on the picture, `aria-hidden="true"` on the initials.
+  *
+  * `<ul class="avatars">` holds avatars side by side, each overlapping the one before and set off
+  * from it by a ring in the page's colour. A list on a card or any raised surface sets the ring's
+--- a/src/components/avatar.md
++++ b/src/components/avatar.md
+@@ -3,15 +3,18 @@
+ A person or a thing, as a picture or as its initials: `<img class="avatar">`, or `<span class="avatar" role="img" aria-label="Paola Esempio">PE</span>`.
+ 
+ ```html
+-<ul class="avatars" aria-label="Editors: Paola Esempio and Giulio Rossi">
++<p><span class="avatar" aria-hidden="true">PE</span> Paola Esempio</p>
++
++<ul class="avatars" aria-label="Editors">
+   <li><span class="avatar" role="img" aria-label="Paola Esempio">PE</span></li>
+   <li><img class="avatar" alt="Giulio Rossi" src="giulio.jpg"></li>
++  <li><span class="avatar" role="img" aria-label="Anna Verdi and Marta Bianchi">+2</span></li>
+ </ul>
+ ```
+ 
+ - **A circle the height of a control** (`ins.avatar`). A picture fills it, cropped to the middle; initials sit centred in the label style, on the accent's tint.
+-- **Named once.** The picture by `alt`, the initials by `aria-label` on a `role="img"`, so a screen reader says the person, not the letters.
+-- **A group** is a list, `ul.avatars`: each avatar overlaps the one before by `space.2` (8 px) (`ins.avatar.stack`) and is set off by a ring (`ins.avatar.stacked`), in the page's colour. On a card or any other surface the app sets the ring's colour to that surface. A count of the ones left out, `+2`, is an avatar with `aria-hidden`, and the list's `aria-label` names them all.
++- **Named once.** Alone, the picture by `alt` and the initials by `aria-label` on a `role="img"`: the person, not the letters. Beside the person's written name the avatar adds nothing, so it is silent: `alt=""` on the picture, `aria-hidden="true"` on the initials. A name there would be the person's second.
++- **A group** is a list, `ul.avatars`: each avatar overlaps the one before by `space.2` (8 px) (`ins.avatar.stack`) and is set off by a ring (`ins.avatar.stacked`), in the page's colour. On a card or any other surface the app sets the ring's colour to that surface. The list's `aria-label` says what the group is, and each item names its own person. The count of the ones left out, `+2`, is an avatar too: its `aria-label` names them, or says "2 more" where the app does not know who they are.
+ - **One size.** A smaller or a larger avatar is a size the app asks for; the kit has one control height.
+ 
+ Checked at the default and the compact density: the initials' ink is centred on the circle within half a pixel upward and the picture fills it; a picture that fails to load shows the browser's own broken-image mark and its `alt` text clipped to the circle, a platform limit that CSS cannot replace with initials, so an app whose pictures may fail swaps in the initials itself.
+--- a/src/components/count.css
++++ b/src/components/count.css
+@@ -1,12 +1,15 @@
+ /*
+- * count: a number inside a control, `<data value="26">26</data>` after a
+- * button's, a tab's, a summary's, a label's, a legend's or a tree row's name. It keeps the
++ * count: a number after a name, `<data value="26">26</data>` after a
++ * button's, a tab's, a summary's, a label's, a legend's or a tree row's name, or in a heading of a `<header>`, as a pane's. It keeps the
+  * colour around it, so it keeps that colour's contrast on every ground; it is
+  * set apart by a lighter weight, and its figures are tabular so a count that
+- * changes does not move the name. A `data` in running text is left alone.
++ * changes does not move the name. It is isolated from the name's direction, so that after a name in a
++ * script that runs the other way it is still drawn after it. A `data` in running text is left alone.
+  */
+ 
+-:is(button, summary, label, legend, insufferable-tree li > span) > data {
++:is(button, summary, label, legend, insufferable-tree li > span) > data,
++header > :is(h1, h2, h3, h4, h5, h6) > data {
++  unicode-bidi: isolate;
+   font-variant-numeric: tabular-nums;
+   @apply --ins-count;
+ }
+--- a/src/components/count.md
++++ b/src/components/count.md
+@@ -1,6 +1,6 @@
+ # Count
+ 
+-A number after a control's name: `<data value="26">26</data>` inside a `button`, a tab, a `summary`, a `label`, a `legend` or a tree row's name. `data` is the platform's element for a value a machine can read.
++A number after a name: `<data value="26">26</data>` inside a `button`, a tab, a `summary`, a `label`, a `legend`, a heading in a `header`, as a pane's, or a tree row's name. `data` is the platform's element for a value a machine can read.
+ 
+ ```html
+ <button>Messages <data value="3">3</data></button>
+@@ -12,19 +12,23 @@ Its page is [`dev/count.html`](../../dev/count.html), which links back here.
+ 
+ None. The app writes the number, its `value` and its figures together.
+ 
++- **A space before it.** Without one a tab, a legend and a heading are named "Messages3".
++- **Nothing to count, no count.** An empty `data` still takes the gap beside the name in a button, a summary, a label and a tree row, so leave it out or give it `hidden`. Zero is a number, and is drawn.
++- **In an icon button** the `aria-label` replaces what is inside, so the number goes in the label too: `aria-label="Messages, 3"`.
++
+ ## Reads
+ 
+-- **Where it sits:** a `data` that is a child of a `button`, a `summary`, a `label`, a `legend` or a tree row's name, `:is(button, summary, label, legend, insufferable-tree li > span) > data`. A tab is a button. No class.
+-- **Only inside a control.** A `data` in running text is left alone.
++- **Where it sits:** a `data` that is a child of a `button`, a `summary`, a `label`, a `legend` or a tree row's name, `:is(button, summary, label, legend, insufferable-tree li > span) > data`, or of a heading that is a child of a `header`. A tab is a button. No class.
++- **Only there.** A `data` in running text is left alone.
+ - **The tokens:** the group `ins.count`, in `tokens/count.tokens.json`, its one token the weight.
+ 
+ ## Sends
+ 
+-None.
++None. Nothing announces a count that changes. It serves a person who comes to look; news that someone waits for is a sentence in a `role="status"`.
+ 
+ ## Default
+ 
+-**The colour around it.** A count keeps its control's colour, so it keeps that colour's contrast on every ground, the solid button's and the selected tab's included. Its weight is regular, `font.weight.regular` (`ins.count`), which sets it apart beside a medium name: a button's, a tab's, a summary's, a segment's. A choice's label, a legend and a tree row's name are regular already, so there nothing but its place sets it apart. Its figures are tabular, so a count that changes does not move the name while it keeps its number of digits.
++**The colour around it.** A count keeps its control's colour, so it keeps that colour's contrast on every ground, the solid button's and the selected tab's included. Its weight is regular, `font.weight.regular` (`ins.count`), which sets it apart beside a medium name: a button's, a tab's, a summary's, a segment's, a pane's. A choice's label, a legend and a tree row's name are regular already, so there nothing but its place sets it apart. Its figures are tabular, so a count that changes does not move the name while it keeps its number of digits.
+ 
+ ## States
+ 
+@@ -40,7 +44,7 @@ None. Its control's ring is drawn round it.
+ 
+ ## Right to left
+ 
+-Nothing of its own. It follows its control's name, so it sits to the left of it; its figures are the ones the app writes, Arabic-Indic among them.
++Nothing of its own. It follows its control's name, so it sits to the left of it. It does so after a Latin name too, as it sits to the right of an Arabic name in a left-to-right page: `unicode-bidi: isolate` keeps it out of the name's direction. Its figures are the ones the app writes, Arabic-Indic among them. A name in the other direction that ends in a full stop goes in a `<bdi>`, or the stop is drawn at the wrong side, with a count or without. Nobody knows how a person's or a file's name will end, so a name the page did not write itself always does.
+ 
+ ## Contrast
+ 
+--- a/src/components/divider.css
++++ b/src/components/divider.css
+@@ -1,16 +1,19 @@
+ /*
+  * divider: the native `<hr>`, a thematic break. A line across in the line
+- * colour, with room above and below; the browser's inset border is cleared. A divider straight
+- * after another draws no line and takes no room, so that two of them, one after a conditional
+- * part has gone, read as one.
++ * colour, with room above and below; the browser's inset border is cleared. So are the auto margins that centre
++ * it: in a grid or a flex column they shrink the line to nothing. A divider straight after
++ * another is not drawn, so that two of them, when the part between has gone, are one.
+  */
+ 
+ hr {
++  margin-inline: 0;
++  align-self: stretch;
++  justify-self: stretch;
+   border: 0;
+   border-block-start-style: solid;
+   @apply --ins-divider;
+ }
+ 
+-hr + hr {
+-  @apply --ins-divider-adjoined;
++hr:not([hidden]) + hr {
++  display: none;
+ }
+--- a/src/components/divider.md
++++ b/src/components/divider.md
+@@ -24,7 +24,7 @@ None.
+ 
+ ## Default
+ 
+-A line across in the line colour, `color.line`, at `border.1` (1 px), with `space.4` (21 px) above and below. The browser's inset border is cleared. A divider that follows another with nothing between them draws no line and takes no room, so two in a row, as when what stood between them is gone, are one line.
++A line across in the line colour, `color.line`, at `border.1` (1 px), with `space.4` (21 px) above and below. It runs the width of what holds it, in a grid and in a flex column too. The browser's inset border is cleared, and so are the auto margins by which it centres the line; an app that wants a short line in the middle writes `margin-inline: auto` with its length. A divider that follows another with nothing between them is not drawn, so two in a row, as when what stood between them is gone, are one line in one line's room. A part that is only hidden still stands between them: hide its line with it.
+ 
+ ## States
+ 
+@@ -52,4 +52,13 @@ The same.
+ 
+ ## Not built
+ 
+-A vertical divider, a divider with a label in it.
++A divider with a label in it, and a vertical divider: in a row, as in a toolbar, an `hr` draws nothing and pushes nothing aside. An app that wants an upright line there draws it in its own sheet; one that wants what follows at the far end writes `margin-inline-start: auto` on it.
++
++```css
++insufferable-toolbar > hr {
++  align-self: stretch;
++  margin: var(--ins-space-1);
++  border: 0;
++  border-inline-start: var(--ins-border-1) solid var(--ins-color-line);
++}
++```
+--- a/src/components/tag.css
++++ b/src/components/tag.css
+@@ -2,8 +2,8 @@
+  * tag: `<small class="tag">`, a kind or a status beside a name: "String",
+  * "inherited". Small capitals in an outline, in the quieter text colour: a tag
+  * classifies a name and does not ask to be read first, so it carries no fill. The
+- * capitals are the stylesheet's, so the text is written as it reads and is
+- * spoken as written.
++ * capitals are the stylesheet's, so the source keeps the text as it reads;
++ * a browser may still speak and copy them as capitals.
+  */
+ 
+ small.tag {
+--- a/src/components/tag.md
++++ b/src/components/tag.md
+@@ -25,7 +25,7 @@ None.
+ 
+ ## Default
+ 
+-Its words in the quieter text colour, `color.text.2`, in an outline and not on a fill: a hairline of `color.line` at `border.1` (1 px) on a clear ground, `color.clear`, so that a tag classifies the name beside it and does not ask to be read first, and, on any ground it is put, takes that ground. Its ends are round, `radius.round`, and it is padded `space.2` (8 px) along the line. The words are in the tag's text style, `typography.caps`: `font.size.xs` (11 px), semibold, tracked `font.letterSpacing.wide` (0.5 px). The capitals are the stylesheet's, `text-transform`, so the text is written as it reads and is spoken as written. The W3C typography type has no member for the case, so it is not a token.
++Its words in the quieter text colour, `color.text.2`, in an outline and not on a fill: a hairline of `color.line` at `border.1` (1 px) on a clear ground, `color.clear`, so that a tag classifies the name beside it and does not ask to be read first, and, on any ground it is put, takes that ground. Its ends are round, `radius.round`, and it is padded `space.2` (8 px) along the line. The words are in the tag's text style, `typography.caps`: `font.size.xs` (11 px), semibold, tracked `font.letterSpacing.wide` (0.5 px). The capitals are the stylesheet's, `text-transform`, so the source keeps the text as it reads. A browser may still hand the capitals to assistive technology and to a copied selection, so nothing should depend on the word being spoken or pasted as it was written. The W3C typography type has no member for the case, so it is not a token.
+ 
+ ## States
+ 
+@@ -52,8 +52,11 @@ The pairs it forms, in light and in dark, measured on the hex values of the buil
+ | `text.2` on `surface`, its words | 4.5 | 4.96 | 6.73 | gated |
+ | `text.2` on `raised`, its words | 4.5 | 5.05 | 5.34 | gated |
+ | `text.2` on `fill`, its words in a hovered row | 4.5 | 4.67 | 5.34 | gated |
++| `text.2` on `accentTint`, its words in a checked row | 4.5 | 4.79 | 6.43 | not gated: a brand of one's own can break it |
+ | `line` on `surface`, its outline | none | 1.28 | 1.68 | an ornament: the words carry the meaning |
+ 
++A tag does not go in a solid button, nor in a toggle: on `ink`, and on the `accent` of a pressed toggle, its grey falls far under 4.5. In an outlined or a plain button it falls to 3.86 in light and 4.01 in dark while the button is held down.
++
+ ## Without script
+ 
+ The same.
+--- a/tokens/count.tokens.json
++++ b/tokens/count.tokens.json
+@@ -1,7 +1,7 @@
+ {
+   "ins": {
+     "count": {
+-      "$description": "A count inside a control: data inside a button, a tab, a summary, a label or a legend. In the colour around it, so it keeps that colour's contrast; set apart by its lighter weight and tabular figures.",
++      "$description": "A count after a name: data inside a button, a tab, a summary, a label, a legend or a heading in a header. In the colour around it, so it keeps that colour's contrast; set apart by its lighter weight and tabular figures.",
+       "fontWeight": {
+         "$value": "{ins.font.weight.regular}"
+       }
+--- a/tokens/divider.tokens.json
++++ b/tokens/divider.tokens.json
+@@ -1,7 +1,7 @@
+ {
+   "ins": {
+     "divider": {
+-      "$description": "A native hr: a line across, in the line colour, with room above and below. Two dividers in a row draw one line, not two.",
++      "$description": "A native hr: a line across, in the line colour, with room above and below.",
+       "borderBlockStartColor": {
+         "$value": "{ins.color.line}"
+       },
+@@ -10,15 +10,6 @@
+       },
+       "marginBlock": {
+         "$value": "{ins.space.4}"
+-      },
+-      "adjoined": {
+-        "$description": "A divider that follows another, with nothing between them: it draws no line and takes no room, so the two never make a double rule or a wide gap.",
+-        "borderBlockStartWidth": {
+-          "$value": "{ins.border.0}"
+-        },
+-        "marginBlockStart": {
+-          "$value": "{ins.space.0}"
+-        }
+       }
+     }
+   }

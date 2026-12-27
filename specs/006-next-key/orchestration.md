@@ -8,6 +8,7 @@ Each prompt names your **seat** and your **files**. Read *The ground* and *Evide
 
 - The base is `cda1976`, package 0.5.5. `dist/` is already built from it. Treat it as read-only: every probe on the machine is reading it.
 - Write only the files your prompt gives you, all under `specs/006-next-key/`. Other agents are writing beside you. If you find a fault in a file you do not own, report it in your answer.
+- A working copy of the kit, or anything else outside this folder, goes in a new folder that you make with `mktemp -d` and nobody else can name. Never remove, refill or measure a folder you did not make. Before a check of a changed copy counts, look for your change in the file the browser loads. On 27 December several leads shared one copy: [what that puts in doubt](./notes/elements/a-shared-copy.md).
 - Git is for reading: `log`, `show`, `blame`. The integrator's session commits.
 - Browsers run only through [`probes/browser.mjs`](./probes/browser.mjs), whose head shows how. It holds the whole machine to two browsers, so a probe may wait its turn: give the command ten minutes, and put all your cases in few probe files. [`table-membership.mjs`](./probes/table-membership.mjs) is the model of a small one. The person's own browsers, the preview pane and the dev servers are theirs.
 - For the web use `WebFetch` and `WebSearch`; load them with `ToolSearch`. `WebFetch` answers through a small model, so it can miss or invent a detail. Where a plan rests on the exact words of a specification, read the page itself with `curl -s <url>` piped to a text filter. Read public pages only, send nothing about this project or its author, save nothing outside this folder, sign in nowhere.
@@ -74,7 +75,9 @@ Every pass ends with a reviewer. The writer then repairs, and answers each findi
 | 1 | The map | four walks through real tools by scouts; four leads with their scouts over [the families](../../docs/next/1-map.md#divide-the-reading); an integrator; three readers who check it for coverage and for excess | [`map.md`](./map.md), [`map/`](./map/) |
 | 1 | The recipes | a lead for each recipe, scouts for its sources and its trial, then two strangers: one builds from it, one tries to break it | [`recipes/`](./recipes/) |
 | 2 | The elements | a count by name; leads with a scout for each element; a stranger who reproduces each proposed change | [`elements/`](./elements/) |
-| 2 | The decisions | three readers with different interests, then the integrator | [`decisions.md`](./decisions.md), [`tasks.md`](./tasks.md) |
+| 2 | The decisions | an integrator, who weighs each from three sides | [`decisions.md`](./decisions.md), [`tasks.md`](./tasks.md) |
+
+From noon on 27 December, at the author's wish, phase 2 takes a shorter road ([`2-finish.js`](./workflows/2-finish.js)). One Sonnet agent for each family checks and repairs what the Opus lead left, and records it in `notes/elements/<family>-handover.md`: what was received, then what was done with it. These files stay, with [the reports of phase 1](./notes/phase-1-handover.md). Two more write the decisions and the order of work. One Opus agent makes the last sweep, and repairs as it reads.
 
 The scripts that start the agents are in [`workflows/`](./workflows/). An agent started there cannot start others, so a lead's briefs go back to the script, which starts the scouts and then calls a lead again with their notes.
 

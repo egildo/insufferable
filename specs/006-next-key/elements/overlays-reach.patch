@@ -1,0 +1,317 @@
+diff --git a/dev/menu.html b/dev/menu.html
+index 2a616ea..1771a3d 100644
+--- a/dev/menu.html
++++ b/dev/menu.html
+@@ -31,7 +31,7 @@
+     <dt>The separator</dt>
+     <dd>An <code>hr</code> between groups of items, the divider's line across the menu, with less room.</dd>
+     <dt>A disabled item</dt>
+-    <dd>In the disabled text, with no ground under the pointer, passed over by the arrows.</dd>
++    <dd>In the disabled text, with no ground under the pointer. With <code>disabled</code> the arrows pass over it; with <code>aria-disabled="true"</code> they reach it, it refuses, and a <code>small</code> says why.</dd>
+     <dt>The focus ring</dt>
+     <dd>Drawn inside the item, in the accent: open the menu and move with Up and Down to see it.</dd>
+   </dl>
+@@ -108,7 +108,7 @@
+         </td>
+         <td>
+           <button type="button" commandfor="states-aria" command="toggle-popover">Open</button>
+-          <insufferable-menu id="states-aria" popover><button type="button">Cut</button><button type="button" aria-disabled="true">Copy</button></insufferable-menu>
++          <insufferable-menu id="states-aria" popover><button type="button">Cut</button><button type="button" aria-disabled="true">Copy <small>(nothing selected)</small></button></insufferable-menu>
+         </td>
+       </tr>
+     </tbody>
+diff --git a/src/components/menu.css b/src/components/menu.css
+index 8a06d73..f9f71ad 100644
+--- a/src/components/menu.css
++++ b/src/components/menu.css
+@@ -84,6 +84,11 @@ insufferable-menu > button[aria-haspopup] > insufferable-icon:last-child:dir(rtl
+   scale: -1 1;
+ }
+ 
++/* The reason beside an item that is not available is there to be read, and the item's words may stay faint. */
++insufferable-menu > button:is(:disabled, [aria-disabled='true']) > small {
++  @apply --ins-menu-item-reason;
++}
++
+ insufferable-menu > hr {
+   margin-inline: 0;
+   @apply --ins-menu-separator;
+diff --git a/src/components/menu.md b/src/components/menu.md
+index 1c64ea1..79bc0e3 100644
+--- a/src/components/menu.md
++++ b/src/components/menu.md
+@@ -8,7 +8,7 @@
+   <button type="button" commandfor="editor" command="--cut">Cut</button>
+   <button type="button" commandfor="editor" command="--copy">Copy</button>
+   <hr>
+-  <button type="button" disabled>Paste</button>
++  <button type="button" commandfor="editor" command="--paste" aria-disabled="true">Paste <small>(nothing copied)</small></button>
+ </insufferable-menu>
+ ```
+ 
+@@ -25,7 +25,7 @@ Its page is [`dev/menu.html`](../../dev/menu.html), which links back here.
+ - **On its opening button,** the one that opened it, or, before that, the first in its tree whose `commandfor` names the menu: an `id`, the menu's id and `-opener`, with a number if that is taken, when it has none.
+ - **On each item,** a button that is its direct child: `role="menuitem"` and `tabindex="-1"`, which takes the items out of the page's tab order.
+ - **Its open state,** through the platform: `showPopover()`, with the opening button as its source, when Down or Up opens it; `hidePopover()` when Tab leaves it, when an item is chosen, and when focus lands outside it.
+-- **Focus,** on what opened it, just before it opens, when the focus is nowhere or around it, since WebKit does not focus a pressed button and would have nowhere to go back to (focus in a field, or anywhere else, stays the place to go back to); then on its first enabled item, or its last when Up opened it.
++- **Focus,** on what opened it, just before it opens, when the focus is nowhere or around it, since WebKit does not focus a pressed button and would have nowhere to go back to (focus in a field, or anywhere else, stays the place to go back to); then on its first item that can be reached, or its last when Up opened it.
+ 
+ It writes the roles and the label at once, again whenever the app adds or removes an item, and again each time the menu opens, so an opening button added or renamed later names the menu before it shows. It watches its child list and nothing else: not an item's attributes, since it reads `hidden`, `disabled` and `aria-disabled` afresh at each key and each opening, so an item hidden, disabled or enabled later is passed over or reached at once; and not the page, since the opening button is looked for at each opening.
+ 
+@@ -33,7 +33,7 @@ It writes the roles and the label at once, again whenever the app adds or remove
+ 
+ - **No class.** It has one look; an `hr` inside is the platform's separator, and an icon may sit before an item's words.
+ - **A shortcut,** a `kbd` last in an item, and **the mark of a submenu,** the last icon of an item with `aria-haspopup`, which go to the end of the item. The element reads and writes nothing for them; the stylesheet places them.
+-- **On each item:** `hidden`, `disabled` or `aria-disabled="true"`, which take it out of the walk, out of the landing on opening, and out of the closing on a click. They are read when a key is pressed or the menu opens, not watched.
++- **On each item:** `hidden` or `disabled`, which take it out of the walk, out of the landing on opening, and out of the closing on a click; `aria-disabled="true"`, which leaves it in the walk and refuses the press. They are read when a key is pressed or the menu opens, not watched.
+ - **Its opening button,** by its `commandfor`, and the keys pressed on it.
+ - **Whether it is open,** the platform's `:popover-open`, and the platform's `toggle` on itself.
+ - **What opened it,** the `source` of the platform's `beforetoggle`. An app that opens the menu itself hands it on: `showPopover({ source })`.
+@@ -51,6 +51,10 @@ Open is the platform's. The popover opens and closes on the platform's commands,
+ 
+ A press on a disabled item, on a separator or between the items does nothing, and leaves the focus where it was.
+ 
++An item with `aria-disabled="true"` refuses: the menu stops its command, stays open, and keeps the focus on it. The click is still heard, already cancelled, so an app that listens for clicks asks `event.defaultPrevented` first, and may say why. A listener in the capture phase at the root runs before the menu, and asks for the attribute itself.
++
++**Which one to write.** If the person would look for the command, `aria-disabled="true"`, with the reason in a `<small>` after its words. If not, leave the item out.
++
+ Drawn, the menu is a column of items on the raised surface, `color.raised`, in `color.text.1`, with an edge of `color.line` at `border.1` (1 px), corners of `radius.1` (8 px), a padding of `space.1` (5 px), and the raised shadow, `shadow.raised`, which is clear in dark. It is placed by anchor positioning, `space.1` (5 px) under its button, at its start, and flips above when there is no room below; a popover takes the button that opened it as its anchor. It is as wide as its longest item, never wider nor taller than the window less `space.1` (5 px) at each edge, and scrolls when it holds more. In a window as low as that it covers its button, until it closes. Without anchor positioning it opens in the window's top corner.
+ 
+ An item is a plain button across the menu, in the label style, `typography.label`, its words at the start, on one line until the window is narrower than the item, where they wrap: padded `space.2` (8 px) above and below and `space.3` (13 px) along the line, as a combobox's option is, so that a menu and a list of options, both lists of choices in a layer, set their words at one inset; with corners of `radius.1` (8 px), and an icon `space.2` (8 px) before the words. An icon at the start, a shortcut or a submenu's mark at the end are on the same two insets in every item, since every item runs the width of the menu. In a menu where some items have an icon and others have none, the others are padded by the icon's width, `size.icon` (21 px), and the gap, so their words are on the same line; a menu in which no item has an icon has no such room. A shortcut's cap is pulled in by `space.1` (5 px) above and below, so a key does not make its item taller than the others. The mark of a submenu is mirrored right to left. The menu flips above when there is no room below, to the other side of its button when there is none toward the end of the line, and across the button when neither side is wide enough. A separator, `hr`, is the divider's line with `space.1` (5 px) above and below, across the menu: the browser's auto margins along the line, which in the menu's grid would shrink it to nothing, are cleared.
+@@ -59,14 +63,14 @@ An item is a plain button across the menu, in the label style, `typography.label
+ 
+ - **Open** is `:popover-open`, the platform's, reached only by the opening button's command or the keys on it.
+ - **An item under the pointer** (`:hover`) takes the sunk ground, `color.sunk`; **held down** (`:active`), the deep fill, `color.fillDeep`. Not the fill a control takes on the page, `color.fill`: in dark it is the raised surface itself, so the item would not change.
+-- **A disabled item,** by `disabled` or `aria-disabled="true"`, is in the disabled text, `color.text.disabled`, with no ground under the pointer, so that it does not offer itself.
++- **A disabled item,** by `disabled` or `aria-disabled="true"`, is in the disabled text, `color.text.disabled`, with no ground under the pointer, so that it does not offer itself. The reason in its `<small>` is in the second grey, `color.text.2`.
+ 
+ ## Keyboard
+ 
+ After the WAI-ARIA menu button pattern:
+ 
+-- **On the opening button,** while the menu is closed: Down opens it on its first enabled item, Up on its last. Enter, Space and a click are the button's own and open it on its first.
+-- **In the menu:** Down and Up move to the next and the previous item, and wrap; Home and End go to the first and the last enabled item; a disabled item is passed over.
++- **On the opening button,** while the menu is closed: Down opens it on its first item, Up on its last, unless the button has `aria-disabled="true"`. Enter, Space and a click are the button's own and open it on its first.
++- **In the menu:** Down and Up move to the next and the previous item, and wrap; Home and End go to the first and the last; an item with `disabled` or `hidden` is passed over, and one with `aria-disabled="true"` is reached.
+ - **Enter and Space** are the item's own: they choose it, which sends its command, and the menu closes.
+ - **Tab** closes the menu, which hands focus back to its button, and moves on from there.
+ - **Escape** is the platform's: it closes the menu and hands focus back.
+@@ -76,7 +80,7 @@ Finding an item by its first letter is not built.
+ 
+ ## Focus
+ 
+-The items are out of the page's tab order; focus enters the menu as it opens, on its first or its last enabled item. From the keyboard (`:focus-visible`) an item draws the ring inside itself, since a ring outside would be cut off by the menu's edge or cover the next item: an outline of `ring.width` (2 px) in `ring.color`, the accent, at `ring.inset` (-2 px). The outline is always there and clear at rest. Focus that lands outside the menu, and not on its button, closes it.
++The items are out of the page's tab order; focus enters the menu as it opens, on its first or its last item that can be reached. From the keyboard (`:focus-visible`) an item draws the ring inside itself, since a ring outside would be cut off by the menu's edge or cover the next item: an outline of `ring.width` (2 px) in `ring.color`, the accent, at `ring.inset` (-2 px). The outline is always there and clear at rest. Focus that lands outside the menu, and not on its button, closes it.
+ 
+ ## Right to left
+ 
+@@ -91,6 +95,7 @@ The pairs it forms, in light and in dark, as measured on the hex values of the b
+ | `text.1` on `raised`, an item at rest | 4.5 | 17.22 | 11.81 | gated |
+ | `text.1` on `sunk`, under the pointer | 4.5 | 14.88 | 16.54 | gated |
+ | `text.1` on `fillDeep`, held down | 4.5 | 13.17 | 8.85 | gated |
++| `text.2` on `raised`, the reason beside an unavailable item | 4.5 | 5.05 | 5.34 | gated |
+ | `accent` on `raised`, the focus ring | 3 | 5.24 | 4.61 | gated |
+ | `accent` on `sunk`, the focus ring under the pointer | 3 | 4.53 | 6.46 | gated |
+ | `accent` on `fillDeep`, the focus ring held down | 3 | 4.01 | 3.46 | gated |
+diff --git a/src/components/menu.ts b/src/components/menu.ts
+index e3d9912..0a5ff0e 100644
+--- a/src/components/menu.ts
++++ b/src/components/menu.ts
+@@ -8,8 +8,8 @@
+  * `toggle-popover`. Without script the popover still opens and closes, and Tab
+  * walks its buttons.
+  *
+- * Attributes in: `hidden`, `disabled` or `aria-disabled="true"` on an item takes it out
+- * of the walk. Whether the menu is open is the platform's (`:popover-open`): an
++ * Attributes in: `hidden` or `disabled` on an item takes it out of the walk;
++ * `aria-disabled="true"` leaves it there, and the menu stops what it would do. Whether the menu is open is the platform's (`:popover-open`): an
+  * app hears `toggle`, and cancels `beforetoggle` to refuse an opening.
+  *
+  * Commands out: none of its own. Each item sends what its author gives it;
+@@ -32,9 +32,8 @@ function set(element: Element, name: string, value: string) {
+   if (element.getAttribute(name) !== value) element.setAttribute(name, value);
+ }
+ 
+-/** A hidden item is not drawn and cannot take focus, so the walk passes over it as over a disabled one. */
+-const isEnabled = (item: HTMLButtonElement) =>
+-  !item.hidden && !item.disabled && item.getAttribute('aria-disabled') !== 'true';
++/** A hidden item is not drawn and cannot take focus, so the walk passes over it as over a disabled one. One with `aria-disabled` is reached. */
++const isReachable = (item: HTMLButtonElement) => !item.hidden && !item.disabled;
+ 
+ export class InsMenu extends HTMLElement {
+   #observer = new MutationObserver(() => this.#sync());
+@@ -122,8 +121,8 @@ export class InsMenu extends HTMLElement {
+     // The opening button may have come or been renamed since the last item did: name the menu again before it shows.
+     this.#sync();
+     const items = this.#items;
+-    const enabled = items.map(isEnabled);
+-    const at = this.#land === 'last' ? enabled.lastIndexOf(true) : enabled.indexOf(true);
++    const reachable = items.map(isReachable);
++    const at = this.#land === 'last' ? reachable.lastIndexOf(true) : reachable.indexOf(true);
+     this.#land = 'first';
+     items[at]?.focus();
+   };
+@@ -135,7 +134,7 @@ export class InsMenu extends HTMLElement {
+     // Closing hands focus back to the opening button, and Tab then moves on from it.
+     if (event.key === 'Tab') return this.hidePopover();
+     if (notOurs(event)) return;
+-    const next = nextIndex(event.key, current, items.map(isEnabled), false, true);
++    const next = nextIndex(event.key, current, items.map(isReachable), false, true);
+     if (next < 0) return;
+     event.preventDefault();
+     items[next].focus();
+@@ -145,6 +144,8 @@ export class InsMenu extends HTMLElement {
+     if (notOurs(event) || (event.key !== 'ArrowDown' && event.key !== 'ArrowUp')) return;
+     const opener = event.target;
+     if (!(opener instanceof HTMLElement) || opener.getAttribute('commandfor') !== this.id || this.#open) return;
++    // An unavailable button opens nothing from the keyboard either.
++    if (opener.getAttribute('aria-disabled') === 'true') return;
+     event.preventDefault();
+     this.#land = event.key === 'ArrowUp' ? 'last' : 'first';
+     this.showPopover({ source: opener });
+@@ -152,7 +153,10 @@ export class InsMenu extends HTMLElement {
+ 
+   #onClick = (event: MouseEvent) => {
+     const item = (event.target as Element).closest('button');
+-    if (!item || item.parentElement !== this || !isEnabled(item)) return;
++    if (!item || item.parentElement !== this) return;
++    // Its command goes to somebody who does not know that it is unavailable, so it is stopped here. An app's listener
++    // still hears the click, already cancelled, and may say why.
++    if (item.getAttribute('aria-disabled') === 'true') return event.preventDefault();
+     // Closed first, the focus is back on the opening button when the item acts, and a dialog it opens will return there.
+     if (this.#open) this.hidePopover();
+   };
+diff --git a/src/components/toolbar.md b/src/components/toolbar.md
+index 8a1540d..b1a7f5e 100644
+--- a/src/components/toolbar.md
++++ b/src/components/toolbar.md
+@@ -16,7 +16,7 @@ Its page is [`dev/toolbar.html`](../../dev/toolbar.html), which links back here.
+ 
+ - **On itself:** `role="toolbar"`, and an `id`, `ins-toolbar-` and a number, when it has none.
+ - **On each toggle button and each disclosure button,** a button that is its direct child: `commandfor`, naming the toolbar, unless the button names its own target; and `command`, `--press` for a toggle button and `--expand` for a disclosure button, unless the button names its own command; and `type="button"`, unless it has a `type`, since inside a form a button with a command and no type does nothing. An attribute the app wrote stands, so a button pointed elsewhere sends its command there, and the toolbar's default does not run for it. A `commandfor` a toolbar wrote is its own: a button moved into another toolbar is pointed at that one.
+-- **On every button:** the roving `tabindex`, `0` on the button that holds the tab stop and `-1` on the others. The stop is the button last focused, and stays there if that one becomes `aria-disabled`. When it is gone, `disabled` or `hidden`, the stop goes to the first enabled button, or, if none is enabled, to the first that is only `aria-disabled`, so that Tab still finds the toolbar.
++- **On every button:** the roving `tabindex`, `0` on the button that holds the tab stop and `-1` on the others. The stop is the button last focused, and stays there if that one becomes `aria-disabled`. When it is gone, `disabled` or `hidden`, the stop goes to the first button that is neither.
+ - **On the element a disclosure button names:** `hidden` while the button's `aria-expanded` is not `"true"`, taken away while it is. A popover is shown and hidden instead, by `showPopover()`, with the button as its source, and `hidePopover()`; its `hidden` is taken away.
+ - **On the button, in its default:** `aria-pressed` or `aria-expanded`, turned over. When the platform closes a popover a disclosure button names, by Escape or a click outside, it writes `aria-expanded="false"` on every button of the toolbar that names it, and `"true"` when the popover opens.
+ 
+@@ -25,7 +25,7 @@ It writes these at once, and again whenever the app adds or removes a button, or
+ ## Reads
+ 
+ - **No class of its own.** Its buttons are buttons, drawn by the button's rules, and take their variant from their own class: the page writes `class="plain"`. The shell's stylesheet reads `class="dock"` on it, a narrow column of disclosure buttons, each its icon over its word: see [Shell](./shell.md).
+-- **On each button:** `aria-pressed`, which makes it a toggle button and says whether it is pressed; `aria-expanded` with `aria-controls`, which make it a disclosure button and say whether what it names is shown; `disabled`, `hidden` or `aria-disabled="true"`, which take it out of the walk and the command's default; and whether it has a `command`.
++- **On each button:** `aria-pressed`, which makes it a toggle button and says whether it is pressed; `aria-expanded` with `aria-controls`, which make it a disclosure button and say whether what it names is shown; `disabled` or `hidden`, which take it out of the walk; `aria-disabled="true"`, which leaves it in the walk and refuses the command's default; and whether it has a `command`.
+ - **On itself:** `aria-orientation`; `"vertical"` turns the walk to Up and Down. It changes the keys only: the stylesheet still lays the buttons in a row.
+ - **On the element a disclosure button names:** whether it has `popover`, whether it is open (`:popover-open`), and the platform's `toggle` on it.
+ - **Its direction,** `:dir(rtl)`, for the arrows.
+@@ -50,11 +50,11 @@ None of its own. A toggle button pressed (`aria-pressed="true"`) takes the accen
+ 
+ After the WAI-ARIA toolbar pattern:
+ 
+-- **Tab** reaches the toolbar at one button, the one last focused, or the first enabled one; Tab again leaves it.
++- **Tab** reaches the toolbar at one button, the one last focused, or the first that can be reached; Tab again leaves it.
+ - **Right and Left** move to the next and the previous button, and wrap; right to left, Left is the next and Right the previous.
+ - **With `aria-orientation="vertical"`,** Down and Up move instead, and the direction does not turn them.
+-- **Home and End** go to the first and the last enabled button.
+-- A disabled button is passed over, and a hidden one. Moving only moves focus: it presses nothing.
++- **Home and End** go to the first and the last button that can be reached.
++- A button with `disabled` or `hidden` is passed over. One with `aria-disabled="true"` is reached, so that it can be found and can say why; pressed, it still sends a command of the toolbar's own, and the toolbar refuses it. A button pointed elsewhere, at a dialog, a menu, a popover or a form, has its click cancelled, so nothing opens; an app that listens for the click asks `event.defaultPrevented` first. Moving only moves focus: it presses nothing.
+ - A key with Alt, Control or Command is the browser's, and one that somebody has already cancelled is theirs: both are left alone.
+ - **Enter and Space** are the button's own: they press the focused button, which sends its command.
+ 
+diff --git a/src/components/toolbar.ts b/src/components/toolbar.ts
+index ec56126..4dee1a1 100644
+--- a/src/components/toolbar.ts
++++ b/src/components/toolbar.ts
+@@ -13,8 +13,8 @@
+  * Attributes in: `aria-pressed` on a toggle button says whether it is pressed;
+  * `aria-expanded` on a disclosure button whether what it names is shown, and
+  * the element keeps that element's `hidden` in step, or, for a popover, shows
+- * and hides it, and hears the platform close it (Escape, a click outside); `disabled`,
+- * `hidden` or `aria-disabled="true"` takes a button out of the walk; `aria-orientation=
++ * and hides it, and hears the platform close it (Escape, a click outside); `disabled`
++ * or `hidden` takes a button out of the walk; `aria-disabled="true"` leaves it there, and refuses the press; `aria-orientation=
+  * "vertical"` on the element turns the walk to Up and Down.
+  *
+  * Commands out: each toggle button sends `--press` to the element, each
+@@ -54,18 +54,19 @@ function aim(button: Element, id: string) {
+   aimed.set(button, id);
+ }
+ 
+-/** Whether a button can hold the tab stop. One with `aria-disabled` can: it keeps the focus it has. */
++/** Whether the arrows and the tab stop reach a button. One with `aria-disabled` is reached, so that it can be read, and refuses. */
+ const isReachable = (button: HTMLButtonElement) => !button.disabled && !button.hidden;
+ const isEnabled = (button: HTMLButtonElement) => isReachable(button) && button.getAttribute('aria-disabled') !== 'true';
+ 
+ export class InsToolbar extends HTMLElement {
+   #observer = new MutationObserver(() => this.#sync());
+-  /** The button that holds the tab stop: the last one focused, or the first enabled, or the first that can be reached. */
++  /** The button that holds the tab stop: the last one focused, or the first that can be reached. */
+   #stop: HTMLButtonElement | null = null;
+ 
+   connectedCallback() {
+     if (!this.id) this.id = `ins-toolbar-${++count}`;
+     this.addEventListener('command', this.#onCommand);
++    this.addEventListener('click', this.#onClick, true);
+     this.addEventListener('keydown', this.#onKeydown);
+     this.addEventListener('focusin', this.#onFocusin);
+     this.#observer.observe(this, {
+@@ -79,6 +80,7 @@ export class InsToolbar extends HTMLElement {
+ 
+   disconnectedCallback() {
+     this.removeEventListener('command', this.#onCommand);
++    this.removeEventListener('click', this.#onClick, true);
+     this.removeEventListener('keydown', this.#onKeydown);
+     this.removeEventListener('focusin', this.#onFocusin);
+     this.#observer.disconnect();
+@@ -93,7 +95,7 @@ export class InsToolbar extends HTMLElement {
+     set(this, 'role', 'toolbar');
+     const buttons = this.#buttons;
+     if (!this.#stop || !buttons.includes(this.#stop) || !isReachable(this.#stop)) {
+-      this.#stop = buttons.find(isEnabled) ?? buttons.find(isReachable) ?? null;
++      this.#stop = buttons.find(isReachable) ?? null;
+     }
+     for (const button of buttons) {
+       const kind = this.#kindOf(button);
+@@ -156,6 +158,16 @@ export class InsToolbar extends HTMLElement {
+     return id ? (this.getRootNode() as Document | ShadowRoot).getElementById(id) : null;
+   }
+ 
++  /**
++   * An unavailable button that points elsewhere, at a dialog, a popover or a form, would still be obeyed, so its click is
++   * cancelled. One that points at the toolbar still sends its command, and `#onCommand` refuses it.
++   */
++  #onClick = (event: Event) => {
++    const button = (event.target as Element).closest('button');
++    if (button?.parentElement !== this || button.getAttribute('aria-disabled') !== 'true') return;
++    if (button.getAttribute('commandfor') !== this.id) event.preventDefault();
++  };
++
+   #onCommand = (event: Event) => {
+     const { command, source } = event as CommandEvent;
+     if (event.defaultPrevented) return;
+@@ -172,7 +184,7 @@ export class InsToolbar extends HTMLElement {
+     const current = buttons.indexOf(event.target as HTMLButtonElement);
+     if (current < 0) return;
+     const vertical = this.getAttribute('aria-orientation') === 'vertical';
+-    const next = nextIndex(event.key, current, buttons.map(isEnabled), this.matches(':dir(rtl)'), vertical);
++    const next = nextIndex(event.key, current, buttons.map(isReachable), this.matches(':dir(rtl)'), vertical);
+     if (next < 0) return;
+     event.preventDefault();
+     buttons[next].focus();
+diff --git a/tokens/menu.tokens.json b/tokens/menu.tokens.json
+index 2ceee60..bbcb8e7 100644
+--- a/tokens/menu.tokens.json
++++ b/tokens/menu.tokens.json
+@@ -91,6 +91,12 @@
+             "$value": "{ins.size.icon}"
+           }
+         },
++        "reason": {
++          "$description": "Why an item cannot be chosen, a small after its words: the second grey, which can be read, where the item's own words take the disabled text.",
++          "color": {
++            "$value": "{ins.color.text.2}"
++          }
++        },
+         "key": {
+           "$description": "A shortcut at the end of an item, a kbd: its cap is as tall as the words, so a key never makes its item taller than the others; the cap's own height beyond the line is taken out of its margin, pulled in by this much above and below.",
+           "marginBlock": {

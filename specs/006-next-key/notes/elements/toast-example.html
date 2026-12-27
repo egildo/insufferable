@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A toast with words only</title>
+<link rel="stylesheet" href="../../../../dist/insufferable.css">
+<style>@media print { .toasts { display: none } }</style>
+
+<form>
+  <label>Batch <input name="batch" required></label>
+  <button>Save the batch</button>
+</form>
+<ul id="batches"></ul>
+
+<div class="toasts" role="status"></div>
+
+<script type="module">
+const region = document.querySelector('.toasts')
+let timer
+// Words only, and only words the page also keeps. The next message replaces this one.
+function echo(words) {
+  const toast = document.createElement('div'), text = document.createElement('p')
+  toast.className = 'toast'
+  text.textContent = words
+  toast.append(text)
+  region.replaceChildren(toast)
+  clearTimeout(timer)
+  timer = setTimeout(() => toast.remove(), 6000)
+}
+document.querySelector('form').addEventListener('submit', (event) => {
+  event.preventDefault()
+  const item = document.createElement('li')
+  item.textContent = event.target.batch.value
+  document.getElementById('batches').append(item)
+  echo(`Saved ${item.textContent}.`)
+})
+</script>
+</html>

@@ -1,0 +1,406 @@
+diff --git a/dev/callout.html b/dev/callout.html
+index ebcf5d7..c147017 100644
+--- a/dev/callout.html
++++ b/dev/callout.html
+@@ -129,6 +129,9 @@
+   <p>A callout sends nothing. An alert is announced by the platform when it is added, so the app adds one after an action: this button does.</p>
+   <p><button id="save" class="solid">Save the recipe</button></p>
+   <div id="outcome"></div>
++  <p>News that can wait its turn is a note put into a <code>role="status"</code>, which is here from the start and draws nothing.</p>
++  <p><button id="print">Print twelve labels</button></p>
++  <div role="status" id="printed"></div>
+ </section>
+ 
+ <script type="module">
+@@ -140,6 +143,11 @@
+     log('alert added: "The recipe has no title."');
+   });
+ 
++  document.getElementById('print').addEventListener('click', () => {
++    document.getElementById('printed').innerHTML = '<div role="note" class="warn"><p>11 of 12 printed. Did not print: 7.</p></div>';
++    log('note put into the status: "11 of 12 printed. Did not print: 7."');
++  });
++
+   // The form in the composition stays on the page.
+   document.querySelector('#composition form').addEventListener('submit', (event) => {
+     event.preventDefault();
+diff --git a/dev/index.html b/dev/index.html
+index 0b5781a..e6d5b04 100644
+--- a/dev/index.html
++++ b/dev/index.html
+@@ -184,10 +184,10 @@
+   <section id="status">
+     <h3><a href="status.html">Status</a></h3>
+     <p class="row">
+-      <small class="status ok">Synced</small> Synced
+-      <small class="status warn">Changed</small> Changed
+-      <small class="status danger">Missing</small> Missing
+-      <small class="status off">Off</small> Off
++      <small class="status ok"></small> Synced
++      <small class="status warn"></small> Changed
++      <small class="status danger"></small> Missing
++      <small class="status off"></small> Off
+     </p>
+   </section>
+ 
+diff --git a/dev/log.html b/dev/log.html
+index 8f41478..8dc675d 100644
+--- a/dev/log.html
++++ b/dev/log.html
+@@ -8,7 +8,7 @@
+ <link rel="help" href="../src/components/log.md">
+ <script type="module" src="page.js"></script>
+ 
+-<p>The lines of something that happened, in order: <code>&lt;ol class="log"&gt;</code>, each line a <code>&lt;time datetime&gt;</code>, a status and what happened. The lines share one grid, so the times and the dots line up.</p>
++<p>The lines of something that happened, in order: <code>&lt;ol class="log"&gt;</code>, each line a <code>&lt;time datetime&gt;</code>, a status if it has one, and what happened. The lines share one grid, so the times, the dots and the words line up.</p>
+ 
+ <ol class="log" data-sample>
+   <li><time datetime="10:38">10:38</time> <small class="status warn">Warning</small> <span>Source Sans 3 not embedded</span></li>
+@@ -17,9 +17,11 @@
+   <li><time datetime="10:43">10:43</time> <small class="status off">Skipped</small> <span>No cover, so no cover was printed</span></li>
+ </ol>
+ 
+-<h2>A long line, in a narrow box</h2>
++<h2>A long line, a line without a mark and a path, in a narrow box</h2>
+ <div class="narrow">
+   <ol class="log">
++    <li><time datetime="10:36">10:36</time> <span>Mira noted Quince jelly</span></li>
++    <li><time datetime="10:37">10:37</time> <small class="status danger">Failed</small> <span>Not found: <code>/Volumes/notebook/recipes/quince-paste/labels-for-the-second-batch.pdf</code></span></li>
+     <li><time datetime="10:38">10:38</time> <small class="status warn">Warning</small> <span>Source Sans 3 is not embedded, so the printer will put its own face in its place on every page</span></li>
+     <li><time datetime="10:42">10:42</time> <small class="status ok">Done</small> <span>Printed 2 pages</span></li>
+   </ol>
+diff --git a/dev/page.css b/dev/page.css
+index 84dfa6d..3614be6 100644
+--- a/dev/page.css
++++ b/dev/page.css
+@@ -110,14 +110,6 @@ pre {
+   overflow-x: auto;
+ }
+ 
+-/*
+- * The event log is the kit's own log; a line of it has no status, so what happened takes the status's column
+- * too. The rule reads the line, not the list: a log a page shows as a sample keeps its status and its grid.
+- */
+-ol.log > li > time + span {
+-  grid-column: 2 / -1;
+-}
+-
+ /*
+  * The themed look, the block of the themed demo, set by the theme switch. It is the one place in `dev/` where a
+  * colour is a literal, because an app's theme is literal values, written after the kit's sheet and unlayered.
+diff --git a/dev/status.html b/dev/status.html
+index 242dbd4..d46b6ab 100644
+--- a/dev/status.html
++++ b/dev/status.html
+@@ -11,15 +11,15 @@
+ <script type="module" src="page.js"></script>
+ 
+ <section id="anatomy">
+-  <p>A mark, <code>&lt;small class="status ok"&gt;</code>: its word is read and not shown, so a page that wants the word seen writes it beside.</p>
+-  <p data-sample><small class="status ok">Synced</small> Synced</p>
++  <p>A mark, <code>&lt;small class="status ok"&gt;</code>: a page that wants its word seen writes it beside, and leaves the mark empty.</p>
++  <p data-sample><small class="status ok"></small> Synced</p>
+   <dl>
+     <dt>The mark</dt>
+     <dd>A dot the size of a dot, filled and edged in its colour.</dd>
+     <dt>The shape</dt>
+-    <dd>Its own for each status, so that colour is not the only thing that tells them apart.</dd>
++    <dd>A disc, a triangle, a square or a ring, so that colour is not the only thing that tells them apart. The grey dot, <code>ok</code> and <code>new</code> share the disc.</dd>
+     <dt>The word</dt>
+-    <dd>Inside it and pushed out of sight, so a screen reader reads it and the eye sees only the mark.</dd>
++    <dd>Beside it. Where there is no room, inside it and pushed out of sight, so a screen reader reads it and the eye sees only the mark.</dd>
+   </dl>
+   <div class="row">
+     <div class="light">
+@@ -79,16 +79,16 @@
+ <section id="long-text">
+   <p>The word is never shown, however long; the mark keeps its size, and the words written beside it wrap as text does.</p>
+   <div class="narrow">
+-    <p><small class="status warn">The font was not embedded</small> The font Source Sans 3 was not embedded, and the system's was used in its place.</p>
++    <p><small class="status warn"></small> The font Source Sans 3 was not embedded, and the system's was used in its place.</p>
+   </div>
+ </section>
+ 
+ <section id="rtl">
+   <div dir="rtl" lang="ar">
+     <p class="row">
+-      <small class="status ok">متزامن</small> متزامن
+-      <small class="status warn">تغيّر</small> تغيّر
+-      <small class="status danger">مفقود</small> مفقود
++      <small class="status ok"></small> متزامن
++      <small class="status warn"></small> تغيّر
++      <small class="status danger"></small> مفقود
+     </p>
+   </div>
+ </section>
+diff --git a/guide.md b/guide.md
+index 4e14ab9..4aaf0d4 100644
+--- a/guide.md
++++ b/guide.md
+@@ -21,7 +21,7 @@ Link the stylesheet and import the scripts of the elements the page uses.
+ 
+ Most of the system is native markup with a class: `<button class="solid">`, `<div role="note" class="danger">`, `<fieldset class="segmented">`. A custom element, such as `<insufferable-tabs>`, is only there where script is needed, and wraps native markup that works without it. An element takes attributes in and sends commands out, and it never keeps your state: see the element contract in specs.md.
+ 
+-Some are markup alone, with no script. `<small class="tag">String</small>` is a kind beside a name. `<small class="status ok">Synced</small>` is a status mark, `ok`, `warn`, `danger`, `off` or `new`; its word is read and not shown, so write it beside when it should be seen. `<data value="3">3</data>` after the name of a button, a tab, a summary, a label or a legend is a count. `<kbd>Esc</kbd>` is a key, and `<kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd>` a chord. `<hr>` is a break. A row of buttons with one tab stop is `<insufferable-toolbar>`, with its script, `components/toolbar.js`: a button in it with `aria-pressed` toggles, and one with `aria-expanded` and `aria-controls` shows and hides what it names.
++Some are markup alone, with no script. `<small class="tag">String</small>` is a kind beside a name. `<small class="status ok"></small> Synced` is a status mark, `ok`, `warn`, `danger`, `off` or `new`, and its word; inside the mark the word is read and not shown. `<data value="3">3</data>` after the name of a button, a tab, a summary, a label or a legend is a count. `<kbd>Esc</kbd>` is a key, and `<kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd>` a chord. `<hr>` is a break. A row of buttons with one tab stop is `<insufferable-toolbar>`, with its script, `components/toolbar.js`: a button in it with `aria-pressed` toggles, and one with `aria-expanded` and `aria-controls` shows and hides what it names.
+ 
+ The page follows the system's colour scheme, light or dark, with no script. To choose the scheme in your app, set `color-scheme` on the page or on any container: `html { color-scheme: dark; }`, or `light`, or `light dark` for the system's. Every role follows it, a subtree included, so `<aside style="color-scheme: dark">` is a dark panel on a light page. A switch is your state: it sets that one property, however you keep the choice.
+ 
+diff --git a/manual.md b/manual.md
+index 4debc34..b693e5e 100644
+--- a/manual.md
++++ b/manual.md
+@@ -105,7 +105,7 @@ A tooltip is never where a person learns something they need: the control keeps
+ 
+ **Things that hold things.** A `section.card` is a surface with a hairline. A `section.empty` is a place with nothing in it yet, dashed. A `div.skeleton` stands where content will be, hidden from assistive technology, inside a region that says `aria-busy="true"`. An `insufferable-shell` is an application: a dock, side panes, a main pane, each pane a landmark, a splitter between two of them, and below a width the side panes open over the main one as popovers.
+ 
+-**Small things beside a name.** None of these has a script or a command. A `small.tag` is a kind beside a name, "String", in small capitals; it is not a control, and a tag that does something is a button. A `small.status` is a mark, `ok`, `warn`, `danger`, `off` or `new`, each with a shape as well as a colour; its word is read by assistive technology and not shown, so a page that wants the word seen writes it beside. A count is the platform's `data` after a control's name, `<button>Messages <data value="3">3</data></button>`: it keeps the control's colour, and its figures are tabular, so a count that changes does not move the name. A key is the native `kbd`, drawn as a keycap; a chord is a `kbd` that holds one `kbd` per key, and only the keys inside are drawn.
++**Small things beside a name.** None of these has a script or a command. A `small.tag` is a kind beside a name, "String", in small capitals; it is not a control, and a tag that does something is a button. A `small.status` is a mark, `ok`, `warn`, `danger`, `off` or `new`, with a shape as well as a colour. The word goes beside it, and the mark is empty; where there is no room, the word goes inside, where assistive technology reads it and the eye does not. A count is the platform's `data` after a control's name, `<button>Messages <data value="3">3</data></button>`: it keeps the control's colour, and its figures are tabular, so a count that changes does not move the name. A key is the native `kbd`, drawn as a keycap; a chord is a `kbd` that holds one `kbd` per key, and only the keys inside are drawn.
+ 
+ **A row of controls.** An `insufferable-toolbar` holds buttons and gives them one tab stop, which the arrows move along. A button in it with `aria-pressed` is a toggle and sends `--press`; one with `aria-expanded` and `aria-controls` shows and hides what it names and sends `--expand`; any other is left as it is. Moving along the toolbar presses nothing.
+ 
+diff --git a/specs.md b/specs.md
+index 6008129..58d0c02 100644
+--- a/specs.md
++++ b/specs.md
+@@ -453,7 +453,7 @@ A key of the keyboard, drawn as a keycap: `<kbd>`, and a chord as a `<kbd>` that
+ 
+ ### Log
+ 
+-The lines of something that happened, in order: `<ol class="log">`, each line a `<time datetime>`, a status and what happened, in the small style. Its document is [`src/components/log.md`](./src/components/log.md).
++The lines of something that happened, in order: `<ol class="log">`, each line a `<time datetime>`, a status if it has one, and what happened, in the small style. Its document is [`src/components/log.md`](./src/components/log.md).
+ 
+ ### Tree
+ 
+diff --git a/src/components/callout.md b/src/components/callout.md
+index 1fd1e96..602330e 100644
+--- a/src/components/callout.md
++++ b/src/components/callout.md
+@@ -7,6 +7,7 @@ A note set apart from the text around it, styled by its role. There is no native
+ ```
+ 
+ - **It holds any flow content,** paragraphs, lists, an icon, a link; its first and last child sit flush with its edges.
++- **Its words say its kind.** Without colour, in forced colours or in grey, the three kinds are one drawing: write "Not saved: the notebook is full", not "The notebook is full". Where several must be told apart at a glance, begin with an empty [status](./status.md) mark, whose shape remains: `<p><small class="status danger"></small> Not saved: the notebook is full.</p>`.
+ - **The warning is drawn in three places,** and each says it in words and not in colour alone: the callout, whose bar is `color.warn` and whose words say what changed and to what; the toast, whose `class="warn"` bar is the same colour on the raised surface; and the log's line, whose status draws a triangle as well as the amber. The composition section of the page draws the three together. In grey the callout and the toast are told from a plain one by their words, and the log line by its triangle.
+ 
+ Its page is [`dev/callout.html`](../../dev/callout.html), which links back here.
+@@ -17,7 +18,7 @@ None.
+ 
+ ## Reads
+ 
+-- **Its role:** `role="note"` for a note that is part of the page; `role="alert"` for one that appears after an action and must be announced.
++- **Its role:** `role="note"` for a note that is part of the page; `role="alert"` for one that appears after an action and must interrupt.
+ - **The variant, as its class:** the accent by default; `warn` for what should be heeded before going on; `danger` for what has gone wrong or will be lost.
+ 
+   ```html
+@@ -29,7 +30,19 @@ None.
+ 
+ ## Sends
+ 
+-Nothing. The platform announces an alert when it is added to the page, so an app adds a `role="alert"` callout after the action it answers; one already in the page as it loads is not announced.
++Nothing. What it does for an app is arrive, stay and leave.
++
++- **It arrives whole.** The platform announces an alert when it is added to the page, so an app adds a `role="alert"` callout, with its words, after the action it answers. One already in the page as it loads is not announced. Do not leave an empty one waiting: it is drawn, a tinted box with nothing in it.
++- **It interrupts.** For news that can wait its turn, put a note into a `role="status"` that has been in the page, empty, from the start. The status draws nothing of its own, though in a flex or grid column with a gap it still takes one gap. In a [property row](./properties.md) this does not hold: there the notice must be the row's own child.
++
++  ```html
++  <div role="status"></div>
++  <!-- the app puts one in: -->
++  <div role="note" class="warn"><p>11 of 12 printed. Did not print: 7.</p></div>
++  ```
++
++- **It stays beside its subject,** the button that was pressed or the field that changed. If it lands out of view, the app scrolls to it.
++- **It leaves when its reason ends:** the save that succeeds, the choice that is made. The app takes it out, and if the focus was inside, first moves it to what the callout spoke of. No clock does, and it needs no close button.
+ 
+ ## Default
+ 
+diff --git a/src/components/log.css b/src/components/log.css
+index 83f042e..f9bd85d 100644
+--- a/src/components/log.css
++++ b/src/components/log.css
+@@ -1,7 +1,7 @@
+ /*
+  * log: `<ol class="log">`, the lines in the order they happened. Each line is
+- * a `<time datetime>`, a status and what happened, on one grid so the times
+- * and the dots line up.
++ * a `<time datetime>`, a status if it has one, and what happened, in an element,
++ * on one grid so the times, the dots and the words line up.
+  */
+ 
+ ol.log {
+@@ -29,4 +29,11 @@ ol.log {
+   & > li > small.status {
+     align-self: center;
+   }
++
++  /* What happened stands in its own column, with a mark before it or without, and a long path breaks. */
++  & > li > :not(time, small.status) {
++    grid-column: 3;
++    min-inline-size: 0;
++    overflow-wrap: anywhere;
++  }
+ }
+diff --git a/src/components/log.md b/src/components/log.md
+index 4cfa26d..e724914 100644
+--- a/src/components/log.md
++++ b/src/components/log.md
+@@ -1,6 +1,6 @@
+ # Log
+ 
+-The lines of something that happened, in order: `<ol class="log">`, each line a `<time datetime>`, a status and what happened, in the small style.
++The lines of something that happened, in order: `<ol class="log">`, each line a `<time datetime>`, a status if it has one, and what happened, in the small style.
+ 
+ ```html
+ <ol class="log">
+@@ -10,5 +10,39 @@ The lines of something that happened, in order: `<ol class="log">`, each line a
+ 
+ - **The lines share one grid,** so the times and the dots line up; the times are in the monospace, with tabular figures.
+ - **An ordered list,** since the order is the meaning.
++- **What happened is in one element,** a `<span>`, with any link, code or button inside it. It stands in its own column, with a mark before it or without. Bare words cannot be placed, and fall into the mark's column.
++- **The mark is for how it went.** `ok`, `warn`, `danger`, `off`, each with its word inside. A line that only records something, "Mira noted Quince jelly", has none.
++- **A log read on another day says the date,** in its words and in `datetime`: `<time datetime="2026-12-25T17:05+01:00">25 Dec, 17:05</time>`.
+ 
+-Not built: a log that follows new lines as they come (`role="log"` on a live region), which is the app's to add.
++## A log that grows
++
++The app adds the lines. The log is not live by itself, and seldom should be: a sentence in a `role="status"` says what is news, once, and the log keeps the rest.
++
++In a box that scrolls, the role goes on the box and not on the `ol`, which would stop being a list. `aria-live="off"` keeps it quiet, and `tabindex="0"` lets a keyboard reach it in every browser.
++
++```html
++<div id="run" role="log" aria-live="off" aria-label="Print run" tabindex="0"><ol class="log"></ol></div>
++```
++
++It follows its end, unless the reader has gone up to read:
++
++```js
++const box = document.getElementById('run'); // the element that scrolls
++let atEnd = true, last = 0;
++const follow = () => {
++  // A line can land before the scroll event that says she went up, so look first.
++  if (box.clientHeight && box.scrollTop < last && box.scrollHeight - box.scrollTop - box.clientHeight >= 2) atEnd = false;
++  if (atEnd) { box.scrollTop = box.scrollHeight; if (box.clientHeight) last = box.scrollTop; }
++};
++box.addEventListener('scroll', () => {
++  const end = box.scrollHeight - box.scrollTop - box.clientHeight < 2;
++  atEnd = end || (atEnd && box.scrollTop >= last); // only going up stops it
++  last = box.scrollTop;
++});
++new ResizeObserver(follow).observe(box); // a box that was closed cannot scroll: it catches up as it opens
++// and after each line the app adds: follow()
++```
++
++In a pane of the shell, the pane is what scrolls: `box` is the pane, and the `tabindex` goes on it. The role stays on a `<div>` round the `ol`, since an `<aside>` may not be a log.
++
++Not built: the following of the end, and any live announcement, which are the app's.
+diff --git a/src/components/status.css b/src/components/status.css
+index 67ed551..4fddbbc 100644
+--- a/src/components/status.css
++++ b/src/components/status.css
+@@ -1,8 +1,8 @@
+ /*
+  * status: `<small class="status ok">Synced</small>`, with `ok`, `warn`,
+  * `danger`, `off` or `new`. A dot: its word is read by assistive technology and not
+- * shown, so a page that wants the word seen writes it beside. Each status has
+- * its own shape as well as its colour, since colour alone says nothing to
++ * shown. A page that wants the word seen writes it beside, and leaves the mark
++ * empty. A shape goes with the colour, since colour alone says nothing to
+  * some readers: a dot for ok, a triangle for warn, a square for danger, a
+  * ring for off. `new` is a dock button's news dot, in the danger's colour.
+  */
+@@ -18,6 +18,13 @@ small.status {
+   border-style: solid;
+   @apply --ins-status;
+ 
++  /* On paper and in forced colours a ground is not drawn: there the border reaches the middle and keeps the mark filled. Not on screen, where WebKit then drops the word inside from copied text. */
++  @media print, (forced-colors: active) {
++    &:not(.off) {
++      border-width: calc(t(insufferable.ins.status.inlineSize) / 2);
++    }
++  }
++
+   &.warn {
+     clip-path: polygon(50% 0, 100% 100%, 0 100%);
+   }
+diff --git a/src/components/status.md b/src/components/status.md
+index 2e8996d..a8cfc1f 100644
+--- a/src/components/status.md
++++ b/src/components/status.md
+@@ -1,11 +1,15 @@
+ # Status
+ 
+-A status: `<small class="status ok">Synced</small>`. A mark: its word is read by assistive technology and not shown, so a page that wants the word seen writes it beside.
++A status: a mark, and its word. Write the word once. Beside the mark, everyone reads it, and the mark is empty. Inside the mark, assistive technology reads it and the eye does not, for a place with no room for a word.
+ 
+ ```html
+-<small class="status ok">Synced</small> Synced
++<small class="status ok"></small> Synced
++<small class="status ok">Synced</small>
+ ```
+ 
++- **Prefer the word beside.** Without it a reader has to know what a green dot means, and on paper, where a colour may be lost, the word is the answer.
++- **A mark announces nothing.** News that somebody waits for is a sentence in a `role="status"`.
++
+ Its page is [`dev/status.html`](../../dev/status.html), which links back here.
+ 
+ ## Writes
+@@ -33,11 +37,11 @@ None.
+ 
+ ## Default
+ 
+-Without a kind, a grey dot, `color.text.2`: `size.dot` (8 px) square, round, filled and edged in its colour at `border.2` (2 px). The word inside is pushed out of sight and kept on one line, and the mark sits on the middle of the text around it.
++Without a kind, a grey dot, `color.text.2`: `size.dot` (8 px) square, round, filled and edged in its colour at `border.2` (2 px). On paper and in forced colours, where a ground is not drawn, its border reaches the middle, so the mark stays filled. The word inside, if there is one, is pushed out of sight and kept on one line, and the mark sits on the middle of the text around it.
+ 
+ ## States
+ 
+-None of its own: a status is itself a state, written as its kind. Each has its own shape as well as its colour, since colour alone says nothing to some readers (WCAG's use of colour).
++None of its own: a status is itself a state, written as its kind. A shape goes with the colour, since colour alone says nothing to some readers (WCAG's use of colour): a disc, a triangle, a square, a ring. The disc serves three, the grey dot, `ok` and `new`, so where two of those can stand together the word goes beside them.
+ 
+ ## Keyboard
+ 
+@@ -67,6 +71,8 @@ The pairs it forms, in light and in dark, measured on the hex values of the buil
+ 
+ The same.
+ 
++Without the stylesheet too, the word is there once.
++
+ A warning and a count of three digits on one line read without colour: the warning is a triangle and its word is beside it, the count is a figure.
+ 
+ ## Not built
+diff --git a/src/components/toast.css b/src/components/toast.css
+index 9551b49..963951a 100644
+--- a/src/components/toast.css
++++ b/src/components/toast.css
+@@ -9,7 +9,8 @@
+  * each toast in, and takes it out when its time is up, or when its close
+  * button sends `--dismiss`: the stylesheet keeps no state, and a time-out must
+  * stop while the pointer or the focus is on the toast. A toast comes in with a
+- * short fade and rise, which stands still where motion is reduced.
++ * short fade and rise, which stands still where motion is reduced. On paper the
++ * region is not drawn.
+  *
+  * Fixed to the window, the region is not in the top layer: a menu open over it
+  * covers it, and a modal dialog makes it inert, so a toast a dialog raises
+@@ -50,3 +51,10 @@
+     transition: none;
+   }
+ }
++
++/* A passing message means nothing on paper, where it would lie over the text of every sheet. */
++@media print {
++  .toasts {
++    display: none;
++  }
++}
+diff --git a/src/components/toast.md b/src/components/toast.md
+index cb6e2e8..67c326b 100644
+--- a/src/components/toast.md
++++ b/src/components/toast.md
+@@ -16,6 +16,7 @@ A message that comes and goes without being asked for: a region, `<div class="to
+ - **No element, and no state.** The app puts each toast in and takes it out, as it does a chip. The time-out is the app's, and it must stop while the pointer or focus is on the toast (WCAG 2.2.1). The close button sends `--dismiss`, which the app hears at the root.
+ - **Placement:** fixed to the end corner of the window (`ins.toast.region`), `size.measure.2` (322 px) wide, its toasts one above another, and the region lets the pointer through everywhere but on a toast.
+ - **The surface** is the card's raised colour with the menu's shadow and a bar at the start, in the accent, the warning or the danger (`ins.toast`). The bar is colour alone, so a warning or an error says so in its words as well, as the log's line does with its status: "Changed elsewhere to 131,04 €", not a bare "Conflict". The bar owes 3:1 on the raised colour: the warning's holds 5.18 in light and 5.07 in dark, the danger's 5.71 in both.
++- **Not on paper.** A fixed region would print on every sheet, over the text.
+ - **Not in the top layer.** A menu open over it covers it, and a modal dialog makes everything outside the dialog inert, a toast included: a toast a dialog raises goes in a region inside that dialog.
+ - **Motion:** a toast comes in with a fade and a short rise, `motion.medium` (233 ms), from `@starting-style`. It leaves at once, since the app removes it. Where motion is reduced, it simply appears.
+ 

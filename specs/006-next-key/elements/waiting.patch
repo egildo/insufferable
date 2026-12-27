@@ -1,0 +1,315 @@
+diff --git a/dev/index.html b/dev/index.html
+--- a/dev/index.html	2026-12-27 11:21:22
++++ b/dev/index.html	2026-12-27 11:21:22
+@@ -407,7 +407,7 @@
+     <div class="stack">
+       <label>Upload, 40% <progress value="40" max="100"></progress></label>
+       <label>Waiting for the server <progress></progress></label>
+-      <p class="row"><progress class="spinner" aria-label="Loading"></progress> Loading the pantry</p>
++      <p class="row"><progress class="spinner" aria-hidden="true"></progress> Reading the pantry</p>
+     </div>
+   </section>
+ 
+diff --git a/dev/progress.html b/dev/progress.html
+--- a/dev/progress.html	2026-12-27 11:21:22
++++ b/dev/progress.html	2026-12-27 11:41:41
+@@ -2,7 +2,7 @@
+ <html lang="en">
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+-<title>insufferable · progress, spinner and meter</title>
++<title>insufferable · progress and spinner</title>
+ <link rel="stylesheet" href="../dist/insufferable.css">
+ <link rel="stylesheet" href="page.css">
+ <link rel="help" href="../src/components/progress.md">
+@@ -26,20 +26,11 @@
+ <h2>On a raised surface</h2>
+ <section class="card" aria-label="Upload">
+   <label>Upload, 0% <progress value="0" max="100"></progress></label>
+-  <label>Meter, 50 of 100 <meter min="0" max="100" low="60" high="85" optimum="0" value="50"></meter></label>
++  <label>Upload, 50% <progress value="50" max="100"></progress></label>
+ </section>
+ 
+ <h2>Spinner</h2>
+-<p><code>&lt;progress class="spinner"&gt;</code>: the same element as a ring, for something with no end to show.</p>
+-<p class="row"><progress class="spinner" aria-label="Loading"></progress> Loading the pantry</p>
+-<p class="row"><button disabled><progress class="spinner" aria-label="Saving"></progress> Saving</button></p>
+-
+-<h2>Meter</h2>
+-<p>The native <code>&lt;meter&gt;</code>: a measure in a known range. <code>low</code>, <code>high</code> and <code>optimum</code> sort the value into the best part, the middle and the worst.</p>
+-<div class="stack fill">
+-  <label>Disk used, 24 of 100 GB <meter min="0" max="100" low="60" high="85" optimum="0" value="24"></meter></label>
+-  <label>Disk used, 72 of 100 GB <meter min="0" max="100" low="60" high="85" optimum="0" value="72"></meter></label>
+-  <label>Disk used, 93 of 100 GB <meter min="0" max="100" low="60" high="85" optimum="0" value="93"></meter></label>
+-  <label>Score, 8 of 10 <meter min="0" max="10" low="4" high="7" optimum="10" value="8"></meter></label>
+-</div>
++<p><code>&lt;progress class="spinner"&gt;</code>: the same element as a ring, for something with no end to show. The words beside it say what is waited for, and the ring is hidden from assistive technology.</p>
++<p class="row"><progress class="spinner" aria-hidden="true"></progress> Reading the pantry</p>
++<p>A button that waits draws its own ring: <a href="button.html">see the button</a>.</p>
+ </html>
+diff --git a/dev/skeleton.html b/dev/skeleton.html
+--- a/dev/skeleton.html	2026-12-27 11:21:22
++++ b/dev/skeleton.html	2026-12-27 11:41:49
+@@ -9,25 +9,27 @@
+ <script type="module" src="page.js"></script>
+ <p>What stands where content will be while it loads. It is decoration, hidden from assistive technology; the region that loads says so with <code>aria-busy</code>.</p>
+ 
+-<p><button id="toggle" aria-pressed="false">Load the card</button></p>
++<p><button type="button" id="load">Load the card</button> <button type="button" id="fail">Let it fail</button> <button type="button" id="again">Read again</button></p>
++<p role="status" id="say">Reading Paola's card…</p>
+ 
+-<article class="card" id="region" aria-busy="true" aria-labelledby="who">
++<article class="card" id="region" aria-busy="true" aria-label="Paola Esempio">
+   <div class="skeleton" aria-hidden="true" style="font: var(--ins-heading-h3-font); inline-size: 50%"></div>
+   <div class="skeleton" aria-hidden="true"></div>
+   <div class="skeleton" aria-hidden="true" style="inline-size: 70%"></div>
+ </article>
+ 
+ <script type="module">
+-  // The app: it says when the region is loaded, and swaps the skeletons for what they stood for.
++  // The app: it says how the reading ended, and swaps the skeletons for what they stood for, or for nothing. Here they are in the HTML because this page is about them; an app writes them from its script.
+   const region = document.getElementById('region');
+   const skeletons = region.innerHTML;
+-  toggle.onclick = () => {
+-    const loaded = region.getAttribute('aria-busy') === 'true';
+-    region.setAttribute('aria-busy', String(!loaded));
+-    toggle.textContent = loaded ? 'Show the skeleton' : 'Load the card';
+-    region.innerHTML = loaded
+-      ? '<h3 id="who">Paola Esempio</h3><p>Keeps the notebook, and the quince paste.</p><p>Last edited today, at noon.</p>'
+-      : skeletons;
++  const show = (html, words, busy = false) => {
++    region.innerHTML = html;
++    region.setAttribute('aria-busy', String(busy));
++    if (html) say.after(region); else region.remove();
++    say.textContent = words;
+   };
++  load.onclick = () => show('<h3>Paola Esempio</h3><p>Keeps the notebook, and the quince paste.</p><p>Last edited today, at noon.</p>', "Paola's card, as of now.");
++  fail.onclick = () => show('', "We could not read Paola's card. Press Read again to try once more.");
++  again.onclick = () => show(skeletons, "Reading Paola's card…", true);
+ </script>
+ </html>
+diff --git a/src/components/meter.css b/src/components/meter.css
+--- a/src/components/meter.css	2026-12-27 11:21:22
++++ b/src/components/meter.css	2026-12-27 11:21:22
+@@ -16,6 +16,7 @@
+   inline-size: 100%;
+   overflow: hidden;
+   border: 0;
++  background-image: none;
+   @apply --ins-meter;
+ 
+   &::-webkit-meter-bar {
+@@ -44,6 +45,10 @@
+     @apply --ins-meter-worst;
+   }
+ 
++  &::-moz-meter-bar {
++    background-image: none;
++  }
++
+   &:-moz-meter-optimum::-moz-meter-bar {
+     @apply --ins-meter-optimum;
+   }
+@@ -54,5 +59,28 @@
+ 
+   &:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+     @apply --ins-meter-worst;
++  }
++}
++
++/* In forced colours the edge, the value and nothing else, in the text colour: the reasons are in progress.css. */
++@media (forced-colors: active) {
++  meter {
++    forced-color-adjust: none;
++    forced-color-adjust: preserve-parent-color;
++    border: 1px solid;
++    background-color: initial;
++    color: inherit;
++
++    &::-webkit-meter-optimum-value,
++    &::-webkit-meter-suboptimum-value,
++    &::-webkit-meter-even-less-good-value {
++      background-color: currentColor;
++    }
++
++    &:-moz-meter-optimum::-moz-meter-bar,
++    &:-moz-meter-sub-optimum::-moz-meter-bar,
++    &:-moz-meter-sub-sub-optimum::-moz-meter-bar {
++      background-color: currentColor;
++    }
+   }
+ }
+diff --git a/src/components/meter.md b/src/components/meter.md
+--- a/src/components/meter.md	2026-12-27 11:21:22
++++ b/src/components/meter.md	2026-12-27 11:21:22
+@@ -1,13 +1,14 @@
+ # Meter
+ 
+ ```html
+-<label>Disk used <meter min="0" max="100" low="60" high="85" optimum="0" value="72"></meter></label>
++<label>Disk used, 72 of 100 GB <meter min="0" max="100" low="60" high="85" optimum="0" value="72"></meter></label>
+ ```
+ 
+ - **Meter** is a measure in a known range. The platform's own `low`, `high` and `optimum` sort the value into the best part (`ins.meterOptimum`, `ok`), the middle (`ins.meterSuboptimum`, `warn`) and the worst (`ins.meterWorst`, `danger`). The length says how much and the colour only which part, so the number is written beside it. Each engine names the parts its own way, so each has its own rule; Chrome cannot resolve a percentage height for them, so they take the track's height from its token.
++- **The words carry the figure and its unit.** The element has no unit, and draws 12 of 10 as 10 of 10.
++- **Without `low`, `high` and `optimum`** every value is in the best part, a full disk too. Write all three or none: without `optimum` the platform guesses which end is good. A value exactly on the boundary of the best part is drawn as the best by Chromium and WebKit, as the middle by Firefox.
++- **Forced colours** keep the edge and the length, in the colour of the text round it. The three parts look alike there.
+ 
+-What it shares with the progress bar, how it is drawn without script and the contrast of its parts, is in [the progress bar's document](./progress.md).
+-
+-- **Measuring is not adjusting.** Only the slider has a thumb. The meter and the progress bar are a track and a bar, with no handle, no pointer cursor and no focus ring, so nothing on them looks draggable; their pages show them at 0, 50 and 100 and on a raised surface. The track is the line colour, 1.3:1 against the raised surface in light and 1.3:1 in dark: quiet on purpose, since the value's colour and length carry the measure and the number is written beside it. The tracks do not read `sunk`, which is lighter than the line in light (1.16:1 on the raised surface).
++What it shares with the progress bar, why neither has a handle, how it is drawn without script and the contrast of its parts, is in [the progress bar's document](./progress.md).
+ 
+ Not built: a vertical meter.
+diff --git a/src/components/progress.css b/src/components/progress.css
+--- a/src/components/progress.css	2026-12-27 11:21:22
++++ b/src/components/progress.css	2026-12-27 11:21:22
+@@ -6,8 +6,9 @@
+  *
+  * `class="spinner"` is the same element drawn as a ring, for something that
+  * has no end to show or no room for a bar: a native progress without a value,
+- * so it is announced as busy. It takes its name from `aria-label` or from the
+- * words beside it, and it turns, or stands still where motion is reduced.
++ * so it is busy by its own nature. The words beside it say what is waited for:
++ * they do not name it, so it is hidden from assistive technology with
++ * `aria-hidden="true"`. It turns, or stands still where motion is reduced.
+  */
+ 
+ progress:not(.spinner) {
+@@ -39,12 +40,18 @@
+     animation-timing-function: linear;
+     animation-iteration-count: infinite;
+     @apply --ins-progress-busy;
++
++    /* Without a value Firefox stretches the done part over the whole track. */
++    &::-moz-progress-bar {
++      background: none;
++    }
+   }
+ }
+ 
+ progress.spinner {
+   appearance: none;
+   display: inline-block;
++  flex: none;
+   box-sizing: border-box;
+   vertical-align: text-bottom;
+   border-style: solid;
+@@ -74,8 +81,36 @@
+ }
+ 
+ @media (prefers-reduced-motion: reduce) {
+-  progress:indeterminate {
++  progress:not(.spinner):indeterminate,
++  progress.spinner {
+     animation: none;
+     background-position: 50% 0;
++  }
++}
++
++/*
++ * Forced colours take away every ground and gradient. The bar steps out of them, and draws its edge, its value and its
++ * light in the text colour of the place it stands in. Chromium gives the forced one only with the second word; Firefox
++ * does not know the word, and gives it with the first. The ring stays in them, and leaves one side open.
++ */
++@media (forced-colors: active) {
++  progress:not(.spinner) {
++    forced-color-adjust: none;
++    forced-color-adjust: preserve-parent-color;
++    border: 1px solid;
++    background-color: initial;
++    color: inherit;
++
++    &::-webkit-progress-value {
++      background-color: currentColor;
++    }
++
++    &::-moz-progress-bar {
++      background-color: currentColor;
++    }
++  }
++
++  progress.spinner {
++    border-block-end-style: none;
+   }
+ }
+diff --git a/src/components/progress.md b/src/components/progress.md
+--- a/src/components/progress.md	2026-12-27 11:21:22
++++ b/src/components/progress.md	2026-12-27 11:21:22
+@@ -3,13 +3,17 @@
+ The native `<progress>`, `<progress class="spinner">` and `<meter>`, each drawn by the stylesheet, none needing script.
+ 
+ ```html
+-<label>Upload <progress value="40" max="100"></progress></label>
++<label>Upload, 40% <progress value="40" max="100"></progress></label>
+ ```
+ 
+ - **Progress** is a track (`ins.progress`) and its done part (`ins.progressValue`) in the accent, as wide as its container. Without a `value` it is busy (`:indeterminate`) and a light travels along the track once in `motion.sweep` (1597 ms).
++- **Not known is not zero.** Without a `value` nobody knows how much is done; `value="0"` says that nothing is done yet.
++- **It needs a name:** a `label` round it, as above, or `aria-labelledby` pointing at the words. Words that only stand beside it do not name it.
++- **It is a drawing, not news.** The platform does not promise that a change of value is spoken. A step or an end that the person waits for is also a sentence, in a `role="status"` that was on the page before.
++- **It has no way to say that work stopped.** There is no failed bar and no finished one, only a full one. When the work ends, well or badly, the app takes the bar away and a sentence says what happened.
+ - **Reduced motion.** Where the person asks for less, the light and the ring stand still (`prefers-reduced-motion`). The ring still shows its arc, and the words beside it say what is happening.
+ - **Contrast.** The value against the track is 3.5:1 or more in light and in dark (progress 4.0 and 3.5, the three meter parts from 3.6 up). The track against the page is about 1.3 to 1.7: it frames the value and carries nothing the value does not.
+-
++- **Forced colours.** The bar draws an edge, its value and its travelling light in the colour of the text round it. The ring keeps three of its sides, so that it can still be seen to turn.
+ - **Measuring is not adjusting.** Only the slider has a thumb. The meter and the progress bar are a track and a bar, with no handle, no pointer cursor and no focus ring, so nothing on them looks draggable; their pages show them at 0, 50 and 100 and on a raised surface. The track is the line colour, 1.3:1 against the raised surface in light and 1.3:1 in dark: quiet on purpose, since the value's colour and length carry the measure and the number is written beside it. The tracks do not read `sunk`, which is lighter than the line in light (1.16:1 on the raised surface).
+ 
+ Not built: a vertical bar; the value written inside the bar.
+diff --git a/src/components/skeleton.css b/src/components/skeleton.css
+--- a/src/components/skeleton.css	2026-12-27 11:21:22
++++ b/src/components/skeleton.css	2026-12-27 11:21:22
+@@ -4,7 +4,8 @@
+  * the height of the line it stands for, `1lh`, and the bar is drawn in the middle of it, so that a page of lines
+  * does not move when the words arrive. It pulses once in `ins.motion.sweep`; `class="circle"` is a round one the size of an avatar.
+  * It is decoration: it is hidden from assistive technology, and the region that is loading says
+- * so with `aria-busy="true"`, which the app takes off when the content is there. Where motion is
++ * so with `aria-busy="true"`, which the app takes off, with the skeletons, when the
++ * reading ends, well or badly. It says nothing, so a sentence outside the region says what is waited for. Where motion is
+  * reduced it stands still.
+  */
+ 
+diff --git a/src/components/skeleton.md b/src/components/skeleton.md
+--- a/src/components/skeleton.md	2026-12-27 11:21:22
++++ b/src/components/skeleton.md	2026-12-27 11:21:22
+@@ -3,7 +3,8 @@
+ What stands where content will be while it loads: `<div class="skeleton" aria-hidden="true">`.
+ 
+ ```html
+-<article class="card" aria-busy="true">
++<p role="status">Reading Paola's card…</p>
++<article class="card" aria-busy="true" aria-label="Paola Esempio">
+   <div class="skeleton circle" aria-hidden="true"></div>
+   <div class="skeleton" aria-hidden="true"></div>
+   <div class="skeleton" aria-hidden="true" style="inline-size: 70%"></div>
+@@ -11,6 +12,10 @@
+ ```
+ 
+-- **A quiet bar,** as wide as the space it is given, in the line colour, `size.box` (16 px) tall, standing in a box of one line of text, `1lh`: the box takes the line height of the font it is in, and the bar is drawn in the middle of it, so that a heading's skeleton, given the heading's font, and a paragraph's, in the page's, fill the height the words will, and nothing below them moves when they arrive. On `dev/skeleton.html` the card measures 133.2 px before and after; `class="circle"` is a round one the size of an avatar. The app gives a bar the width of the line it stands for, and the font of the line it stands for when that is not the page's.
++- **A quiet bar,** as wide as the space it is given, in the line colour, `size.box` (16 px) tall, standing in a box of one line of text, `1lh`: the box takes the line height of the font it is in, and the bar is drawn in the middle of it, so that a heading's skeleton, given the heading's font, and a paragraph's, in the page's, fill the height the words will, and nothing below them moves when they arrive. On `dev/skeleton.html` the card measures 133.2 px before and after, on a window wide enough for each line of words to stay one line; `class="circle"` is a round one the size of an avatar. The app gives a bar the width of the line it stands for, and the font of the line it stands for when that is not the page's.
+-- **It is decoration.** It is hidden from assistive technology; the region that loads says so with `aria-busy="true"`, and the app takes that off, with the skeletons, when the content is there. The element keeps no state.
++- **It is decoration.** It is hidden from assistive technology; the region that loads says so with `aria-busy="true"`, and the app takes that off, with the skeletons, when the reading ends. The element keeps no state.
++- **The sentence says it.** Skeletons tell a person who listens nothing, and in forced colours they are not drawn. The sentence stands outside the region, since assistive technology may hold back what changes inside a busy one. When the reading ends it changes, “Paola's card, as of now”, and does not go: an emptied line moves the page as much as it held.
++- **When the reading fails,** the skeletons and `aria-busy` go too. Left on, the bars go on pulsing as if something were coming. The sentence says what failed, and a button beside it tries again.
++- **When to do without.** For a short wait, nothing. Where older content exists, keep it and say so. Where the length of the words cannot be guessed, the page moves in spite of the bars, and the sentence alone is simpler.
++- **Let the script that reads write them.** The example is the page while it waits. Skeletons, `aria-busy` and a sentence written in the HTML stay for ever if the script does not arrive. In the HTML, leave the `role="status"` empty, and let the script add the rest.
+ - **It pulses** once in `motion.sweep` (1597 ms), the opacity down to half and back; where motion is reduced, it stands still.
+ - **Not built:** a shimmer that travels, which is a gradient animated per element and costs more than a pulse does.
+diff --git a/src/components/spinner.md b/src/components/spinner.md
+--- a/src/components/spinner.md	2026-12-27 11:21:22
++++ b/src/components/spinner.md	2026-12-27 11:21:22
+@@ -1,10 +1,12 @@
+ # Spinner
+ 
+ ```html
+-<progress class="spinner" aria-label="Loading"></progress>
++<p><progress class="spinner" aria-hidden="true"></progress> Reading the pantry</p>
+ ```
+ 
+-- **The spinner** is the same element without a value, drawn as a ring (`ins.spinner`) with one arc in the accent, `size.box` (16 px) across, and turning once in `motion.spin` (987 ms). A progress without a value is what the platform means by "busy", so it is announced as such; it takes its name from `aria-label` or from the words beside it.
++- **The spinner** is the same element without a value, drawn as a ring (`ins.spinner`) with one arc in the accent, `size.box` (16 px) across, and turning once in `motion.spin` (987 ms).
++- **The words do the telling.** A ring that stands still looks the same whether the work goes on or is stuck, so it never stands alone. The words beside it do not name it, and a name of its own would say them twice. So the ring is decoration, `aria-hidden="true"`, and the words say what is waited for. Where they come as news, they are in a `role="status"` that was on the page before.
++- **It goes when the waiting ends,** well or badly, and the words change with it.
+ 
+ What it shares with the progress bar, how it is drawn without script and how it stands still where motion is reduced, is in [the progress bar's document](./progress.md).
+ 

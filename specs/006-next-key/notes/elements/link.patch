@@ -1,0 +1,94 @@
+--- a/dev/link.html
++++ b/dev/link.html
+@@ -36,12 +36,13 @@
+ </section>
+ 
+ <section id="states">
+-  <p>Hover and focus are yours to try: point at a link, reach it with Tab. A link has no attribute state of its own; an <code>a</code> with no <code>href</code> is no link to the platform, and stays text.</p>
++  <p>Hover and focus are yours to try: point at a link, reach it with Tab. <code>aria-current</code> marks the link to where the reader already is; an <code>a</code> with no <code>href</code> is no link to the platform, and stays text.</p>
+   <table>
+     <thead>
+       <tr>
+         <th scope="col">Variant</th>
+         <th scope="col">At rest</th>
++        <th scope="col">Current</th>
+         <th scope="col">No <code>href</code></th>
+       </tr>
+     </thead>
+@@ -49,6 +50,7 @@
+       <tr>
+         <th scope="row">Link</th>
+         <td><a href="#states">Cydonia oblonga</a></td>
++        <td><a href="#states" aria-current="page">Cydonia oblonga</a></td>
+         <td><a>Cydonia oblonga</a></td>
+       </tr>
+     </tbody>
+@@ -72,6 +74,12 @@
+ <section id="composition">
+   <p>In running text, between words that are not links.</p>
+   <p>A quince is the fruit of <a href="#composition">Cydonia oblonga</a>, a small tree of the rose family. Raw it is hard and sour; <a href="#composition">cooked</a>, it turns pink and fragrant.</p>
++  <p>In a site's menu, where one link is the page the reader is on.</p>
++  <nav class="row" aria-label="Site" data-sample>
++    <a href="#composition">Pantry</a>
++    <a href="#composition" aria-current="page">Harvest</a>
++    <a href="#composition">Recipes</a>
++  </nav>
+   <p>In a heading and in small print, in their fonts.</p>
+   <h3>Read <a href="#composition">the season's list</a></h3>
+   <p><small>Picked on <a href="#composition">the first of October</a>.</small></p>
+--- a/src/components/link.css
++++ b/src/components/link.css
+@@ -12,3 +12,9 @@
+   outline-style: solid;
+   @apply --ins-link;
+ }
++
++/* Where the reader already is. The `:where()` keeps the attribute from weighing, so the breadcrumb and the pagination,
++   which mark their own current page, still win. */
++a:any-link:where([aria-current]:not([aria-current='false'], [aria-current=''])) {
++  @apply --ins-link-here;
++}
+--- a/src/components/link.md
++++ b/src/components/link.md
+@@ -15,6 +15,12 @@
+ ## Reads
+ 
+ - **`href`,** through `:any-link`: an `a` without one is not drawn.
++- **`aria-current`,** with any value but `false` or none at all: the link to where the reader already is. In a site's menu it is `page`, in a series of steps `step`. The page writes it, on one link of each set.
++
++  ```html
++  <nav aria-label="Site"><a href="/pantry">Pantry</a> <a href="/harvest" aria-current="page">Harvest</a></nav>
++  ```
++
+ - **No class.** Its font is the text's around it, so a link looks the part in a heading as in small print.
+ - **The platform's own states:** `:hover` and `:focus-visible`. **Visited** has no colour of its own: the platform lets a page change only a visited link's colour, and a tool rarely needs it.
+ - **The tokens:** the group `ins.link`, in `tokens/link.tokens.json`, and nothing outside it. Each of its tokens is an alias of a role or a scale.
+@@ -30,6 +36,7 @@
+ ## States
+ 
+ - **Under the pointer** (`:hover`) the strong accent, `color.accentStrong`, and the line thickens from `border.1` (1 px) to `border.2` (2 px), so the change is not the colour's alone.
++- **Where the reader already is** (`aria-current`, `ins.link.here`), the words take the text colour, `color.text.1`, and `font.weight.medium` (500), and the line is `border.2` (2 px) thick. It still leads to its address and still says so with its line, so nothing more changes under the pointer. In a menu whose page takes the lines away, the colour and the weight are left. The breadcrumb and the pagination draw their own current page, and win.
+ - **Without `href`** it is not a link, and stays text.
+ 
+ ## Keyboard
+--- a/tokens/link.tokens.json
++++ b/tokens/link.tokens.json
+@@ -34,6 +34,18 @@
+         "outlineColor": {
+           "$value": "{ins.ring.color}"
+         }
++      },
++      "here": {
++        "$description": "The link to where the reader already is, aria-current: the text colour, a heavier weight and the thicker line, so that one of them is left where a page drops the line or a contrast theme sets the colour. Named here and not current, since current is a state of the vocabulary and its rule would outweigh the pagination's and the trail's.",
++        "color": {
++          "$value": "{ins.color.text.1}"
++        },
++        "fontWeight": {
++          "$value": "{ins.font.weight.medium}"
++        },
++        "textDecorationThickness": {
++          "$value": "{ins.border.2}"
++        }
+       }
+     }
+   }
