@@ -5,7 +5,7 @@
 // figures, a cell holding one data or a header marked numeric, which are the stylesheet's; the bar at the start of a
 // selected row, ins.table.marker.
 component TableCell
-description "One cell of a native table: a data cell, or a header cell, quieter, over a stronger line."
+description "One cell of a native table: a data cell, which is also a row's own header, or a column's header, quieter, over a stronger line."
 
 properties {
     VARIANT kind cell header

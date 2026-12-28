@@ -48,6 +48,15 @@
         },
         "backgroundColor": {
           "$value": "{ins.color.line}"
+        },
+        "outlineColor": {
+          "$value": "{ins.color.clear}"
+        },
+        "outlineWidth": {
+          "$value": "{ins.ring.width}"
+        },
+        "outlineOffset": {
+          "$value": "{ins.ring.inset}"
         }
       },
       "thumb": {
@@ -60,6 +69,15 @@
         },
         "borderRadius": {
           "$value": "{ins.radius.round}"
+        },
+        "outlineColor": {
+          "$value": "{ins.color.clear}"
+        },
+        "outlineWidth": {
+          "$value": "{ins.ring.width}"
+        },
+        "outlineOffset": {
+          "$value": "{ins.ring.inset}"
         }
       }
     }

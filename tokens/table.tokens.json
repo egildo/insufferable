@@ -1,9 +1,9 @@
 {
   "ins": {
     "table": {
-      "$description": "A native table: rows divided by a line, the header cells quieter, in the label style, over a stronger line.",
+      "$description": "A native table: rows divided by a line, the columns' headers quieter, in the label style, over a stronger line.",
       "cell": {
-        "$description": "A data cell: the body style and the first text colour, with a line below it, so that the rows are told apart without a ground.",
+        "$description": "A data cell, and a row's own header, th scope=row: the body style and the first text colour, with a line below it, so that the rows are told apart without a ground.",
         "color": {
           "$value": "{ins.color.text.1}"
         },
@@ -24,7 +24,7 @@
         }
       },
       "header": {
-        "$description": "A header cell, a th: quieter, in the label style and the second grey, over a stronger line that closes the head of the table.",
+        "$description": "A column's header, a th: quieter, in the label style and the second grey, over a stronger line that closes the head of the table.",
         "color": {
           "$value": "{ins.color.text.2}"
         },
@@ -116,7 +116,7 @@
         }
       },
       "row": {
-        "$description": "A row of a table that has a checkbox in it: with the box checked, the row takes the accent's tint.",
+        "$description": "A row of a table with a checkbox in its first cell: with the box checked, the row takes the accent's tint.",
         "$extensions": {
           "com.toghen": {
             "css": {

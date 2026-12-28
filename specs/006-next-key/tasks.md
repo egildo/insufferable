@@ -1,6 +1,6 @@
 # The order of work
 
-What phase 3 builds, now that [the decisions](./decisions.md) are ruled. Nothing is built yet. The plans behind each task are in [the elements](./elements/README.md), and the couplings in [what each stylesheet depends on](./elements/dependencies.md).
+What phase 3 builds, now that [the decisions](./decisions.md) are ruled. Waves 0 and 1 are built. The plans behind each task are in [the elements](./elements/README.md), and the couplings in [what each stylesheet depends on](./elements/dependencies.md).
 
 See [the review before Phase 3](./reviews/5-before-phase-3.md) for additional cases in 3.4, 4.7, 5.1 and 7.1, and the removal recipe. They are repaired, with two more of the same kind in 3.1: each of those tasks ends with a patch of the second round, held by `node specs/006-next-key/probes/before-phase-3.mjs`. The [rulings](../../decisions.md#the-next-key-fifteen-rulings) are already in the archive.
 
@@ -13,6 +13,8 @@ The tasks of a wave run side by side, one worker each, each in its own checkout 
 Every command runs from the root of the repository. The patches were made against `cda1976`. In the order below, with every ruling taken as recommended, they all go in, and the build, the type check and the tests pass after each wave (**observed**, on a fresh copy; the hand edits named below were not made). The leads' probes hold in the three engines on the kit with every patch in. A refused ruling leaves its patch out; a later patch may then need `-C1`, or its hunk laid by hand. What a task waits on holds only that part: the rest of the task goes ahead.
 
 **Pilots:** 1.1 and 1.2. The patches in `notes/elements/` that no task names are trials that the families' patches have replaced.
+
+**How big an assignment is,** from [the pilots](./notes/wave-1-handover.md). The builders guessed nothing about the code, since the patches hold it; what they guessed was wording, and how to check. So one builder takes several small tasks of a wave, and a task has a builder of its own only when it has a script or several patches. The strength goes to the checkers: one for a stylesheet, one for each behaviour of a script. A task that asks for words by hand says where they go and what they must hold.
 
 | Wave | Tasks |
 | --- | --- |
@@ -85,6 +87,8 @@ git apply specs/006-next-key/elements/theme-measured.patch
 It comes last in this wave, so that every worker below starts from a list of pairs that is settled. A worker who puts a colour on a new ground adds the pair to `src/color.ts` and says so in the report: that file is the integrator's.
 
 ## Wave 1: the pilots
+
+> **Built 28 December 2026.** [The handover](./notes/wave-1-handover.md) says what was found on the way. Do not apply these patches again: the kit has them, with repairs they lack.
 
 One native control and one composite. Build, review and integrate both, then adjust the size of the assignments if a worker had to guess. [The older plan](../../docs/next/3-refactor.md#proposed-order) names the long button and table membership. Those two are ends of one dependency (the button's sheet leaves out the sort buttons), so the slider stands in for the button: it needs no ruling, and the shared ring waits for it.
 

@@ -33,7 +33,7 @@ Of the essay's five ideas, two are amended ([no control before it can act](./dec
 
 ## How to start phase 3
 
-Wave 0, step 2 below, is built. The pilots are next.
+Waves 0 and 1, steps 2 and 3 below, are built. Wave 2 is next.
 
 Read [the review after the rulings](./reviews/5-before-phase-3.md) alongside this handoff. It tests the joined patches, adds four cases to repeat and makes the case for keeping the theme work first. A second round has answered it, on 28 December: the four faults are repaired in the patches and the recipe, a few more of the same kind were found and repaired, and [the theme contract](./theme.md) is written, with its patch. [What the last reader found](./reviews/6-second-round.md).
 

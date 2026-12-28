@@ -47,7 +47,7 @@ If all the rows are here, the kit sorts them. Load it with the two lines that op
 <th scope="col" aria-sort="none"><button type="button">Kilograms</button></th>
 ```
 
-Never leave out [`type="button"`](./README.md#a-button-says-what-it-is). Inside a form, a title without it does not sort. In Firefox it also takes the Enter meant for Save, and nothing is saved ([observed](../probes/recipe-read-work-or-write-trap.mjs)). Before the script these buttons do nothing; the links above work.
+Never leave out [`type="button"`](./README.md#a-button-says-what-it-is). The kit adds it, but until the script arrives a title without it sends the form. Before the script these buttons do nothing; the links above work.
 
 The kit reads the `value` of a `data` and the `datetime` of a `time`. Bare text misleads it: `1,200` came before `900`. It moves single rows, so every row must carry its own name. A name spanning two rows with `rowspan` loses its second row at the first press (both observed).
 
@@ -86,11 +86,7 @@ An app that sorts elsewhere listens for `command` on the document, with `{ captu
 
 Before the script, or without the kit, this is a plain table in a form, and everything works by Tab. The kit adds `role="grid"` and keeps one `tabindex="0"`, so the table is one Tab stop. Take the `grid` attribute away and both go.
 
-**The script may arrive while she is already in the table.** The grid does not notice her: the arrows do nothing, and the next Tab leaves the whole table (observed, with the script two seconds late). The repair belongs in the kit. Until then, one line in the app tells the grid where she is:
-
-```js
-customElements.whenDefined('insufferable-table').then(() => document.activeElement.dispatchEvent(new FocusEvent('focusin', { bubbles: true })))
-```
+**The script may arrive while she is already in the table.** Whoever is there keeps their place, and the arrows go on from there.
 
 **The harmless button comes first**, in every form on this page. Enter on a checkbox [presses the first submit button](./README.md#enter-in-a-form). With no button above this table, Enter on order 43's box finished order 41 (observed in three engines).
 
@@ -182,7 +178,7 @@ insufferable-table thead th:first-child { inset-inline-start: 0; z-index: 1 }
 
 This is for a table that is read. In a grid some cells land under the held column. The caption still scrolls away. Let the names wrap: at 390 px a long one took 24% of the width, and 74% on one line (observed).
 
-To hide a column, a media query on `:nth-child()` is enough when the total has a cell for every column. Hide what she can find elsewhere, at the width where the table stops fitting. In a grid do not: if the window narrows and the cell that goes held the only Tab stop, Tab passes the table by ([observed](../probes/recipe-read-work-or-write-repairs.mjs)).
+To hide a column, a media query on `:nth-child()` is enough when the total has a cell for every column. Hide what she can find elsewhere, at the width where the table stops fitting. A grid moves its Tab stop out of a hidden column only when it notices: [the table's document](../../../src/components/table.md#keyboard) says when.
 
 ## The interaction
 

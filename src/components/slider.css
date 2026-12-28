@@ -17,15 +17,18 @@ input[type=range] {
   @apply --ins-slider;
 
   &::-webkit-slider-runnable-track {
+    outline-style: solid;
     @apply --ins-slider-track;
   }
 
   &::-moz-range-track {
+    outline-style: solid;
     @apply --ins-slider-track;
   }
 
   &::-webkit-slider-thumb {
     appearance: none;
+    outline-style: solid;
     border: 0;
     background-color: currentColor;
     margin-block-start: calc((t(insufferable.ins.slider.track.blockSize) - t(insufferable.ins.slider.thumb.blockSize)) / 2);
@@ -33,8 +36,22 @@ input[type=range] {
   }
 
   &::-moz-range-thumb {
+    outline-style: solid;
     border: 0;
     background-color: currentColor;
     @apply --ins-slider-thumb;
+  }
+
+  /* Where colours are forced, no background is drawn and every outline is: the clear outlines are then the slider. The
+     track is an empty tube and the thumb a full disc. The thumb of one that cannot move is an empty ring in Chromium and
+     a disc in the system's grey in Firefox. */
+  &:enabled::-webkit-slider-thumb {
+    outline-width: calc(min(t(insufferable.ins.slider.thumb.inlineSize), t(insufferable.ins.slider.thumb.blockSize)) / 2);
+    outline-offset: calc(min(t(insufferable.ins.slider.thumb.inlineSize), t(insufferable.ins.slider.thumb.blockSize)) / -2);
+  }
+
+  &:enabled::-moz-range-thumb {
+    outline-width: calc(min(t(insufferable.ins.slider.thumb.inlineSize), t(insufferable.ins.slider.thumb.blockSize)) / 2);
+    outline-offset: calc(min(t(insufferable.ins.slider.thumb.inlineSize), t(insufferable.ins.slider.thumb.blockSize)) / -2);
   }
 }

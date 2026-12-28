@@ -1,7 +1,8 @@
 /*
  * table: the native `<table>`, its cells and its caption, by element name. Rows
- * are divided by a line; a header cell, `th`, is quieter and in the label style,
- * over a stronger line. Cells start where the text starts, in either direction.
+ * are divided by a line; a column's header, `th`, is quieter and in the label style,
+ * over a stronger line. A row's own header, `th scope="row"`, names what the row is
+ * about, so it is drawn as the cells beside it. Cells start where the text starts, in either direction.
  */
 
 table {
@@ -15,7 +16,7 @@ table {
   @apply --ins-table-cell;
 }
 
-th {
+th:not(:where([scope=row])) {
   @apply --ins-table-header;
 }
 
@@ -42,6 +43,7 @@ caption {
  * after the title shows the order: two chevrons while it is not sorted, an arrow up for ascending,
  * an arrow down for descending. A row whose first cell holds a checked checkbox, the row's own, takes the accent's tint and a bar of the accent at its
  * start; the checkbox is the selection's own control, so the row does not take the full accent as a tree's does.
+ * The mark is silent, since `aria-sort` says the order: `/ ''` after a plain line, which older browsers keep.
  * In a numeric column the mark stands before the title, so the title ends at the figures' edge.
  */
 
@@ -74,6 +76,7 @@ insufferable-table {
 
     &::after {
       content: '\eb1d';
+      content: '\eb1d' / '';
       @apply --ins-table-sort-mark;
     }
   }
@@ -84,10 +87,12 @@ insufferable-table {
 
   & th[aria-sort=ascending] > button::after {
     content: '\ea25';
+    content: '\ea25' / '';
   }
 
   & th[aria-sort=descending] > button::after {
     content: '\ea16';
+    content: '\ea16' / '';
   }
 
   & tbody > tr {

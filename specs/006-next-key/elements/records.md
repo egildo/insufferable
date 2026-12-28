@@ -145,7 +145,7 @@ if (focused) {
 Whether the focus fell is then asked of the document, since a shadow root also answers `null` when the focus is elsewhere in the page: `const fell = !document.activeElement || document.activeElement === document.body`. And one observer looks at the element's own size:
 
 ```ts
-#resize = new ResizeObserver(() => { if (this.#cell && !this.#cell.checkVisibility()) this.#sync(); });
+#resize = new ResizeObserver(() => { if (this.hasAttribute('grid') && !this.#cell?.checkVisibility()) this.#sync(); });
 ```
 
 The `const active` further down in `#syncGrid` goes, since this one takes its place; the patch does so. It does the work only when the stop no longer shows. The scout's version ran the whole of `#sync` at each step of a drag. His other one, watching the cell itself, raised an error in WebKit. This one raised none (**observed**).
@@ -154,7 +154,7 @@ The `const active` further down in `#syncGrid` goes, since this one takes its pl
 | --- | --- | --- |
 | is on order 2 when the script arrives, Down | stays | order 3 |
 | narrows the window, then Tab | passes the table by | enters it |
-| stands on the cell as its column goes | the focus falls to the page | Firefox and WebKit: the column beside it, in her row. Chromium: it still falls. Tab enters again, but if the column was the last, Tab passes the table by and Shift+Tab enters |
+| stands on the cell as its column goes | the focus falls to the page | Firefox and WebKit: the column beside it, in her row. Chromium: it may still fall. Tab enters again, but if the column was the last, Tab passes the table by and Shift+Tab enters |
 
 **Not mended, and said in the document.** A column hidden from a stylesheet, by a class or a query, while the element's own size stays as it was, as in a pane of a set width. `hidden` on the cells is always noticed. The Chromium case above has a cure, which can then take back a focus she has moved by a click, and that is worse.
 

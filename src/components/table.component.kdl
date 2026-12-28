@@ -1,7 +1,7 @@
 // Table: a native table of TableCell instances, a header row and two rows. Source: ins.table in tokens/table.tokens.json.
 // The columns' widths are the design's: each row is as wide as the table, and its cells share it.
 component Table
-description "A native table: rows divided by a line, the header cells quieter, over a stronger line."
+description "A native table: rows divided by a line, the columns' headers quieter, over a stronger line."
 
 FRAME Table layoutMode=VERTICAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width=(literal)420 {
     fills

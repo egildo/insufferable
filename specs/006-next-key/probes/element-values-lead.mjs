@@ -145,6 +145,15 @@ if (wanted('slider')) for (const colorScheme of ['light', 'dark']) {
       expect(`${name}: the value shows`, seen[0] > 100, which || !chromium)
       if (which) expect(`${name}: disabled is told apart`, seen[1] > 50, true)
     }
+    // The outline is drawn inwards from the smaller side, so a narrow thumb stays narrow. The patch in the plan has the block size, so only the built kit is held to it.
+    if (!built) return
+    use(true); await blank(slider(ring + 'input[type=range]{--ins-slider-thumb-inline-size:8px;--ins-slider-thumb-block-size:24px}', ['value="50"']))
+    const wide = await page.evaluate(async (s) => {
+      const i = await createImageBitmap(await (await fetch('data:image/png;base64,' + s)).blob()), c = new OffscreenCanvas(i.width, i.height).getContext('2d'); c.drawImage(i, 0, 0)
+      const row = c.getImageData(0, i.height / 2 - 8, i.width, 1).data // above the track, within the thumb
+      return Array.from({ length: i.width }, (_, x) => [0, 1, 2].some((k) => row[x * 4 + k] !== row[k])).filter(Boolean).length
+    }, (await page.locator('input').screenshot()).toString('base64'))
+    expect('a thumb 8 wide and 24 tall: pixels wide', wide, 8)
   }, { engines: forced, forcedColors: 'active', colorScheme })
   await probe(`slider in ordinary colours, ${colorScheme}`, async ({ page, blank, expect }) => {
     const { pixels, use } = await tools({ page })

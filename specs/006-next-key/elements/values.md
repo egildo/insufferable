@@ -25,7 +25,7 @@ She works in a contrast theme and sets a volume. Chromium draws an empty rounded
 
 The map said *keep*. Its reason, that the platform does the work, holds for keys, value, name and target size ([the scout's note](../notes/elements/slider.md)). It does not hold for the drawing, which is ours.
 
-Two statements of ours are also wrong. The document gives the thumb's contrast as 5.1 and 5.8 to one; it is 7.70 in light and 8.37 in dark (**observed**, [probe](../probes/element-slider.mjs)). The page shows a slider with a `datalist`, whose marks are not drawn and still pull the pointer in Chromium (Firefox did so once in [the trial](../notes/elements/values-tried-1.md), WebKit never).
+Two statements of ours are also wrong. The document gives the thumb's contrast as 5.1 and 5.8 to one; it is 7.70 in light and 8.37 in dark (**observed**, [probe](../probes/element-slider.mjs)). The page shows a slider with a `datalist`, whose marks are not drawn and still pull the pointer in Chromium and Firefox ([the trial](../notes/elements/values-tried-1.md); WebKit never).
 
 ### Before and after
 
@@ -35,8 +35,8 @@ Two statements of ours are also wrong. The document gives the thumb's contrast a
 &::-webkit-slider-thumb { outline-style: solid; /* the rest as it is */ }
 
 &:enabled::-webkit-slider-thumb {
-  outline-width: calc(t(insufferable.ins.slider.thumb.blockSize) / 2);
-  outline-offset: calc(t(insufferable.ins.slider.thumb.blockSize) / -2);
+  outline-width: calc(min(t(insufferable.ins.slider.thumb.inlineSize), t(insufferable.ins.slider.thumb.blockSize)) / 2);
+  outline-offset: calc(min(t(insufferable.ins.slider.thumb.inlineSize), t(insufferable.ins.slider.thumb.blockSize)) / -2);
 }
 ```
 

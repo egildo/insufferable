@@ -11,15 +11,15 @@
 <script type="module" src="page.js"></script>
 
 <section id="anatomy">
-  <p>The native <code>table</code>, drawn by element name; wrapped in <code>insufferable-table</code>, a column sorts and a checkbox selects a row.</p>
+  <p>The native <code>table</code>, drawn by element name; wrapped in <code>insufferable-table</code>, a column sorts and a checkbox in the first cell selects a row.</p>
   <insufferable-table data-sample>
     <table>
       <caption>Quinces in store</caption>
       <thead>
         <tr>
           <th scope="col"><input type="checkbox" aria-label="Select all"></th>
-          <th scope="col" aria-sort="none"><button>Variety</button></th>
-          <th scope="col" class="numeric" aria-sort="ascending"><button>Kilograms</button></th>
+          <th scope="col" aria-sort="none"><button type="button">Variety</button></th>
+          <th scope="col" class="numeric" aria-sort="ascending"><button type="button">Kilograms</button></th>
         </tr>
       </thead>
       <tbody>
@@ -31,8 +31,8 @@
   <dl>
     <dt>The caption</dt>
     <dd>The table's name, quieter, in the label style, at the start.</dd>
-    <dt>A header cell</dt>
-    <dd>A <code>th</code>, quieter, in the label style, over a stronger line.</dd>
+    <dt>A column's header</dt>
+    <dd>A <code>th</code>, quieter, in the label style, over a stronger line. A row's own header, <code>th scope="row"</code>, is drawn as a cell.</dd>
     <dt>A cell</dt>
     <dd>A <code>td</code>, starting where the text starts and set at the top of its row, over a line that divides the rows.</dd>
     <dt>A sortable column's title</dt>
@@ -40,7 +40,7 @@
     <dt>A column of figures</dt>
     <dd>A cell that holds one <code>data</code>, and the header cell marked <code>numeric</code>, end at the end of the column in tabular figures; a sort mark then stands before the title, so the title ends where the figures do.</dd>
     <dt>A selected row</dt>
-    <dd>A row whose checkbox is checked, on the accent's tint with a bar of the accent at its start. The checkbox in the header shows whether all, some or none are checked.</dd>
+    <dd>A row whose first cell's box is checked, on the accent's tint with a bar of the accent at its start. The checkbox in the header shows whether all, some or none are checked.</dd>
     <dt>The focus ring</dt>
     <dd>Drawn round a column's title, outside it, when it is reached from the keyboard: press Tab to see it.</dd>
   </dl>
@@ -52,8 +52,8 @@
           <thead>
             <tr>
               <th scope="col"><input type="checkbox" aria-label="Select all"></th>
-              <th scope="col" aria-sort="none"><button>Variety</button></th>
-              <th scope="col" class="numeric" aria-sort="ascending"><button>Kilograms</button></th>
+              <th scope="col" aria-sort="none"><button type="button">Variety</button></th>
+              <th scope="col" class="numeric" aria-sort="ascending"><button type="button">Kilograms</button></th>
             </tr>
           </thead>
           <tbody>
@@ -70,8 +70,8 @@
           <thead>
             <tr>
               <th scope="col"><input type="checkbox" aria-label="Select all"></th>
-              <th scope="col" aria-sort="none"><button>Variety</button></th>
-              <th scope="col" class="numeric" aria-sort="ascending"><button>Kilograms</button></th>
+              <th scope="col" aria-sort="none"><button type="button">Variety</button></th>
+              <th scope="col" class="numeric" aria-sort="ascending"><button type="button">Kilograms</button></th>
             </tr>
           </thead>
           <tbody>
@@ -101,9 +101,9 @@
       <caption>An invoice, amounts at the end</caption>
       <thead><tr><th scope="col">Item</th><th scope="col" class="numeric">Amount</th></tr></thead>
       <tbody>
-        <tr><td>Energy</td><td><data value="74.98">74,98 €</data></td></tr>
-        <tr><td>Transport</td><td><data value="19.80">19,80 €</data></td></tr>
-        <tr><td>Total</td><td><data value="94.78">94,78 €</data></td></tr>
+        <tr><th scope="row">Energy</th><td><data value="74.98">74,98 €</data></td></tr>
+        <tr><th scope="row">Transport</th><td><data value="19.80">19,80 €</data></td></tr>
+        <tr><th scope="row">Total</th><td><data value="94.78">94,78 €</data></td></tr>
       </tbody>
     </table>
   </div>
@@ -126,19 +126,19 @@
         <th scope="row">Table</th>
         <td>
           <insufferable-table><table>
-            <thead><tr><th scope="col" aria-sort="none"><button>Kg</button></th></tr></thead>
+            <thead><tr><th scope="col" aria-sort="none"><button type="button">Kg</button></th></tr></thead>
             <tbody><tr><td><data value="12">12</data></td></tr><tr><td><data value="8">8</data></td></tr></tbody>
           </table></insufferable-table>
         </td>
         <td>
           <insufferable-table><table>
-            <thead><tr><th scope="col" aria-sort="ascending"><button>Kg</button></th></tr></thead>
+            <thead><tr><th scope="col" aria-sort="ascending"><button type="button">Kg</button></th></tr></thead>
             <tbody><tr><td><data value="8">8</data></td></tr><tr><td><data value="12">12</data></td></tr></tbody>
           </table></insufferable-table>
         </td>
         <td>
           <insufferable-table><table>
-            <thead><tr><th scope="col" aria-sort="descending"><button>Kg</button></th></tr></thead>
+            <thead><tr><th scope="col" aria-sort="descending"><button type="button">Kg</button></th></tr></thead>
             <tbody><tr><td><data value="12">12</data></td></tr><tr><td><data value="8">8</data></td></tr></tbody>
           </table></insufferable-table>
         </td>
@@ -157,19 +157,19 @@
         <!-- The end tags of the nested rows are left out, which HTML allows, so that this row is read as one. -->
         <td>
           <insufferable-table><table>
-            <thead><tr><th scope="col" class="numeric" aria-sort="none"><button>Kg</button></th>
+            <thead><tr><th scope="col" class="numeric" aria-sort="none"><button type="button">Kg</button></th>
             <tbody><tr><td><data value="12">12</data><tr><td><data value="8">8</data>
           </table></insufferable-table>
         </td>
         <td>
           <insufferable-table><table>
-            <thead><tr><th scope="col" class="numeric" aria-sort="ascending"><button>Kg</button></th>
+            <thead><tr><th scope="col" class="numeric" aria-sort="ascending"><button type="button">Kg</button></th>
             <tbody><tr><td><data value="8">8</data><tr><td><data value="12">12</data>
           </table></insufferable-table>
         </td>
         <td>
           <insufferable-table><table>
-            <thead><tr><th scope="col" class="numeric" aria-sort="descending"><button>Kg</button></th>
+            <thead><tr><th scope="col" class="numeric" aria-sort="descending"><button type="button">Kg</button></th>
             <tbody><tr><td><data value="12">12</data><tr><td><data value="8">8</data>
           </table></insufferable-table>
         </td>
@@ -191,7 +191,7 @@
   <div class="narrow">
     <insufferable-table>
       <table>
-        <thead><tr><th scope="col" aria-sort="none"><button>Variety, as the grower names it in the ledger</button></th><th scope="col" class="numeric" aria-sort="none"><button>Kilograms</button></th></tr></thead>
+        <thead><tr><th scope="col" aria-sort="none"><button type="button">Variety, as the grower names it in the ledger</button></th><th scope="col" class="numeric" aria-sort="none"><button type="button">Kilograms</button></th></tr></thead>
         <tbody><tr><td>Champion, picked late in the season from the old orchard by the river</td><td><data value="12">12</data></td></tr></tbody>
       </table>
     </insufferable-table>
@@ -212,8 +212,8 @@
         <thead>
           <tr>
             <th scope="col"><input type="checkbox" aria-label="تحديد الكل"></th>
-            <th scope="col" aria-sort="none"><button>الصنف</button></th>
-            <th scope="col" class="numeric" aria-sort="none"><button>الكمية</button></th>
+            <th scope="col" aria-sort="none"><button type="button">الصنف</button></th>
+            <th scope="col" class="numeric" aria-sort="none"><button type="button">الكمية</button></th>
           </tr>
         </thead>
         <tbody>
@@ -234,15 +234,27 @@
       <thead>
         <tr>
           <th scope="col"><input type="checkbox" aria-label="Select all"></th>
-          <th scope="col" aria-sort="none"><button>Variety</button></th>
-          <th scope="col" class="numeric" aria-sort="none"><button>Kilograms</button></th>
-          <th scope="col" aria-sort="none"><button>Picked</button></th>
+          <th scope="col" aria-sort="none"><button type="button">Variety</button></th>
+          <th scope="col" class="numeric" aria-sort="none"><button type="button">Kilograms</button></th>
+          <th scope="col" aria-sort="none"><button type="button">Picked</button></th>
         </tr>
       </thead>
       <tbody>
         <tr><td><input type="checkbox" aria-label="Select Champion"></td><td>Champion</td><td><data value="12">12</data></td><td><time datetime="2026-10-04">4 Oct</time></td></tr>
         <tr><td><input type="checkbox" aria-label="Select Vranja"></td><td>Vranja</td><td><data value="8">8</data></td><td><time datetime="2026-09-28">28 Sep</time></td></tr>
         <tr><td><input type="checkbox" aria-label="Select Portugal"></td><td>Portugal</td><td><data value="105">105</data></td><td><time datetime="2026-10-12">12 Oct</time></td></tr>
+      </tbody>
+    </table>
+  </insufferable-table>
+  <p>The box in the first cell is the row's. <em>Reserved</em> is the app's: “Select all” leaves it alone, and ticking it tints nothing. Order 53 is hidden, and is not taken.</p>
+  <insufferable-table id="reserved" lang="en">
+    <table>
+      <caption>Quinces to send</caption>
+      <thead><tr><th scope="col"><input type="checkbox" aria-label="Select all"></th><th scope="col">Order</th><th scope="col">Reserved</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" aria-label="Select order 51"></td><td>Order 51</td><td><input type="checkbox" aria-label="Order 51 is reserved"></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select order 52"></td><td>Order 52</td><td><input type="checkbox" aria-label="Order 52 is reserved" checked></td></tr>
+        <tr hidden><td><input type="checkbox" aria-label="Select order 53"></td><td>Order 53</td><td><input type="checkbox" aria-label="Order 53 is reserved"></td></tr>
       </tbody>
     </table>
   </insufferable-table>
@@ -253,9 +265,9 @@
       <thead>
         <tr>
           <th scope="col"><input type="checkbox" aria-label="Select all"></th>
-          <th scope="col" aria-sort="none"><button>Order</button></th>
+          <th scope="col" aria-sort="none"><button type="button">Order</button></th>
           <th scope="col">Buyer</th>
-          <th scope="col" class="numeric" aria-sort="none"><button>Kilograms</button></th>
+          <th scope="col" class="numeric" aria-sort="none"><button type="button">Kilograms</button></th>
           <th scope="col">Action</th>
         </tr>
       </thead>
@@ -276,9 +288,9 @@
       <thead>
         <tr>
           <th scope="col"><input type="checkbox" aria-label="Select all"></th>
-          <th scope="col" aria-sort="none"><button>Variety</button></th>
-          <th scope="col" aria-sort="none"><button>Origin</button></th>
-          <th scope="col" class="numeric" aria-sort="none"><button>Kilograms</button></th>
+          <th scope="col" aria-sort="none"><button type="button">Variety</button></th>
+          <th scope="col" aria-sort="none"><button type="button">Origin</button></th>
+          <th scope="col" class="numeric" aria-sort="none"><button type="button">Kilograms</button></th>
         </tr>
       </thead>
       <tbody>
@@ -292,7 +304,7 @@
   <p>In the second the app holds its rows elsewhere: it cancels the command, writes <code>aria-sort</code> itself, and leaves the rows as they are.</p>
   <insufferable-table id="ledger" lang="en">
     <table>
-      <thead><tr><th scope="col" aria-sort="none"><button>Variety</button></th><th scope="col" class="numeric">Kilograms</th></tr></thead>
+      <thead><tr><th scope="col" aria-sort="none"><button type="button">Variety</button></th><th scope="col" class="numeric">Kilograms</th></tr></thead>
       <tbody>
         <tr><td>Champion</td><td><data value="12">12</data></td></tr>
         <tr><td>Vranja</td><td><data value="8">8</data></td></tr>
@@ -310,6 +322,11 @@
     const boxes = stock.querySelectorAll('tbody input[type=checkbox]');
     const checked = [...boxes].filter((box) => box.checked).length;
     log(`change: ${checked} of ${boxes.length} rows checked`);
+  });
+
+  // A held Enter would go on to the next row's button, and empty the list.
+  document.getElementById('worked').addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && event.repeat) event.preventDefault();
   });
 
   // The app takes a row away once it is dealt with; the element finds the focus a place.

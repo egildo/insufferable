@@ -13,11 +13,11 @@
  * page's language, digits by value and any case. An app that holds its rows elsewhere cancels the
  * command, sorts, and writes `aria-sort` itself.
  *
- * Selecting. A row is selected by a checkbox in it. The checkbox in the header, in a `<thead>`,
- * checks and unchecks all of them, and shows that only some are checked as a checkbox does
- * (`indeterminate`). A row with its box checked takes the accent's tint, from the stylesheet. The
- * element writes no event of its own: the checkboxes' `change` is the platform's, and the app
- * reads which are checked.
+ * Selecting. A row is selected by the checkbox in its first cell. The checkbox in the header's first
+ * cell checks and unchecks all the enabled ones whose row is not `hidden`, and shows that only some
+ * are checked as a checkbox does (`indeterminate`). Any other checkbox is the app's. A row with its
+ * box checked takes the accent's tint, from the stylesheet. The element writes no event of its own:
+ * the checkboxes' `change` is the platform's, and the app reads which are checked.
  *
  * Working. With the attribute `grid`, the table is one that is worked and not only read: a grid, as
  * the Authoring Practices describe it (https://www.w3.org/WAI/ARIA/apg/patterns/grid/), without
@@ -70,6 +70,8 @@ const KEEPS_KEYS = 'select, textarea, [contenteditable], input:not([type=checkbo
 
 export class InsTable extends HTMLElement {
   #observer = new MutationObserver(() => this.#sync());
+  /** A width can hide the cell that holds the one tab stop, or show cells again when none has it: Tab would then pass the table by. */
+  #resize = new ResizeObserver(() => { if (this.hasAttribute('grid') && !this.#cell?.checkVisibility()) this.#sync(); });
   /** The grid's cell that holds the tab stop, and where it was when last seen, for when it goes. */
   #cell: HTMLTableCellElement | null = null;
   #at = { row: 0, column: 0 };
@@ -77,9 +79,16 @@ export class InsTable extends HTMLElement {
   #held = false;
   /** What the element wrote a `tabindex` on, so that it takes back only its own. */
   #stops = new Set<HTMLElement>();
+  /** Where a form's `reset` is heard, and the count made again: the boxes change after the event, so a task later. */
+  #root: Node = this;
+  #recount = () => { setTimeout(() => this.#sync()); };
 
   connectedCallback() {
     if (!this.id) this.id = `ins-table-${++count}`;
+    this.#root = this.getRootNode();
+    // A Reset, and Chromium's Back, change the boxes and send no `change`.
+    this.#root.addEventListener('reset', this.#recount);
+    window.addEventListener('pageshow', this.#recount);
     this.addEventListener('command', this.#onCommand);
     this.addEventListener('change', this.#onChange);
     this.addEventListener('keydown', this.#onKeydown);
@@ -89,28 +98,37 @@ export class InsTable extends HTMLElement {
     // A box checked by its property writes no attribute and sends no `change`: the platform tells no one, so neither can the element.
     this.#observer.observe(this, { childList: true, subtree: true, attributes: true, attributeFilter: ['checked', 'disabled', 'hidden', 'grid'] });
     this.#sync();
+    this.#resize.observe(this);
   }
 
   disconnectedCallback() {
+    this.#root.removeEventListener('reset', this.#recount);
+    window.removeEventListener('pageshow', this.#recount);
     this.removeEventListener('command', this.#onCommand);
     this.removeEventListener('change', this.#onChange);
     this.removeEventListener('keydown', this.#onKeydown);
     this.removeEventListener('focusin', this.#onFocusin);
     this.removeEventListener('focusout', this.#onFocusout);
     this.#observer.disconnect();
+    this.#resize.disconnect();
     this.#held = false;
   }
 
   get #headers() {
-    return [...this.querySelectorAll<HTMLTableCellElement>('thead th[aria-sort]')];
+    // Not those of another element of this kind inside a cell: its headers are its own.
+    return [...this.querySelectorAll<HTMLTableCellElement>('thead th[aria-sort]')].filter((header) => header.closest(this.localName) === this);
   }
 
+  /** The box that speaks for all the rows: the one in the first cell of the header. */
   get #all() {
-    return this.querySelector<HTMLInputElement>('thead input[type=checkbox]');
+    return this.querySelector('table')?.querySelector<HTMLInputElement>(':scope > thead > tr > :first-child input[type=checkbox]') ?? null;
   }
 
+  /** The boxes that speak for a row: enabled, in its first cell, the row not `hidden`, and in no table inside that cell. */
   get #boxes() {
-    return [...this.querySelectorAll<HTMLInputElement>('tbody input[type=checkbox]:not(:disabled)')];
+    const table = this.querySelector('table');
+    return [...(table?.querySelectorAll<HTMLInputElement>(':scope > tbody:not([hidden]) > tr:not([hidden]) > :first-child input[type=checkbox]:not(:disabled)') ?? [])]
+      .filter((box) => box.closest('table') === table);
   }
 
   /** Wires each sort button to the element, shows in the header's box how many rows are checked, and keeps the grid. */
@@ -120,6 +138,8 @@ export class InsTable extends HTMLElement {
       const button = header.querySelector('button');
       if (!button) continue;
       aim(button, this.id);
+      // Inside a form, a button with a command and no type is dead, and in Firefox it takes the Enter meant for Save.
+      if (!button.hasAttribute('type')) button.type = 'button';
       if (!button.hasAttribute('command')) button.setAttribute('command', commands.sort);
     }
     const all = this.#all;
@@ -156,7 +176,7 @@ export class InsTable extends HTMLElement {
   #onChange = (event: Event) => {
     const box = event.target;
     if (!(box instanceof HTMLInputElement) || box.type !== 'checkbox') return;
-    if (box.closest('thead')) for (const row of this.#boxes) row.checked = box.checked;
+    if (box === this.#all) for (const row of this.#boxes) row.checked = box.checked;
     this.#sync();
   };
 
@@ -193,6 +213,13 @@ export class InsTable extends HTMLElement {
     set(table, 'role', 'grid');
 
     const grid = this.#grid;
+    // Whoever is already inside, when the script or `grid` arrives, keeps their place.
+    const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
+    const focused = active && grid.flat().find((cell) => cell.contains(active));
+    if (focused) {
+      this.#cell = focused;
+      this.#held = true;
+    }
     const row = grid.findIndex((cells) => cells.includes(this.#cell!));
     if (row >= 0) this.#at = { row, column: grid[row].indexOf(this.#cell!) };
     else {
@@ -201,7 +228,8 @@ export class InsTable extends HTMLElement {
       this.#cell = cells?.[Math.min(this.#at.column, cells.length - 1)] ?? null;
     }
 
-    const targets = new Set(grid.flat().map((cell) => this.#targetOf(cell)));
+    // Every cell's, not only those that show: a hidden cell keeps -1, so it is ready when it shows.
+    const targets = new Set([...table.rows].flatMap((row) => [...row.cells]).map((cell) => this.#targetOf(cell)));
     for (const stop of this.#stops) {
       if (targets.has(stop)) continue;
       stop.removeAttribute('tabindex');
@@ -215,14 +243,16 @@ export class InsTable extends HTMLElement {
 
     // The focus fell to the page, or sits on what no longer takes it. Where the app has put it elsewhere, it stays.
     if (!this.#held) return;
-    const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
-    const fell = !active || active === document.body;
-    if (this.#cell && (fell || (this.contains(active) && (!active.checkVisibility() || active.matches(':disabled'))))) this.#focus(this.#cell);
+    // Asked of the document: in a shadow root, `active` is also null when the focus is elsewhere in the page.
+    const fell = !document.activeElement || document.activeElement === document.body;
+    if (this.#cell && (fell || (active === this.#cell && stop !== active) || (active && this.contains(active) && (!active.checkVisibility() || active.matches(':disabled'))))) this.#focus(this.#cell);
   }
 
   /** Focuses a cell, or its control, and scrolls it clear of the header, which stays at the top over the rows. */
   #focus(cell: HTMLTableCellElement) {
     this.#targetOf(cell).focus();
+    // Focusing alone can leave the cell partly outside the box.
+    cell.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     const head = this.querySelector('thead th');
     if (!head || cell.closest('thead')) return;
     const under = head.getBoundingClientRect().bottom - cell.getBoundingClientRect().top;

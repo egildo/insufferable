@@ -198,11 +198,9 @@ A checkbox cannot ask this. Mixed and unticked send the same nothing, and once p
 
 ## With the kit
 
-Wrap the table in [`<insufferable-table>`](../../../src/components/table.md) and drop `header()`, its calls and the line that answers the header's box. The rest stays the page's: the filter, the count and the larger “all”. After Back or a Reset, send one `change` event from a row's box, because the element does not count again by itself (observed).
+Wrap the table in [`<insufferable-table>`](../../../src/components/table.md) and drop `header()`, its calls and the line that answers the header's box. The rest stays the page's: the filter, the count and the larger “all”. The element counts again by itself after Back or a Reset. After a script sets `checked`, send one `change` event from a row's box.
 
-**Not yet, though, on a table like this one.** As shipped, the header's box also ticked every *Paid* box. With the view narrowed it took the hidden rows, and with no row showing it chose all six orders of the specimen (observed). Until that is repaired, keep the page's own script and leave the element out, or keep a second checkbox out of the table and let the filter write both attributes.
-
-The repair is [the map's definition](../map/working.md#the-definition): the enabled box in the first cell of each row without `hidden`. With it the element agreed with the page's own script on what was ticked and sent. I would keep that rule over asking whether a row is visible, as the grid does. That test does skip a row hidden by a class, but the element hears no class change, so the header went stale until the next press (observed). The price is a sentence in the document: filter with `hidden`.
+The element takes the enabled box in the first cell of each row without `hidden`, as [the map defines it](../map/working.md#the-definition). So filter with `hidden`: a row hidden by a class still counts. With no row showing, it leaves the header's box enabled and a press does nothing: keep a line of your own that writes `disabled`.
 
 ## The proof
 

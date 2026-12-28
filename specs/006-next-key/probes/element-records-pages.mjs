@@ -6,6 +6,7 @@ import { probe } from './browser.mjs'
 
 const all = ['table-membership', 'table-sorting', 'table-grid', 'table-headings', 'card', 'empty', 'chips']
 const named = process.argv.slice(2)
+if (named.some((name) => !all.includes(name))) throw new Error(`Names it knows, each its own word: ${all.join(' ')}`)
 const on = (name) => (named.length ? named : all).includes(name)
 const block = (file, language, holds) => [...readFileSync(new URL(`../../../src/components/${file}`, import.meta.url), 'utf8').matchAll(/```(\w+)\n([\s\S]*?)```/g)].filter(([, l, t]) => l === language && t.includes(holds)).map(([, , t]) => t)[0] ?? ''
 
