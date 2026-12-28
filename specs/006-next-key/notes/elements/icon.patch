@@ -12,15 +12,16 @@ index bd16d17..d036abd 100644
        "type": "object",
        "additionalProperties": false,
 diff --git a/guide.md b/guide.md
-index 4e14ab9..8cd1e38 100644
+index c86a6a4..f3f2d88 100644
 --- a/guide.md
 +++ b/guide.md
-@@ -113,10 +113,11 @@ icons.js, icons.d.ts          your icons, or ours when you name none
+@@ -113,11 +113,12 @@ icons.js, icons.d.ts          your icons, or ours when you name none
  - **A token under `ins` that the system does not define,** as `ins.radius.3`: the path and the file, and the rule that a path under `ins` must exist in the system and that your own tokens take your own group.
  - **A prefix or an icon name that cannot be one:** the value and the rule.
  - **An icon that is neither Tabler's nor a file of yours:** its name.
 +- **A drawing of yours off the 24px grid:** the icon and its file.
  - **A theme whose brand cannot hold the contrast:** each pair that falls short, and the theme is refused.
+ - **A colour of yours that breaks a pair:** the scheme, the two roles, the file that sets each, the ratio and what is owed. A see-through colour in one of these roles stops the build too, since nobody can say what is behind it.
  - **A `resolver` beside other keys:** that your own resolver replaces the composed one, and the other keys do not apply.
  
 -**Your icons.** The system ships the icons its elements use, by Tabler's names. `icons` replaces that list with yours. A name Tabler has is Tabler's icon. Any other name is a file of yours, `icons/<name>.svg` beside the config: strokes on a 24px grid, as Tabler draws them, with `stroke="currentColor"` and no fill. A file of yours wins over a Tabler icon of the same name. The build draws every icon at your `ins.border.icon` weight, writes `<quince-icon name="quince-mark">` into the stylesheet and lists your icons in `icons.js`, so the icon element warns against your icons and not ours. A name is lower case letters and digits with single hyphens between them.
@@ -92,13 +93,13 @@ index 8d542f7..f3aa7dc 100644
    if (resolver) writeScripts(out, prefix, names);
    writeFileSync(resolve(out, 'insufferable.css'), css, 'utf8');
 diff --git a/scripts/config.mjs b/scripts/config.mjs
-index 8adacee..44b3abb 100644
+index e0bd0ee..1197ae7 100644
 --- a/scripts/config.mjs
 +++ b/scripts/config.mjs
-@@ -180,5 +180,5 @@ export async function buildApp(configPath) {
- 
-   const { load } = await loadSystem(resolver);
-   checkOverrides(load.origins, join(packageDir, 'tokens'), config.theme ? [join(dir, 'theme', 'palette.tokens.json')] : []);
+@@ -181,5 +181,5 @@ export async function buildApp(configPath) {
+   const loaded = await loadSystem(resolver);
+   checkOverrides(loaded.load.origins, join(packageDir, 'tokens'), config.theme ? [join(dir, 'theme', 'palette.tokens.json')] : []);
+   checkContrast(loaded, [join(packageDir, 'tokens'), ...(config.theme ? [join(dir, 'theme')] : [])], dir);
 -  return [await writeCss(resolver, out), ...moved].join('\n');
 +  return [await writeCss(resolver, out, config.resolver ? undefined : dir), ...moved].join('\n');
  }
@@ -129,7 +130,7 @@ index 430e2ee..51daa42 100644
    throw new Error(`No SVG for the icon "${name}": neither icons/${name}.svg nor Tabler's outline set has it`);
  }
 diff --git a/specs.md b/specs.md
-index 6008129..d3c32d1 100644
+index 41df1c9..c4dfb76 100644
 --- a/specs.md
 +++ b/specs.md
 @@ -292,7 +292,7 @@ The config holds the app's choices and nothing of the system's: no path inside t
@@ -195,7 +196,7 @@ index 98a9073..361430c 100644
      this.#sync();
    }
 diff --git a/test/build.test.ts b/test/build.test.ts
-index 59f2458..b42ef5d 100644
+index c6702a1..6c0cf39 100644
 --- a/test/build.test.ts
 +++ b/test/build.test.ts
 @@ -5,7 +5,7 @@ import { join, relative, resolve } from 'node:path';
@@ -216,7 +217,7 @@ index 59f2458..b42ef5d 100644
    const types = readFileSync(join(quince, 'icons.d.ts'), 'utf8');
    assert.match(types, /"quince-mark"/);
    assert.doesNotMatch(types, /adjustments-horizontal/);
-@@ -160,3 +160,14 @@ test('a form in a dialog hands the dialog\'s ground on to its footer, which stic
+@@ -161,3 +161,14 @@ test('a form in a dialog hands the dialog\'s ground on to its footer, which stic
    assert.match(sheet, /& > form > footer \{\s*position: sticky;[^}]*background-color: inherit;/);
    assert.match(sheet, /\ndialog > form \{[^}]*background-color: inherit;/);
  });
@@ -232,7 +233,7 @@ index 59f2458..b42ef5d 100644
 +  assert.deepEqual([...new Set(drawn)].sort(), [...MARKS].sort());
 +});
 diff --git a/test/config.test.ts b/test/config.test.ts
-index e25ea50..d89dae7 100644
+index b8fe312..7a019bc 100644
 --- a/test/config.test.ts
 +++ b/test/config.test.ts
 @@ -49,7 +49,7 @@ test('a resolver beside a theme is refused, saying that the resolver replaces th
@@ -244,7 +245,7 @@ index e25ea50..d89dae7 100644
    const config = { prefix: 'quince', icons: ['check', 'quince-mark'], out: 'site' };
    assert.deepEqual(readConfig(withConfig(config, dir)), { config, dir });
  });
-@@ -121,3 +121,11 @@ test('a config builds whole, and a token path the system does not define stops t
+@@ -142,3 +142,11 @@ test('a config builds whole, and a token path the system does not define stops t
    await assert.rejects(buildApp(withConfig({ tokens: ['shape.tokens.json'] }, bad)), /ins\.radius\.3/);
    assert.ok(!existsSync(join(bad, 'insufferable.css')));
  });

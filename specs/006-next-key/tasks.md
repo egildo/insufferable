@@ -2,6 +2,8 @@
 
 What phase 3 builds, now that [the decisions](./decisions.md) are ruled. Nothing is built yet. The plans behind each task are in [the elements](./elements/README.md), and the couplings in [what each stylesheet depends on](./elements/dependencies.md).
 
+See [the review before Phase 3](./reviews/5-before-phase-3.md) for additional cases in 3.4, 4.7, 5.1 and 7.1, and the removal recipe. They are repaired, with two more of the same kind in 3.1: each of those tasks ends with a patch of the second round, held by `node specs/006-next-key/probes/before-phase-3.mjs`. The [rulings](../../decisions.md#the-next-key-fifteen-rulings) are already in the archive.
+
 ## How a wave runs
 
 The tasks of a wave run side by side, one worker each, each in its own checkout of the same commit or the same reviewed diff. No two of them hold one file, or the two ends of one dependency. The next wave starts when the integrator has **joined** this one.
@@ -14,21 +16,21 @@ Every command runs from the root of the repository. The patches were made agains
 
 | Wave | Tasks |
 | --- | --- |
-| 0. Common ground | 0.1 Keys that are not ours; 0.2 The manual's small jobs, and its corrections; 0.3 The frame of our pages |
+| 0. Common ground | 0.1 Keys that are not ours; 0.2 The manual's small jobs, and its corrections; 0.3 The frame of our pages; 0.4 The colours an app ends with |
 | 1. The pilots | 1.1 Slider; 1.2 Table |
 | 2. Native controls, the button, the tree | 2.1 Button; 2.2 Field, choice, segmented, choices; 2.3 Tree; 2.4 Link; 2.5 Kbd; 2.6 Tooltip; 2.7 Avatar; 2.8 Divider; 2.9 Meter and skeleton; 2.10 The starter page |
 | 3. What stood on the button, the fields and the tree | 3.1 Shell, splitter and toolbar; 3.2 Properties; 3.3 Icon; 3.4 Combobox; 3.5 Listbox; 3.6 Progress and spinner; 3.7 Count; 3.8 Tag |
 | 4. The shared ring, and what stood on the shell and the toolbar | 4.1 `hidden`, and the ring in forced colours; 4.2 Menu and popover; 4.3 Callout, status, toast on paper, log; 4.4 Dialog, then drawer; 4.5 Empty; 4.6 Breadcrumb, pagination, disclosure; 4.7 Calendar |
 | 5. Tabs, paper, chips, the toast's buttons | 5.1 Tabs; 5.2 Paper, and long code; 5.3 Card and chips; 5.4 No buttons in a toast |
 | 6. What is unavailable | 6.1 Tabs, menu and toolbar reach `aria-disabled` |
-| 7. Names | 7.1 Names an element makes |
+| 7. Names, and the last words | 7.1 Names an element makes; 7.2 The contrast tables |
 | 8. What is copied, and the close | 8.1 The seventh check |
 
 A task may start before its wave's turn if everything it waits on is joined and it holds no file or dependency of a task in flight. The waves are a safe order, not the only one.
 
 ## Wave 0: common ground
 
-The integrator, alone and in this order, before any worker starts. Also write the rulings into `decisions.md` of the kit, dated, and the sentence on the oldest browser into `specs.md` ([question](./decisions.md#which-is-the-oldest-browser-the-kit-supports)).
+The integrator, alone and in this order, before any worker starts. Write the sentence on the oldest browser into `specs.md` ([question](./decisions.md#which-is-the-oldest-browser-the-kit-supports)).
 
 ### 0.1 Keys that are not ours
 
@@ -66,6 +68,19 @@ Add by hand the letter-test line, which no patch has.
 ```sh
 git apply specs/006-next-key/elements/shared-frame.patch
 ```
+
+### 0.4 The colours an app ends with
+
+- Plan: [the theme contract](./theme.md)
+- Waits on: nothing. [A colour of the app's that breaks a pair](./decisions.md#what-happens-when-an-apps-own-colour-breaks-a-pair) and [a pale brand's tint](./decisions.md#may-a-pale-brands-tint-go-one-step-darker) are ruled
+- Beside: nothing
+- Files: `guide.md`, `manual.md`, `scripts/check.mjs`, `scripts/config.mjs`, `scripts/theme.mjs`, `specs.md`, `src/color.ts`, `test/config.test.ts`, `test/theme.test.ts`
+
+```sh
+git apply specs/006-next-key/elements/theme-measured.patch
+```
+
+It comes last in this wave, so that every worker below starts from a list of pairs that is settled. A worker who puts a colour on a new ground adds the pair to `src/color.ts` and says so in the report: that file is the integrator's.
 
 ## Wave 1: the pilots
 
@@ -267,6 +282,7 @@ git apply specs/006-next-key/elements/shared-starter.patch
 git apply --include='*shell*' --include='*splitter*' --include='dev/studio.html' specs/006-next-key/elements/panes-ready.patch
 git apply specs/006-next-key/elements/panes-focus.patch
 git apply specs/006-next-key/elements/overlays-toolbar.patch
+git apply specs/006-next-key/elements/panes-late.patch
 ```
 
 One job: Escape in a narrow pane passes through shell and toolbar. Add by hand the splitter's `#sync()` before it sends `input`. If the ruling is no, `shell.md` says that the app saves what is half typed.
@@ -320,6 +336,7 @@ git apply --include=guide.md --include=specs.md specs/006-next-key/notes/element
 ```sh
 git apply --include='*combobox*' --include='src/keys.ts' --include='test/keys.test.ts' --exclude=dev/index.html specs/006-next-key/elements/values.patch
 git apply specs/006-next-key/elements/values-escape.patch
+git apply specs/006-next-key/elements/values-reached.patch
 ```
 
 At the join:
@@ -531,6 +548,7 @@ Last of the values: no tool uses it.
 
 ```sh
 git apply --include='*tabs*' specs/006-next-key/notes/elements/places-ready.patch
+git apply specs/006-next-key/elements/places-held.patch
 ```
 
 After 0.1 and 4.1. The patch writes a panel's `hidden` only when it changes; [without that](./probes/sweep-tabs.mjs) a panel inside the strip freezes the page.
@@ -625,9 +643,23 @@ The integrator, on the joined tree.
 
 ```sh
 git apply -C1 specs/006-next-key/elements/shared-names.patch
+git apply -C1 specs/006-next-key/elements/shared-names-made.patch
 ```
 
 After every module. No module keeps a count of its own.
+
+### 7.2 The contrast tables
+
+- Plan: [the theme contract](./theme.md#the-patch)
+- Waits on: 0.4
+- Beside: 7.1, but not in one checkout: both hold `menu.md`
+- Files: `src/components/button.md`, `src/components/listbox.md`, `src/components/menu.md`, `src/components/segmented.md`, `src/components/tag.md`
+
+```sh
+git apply specs/006-next-key/elements/theme-words.patch
+```
+
+Without 0.4, take only the three figures of `menu.md`.
 
 ## Wave 8: what is copied, and the close
 

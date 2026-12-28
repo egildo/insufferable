@@ -223,11 +223,13 @@ export function freeId(element: Element, stem: string) {
 
 It replaces seven counters, and the three loops that the tabs, the tree and the menu get from their own plans. The seven modules end eight lines shorter than before, the function included. The number is never used twice, so a strip that is taken out and put back keeps its own. The names keep `ins-`, [as ruled](../../../decisions.md).
 
+**Two names were still guessed, not asked for:** the calendar's heading, `booking-title` in a calendar whose id is `booking`, and each option of an open combobox, by its place in the list. With a heading of the page's own called `booking-title`, the grid of December was announced as “Manage rooms” ([review](../reviews/5-before-phase-3.md#3-a-free-element-id-does-not-imply-a-free-heading-id)). [`shared-names-made.patch`](./shared-names-made.patch) gives both to `freeId`. The calendar keeps its heading's name from month to month, and asks for another when it is taken out and put back.
+
 **Declined: mending a copy.** Clone a strip that is already awake, and the copy's buttons still name the first. To cure that, the element would have to overrule a `commandfor` that looks generated, and could overrule one the app meant. The rule for a page is to copy the markup before it wakes. An app that must clone a living strip would reopen this.
 
 **Edit order.** In `shared-names.patch`, on the composed tree: `elements.ts`, the seven modules, a line each in `tabs.md`, `menu.md` and `specs.md`. By hand, the rule is: no module keeps a `count`, and no module looks for a free name by itself. For the changelog: *A generated name is never one the page already has.*
 
-**Proof and exit.** `names --built`, then the families' own probes for tabs, tree and menu. The control is a strip taken out and put back while another is made: both must answer. To back out, revert the patch. The elements' own loops return with it.
+**Proof and exit.** `names --built`, `before-phase-3.mjs names`, then the families' own probes for tabs, tree and menu. The control is a strip taken out and put back while another is made: both must answer. To back out, revert the patch. The elements' own loops return with it.
 
 **Tried:** the saved strip and the strip put back, in the three engines, on the composed copy; the patch goes in there with `git apply -C1`. The `tabs.md` part of the patch was remade against the places' text. **Not tried:** a copy of a strip already awake, which is declined, and the families' own probes over the new names.
 
@@ -262,6 +264,19 @@ A page shows before its scripts arrive, and somebody may already be reading, typ
 **Considered: hiding what cannot act yet,** `:not(:defined) { visibility: hidden }`. For a strip of tabs it leaves no dead button and no jump, but an empty band; and the words of the strip, which already say what the passages are, go too. If the script never comes they never appear. A page that prefers the band can write that line for itself. On a sorted column it would take away the title.
 
 **One sentence joins the manual's section on writing an element:** it reads what is open, focused or ticked before it writes anything. It explains most of the losses found.
+
+**Four more were cured in a second round,** after [the review of the joined patches](../reviews/5-before-phase-3.md#2-a-late-tab-strip-can-take-the-rest-of-a-sentence) found the first. All are one fault: the element's first pass writes before it has looked where she is.
+
+| She is, when the script comes | Without the repair | After | Patch, task |
+| --- | --- | --- | --- |
+| Writing in the second panel of a strip that marks no tab | That panel is hidden and *cd* is lost from *abcd* | Its tab is the selected one | [`places-held`](./places-held.patch), 5.1 |
+| Writing in a side pane of a narrow page | The pane closes and the letters go | It stays, over the document | [`panes-late`](./panes-late.patch), 3.1 |
+| On the second button of a toolbar | Tab comes back to the first | It comes back to hers | the same |
+| On the second tab of such a strip | The first is selected, and she stands where Tab does not come back | Hers is selected | `places-held` |
+
+`node specs/006-next-key/probes/before-phase-3.mjs tabs shell` holds them. It fails on today's kit and passes on the joined one, in the three engines (**observed**).
+
+**One is the page's to prevent.** A button that says `aria-expanded="false"` over a panel written without `hidden`: the panel shows until the toolbar's script comes, then goes, and the next letters with it. In a narrow shell it depends on which script arrives first. The attribute is the app's word, so the element obeys it. `shell.md` now says to write `hidden` there.
 
 **Left as they are,** each with what would reopen it:
 

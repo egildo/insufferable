@@ -118,7 +118,7 @@ Run `shell`, `room` and `pages`. The controls: panes that were open come back, t
 
 All of it is in `shell.ts`, some forty lines. Before it makes a pane a popover, the shell looks whether the pane holds the focus. If so it opens the pane at once, with the dock button as its source, and puts the focus back. Two more things are needed, or Escape leaves the focus nowhere and the button saying open: the shell listens for `beforetoggle` to send the focus to the dock, and it writes `aria-expanded` even when the value is the same, so that the dock hears the pane close.
 
-The first measurement is left out. A page that loads narrow with `autofocus` in a side pane would otherwise open that pane over the document, before anybody has typed.
+The first measurement is a case of its own. A page that loads narrow with `autofocus` in a side pane must not open that pane over the document before anybody has typed. But if the script comes late she may be typing there already, and would lose her letters as above. So at the first measurement the pane is held only if somebody has used the page, which the browser says in `navigator.userActivation.hasBeenActive`, and an `autofocus` field only if its value has changed: [`panes-late.patch`](./panes-late.patch), added in the second round. The first alone is not enough, since Chromium counts a press on a link as a use of the next page, within one site. Nor is a pane held that its dock has just hidden. The ruling stands as given; this is its reason followed one step further.
 
 **Considered: close the pane and give the focus to its button.** This is shorter. But the letters still go astray, and the first space presses the button and opens the pane again.
 
@@ -132,12 +132,14 @@ The first measurement is left out. A page that loads narrow with `autofocus` in 
 
 ### Proof and exit
 
-Run `focus`. The controls are the focus in the document, where every pane closes, and a click outside, after which the dock does not take the focus. If the ruling is no, keep the ready part and drop this one. A sentence in `shell.md` then says that the app must save what is half typed.
+Run `focus`, then `node specs/006-next-key/probes/before-phase-3.mjs shell`. Playwright's own `evaluate` counts as a use of the page, so the second probe lets the page load its scripts by itself. The controls are the focus in the document, where every pane closes, and a click outside, after which the dock does not take the focus. If the ruling is no, keep the ready part and drop this one. A sentence in `shell.md` then says that the app must save what is half typed.
 
 **Tried** by a second person: the cases of the table, with a `contenteditable`, a long scrolled pane and a shadow root besides. The first measurement was mended after that, and tried with and without in the three engines.
 
 **What remains.**
 
+- If the app itself puts the focus in a side pane after a press, before the script comes, a narrow page opens that pane.
+- In a pane where another field has `autofocus`, editable text that is not a field keeps its letters, but the caret goes to its start.
 - A pane with no button in a dock closes as today.
 - A modal dialog inside the pane stays usable. The first Escape closes the pane, and the second the dialog, so the document says to write dialogs outside.
 - In Firefox and WebKit the open list of a combobox may end up under the pane. Enter still chooses.

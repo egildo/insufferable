@@ -1,5 +1,5 @@
 diff --git a/src/components/tabs.md b/src/components/tabs.md
-index 5119957..6993794 100644
+index f42b0bf..6bb7abe 100644
 --- a/src/components/tabs.md
 +++ b/src/components/tabs.md
 @@ -18,7 +18,7 @@ Its page is [`dev/tabs.html`](../../dev/tabs.html), which links back here.
@@ -52,7 +52,7 @@ index 5119957..6993794 100644
  **A strip too narrow for its tabs scrolls along itself,** since a tab keeps to one line: the page never moves sideways (checked at phone widths, down to the narrowest). The browser brings a focused tab in view only when none of it shows, and a tab half in view would keep its ring cut, so on focus the element moves the strip's own scroll by what is missing: the one thing here that CSS cannot do. It does not use `scrollIntoView`, which would move the page as well. The strip's scrollbar is thin, and its overscroll stays inside it.
  
 diff --git a/src/components/tabs.ts b/src/components/tabs.ts
-index 4e65adb..f22508f 100644
+index 771f22a..8371492 100644
 --- a/src/components/tabs.ts
 +++ b/src/components/tabs.ts
 @@ -8,7 +8,7 @@
@@ -75,17 +75,17 @@ index 4e65adb..f22508f 100644
  
  export class InsTabs extends HTMLElement {
    #observer = new MutationObserver(() => this.#sync());
-@@ -96,7 +98,8 @@ export class InsTabs extends HTMLElement {
-     const marked = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
-     // A list that marks no tab shows its first enabled one, as a native list box shows its first option.
-     const selected = marked >= 0 ? marked : enabled.indexOf(true);
+@@ -99,7 +101,8 @@ export class InsTabs extends HTMLElement {
+     const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
+     const held = tabs.findIndex((tab, index) => enabled[index] && (tab === active || this.#panelOf(tab)?.contains(active)));
+     const selected = marked >= 0 ? marked : held >= 0 ? held : enabled.indexOf(true);
 -    const stop = enabled[selected] ? selected : enabled.indexOf(true);
 +    const reachable = tabs.map(isReachable);
 +    const stop = reachable[selected] ? selected : enabled.includes(true) ? enabled.indexOf(true) : reachable.indexOf(true);
  
      tabs.forEach((tab, index) => {
        set(tab, 'role', 'tab');
-@@ -145,12 +148,13 @@ export class InsTabs extends HTMLElement {
+@@ -149,12 +152,13 @@ export class InsTabs extends HTMLElement {
      const tabs = this.#tabs;
      const current = tabs.indexOf(event.target as HTMLButtonElement);
      if (current < 0) return;

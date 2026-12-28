@@ -1,0 +1,31 @@
+diff --git a/src/components/tabs.md b/src/components/tabs.md
+index 5119957..442905c 100644
+--- a/src/components/tabs.md
++++ b/src/components/tabs.md
+@@ -48,7 +48,7 @@ It writes these at once, again whenever the app adds or removes a tab or writes
+ 
+ ## Default
+ 
+-Unless the app cancels `--select`, the element selects the tab that sent it, provided it is one of its tabs and can be chosen: `aria-selected="true"` on it, `"false"` on the others, and its panel shown. A list that marks no tab selects its first enabled one, as a native list box shows its first option.
++Unless the app cancels `--select`, the element selects the tab that sent it, provided it is one of its tabs and can be chosen: `aria-selected="true"` on it, `"false"` on the others, and its panel shown. A list that marks no tab selects the one that has the focus, or whose panel does, so that a script that comes late takes nothing from someone already writing there; else its first enabled one, as a native list box shows its first option. A tab the app marks wins even over that focus, since the mark is the app's word: a page that marks one in its markup, with a field in another panel, looks at the focus itself first.
+ 
+ On a strip: the strip is a line of `color.line` at `border.1` (1 px) under the tabs, drawn as the strip's inset shadow and not its border, since a scrolling box cuts at its padding edge the border the selected tab would lend its line from, which sit `space.1` (5 px) apart. A tab is quiet, `color.text.2` on no ground, in the label style, `typography.label`, padded `space.2` (8 px) above and below and `space.3` (13 px) along the line, on one line; under it a clear line of `border.2` (2 px), drawn over the strip's.
+ 
+diff --git a/src/components/tabs.ts b/src/components/tabs.ts
+index 7c187e0..7def680 100644
+--- a/src/components/tabs.ts
++++ b/src/components/tabs.ts
+@@ -94,8 +94,11 @@ export class InsTabs extends HTMLElement {
+     const tabs = this.#tabs;
+     const enabled = tabs.map(isEnabled);
+     const marked = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
+-    // A list that marks no tab shows its first enabled one, as a native list box shows its first option.
+-    const selected = marked >= 0 ? marked : enabled.indexOf(true);
++    // A list that marks no tab selects the one she is on, or whose panel she is in, so that a script that comes late
++    // takes nothing from under her hands; else its first enabled one, as a native list box shows its first option.
++    const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
++    const held = tabs.findIndex((tab, index) => enabled[index] && (tab === active || this.#panelOf(tab)?.contains(active)));
++    const selected = marked >= 0 ? marked : held >= 0 ? held : enabled.indexOf(true);
+     const stop = enabled[selected] ? selected : enabled.indexOf(true);
+ 
+     tabs.forEach((tab, index) => {

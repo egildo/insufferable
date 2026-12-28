@@ -1,0 +1,91 @@
+diff --git a/src/components/combobox.md b/src/components/combobox.md
+index a0c6b4c..33976c2 100644
+--- a/src/components/combobox.md
++++ b/src/components/combobox.md
+@@ -15,7 +15,7 @@ A text field with suggestions under it, for a value the person may also write th
+ - **Focus stays in the field.** The option a key has reached is `aria-selected` and the field's `aria-activedescendant`; it takes the accent (`ins.comboboxOption`), and the option under the pointer the fill. The element writes `role="combobox"`, `aria-autocomplete="list"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`, and `autocomplete="off"` so the browser's own list does not cover this one, whatever the app had written there: a name or an address the browser could fill in does not belong in a combobox. In forced colours, which draw no ground, the active option has a box.
+ - **A long option stays in the list.** The list is at most as wide as the room from the field to the window's edge (`max-inline-size`), so a long option never widens the page. An option is one line, cut short with an ellipsis where the list ends; the active one, which a key has reached, wraps, so that it is read whole without script. The popover stays reachable under zoom: it flips above the field when there is no room below, and scrolls past the measure.
+ - **The keyboard.** Down and Up open the list and move the active option, wrapping and passing over a disabled one; Alt with an arrow opens or closes it without moving; Enter chooses the active option; with none it closes the list, and the key is still the form's; Escape closes an open list and does nothing else, though Chromium and Firefox empty a `type="search"` field themselves once it is closed; Tab closes it and moves on; Home, End and the caret are the field's. A key that the app has cancelled, a key of an input method, a chord with Control or Command, and Shift with an arrow are left alone. A `readonly` field is offered nothing. The rules are pure functions in `keys.ts`, tested.
+-- **Filtering.** The element narrows the datalist by what is typed, in any case and with or without accents (`matches`, tested), over the option's text and its value. An app that narrows the options itself, from a server, says `filter="none"` and rewrites the datalist; the element follows, also while the list is open. The option a key has reached stays reached if it is still there. If it has gone, the next Enter closes the list and does nothing else, so that a key meant for an option never sends the form. An option that is `disabled` is shown, passed over and not counted, so an app may write a line such as “The first 20 of 312” as one.
++- **Filtering.** The element narrows the datalist by what is typed, in any case and with or without accents (`matches`, tested), over the option's text and its value. An app that narrows the options itself, from a server, says `filter="none"` and rewrites the datalist; the element follows, also while the list is open, and also when a new datalist with the same id takes the old one's place. The option a key has reached stays reached if it is still there. If it has gone, the next Enter closes the list and does nothing else, so that a key meant for an option never sends the form. An option that is `disabled` is shown, passed over and not counted, so an app may write a line such as “The first 20 of 312” as one.
+ - **Events out are the platform's.** `input` while the person types; when an option is chosen, `input` then `change`, with the value in the field's `.value`. The element keeps no state: the field's value is the value, and the app owns the rest. It speaks as an input does, as the splitter does, since a command could not carry a value. The browser sends `change` too when the person leaves a word they typed: a choice has `event.isTrusted` false.
+ - **The words are the app's.** `results` is the phrase announced as the list changes, `{n}` for the number; `empty` is the line shown when nothing matches. It lies over whatever comes next, and a click there reaches the line and not the button, so prefer a hint under the field. The element ships no words, so an app in another language is never half in English. With none, nothing is announced and an empty list is not shown, which is a gap an app should not leave. One phrase has one form: a language with plural forms sets the attribute as the count changes.
+ - **Not built:** option groups and rich options (a datalist cannot hold them), multi-select and a tag input (compose chips beside the field, in the app), creating an option, a strict mode that refuses a value that is not listed, and virtual scrolling. Whether the platform will grow an editable combobox of its own is open (Open UI's explainer, https://open-ui.org/components/combobox.explainer); when it does, this element becomes a stylesheet.
+diff --git a/src/components/combobox.ts b/src/components/combobox.ts
+index e9d82a0..eb47322 100644
+--- a/src/components/combobox.ts
++++ b/src/components/combobox.ts
+@@ -105,6 +105,7 @@ export class InsCombobox extends HTMLElement {
+     this.#datalistObserver.disconnect();
+     // Forgotten, so that an element put back elsewhere listens to its datalist again.
+     this.#datalist = null;
++    this.#choices = [];
+     this.#close();
+     // Without the element, the field is the platform's again.
+     if (this.#input && this.#listId) this.#input.setAttribute('list', this.#listId);
+@@ -112,23 +113,29 @@ export class InsCombobox extends HTMLElement {
+     this.#status.remove();
+   }
+ 
+-  #datalistObserver = new MutationObserver(() => {
++  #datalistObserver = new MutationObserver(() => this.#follow());
++
++  /**
++   * Reads the datalist again, whether its options changed or another came in its place. While the list is open it is
++   * drawn again, and the option a key had reached stays reached if it is still there to choose.
++   */
++  #follow() {
++    const was = this.#choices[this.#shown[this.#active]];
+     this.#read();
+     // A shut list is drawn again when it opens. Until then nothing is shown, so no index outlives its choice.
+     if (!this.#isOpen) {
+       this.#shown = [];
+       return;
+     }
+-    const was = this.#list.querySelector<HTMLElement>('[aria-selected]');
+     this.#render();
+     if (!was) return;
+     this.#active = this.#shown.findIndex((index) => {
+       const choice = this.#choices[index];
+-      return !choice.disabled && choice.value === was.dataset.value && choice.text === was.textContent;
++      return !choice.disabled && choice.value === was.value && choice.text === was.text;
+     });
+     this.#gone = this.#active < 0;
+     this.#mark();
+-  });
++  }
+ 
+   get #isOpen() {
+     return this.#list.matches(':popover-open');
+@@ -149,10 +156,12 @@ export class InsCombobox extends HTMLElement {
+       input.removeAttribute('list');
+     }
+     const datalist = this.#listId ? (this.getRootNode() as Document | ShadowRoot).getElementById(this.#listId) : null;
+-    if (datalist instanceof HTMLDataListElement && datalist !== this.#datalist) {
++    const source = datalist instanceof HTMLDataListElement ? datalist : null;
++    if (source !== this.#datalist) {
+       this.#datalistObserver.disconnect();
+-      this.#datalist = datalist;
+-      this.#datalistObserver.observe(datalist, { childList: true, subtree: true, characterData: true, attributes: true });
++      this.#datalist = source;
++      if (source) this.#datalistObserver.observe(source, { childList: true, subtree: true, characterData: true, attributes: true });
++      this.#follow();
+     }
+     set(input, 'role', 'combobox');
+     set(input, 'aria-autocomplete', 'list');
+@@ -160,7 +169,6 @@ export class InsCombobox extends HTMLElement {
+     set(input, 'aria-controls', this.#list.id);
+     set(input, 'aria-expanded', String(this.#isOpen));
+     set(input, 'autocomplete', 'off');
+-    this.#read();
+   }
+ 
+   /** The datalist's options as choices. Not from its `options`, which in Firefox leaves out the disabled ones. */
+@@ -185,7 +193,6 @@ export class InsCombobox extends HTMLElement {
+         const item = document.createElement('li');
+         item.id = `${this.#id}-option-${position}`;
+         item.setAttribute('role', 'option');
+-        item.dataset.value = choice.value;
+         item.textContent = choice.text;
+         if (choice.disabled) item.setAttribute('aria-disabled', 'true');
+         return item;

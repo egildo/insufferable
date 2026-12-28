@@ -302,4 +302,12 @@ The document now says, in the ready patch:
 
 **What would change my mind.** A second tool whose tabs can be closed while selected.
 
+**Change: a panel someone is already writing in.** A strip that marks no tab shows its first panel. If its script comes late, and she is writing in the second, that panel goes from under her hands and the next letters are lost ([review](../reviews/5-before-phase-3.md#2-a-late-tab-strip-can-take-the-rest-of-a-sentence), observed in all three). With no tab marked, the strip now selects the one she stands on, or whose panel she is in, and the first otherwise: [`places-held.patch`](./places-held.patch), a few lines of `tabs.ts` and a sentence of `tabs.md`. It keeps nothing in mind, so a strip an app draws again without its marks is covered too.
+
+A tab the page marks wins over the focus. The mark is the app's word, and an element that overruled it would sooner or later show a panel the app had put away. The examples mark no tab, so the common case is the safe one. A page that does mark one, and has a field in another panel, looks at the focus before it writes the mark; `tabs.md` says so.
+
+Exit: `node specs/006-next-key/probes/before-phase-3.mjs tabs`. Its controls are a disabled tab, a marked tab, nobody inside, and the app changing the tab afterwards.
+
+One case remains: a strip inside a shadow root whose panel shows a field of the page outside, through a `slot`. The strip cannot see that field, and its letters are lost (observed, all three). No tool does this.
+
 **Not taken up.** A strip that scrolls does not follow a selection the app makes out of view. Nobody is known to have a strip that overflows. Following the address, manual activation and vertical tabs were settled before.

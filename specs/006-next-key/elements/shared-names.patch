@@ -1,5 +1,5 @@
 diff --git a/specs.md b/specs.md
-index 761ea7f..44ea09e 100644
+index 346961a..7d88bcc 100644
 --- a/specs.md
 +++ b/specs.md
 @@ -146,7 +146,7 @@ insufferable/
@@ -35,7 +35,7 @@ index 15bd62a..9e724fb 100644
      this.addEventListener('keydown', this.#onKeydown);
      this.addEventListener('focusin', this.#onFocusin);
 diff --git a/src/components/combobox.ts b/src/components/combobox.ts
-index 8688257..8e5b38a 100644
+index 4710c1b..37b9fea 100644
 --- a/src/components/combobox.ts
 +++ b/src/components/combobox.ts
 @@ -43,10 +43,9 @@
@@ -67,17 +67,17 @@ index 8688257..8e5b38a 100644
      set(this.#list, 'role', 'listbox');
      this.#list.setAttribute('popover', 'manual');
      set(this.#status, 'role', 'status');
-@@ -184,7 +182,7 @@ export class InsCombobox extends HTMLElement {
+@@ -190,7 +188,7 @@ export class InsCombobox extends HTMLElement {
        ...this.#shown.map((index, position) => {
          const choice = this.#choices[index];
          const item = document.createElement('li');
 -        item.id = `${this.#id}-option-${position}`;
 +        item.id = `${this.#list.id}-option-${position}`;
          item.setAttribute('role', 'option');
-         item.dataset.value = choice.value;
          item.textContent = choice.text;
+         if (choice.disabled) item.setAttribute('aria-disabled', 'true');
 diff --git a/src/components/menu.md b/src/components/menu.md
-index 04ab381..000e747 100644
+index 79bc0e3..ba13c16 100644
 --- a/src/components/menu.md
 +++ b/src/components/menu.md
 @@ -22,7 +22,7 @@ Its page is [`dev/menu.html`](../../dev/menu.html), which links back here.
@@ -88,9 +88,9 @@ index 04ab381..000e747 100644
 +- **On its opening button,** the one that opened it, or, before that, the first in its tree whose `commandfor` names the menu: an `id`, the menu's id, `-opener-` and a number, when it has none.
  - **On each item,** a button that is its direct child: `role="menuitem"` and `tabindex="-1"`, which takes the items out of the page's tab order.
  - **Its open state,** through the platform: `showPopover()`, with the opening button as its source, when Down or Up opens it; `hidePopover()` when Tab leaves it, when an item is chosen, and when focus lands outside it.
- - **Focus,** on what opened it, just before it opens, since WebKit does not focus a pressed button and would have nowhere to go back to; then on its first enabled item, or its last when Up opened it.
+ - **Focus,** on what opened it, just before it opens, when the focus is nowhere or around it, since WebKit does not focus a pressed button and would have nowhere to go back to (focus in a field, or anywhere else, stays the place to go back to); then on its first item that can be reached, or its last when Up opened it.
 diff --git a/src/components/menu.ts b/src/components/menu.ts
-index b52c94e..122df03 100644
+index 0a5ff0e..1be91c5 100644
 --- a/src/components/menu.ts
 +++ b/src/components/menu.ts
 @@ -23,9 +23,9 @@
@@ -104,7 +104,7 @@ index b52c94e..122df03 100644
  
  /** Sets an attribute only when it differs, so the observer does not hear the element's own writes twice. */
  function set(element: Element, name: string, value: string) {
-@@ -45,7 +45,7 @@ export class InsMenu extends HTMLElement {
+@@ -44,7 +44,7 @@ export class InsMenu extends HTMLElement {
    #source: Element | null = null;
  
    connectedCallback() {
@@ -113,7 +113,7 @@ index b52c94e..122df03 100644
      this.#root = this.getRootNode() as Document | ShadowRoot;
      this.addEventListener('beforetoggle', this.#onBeforetoggle);
      this.addEventListener('toggle', this.#onToggle);
-@@ -91,12 +91,7 @@ export class InsMenu extends HTMLElement {
+@@ -90,12 +90,7 @@ export class InsMenu extends HTMLElement {
      set(this, 'role', 'menu');
      const opener = this.#opener;
      if (opener) {
@@ -152,7 +152,7 @@ index 6ee38be..0d223be 100644
      // A Reset, and Chromium's Back, change the boxes and send no `change`.
      this.#root.addEventListener('reset', this.#recount);
 diff --git a/src/components/tabs.md b/src/components/tabs.md
-index 6993794..1d87173 100644
+index 6bb7abe..96fa639 100644
 --- a/src/components/tabs.md
 +++ b/src/components/tabs.md
 @@ -19,7 +19,7 @@ Its page is [`dev/tabs.html`](../../dev/tabs.html), which links back here.
@@ -165,7 +165,7 @@ index 6993794..1d87173 100644
  
  It writes these at once, again whenever the app adds or removes a tab or writes `aria-selected`, `aria-controls`, `disabled`, `aria-disabled` or `hidden` on one, and after each choice. It does not watch the panels: one that arrives later, or a new element put in place of an old one, is found at the next of these.
 diff --git a/src/components/tabs.ts b/src/components/tabs.ts
-index 4e65adb..4fde4f3 100644
+index 8371492..1fe5e48 100644
 --- a/src/components/tabs.ts
 +++ b/src/components/tabs.ts
 @@ -21,9 +21,9 @@
@@ -179,7 +179,7 @@ index 4e65adb..4fde4f3 100644
  
  /** Sets an attribute only when it differs, so the observer does not hear the element's own writes twice. */
  function set(element: Element, name: string, value: string) {
-@@ -51,7 +51,7 @@ export class InsTabs extends HTMLElement {
+@@ -53,7 +53,7 @@ export class InsTabs extends HTMLElement {
    #observer = new MutationObserver(() => this.#sync());
  
    connectedCallback() {
@@ -188,7 +188,7 @@ index 4e65adb..4fde4f3 100644
      this.addEventListener('command', this.#onCommand);
      this.addEventListener('keydown', this.#onKeydown);
      this.addEventListener('focusin', this.#onFocusin);
-@@ -81,13 +81,6 @@ export class InsTabs extends HTMLElement {
+@@ -83,13 +83,6 @@ export class InsTabs extends HTMLElement {
      return id ? (this.getRootNode() as Document | ShadowRoot).getElementById(id) : null;
    }
  
@@ -202,7 +202,7 @@ index 4e65adb..4fde4f3 100644
    /** Writes roles, wiring, the tab stop and the panels from `aria-selected`. */
    #sync() {
      set(this, 'role', 'tablist');
-@@ -109,7 +102,7 @@ export class InsTabs extends HTMLElement {
+@@ -115,7 +108,7 @@ export class InsTabs extends HTMLElement {
  
        const panel = this.#panelOf(tab);
        if (!panel) return;
@@ -212,7 +212,7 @@ index 4e65adb..4fde4f3 100644
        set(panel, 'aria-labelledby', tab.id);
        if (!panel.hasAttribute('tabindex')) panel.tabIndex = 0;
 diff --git a/src/components/toolbar.ts b/src/components/toolbar.ts
-index ec56126..7ff86f0 100644
+index aacbde5..738270b 100644
 --- a/src/components/toolbar.ts
 +++ b/src/components/toolbar.ts
 @@ -30,9 +30,9 @@
@@ -233,8 +233,8 @@ index ec56126..7ff86f0 100644
 -    if (!this.id) this.id = `ins-toolbar-${++count}`;
 +    if (!this.id) this.id = freeId(this, 'ins-toolbar');
      this.addEventListener('command', this.#onCommand);
+     this.addEventListener('click', this.#onClick, true);
      this.addEventListener('keydown', this.#onKeydown);
-     this.addEventListener('focusin', this.#onFocusin);
 diff --git a/src/components/tree.ts b/src/components/tree.ts
 index 086570d..2cc9293 100644
 --- a/src/components/tree.ts

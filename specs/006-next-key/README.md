@@ -22,7 +22,7 @@ A study of what people come to do with a tool made from this kit, and of how lit
 
 ## What was ruled
 
-[The decisions](./decisions.md) held fifteen questions, and [all were ruled](../../decisions.md#the-next-key-fifteen-rulings) on 27 December, as recommended. Two of them decide most of the rest.
+[The decisions](./decisions.md) held fifteen questions, and [all were ruled](../../decisions.md#the-next-key-fifteen-rulings) on 27 December, as recommended. [Two more, about the theme](./decisions.md#two-about-the-theme), were ruled on the 28th. Two of the fifteen decide most of the rest.
 
 1. **[Can the arrows reach a command that is not available?](./decisions.md#can-the-arrows-reach-what-is-not-available)** Yes, if the page writes `aria-disabled`; it then refuses and can say why. `disabled` is still passed over. Tabs, menu and toolbar turn on this.
 2. **[May a lost state show as a dash, or a system grey?](./decisions.md#may-a-state-that-loses-its-colour-be-shown-with-a-dash-or-a-system-grey)** Yes to both: a dashed ring for a refused field, and the system's grey for one unavailable button. The second is the first exception to the token rules.
@@ -33,14 +33,16 @@ Of the essay's five ideas, two are amended ([no control before it can act](./dec
 
 ## How to start phase 3
 
-[The order of work](./tasks.md) lists the tasks in waves. Each names its plan, files, patch, the ruling it waits on and what may run beside it.
+Read [the review after the rulings](./reviews/5-before-phase-3.md) alongside this handoff. It tests the joined patches, adds four cases to repeat and makes the case for keeping the theme work first. A second round has answered it, on 28 December: the four faults are repaired in the patches and the recipe, a few more of the same kind were found and repaired, and [the theme contract](./theme.md) is written, with its patch. [What the last reader found](./reviews/6-second-round.md).
+
+[The order of work](./tasks.md) lists the tasks in waves. Each names its plan, files, patch, related rulings and what may run beside it.
 
 1. Read [the three small questions](./decisions.md#three-small-ones-from-the-essay-and-the-map) and [the choices that stand unless you object](./decisions.md#choices-that-stand-unless-you-object). The rest is ruled.
-2. The integrator lays the common ground: the shared key rule, the manual's corrections and the frame of our pages.
+2. The integrator lays the common ground: the shared key rule, the manual's corrections, the frame of our pages, and the colours an app ends with.
 3. Build the two pilots, the slider and the table. See how much a worker had to guess, and size the rest by that.
 4. Go wave by wave. No two tasks of a wave hold one file, or the two ends of one dependency. Run the build, the type check and the tests after each, and the plan's own probe.
 
-With every ruling as recommended, the patches go in in that order and the kit's tests pass after each wave (observed on a fresh copy, without the edits that must be made by hand, and without the browser probes). The [older plan](../../docs/next/3-refactor.md) also wants [the theme contract](../../docs/next/3-theme.md) settled first. As far as we can tell these repairs need not wait, since they add little to the tokens.
+With every ruling as recommended, the patches go in in that order and the kit's tests pass after each wave (observed on a fresh copy, without the edits that must be made by hand, and without the browser probes). The Phase 2 assessment was that the repairs could start independently, since they add little to the tokens. The [review of the yellow theme](./reviews/5-before-phase-3.md#why-i-would-keep-theming-first) explains why existing tokens matter to that decision.
 
 ## What nobody knows
 

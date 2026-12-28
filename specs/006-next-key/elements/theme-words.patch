@@ -1,0 +1,73 @@
+diff --git a/src/components/button.md b/src/components/button.md
+index 4da8045..4f7174a 100644
+--- a/src/components/button.md
++++ b/src/components/button.md
+@@ -89,8 +89,8 @@ The pairs it forms, in light and in dark, as measured on the hex values of the b
+ | `onInk` on `inkStrong`, the solid button under the pointer | 4.5 | 10.07 | 11.05 | gated |
+ | `ink` on `surface`, the solid button's boundary | 3 | 16.92 | 14.88 | gated |
+ | `onAccent` on `accent`, pressed | 4.5 | 7.89 | 8.37 | gated |
+-| `onAccent` on `accentStrong`, pressed, under the pointer | 4.5 | 10.71 | 10.80 | not gated |
+-| `onAccent` on `accentDeep`, pressed, held down | 4.5 | 13.67 | 13.41 | not gated |
++| `onAccent` on `accentStrong`, pressed, under the pointer | 4.5 | 10.71 | 10.80 | gated |
++| `onAccent` on `accentDeep`, pressed, held down | 4.5 | 13.67 | 13.41 | gated |
+ | `text.1` on `surface`, the busy ring's arc | 3 | 16.92 | 14.88 | gated |
+ | `onInk` on `ink`, the solid button's busy arc | 3 | 16.92 | 14.88 | gated |
+ | `onAccent` on `accent`, a pressed toggle's busy arc | 3 | 7.89 | 8.37 | gated |
+diff --git a/src/components/listbox.md b/src/components/listbox.md
+index 28e5fc9..c4a3f8f 100644
+--- a/src/components/listbox.md
++++ b/src/components/listbox.md
+@@ -68,7 +68,7 @@ The pairs it forms, in light and in dark, measured with `contrast` from `src/col
+ | `text.1` on `accentTint`, chosen, the list without focus | 4.5 | 16.35 | 14.20 | gated |
+ | `accent` on `accentTint`, the bar on a chosen option | 3 | 7.44 | 7.99 | gated, at 4.5 |
+ | `onAccent` on `accent`, chosen, the list with focus | 4.5 | 7.89 | 8.37 | gated |
+-| `onAccent` on `accentStrong`, chosen under the pointer | 4.5 | 10.71 | 10.80 | not gated |
++| `onAccent` on `accentStrong`, chosen under the pointer | 4.5 | 10.71 | 10.80 | gated |
+ | `accent` on `surface`, the ring on an option | 3 | 7.70 | 8.37 | gated, at 4.5 |
+ | `onAccent` on `accent`, the ring on a chosen option | 3 | 7.89 | 8.37 | gated, at 4.5 |
+ 
+diff --git a/src/components/menu.md b/src/components/menu.md
+index ba13c16..e2d2028 100644
+--- a/src/components/menu.md
++++ b/src/components/menu.md
+@@ -96,9 +96,9 @@ The pairs it forms, in light and in dark, as measured on the hex values of the b
+ | `text.1` on `sunk`, under the pointer | 4.5 | 14.88 | 16.54 | gated |
+ | `text.1` on `fillDeep`, held down | 4.5 | 13.17 | 8.85 | gated |
+ | `text.2` on `raised`, the reason beside an unavailable item | 4.5 | 5.05 | 5.34 | gated |
+-| `accent` on `raised`, the focus ring | 3 | 5.24 | 4.61 | gated |
+-| `accent` on `sunk`, the focus ring under the pointer | 3 | 4.53 | 6.46 | gated |
+-| `accent` on `fillDeep`, the focus ring held down | 3 | 4.01 | 3.46 | gated |
++| `accent` on `raised`, the focus ring | 3 | 7.83 | 6.64 | gated, at 4.5 |
++| `accent` on `sunk`, the focus ring under the pointer | 3 | 6.77 | 9.30 | gated |
++| `accent` on `fillDeep`, the focus ring held down | 3 | 5.99 | 4.98 | gated |
+ 
+ Under the pointer the sunk ground is 1.16:1 against the menu in light and 1.40:1 in dark; held down, the deep fill is 1.31:1 and 1.33:1 against the menu, and 1.13:1 and 1.87:1 against the sunk ground, darker in light and lighter in dark. Grounds that faint are why a focused item draws the ring and not a ground. The menu's edge, `line` on `surface`, is 1.28:1 in light and 1.68:1 in dark and owes nothing: the raised surface and the shadow set it apart. The separator, `line` on `raised`, is 1.31:1 in light and 1.33:1 in dark and owes nothing either, since the items say what they are without it; neither pair is gated. It is the divider's hairline, faint by design, and parts the groups by its room as much as by its line. The disabled text owes nothing: WCAG exempts an inactive control.
+ 
+diff --git a/src/components/segmented.md b/src/components/segmented.md
+index 48f3ee7..f2f1384 100644
+--- a/src/components/segmented.md
++++ b/src/components/segmented.md
+@@ -65,8 +65,8 @@ The pairs it forms, in light and in dark, measured with `contrast` from `src/col
+ | `text.1` on `fillDeep`, held down | 4.5 | 13.17 | 8.85 | gated |
+ | `lineStrong` on `surface`, the group's edge | 3 | 3.49 | 4.84 | gated |
+ | `onAccent` on `accent`, checked | 4.5 | 7.89 | 8.37 | gated |
+-| `onAccent` on `accentStrong`, checked under the pointer | 4.5 | 10.71 | 10.80 | not gated |
+-| `onAccent` on `accentDeep`, checked and held down | 4.5 | 13.67 | 13.41 | not gated |
++| `onAccent` on `accentStrong`, checked under the pointer | 4.5 | 10.71 | 10.80 | gated |
++| `onAccent` on `accentDeep`, checked and held down | 4.5 | 13.67 | 13.41 | gated |
+ | `accent` on `surface`, the focus ring | 3 | 7.70 | 8.37 | gated, at 4.5 |
+ 
+ The disabled text owes nothing: WCAG exempts an inactive control.
+diff --git a/src/components/tag.md b/src/components/tag.md
+index 9939c68..fd65adf 100644
+--- a/src/components/tag.md
++++ b/src/components/tag.md
+@@ -52,7 +52,7 @@ The pairs it forms, in light and in dark, measured on the hex values of the buil
+ | `text.2` on `surface`, its words | 4.5 | 4.96 | 6.73 | gated |
+ | `text.2` on `raised`, its words | 4.5 | 5.05 | 5.34 | gated |
+ | `text.2` on `fill`, its words in a hovered row | 4.5 | 4.67 | 5.34 | gated |
+-| `text.2` on `accentTint`, its words in a checked row | 4.5 | 4.79 | 6.43 | not gated: a brand of one's own can break it |
++| `text.2` on `accentTint`, its words in a checked row | 4.5 | 4.79 | 6.43 | gated |
+ | `line` on `surface`, its outline | none | 1.28 | 1.68 | an ornament: the words carry the meaning |
+ 
+ A tag does not go in a solid button, nor in a toggle: on `ink`, and on the `accent` of a pressed toggle, its grey falls far under 4.5. In an outlined or a plain button it falls to 3.86 in light and 4.01 in dark while the button is held down.

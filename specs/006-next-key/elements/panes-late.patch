@@ -1,0 +1,68 @@
+diff --git a/src/components/shell.md b/src/components/shell.md
+index c29476f..659ccac 100644
+--- a/src/components/shell.md
++++ b/src/components/shell.md
+@@ -20,7 +20,7 @@ An application on a desk: `<insufferable-shell>` holding, in a row, a dock, the
+ </insufferable-shell>
+ ```
+ 
+-The page loads three scripts: the toolbar's, which opens and closes the panes, the splitter's and the shell's. Every side pane has an `id` and a button in a dock that names it. A pane that no button names cannot be reached once the shell is narrow.
++The page loads three scripts: the toolbar's, which opens and closes the panes, the splitter's and the shell's. Every side pane has an `id` and a button in a dock that names it. A pane whose button says `false` shows until the scripts come, and may then close under someone typing in it: write `hidden` on one that holds a field. A pane that no button names cannot be reached once the shell is narrow.
+ 
+ - **The desk** is the shell's ground, `ins.color.desk`, a step below the surface: the lightest grey in light, black in dark. The panes take the surface, so every control on them keeps the contrast it has on a page.
+ - **The panes are landmarks:** `aside.pane` (complementary) at a side, `main.pane` in the centre, each named by its heading, so a screen reader moves between them. A pane is a rounded surface with a hairline, and scrolls inside. A side pane is `size.measure.2` (322 px) wide; the main pane takes the rest; a hidden pane takes no room.
+@@ -38,7 +38,7 @@ The page loads three scripts: the toolbar's, which opens and closes the panes, t
+ 
+ - **A phone, a sheet.** Below `size.shellPhone` (610 px) the same popover is drawn as a sheet from the bottom, the full width, at most 85% of the window's height, its lower corners square.
+ - **The widths are read from the tokens** and shown to CSS as custom states, `:state(narrow)` and `:state(phone)`, the platform's own way for an element to show a state that is not ARIA's: a container query cannot read a custom property.
+-- **Going narrow, the open panes close,** so an overlay does not cover the main pane unasked, except the one that holds the focus. It lies over the main pane at once, with the caret and the letters where they were, and when it closes its dock button takes the focus. A splitter that holds the focus gives it to the same button. Going wide, they open as they were, except that a pane open over the others takes its side's place. The element writes `aria-expanded` on their dock buttons for it, and the docks follow.
++- **Going narrow, the open panes close,** so an overlay does not cover the main pane unasked, except the one that holds the focus. It lies over the main pane at once, with the caret and the letters where they were, and when it closes its dock button takes the focus. So does a pane someone was already typing in when the script arrived; an `autofocus` field that nobody has written in opens nothing. A splitter that holds the focus gives it to the same button. Going wide, they open as they were, except that a pane open over the others takes its side's place. The element writes `aria-expanded` on their dock buttons for it, and the docks follow.
+ - **What stays out of a side pane.** A modal `dialog`: write it after the shell, because a pane that closes takes the dialog out of sight and leaves the page inert. A `required` field, unless the page opens its pane when the field is refused: in a closed pane it stops the form without a word.
+ - **Without script** it is the row at every width.
+ 
+diff --git a/src/components/shell.ts b/src/components/shell.ts
+index 394f410..ea65384 100644
+--- a/src/components/shell.ts
++++ b/src/components/shell.ts
+@@ -113,8 +113,12 @@ export class InsShell extends HTMLElement {
+         // Only the dock's button: a toolbar writes no other, so another may say `false` of an open pane.
+         if (!pane.hidden && !buttons.some((button) => button.closest('insufferable-toolbar') && button.getAttribute('aria-expanded') === 'false')) this.#open.add(pane.id);
+         const dock = this.#dockOf(pane);
+-        // Not at the first measurement: nobody has typed yet, and the focus may only be an `autofocus`.
+-        const held = !first && !!dock && pane.contains(active);
++        // At the first measurement the focus may only be an `autofocus` nobody has written in. But she may also have
++        // been typing while the script was on its way, and then the page has been used and her field has changed.
++        const field = active as HTMLInputElement | null;
++        const idle = first && (!navigator.userActivation.hasBeenActive || (!!field?.autofocus && field.value === field.defaultValue));
++        // A dock whose script came just before may have hidden the pane, with the focus still in it.
++        const held = !idle && !pane.hidden && !!dock && pane.contains(active);
+         pane.addEventListener('beforetoggle', this.#onBeforetoggle);
+         set(pane, 'popover', 'auto');
+         if (held) pane.showPopover({ source: dock } as ShowPopoverOptions);
+diff --git a/src/components/toolbar.md b/src/components/toolbar.md
+index 8a1540d..506c78a 100644
+--- a/src/components/toolbar.md
++++ b/src/components/toolbar.md
+@@ -16,7 +16,7 @@ Its page is [`dev/toolbar.html`](../../dev/toolbar.html), which links back here.
+ 
+ - **On itself:** `role="toolbar"`, and an `id`, `ins-toolbar-` and a number, when it has none.
+ - **On each toggle button and each disclosure button,** a button that is its direct child: `commandfor`, naming the toolbar, unless the button names its own target; and `command`, `--press` for a toggle button and `--expand` for a disclosure button, unless the button names its own command; and `type="button"`, unless it has a `type`, since inside a form a button with a command and no type does nothing. An attribute the app wrote stands, so a button pointed elsewhere sends its command there, and the toolbar's default does not run for it. A `commandfor` a toolbar wrote is its own: a button moved into another toolbar is pointed at that one.
+-- **On every button:** the roving `tabindex`, `0` on the button that holds the tab stop and `-1` on the others. The stop is the button last focused, and stays there if that one becomes `aria-disabled`. When it is gone, `disabled` or `hidden`, the stop goes to the first enabled button, or, if none is enabled, to the first that is only `aria-disabled`, so that Tab still finds the toolbar.
++- **On every button:** the roving `tabindex`, `0` on the button that holds the tab stop and `-1` on the others. The stop is the button last focused, the one in focus when the script arrives included, and stays there if that one becomes `aria-disabled`. When it is gone, `disabled` or `hidden`, the stop goes to the first enabled button, or, if none is enabled, to the first that is only `aria-disabled`, so that Tab still finds the toolbar.
+ - **On the element a disclosure button names:** `hidden` while the button's `aria-expanded` is not `"true"`, taken away while it is. A popover is shown and hidden instead, by `showPopover()`, with the button as its source, and `hidePopover()`; its `hidden` is taken away.
+ - **On the button, in its default:** `aria-pressed` or `aria-expanded`, turned over. When the platform closes a popover a disclosure button names, by Escape or a click outside, it writes `aria-expanded="false"` on every button of the toolbar that names it, and `"true"` when the popover opens.
+ 
+diff --git a/src/components/toolbar.ts b/src/components/toolbar.ts
+index ec56126..bba011e 100644
+--- a/src/components/toolbar.ts
++++ b/src/components/toolbar.ts
+@@ -74,6 +74,9 @@ export class InsToolbar extends HTMLElement {
+       attributes: true,
+       attributeFilter: ['aria-pressed', 'aria-expanded', 'aria-controls', 'aria-disabled', 'disabled', 'hidden', 'aria-orientation'],
+     });
++    // Whoever is already on a button when the script arrives keeps her place.
++    const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
++    this.#stop = this.#buttons.find((button) => button === active) ?? this.#stop;
+     this.#sync();
+   }
+ 

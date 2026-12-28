@@ -144,7 +144,7 @@ The contrast table also leaves out a checked row, where the grey is at 4.79 in l
 
 `src/components/tag.md`, `dev/tag.html`, and the comment at the head of `src/components/tag.css`. No rule and no token changes, and nothing to see, so there is no sketch.
 
-Do not add the checked row to the contrast gate in `src/color.ts` as part of this. In the copy it made two of the theme tests fail: a yellow brand puts the same grey at 4.26 in dark. The document marks the row as not gated, and says why. The tree draws that same grey on its selected row, so the question is a real one, but it belongs to the theme.
+Do not add the checked row to the contrast gate in `src/color.ts` as part of this. In the copy it made two of the theme tests fail: a yellow brand puts the same grey at 4.26 in dark. The document marks the row as not gated, and says why. The tree draws that same grey on its selected row, so the question is a real one, but it belongs to the theme. [The theme contract](../theme.md) now answers it, and task 7.2 corrects this row of the document.
 
 ### Proof and exit
 

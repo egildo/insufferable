@@ -98,11 +98,16 @@ The hazard of “the next one” is a key held down: each repeat removes another
   // Sends the removal, and takes the item out when the server agrees. The list may have been drawn again by then.
   const find = (form, value) => [...form.elements].find((button) => button.name === 'remove' && button.value === value)
   const going = new Set() // sent, and not yet answered
+  const refused = new Map() // still listed, and nobody has tried again since
+  const say = (words, role = 'status') => {
+    said.role = role
+    said.textContent = [words, ...refused.values()].filter(Boolean).join(' ')
+  }
   async function remove(form, value, last) {
     const name = find(form, value)?.closest('tr, li')?.querySelector('a')?.textContent ?? value
     going.add(form.id + value)
-    said.role = 'status'
-    said.textContent = `Removing ${name}…`
+    refused.delete(form.id + value)
+    say(`Removing ${name}…`)
     const done = await fetch(form.action, { method: 'POST', body: new URLSearchParams({ remove: value }), signal: AbortSignal.timeout(10_000) })
       .then((answer) => answer.ok, () => false)
     going.delete(form.id + value)
@@ -110,8 +115,9 @@ The hazard of “the next one” is a key held down: each repeat removes another
       const item = find(form, value)?.closest('tr, li')
       if (item) take(item, last)
     }
-    if (!done) said.role = 'alert' // refused, or not known: this one interrupts
-    said.textContent = done ? `Removed ${name}.` : `${name} is still listed. The server did not confirm.`
+    if (done) return say(`Removed ${name}.`)
+    refused.set(form.id + value, `${name} is still listed. The server did not confirm.`)
+    say('', 'alert') // refused, or not known: this one interrupts
   }
 
   // A batch: ask first.
@@ -156,6 +162,7 @@ The hazard of “the next one” is a key held down: each repeat removes another
 - **Cancel has `autofocus`.** Without it, a link in the question would come first and take the focus.
 - **The question repeats the button's name.** After the first deletion the person stands on the next Delete, and the title is what tells the two apart.
 - **The answer is heard on the dialog's `submit`,** not read from `returnValue`, where Escape may leave the last “delete”.
+- **Two answers may be on their way at once.** Each sets the voice for itself, so a success after a refusal waits its turn. A refusal stays in the line, after the newer words, until the same thing is tried again: otherwise “Removed ripe.” would wipe out that windfall is still there. If something else takes the item away, take its sentence away too.
 - **`preventScroll`** keeps the page still for someone who has scrolled away. Its price: a next row just past the edge of the window gets the focus unseen, until a key brings it in.
 - **Refused, or unanswered after ten seconds, nothing moves,** whether a batch or a label. Until the server agrees the focus is on the item's button, and pressing it again does nothing. If your server sends a reason with a refusal, say that instead: “did not confirm” is for an answer that never came. [I pressed it. Did it take?](./did-it-take.md) covers that wait.
 

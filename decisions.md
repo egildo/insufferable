@@ -1356,3 +1356,11 @@ Figma itself; the TTF installed and typed in FigCraft for an app's font (the sys
 - **The calendar does not wrap a date field.** It stands beside one, and principle 4 names it as the exception: a date typed into a wrapped field is lost when the element draws.
 - **The kit draws the current link,** from `aria-current`, by a rule that weighs nothing. The underline stays, as [ruled for links](#links).
 - **Not checked.** A real Windows contrast theme, where the dash or the grey may not read, and a screen reader. A menu so long that its unavailable items are in the way would reopen the first. Whether a status would have been spoken in time, and printing from an installed Safari, are open too.
+
+## The colours an app ends with, two rulings
+
+> **Ruled 28 December 2026.** Both as recommended, from [the theme contract](./specs/006-next-key/theme.md); the options and their prices are in [the study](./specs/006-next-key/decisions.md#two-about-the-theme). Not built yet: the patch goes in as [task 0.4](./specs/006-next-key/tasks.md#04-the-colours-an-app-ends-with).
+
+- **An app's own colour that breaks a pair stops the build,** which names the scheme, the two roles, the app's file, the ratio and what is owed. The colours are measured as they end up, after the app's files, on a supplied resolver too. The build never changes a colour the app wrote. Until now only the generated theme was measured. The price is that an app that builds today may stop at its next upgrade. What an app writes in its own CSS is still measured by nobody.
+- **A pale brand's tint goes one step darker in dark,** from 900 to 950, when the quieter words on it would fall short, and the build says so. No other brand changes. The alternative was to refuse every brand pinned very pale.
+- **What would reopen them.** An app that must keep a colour below the ratio and cannot set it in its own CSS.

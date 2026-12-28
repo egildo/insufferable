@@ -56,7 +56,7 @@ The document tells the page to write `aria-disabled` on such a button, not `disa
 
 **Declined.** The map's two conditions, one for the walk and one for the stop, without `hidden`. A focused button that becomes `disabled` then takes the whole toolbar out of Tab.
 
-**Order.** `toolbar.ts`, `toolbar.md`, `dev/toolbar.html`.
+**Order.** `toolbar.ts`, `toolbar.md`, `dev/toolbar.html`. Then [`panes-late.patch`](./panes-late.patch), which holds the shell and this: the button already in focus when the script arrives is the stop.
 
 **Exit.** `pnpm build`, `pnpm test`, and `--built toolbar`. The controls: a button written `type="submit"` still sends, a plain arrow still moves, and a `disabled` button still gives up the stop.
 

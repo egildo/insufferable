@@ -1,8 +1,42 @@
 # Decisions for the author
 
-Fifteen questions, in the order to take them, and three small ones in a table. **The fifteen were ruled on 27 December 2026, each as recommended.** The three small ones, and [the choices at the end](#choices-that-stand-unless-you-object), stand unless you object. Each plan in [`elements/`](./elements/README.md) already builds on these answers. Nothing is built yet. Every question is weighed from three sides: the **source**, someone who reads a page's markup and must understand it; the **apps**, someone who keeps a dense editor and a small notebook on this kit and upgrades both the day it ships; the **person**, at the keyboard, with a screen reader, at 400% zoom, in German or Arabic, on a phone. “Observed” means seen in Playwright's Chromium, Firefox and WebKit, not in installed browsers. No screen reader, real contrast theme or finger was used anywhere.
+Fifteen questions, in the order to take them, and three small ones in a table. **The fifteen were ruled on 27 December 2026, each as recommended.** The three small ones, and [the choices at the end](#choices-that-stand-unless-you-object), stand unless you object. [Two more, about the theme](#two-about-the-theme), came from the second round and were ruled on 28 December, as recommended. Each plan in [`elements/`](./elements/README.md) already builds on these answers. Nothing is built yet. Every question is weighed from three sides: the **source**, someone who reads a page's markup and must understand it; the **apps**, someone who keeps a dense editor and a small notebook on this kit and upgrades both the day it ships; the **person**, at the keyboard, with a screen reader, at 400% zoom, in German or Arabic, on a phone. “Observed” means seen in Playwright's Chromium, Firefox and WebKit, not in installed browsers. No screen reader, real contrast theme or finger was used anywhere.
 
 **Two answers decide most of the rest.** The first is whether the keyboard can reach [what is not available](#can-the-arrows-reach-what-is-not-available): it settles the tabs, the menu, the toolbar, two choices in the table's grid and what a refused press does. The second is [how a state shows when the system takes the colours away](#may-a-state-that-loses-its-colour-be-shown-with-a-dash-or-a-system-grey): it settles the last open shapes in the button, the fields and the shared ring, and whether the token rules get their first exception. A third, [the oldest browser](#which-is-the-oldest-browser-the-kit-supports), blocks no plan but takes a minute and says how much each repair owes to an older machine.
+
+## Two about the theme
+
+They come from [the theme contract](./theme.md), written on 28 December in the second round. Both settle [task 0.4](./tasks.md#04-the-colours-an-app-ends-with), and nothing else turns on them.
+
+### What happens when an app's own colour breaks a pair?
+
+> **Ruled 28 December 2026: the build stops, as recommended.** [The ruling](../../decisions.md#the-colours-an-app-ends-with-two-rulings).
+
+**Why now.** Today it builds and says nothing, even with words the colour of the page.
+
+| Option | Price |
+| --- | --- |
+| The build stops, and names the scheme, the pair and the file | An app that builds today may stop at its next upgrade |
+| The build says so, and goes on | A line in a terminal is easy to miss, and the page ships |
+| As today; the guide says that nobody measured | The fault is found by the reader with the least sight to spare |
+
+**Recommended: the first.** A wrong token path already stops the build, and so does a brand that cannot hold. Your three apps pass as they are, so nobody we know of would be stopped. The build never changes a colour the app wrote.
+
+**What would change it.** An app that must keep a colour below the ratio, a client's for instance. It could still set it in its own CSS, where nobody measures. The second option is one word of code away.
+
+### May a pale brand's tint go one step darker?
+
+> **Ruled 28 December 2026: yes, as recommended.** [The ruling](../../decisions.md#the-colours-an-app-ends-with-two-rulings).
+
+**Why now.** The tint is the faint ground of a chosen row, made from the brand's colour. With our test's yellow, the quieter words on it reach 4.26 to 1 in dark. They need 4.5. Once that pair is measured, the yellow is refused unless something moves.
+
+| Option | Price |
+| --- | --- |
+| The tint goes from step 900 to 950, for such a brand only | Its selected row is as faint as every other brand's: 1.08 to 1 against the page, where the yellow had 1.58 |
+| The brand is refused | An app whose brand is pinned very pale cannot be built, whatever its hue: yellow, lime, pink, sky |
+| The quieter words turn into the first text colour on a tint | Every element and every app must know the rule, and the two voices of the row become one |
+
+**Recommended: the first.** The words then reach 7.30, the accent still marks the row, and the build says what moved. No other brand changes.
 
 ## Can the arrows reach what is not available?
 

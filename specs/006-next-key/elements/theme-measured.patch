@@ -1,0 +1,300 @@
+diff --git a/guide.md b/guide.md
+index 4e14ab9..c86a6a4 100644
+--- a/guide.md
++++ b/guide.md
+@@ -82,7 +82,7 @@ Every key may be left out, and a config of `{}` builds our own look in your fold
+ - **`icons`** names the icons you ship, below.
+ - **`out`** is where the build writes, when not beside the config. `theme/` stays beside the config.
+ 
+-The theme is measured. The build checks the pairs of colours listed in `src/color.ts`, in light and dark: 4.5:1 for text, 3:1 for the edge of a control. A basic element's document lists the pairs it owes under "Contrast"; a pair the list does not hold is not gated. A brand colour that falls short moves along its ramp, darker in light and lighter in dark, and the build says how far.
++The theme is measured. The build checks the pairs of colours listed in `src/color.ts`, in light and dark: 4.5:1 for text, 3:1 for the edge of a control. A basic element's document lists the pairs it owes under "Contrast"; a pair the list does not hold is not gated. A brand colour that falls short moves along its ramp, darker in light and lighter in dark, and the build says how far. A colour in a file of yours is measured as it ends up, and is never moved: if a pair falls short the build stops. What you write in your own CSS, and an element's token you point at another role, nobody measures but you.
+ 
+ **What the build writes,** always in this shape, so your page always imports from the same place:
+ 
+@@ -114,6 +114,7 @@ icons.js, icons.d.ts          your icons, or ours when you name none
+ - **A prefix or an icon name that cannot be one:** the value and the rule.
+ - **An icon that is neither Tabler's nor a file of yours:** its name.
+ - **A theme whose brand cannot hold the contrast:** each pair that falls short, and the theme is refused.
++- **A colour of yours that breaks a pair:** the scheme, the two roles, the file that sets each, the ratio and what is owed. A see-through colour in one of these roles stops the build too, since nobody can say what is behind it.
+ - **A `resolver` beside other keys:** that your own resolver replaces the composed one, and the other keys do not apply.
+ 
+ **Your icons.** The system ships the icons its elements use, by Tabler's names. `icons` replaces that list with yours. A name Tabler has is Tabler's icon. Any other name is a file of yours, `icons/<name>.svg` beside the config: strokes on a 24px grid, as Tabler draws them, with `stroke="currentColor"` and no fill. A file of yours wins over a Tabler icon of the same name. The build draws every icon at your `ins.border.icon` weight, writes `<quince-icon name="quince-mark">` into the stylesheet and lists your icons in `icons.js`, so the icon element warns against your icons and not ours. A name is lower case letters and digits with single hyphens between them.
+@@ -126,7 +127,7 @@ icons.js, icons.d.ts          your icons, or ours when you name none
+ { "resolver": "my.resolver.json" }
+ ```
+ 
+-The build then reads your W3C Resolver document as it is, composes nothing and generates no theme. The document keeps the name `insufferable`, since the stylesheet refers to every token by it, and it carries the prefix and the icons in its own extension, `"$extensions": { "dev.insufferable": { "prefix": "quince", "icons": ["search"] } }`. You then keep what the config kept for you: the paths into our package, the theme modifier, and the icon font's name, `ins.font.family.icon` set to `<prefix>-icons`, which the build checks. The check on token paths holds here too. Most apps never need this.
++The build then reads your W3C Resolver document as it is, composes nothing and generates no theme. The document keeps the name `insufferable`, since the stylesheet refers to every token by it, and it carries the prefix and the icons in its own extension, `"$extensions": { "dev.insufferable": { "prefix": "quince", "icons": ["search"] } }`. You then keep what the config kept for you: the paths into our package, the theme modifier, and the icon font's name, `ins.font.family.icon` set to `<prefix>-icons`, which the build checks. The checks on token paths and on contrast hold here too. Most apps never need this.
+ 
+ ## What you may change
+ 
+diff --git a/manual.md b/manual.md
+index fafc66f..268c491 100644
+--- a/manual.md
++++ b/manual.md
+@@ -307,7 +307,7 @@ A role comes with its companions: the accent with `accentStrong`, `accentDeep`,
+ 
+ **What to keep.** The names. The stylesheet refers to every token by name, the FigCraft component files refer to them by name, and an app that renames one has to rebuild the world. Override values, add groups of your own, rename nothing.
+ 
+-**Why we measure.** A brand colour chosen by eye is the commonest way an interface fails the people with the least sight to spare. The config's `theme` generates a palette from a hue and a neutral, points the system's roles at it, and then measures the pairs of roles listed in `src/color.ts`, in both schemes: text on each surface at 4.5:1, a control's edge at 3:1, the text on the accent, the statuses. A basic element's document lists the pairs it owes under "Contrast"; a pair the list does not hold is not gated. A brand role that falls short moves along its ramp a step at a time, and the build says how far it moved; a brand that cannot hold is refused with every pair named. The stock system passes unmoved. The first step up, a role set by hand in CSS, measures nothing, and is fine for a prototype; an app that will be used builds from a config.
++**Why we measure.** A brand colour chosen by eye is the commonest way an interface fails the people with the least sight to spare. The config's `theme` generates a palette from a hue and a neutral, points the system's roles at it, and then measures the pairs of roles listed in `src/color.ts`, in both schemes: text on each surface at 4.5:1, a control's edge at 3:1, the text on the accent, the statuses. A basic element's document lists the pairs it owes under "Contrast"; a pair the list does not hold is not gated. A brand role that falls short moves along its ramp a step at a time, and the build says how far it moved; a brand that cannot hold is refused with every pair named. Colours from your own token files are measured after that, as they end up, and never moved: a pair that falls short stops the build. The stock system passes unmoved. The first step up, a role set by hand in CSS, measures nothing, and is fine for a prototype; an app that will be used builds from a config.
+ 
+ **The three steps up**, in full in [guide.md](./guide.md):
+ 
+diff --git a/scripts/check.mjs b/scripts/check.mjs
+index 41f79dd..7fa57a2 100644
+--- a/scripts/check.mjs
++++ b/scripts/check.mjs
+@@ -11,7 +11,9 @@
+  */
+ 
+ import { realpathSync } from 'node:fs';
+-import { sep } from 'node:path';
++import { relative, sep } from 'node:path';
++import { normalizeColorToSRGB01 } from '@toghen/lib';
++import { failures, pairs } from '../dist/color.js';
+ 
+ /**
+  * Every `ins.*` path an app file defines must also be defined by a system file, and every `palette.*` step by the
+@@ -45,3 +47,35 @@ export function checkOverrides(origins, systemDir, palettes = []) {
+     }
+   }
+ }
++
++/**
++ * The pairs of roles the elements use, measured on the colours the app ends with: its own files come after the
++ * generated theme, and a supplied resolver never met the generator. Every context the resolver declares is measured.
++ * Nothing is moved, since a colour the app wrote is the app's word: throws naming the context, the pair and the app's
++ * files that set either role, from `dir`, the config's folder. The first argument is what `loadSystem` gives;
++ * `folders` those no app writes in, the package's `tokens/` and the generated `theme/`.
++ */
++export function checkContrast({ system, name, load }, folders, dir) {
++  const inside = folders.map((folder) => realpathSync(folder) + sep);
++  const roles = [...new Set(pairs.flatMap(({ role, on }) => [role, on]))];
++  const { tokens } = system.collections.get(name);
++  // The app's files that set a token, or one it reads: a role is often changed by changing its step of the palette.
++  const written = (path, mode) => {
++    const [, next] = /^\{(.+)\}$/.exec(path.split('.').reduce((at, key) => at?.[key], tokens)?.get?.(mode)?.$value) ?? [];
++    const files = (load.origins.get(path) ?? []).map((file) => realpathSync(file)).filter((file) => !inside.some((folder) => file.startsWith(folder)));
++    return [...files.map((file) => relative(realpathSync(dir), file)), ...(next ? written(next, mode) : [])];
++  };
++  const short = system.collections.get(name).getModes().flatMap((mode) => {
++    const source = (role) => {
++      const files = [...new Set(written(`ins.color.${role}`, mode))];
++      return files.length ? ` (${files.join(', ')})` : '';
++    };
++    const theme = Object.fromEntries(roles.map((role) => {
++      const { r, g, b, a } = normalizeColorToSRGB01(system.resolveValue(`${name}.ins.color.${role}`, mode));
++      if (a < 1) throw new Error(`${mode}: ${role}${source(role)} is see-through, so its contrast cannot be measured. Write the colour it makes on its ground.`);
++      return [role, `#${[r, g, b].map((channel) => Math.round(channel * 255).toString(16).padStart(2, '0')).join('')}`];
++    }));
++    return failures(theme, source).map((line) => `${mode}: ${line}`);
++  });
++  if (short.length) throw new Error(`The colours do not hold their contrast:\n  ${short.join('\n  ')}`);
++}
+diff --git a/scripts/config.mjs b/scripts/config.mjs
+index 8adacee..e0bd0ee 100644
+--- a/scripts/config.mjs
++++ b/scripts/config.mjs
+@@ -13,7 +13,7 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ import { validPrefix } from '../dist/elements.js';
+ import { loadSystem, writeCss } from './build.mjs';
+-import { checkOverrides } from './check.mjs';
++import { checkContrast, checkOverrides } from './check.mjs';
+ import { iconSource, validIconName } from './icons.mjs';
+ import { generateTheme } from './theme.mjs';
+ 
+@@ -178,7 +178,8 @@ export async function buildApp(configPath) {
+     writeFileSync(resolver, `${JSON.stringify(composeResolver(config, dir, out, packageDir), null, 2)}\n`, 'utf8');
+   }
+ 
+-  const { load } = await loadSystem(resolver);
+-  checkOverrides(load.origins, join(packageDir, 'tokens'), config.theme ? [join(dir, 'theme', 'palette.tokens.json')] : []);
++  const loaded = await loadSystem(resolver);
++  checkOverrides(loaded.load.origins, join(packageDir, 'tokens'), config.theme ? [join(dir, 'theme', 'palette.tokens.json')] : []);
++  checkContrast(loaded, [join(packageDir, 'tokens'), ...(config.theme ? [join(dir, 'theme')] : [])], dir);
+   return [await writeCss(resolver, out), ...moved].join('\n');
+ }
+diff --git a/scripts/theme.mjs b/scripts/theme.mjs
+index 8dd174f..b1831c0 100644
+--- a/scripts/theme.mjs
++++ b/scripts/theme.mjs
+@@ -9,7 +9,8 @@
+  * pointed at the brand, so a change to the system's roles reaches every generated theme. Four
+  * roles are written values tied to the neutral, the paper, the raised surface, the text on the ink (the paper again) and the dark desk, and are computed.
+  * The gate then measures every pair the elements use, in both themes. A solid brand role that falls short moves
+- * along the ramp until it holds, and the generator says so; a theme that cannot hold is refused, and nothing is written.
++ * along the ramp until it holds, as the dark tint may by one step, and the generator says so; a theme that cannot hold
++ * is refused, and nothing is written. What the app's own files change afterwards, `checkContrast` measures.
+  */
+ 
+ import { spawnSync } from 'node:child_process';
+@@ -89,7 +90,8 @@ export function generateTheme(configOrPath, out = resolve(dirname(configOrPath),
+       dark: { desk: oklchToHex(0.165, chroma, hue) },
+     };
+     // A solid brand role that falls short moves along the ramp, darker in light and lighter in dark, until its
+-    // pairs hold; the generator says how far. If the ramp runs out the theme is refused.
++    // pairs hold; the generator says how far. If the ramp runs out the theme is refused. A pale brand also makes the
++    // dark tint too light for the quieter words: it goes one step darker, to where any other brand's tint already is.
+     const steps = ['25', '50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
+     const solid = ['accent', 'accentStrong', 'accentDeep'];
+     const partial = {};
+@@ -98,13 +100,13 @@ export function generateTheme(configOrPath, out = resolve(dirname(configOrPath),
+       const file = read(at(`tokens/theme.${mode}.tokens.json`));
+       const direction = mode === 'light' ? 1 : -1;
+       let tried;
+-      for (let shift = 0; shift <= 4; shift++) {
++      for (const [shift, sunk] of [0, 1, 2, 3, 4].flatMap((n) => (mode === 'dark' ? [[n, 0], [n, 1]] : [[n, 0]]))) {
+         const roles = {};
+         for (const [role, value] of Object.entries(file.ins.color)) {
+           if (role.startsWith('$') || typeof value.$value !== 'string') continue;
+           const [, step] = /^\{palette\.blue\.(\d+)\}$/.exec(value.$value) ?? [];
+           if (!step) continue;
+-          const at = solid.includes(role) ? Math.min(11, Math.max(0, steps.indexOf(step) + direction * shift)) : steps.indexOf(step);
++          const at = solid.includes(role) ? Math.min(11, Math.max(0, steps.indexOf(step) + direction * shift)) : steps.indexOf(step) + (role === 'accentTint' ? sunk : 0);
+           roles[role] = { $value: `{palette.brand.${steps[at]}}` };
+         }
+         for (const [role, hex] of Object.entries(computed[mode] ?? {})) roles[role] = { $value: color(hex) };
+@@ -115,6 +117,7 @@ export function generateTheme(configOrPath, out = resolve(dirname(configOrPath),
+         if (!problems.length) {
+           partial[mode] = { ins: { color: { $type: 'color', ...roles } } };
+           if (shift) moved.push(`${mode}: the accent moved ${shift} step${shift > 1 ? 's' : ''} ${mode === 'light' ? 'darker' : 'lighter'} to hold its contrast`);
++          if (sunk) moved.push(`${mode}: the accent's tint moved 1 step darker to hold the contrast of the words on it`);
+           break;
+         }
+       }
+@@ -122,7 +125,7 @@ export function generateTheme(configOrPath, out = resolve(dirname(configOrPath),
+     }
+     // The blue's words name the steps the solid accent reads before any move; a brand that moved says so, or its
+     // description would name a step the role no longer reads.
+-    if (moved.length) palette.palette.brand.$description += ` In this theme the solid accent has moved: ${moved.join('; ')}.`;
++    if (moved.length) palette.palette.brand.$description += ` In this theme the accent has moved: ${moved.join('; ')}.`;
+ 
+     const stack = (name, ...rest) => ({ $value: [name, ...rest], $type: 'fontFamily' });
+     const fonts = {
+diff --git a/specs.md b/specs.md
+index 474f6ef..2bf3744 100644
+--- a/specs.md
++++ b/specs.md
+@@ -314,7 +314,7 @@ The brand is a hue, and optionally a colour pinned to the `600` step, as the sys
+ 
+ The palette is gosfuig's: the system's own families with the neutral changed and a `brand` family in place of the blue. The roles are not a second table. They are the system's own theme files with every reference to the blue pointed at the brand, so a change to the system's roles reaches every generated theme. Four roles are written values tied to the neutral, and are computed from it in OKLCH: the paper, the raised surface and the text on the ink in light, and the desk in dark.
+ 
+-**The gate.** The generator measures every pair of roles the elements use, in both themes: text on surface, raised and fill; the edge of a control, 3:1; the accent on surface, fill and its tint; the text on the accent; the ink, and the text on it, under the pointer too; danger, ok and warn. The pairs and the ratios they owe are in `src/color.ts`. A brand role that falls short moves along the ramp, darker in light and lighter in dark, a step at a time, and the generator says how far; a theme that cannot hold is refused, with every pair named, nothing is written, and the build stops. The stock system passes unmoved.
++**The gate.** The generator measures every pair of roles the elements use, in both themes: text on surface, raised and fill; the edge of a control, 3:1; the accent on surface, fill and its tint; the text on the accent; the quieter text on that tint; the ink, and the text on it, under the pointer too; danger, ok and warn. The pairs and the ratios they owe are in `src/color.ts`. A brand role that falls short moves along the ramp, darker in light and lighter in dark, a step at a time, and the generator says how far; a theme that cannot hold is refused, with every pair named, nothing is written, and the build stops. A pale brand's tint is too light in dark for the quieter words on it, and goes one step darker. The stock system passes unmoved. The build then measures the same pairs once more on the colours the app ends with, after its own files, or on a resolver of its own, in light and in dark. There it moves nothing, since a colour the app wrote is the app's word: a pair that falls short stops the build before the stylesheet, with the context, both roles, the files that set them, the ratio and what is owed.
+ 
+ ### Typography
+ 
+diff --git a/src/color.ts b/src/color.ts
+index 599ce4e..348b811 100644
+--- a/src/color.ts
++++ b/src/color.ts
+@@ -65,17 +65,24 @@ export const pairs: { role: string; on: string; owes: number }[] = [
+   { role: 'accent', on: 'fill', owes: 4.5 },
+   { role: 'accentStrong', on: 'surface', owes: 4.5 },
+   { role: 'onAccent', on: 'accent', owes: 4.5 },
++  { role: 'onAccent', on: 'accentStrong', owes: 4.5 },
++  { role: 'onAccent', on: 'accentDeep', owes: 4.5 },
+   // The main action: the ink is its ground, the text on it, and the ink under the pointer; the ink is also a control's
+   // boundary against the page.
+   { role: 'onInk', on: 'ink', owes: 4.5 },
+   { role: 'onInk', on: 'inkStrong', owes: 4.5 },
+   { role: 'ink', on: 'surface', owes: 3 },
+-  // The focus ring, drawn inside a menu item on the raised menu, on the sunk ground while the item is under the
+-  // pointer, and on the deep fill inside a menu item or a chip's remove button while it is pressed.
+-  { role: 'accent', on: 'raised', owes: 3 },
++  // A link on a card, at rest and under the pointer. The first is also the focus ring inside a menu item.
++  { role: 'accent', on: 'raised', owes: 4.5 },
++  { role: 'accentStrong', on: 'raised', owes: 4.5 },
++  // The focus ring inside a menu item: on the sunk ground while the item is under the pointer, and on the deep fill
++  // inside a menu item or a chip's remove button while it is pressed.
+   { role: 'accent', on: 'sunk', owes: 3 },
+   { role: 'accent', on: 'fillDeep', owes: 3 },
+   { role: 'text.1', on: 'accentTint', owes: 4.5 },
++  // The quieter words of a checked choice, and a tag or code in a selected row; a face with nobody's picture.
++  { role: 'text.2', on: 'accentTint', owes: 4.5 },
++  { role: 'accentDeep', on: 'accentTint', owes: 4.5 },
+   { role: 'accent', on: 'accentTint', owes: 4.5 },
+   { role: 'accentStrong', on: 'accentTint', owes: 4.5 },
+   { role: 'danger', on: 'surface', owes: 4.5 },
+@@ -96,12 +103,15 @@ export const pairs: { role: string; on: string; owes: number }[] = [
+   { role: 'warn', on: 'surface', owes: 4.5 },
+ ];
+ 
+-/** The pairs of a theme, `role -> hex`, that fall under their ratio: a line of words for each. */
+-export function failures(theme: Record<string, string>): string[] {
++/**
++ * The pairs of a theme, `role -> hex`, that fall under their ratio: a line of words for each. `source` may say after a
++ * role's colour where it comes from.
++ */
++export function failures(theme: Record<string, string>, source: (role: string) => string = () => ''): string[] {
+   return pairs.flatMap(({ role, on, owes }) => {
+     const missing = [role, on].filter((name) => !theme[name]);
+     if (missing.length) return [`${role} on ${on}: the theme has no colour for ${missing.join(' or ')}`];
+     const ratio = contrast(theme[role], theme[on]);
+-    return ratio < owes ? [`${role} ${theme[role]} on ${on} ${theme[on]}: ${ratio.toFixed(2)}, owes ${owes}`] : [];
++    return ratio < owes ? [`${role} ${theme[role]}${source(role)} on ${on} ${theme[on]}${source(on)}: ${ratio.toFixed(2)}, owes ${owes}`] : [];
+   });
+ }
+diff --git a/test/config.test.ts b/test/config.test.ts
+index e25ea50..60ff532 100644
+--- a/test/config.test.ts
++++ b/test/config.test.ts
+@@ -109,6 +109,32 @@ test('the written document loads, and an app\'s radius and icon family win with
+   assert.ok(readFileSync(path, 'utf8').startsWith('{"description":"Written by insufferable build'));
+ });
+ 
++test('the colours an app ends with are measured: one that breaks a pair stops the build, with its scheme, its file and what is owed', async () => {
++  const text = (value: unknown) => JSON.stringify({ ins: { color: { text: { 1: { $value: value } } } } });
++  const theme = { brand: { hue: 250 }, neutral: { hue: 80, chroma: 0.005 } };
++  const build = (config: object, value: unknown) => {
++    const dir = folder();
++    writeFileSync(join(dir, 'ours.json'), text(value));
++    return { dir, built: buildApp(withConfig(config, dir)) };
++  };
++  const short = build({ theme, dark: ['ours.json'] }, '{ins.color.surface}');
++  await assert.rejects(short.built, (error: Error) => /dark: text\.1 #\w+ \(ours\.json\) on surface #\w+: 1\.00, owes 4\.5/.test(error.message) && !error.message.includes('light: '));
++  assert.ok(!existsSync(join(short.dir, 'insufferable.css')));
++  await assert.rejects(build({ dark: ['ours.json'] }, { colorSpace: 'srgb', components: [1, 1, 1], alpha: 0.9 }).built, /text\.1 \(ours\.json\) is see-through/);
++  await build({ theme, light: ['ours.json'] }, { colorSpace: 'oklch', components: [0.2, 0.02, 80] }).built;
++
++  // The role is ours and its step of the palette is the app's: the file is named all the same.
++  const step = folder();
++  writeFileSync(join(step, 'step.json'), JSON.stringify({ palette: { brand: { 600: { $value: { colorSpace: 'srgb', components: [0.8, 0.8, 0.8] } } } } }));
++  await assert.rejects(buildApp(withConfig({ theme, tokens: ['step.json'] }, step)), /light: accent #cccccc \(step\.json\) on surface/);
++
++  // A resolver of the app's own meets no generator, and is measured all the same.
++  const own = folder();
++  writeFileSync(join(own, 'ours.json'), text('{ins.color.surface}'));
++  writeFileSync(join(own, 'my.resolver.json'), JSON.stringify(composeResolver({ prefix: 'quince', light: ['ours.json'] }, own, own, CHECKOUT)));
++  await assert.rejects(buildApp(withConfig({ resolver: 'my.resolver.json' }, own)), /light: text\.1 #\w+ \(ours\.json\) on surface/);
++});
++
+ test('a config builds whole, and a token path the system does not define stops the build before the stylesheet', async () => {
+   const dir = folder();
+   writeFileSync(join(dir, 'shape.tokens.json'), JSON.stringify({ ins: { radius: { 1: { $value: { value: 0, unit: 'px' } } } } }));
+diff --git a/test/theme.test.ts b/test/theme.test.ts
+index c3845a5..3453033 100644
+--- a/test/theme.test.ts
++++ b/test/theme.test.ts
+@@ -18,7 +18,7 @@ test('an OKLCH colour becomes its hex, and a colour outside the gamut loses chro
+ });
+ 
+ test('the gate names a pair that falls short, and none that holds', () => {
+-  const theme = { 'text.1': '#000000', 'text.2': '#777777', surface: '#ffffff', raised: '#ffffff', fill: '#ffffff', fillDeep: '#ffffff', sunk: '#ffffff', pasteboard: '#ffffff', okTint: '#ffffff', lineStrong: '#777777', accent: '#000000', accentStrong: '#000000', onAccent: '#ffffff', ink: '#000000', inkStrong: '#000000', onInk: '#ffffff', accentTint: '#ffffff', danger: '#000000', dangerTint: '#ffffff', ok: '#000000', warn: '#000000', warnTint: '#ffffff' };
++  const theme = { 'text.1': '#000000', 'text.2': '#777777', surface: '#ffffff', raised: '#ffffff', fill: '#ffffff', fillDeep: '#ffffff', sunk: '#ffffff', pasteboard: '#ffffff', okTint: '#ffffff', lineStrong: '#777777', accent: '#000000', accentStrong: '#000000', accentDeep: '#000000', onAccent: '#ffffff', ink: '#000000', inkStrong: '#000000', onInk: '#ffffff', accentTint: '#ffffff', danger: '#000000', dangerTint: '#ffffff', ok: '#000000', warn: '#000000', warnTint: '#ffffff' };
+   const short = failures(theme);
+   assert.ok(short.length > 0 && short.every((line) => line.startsWith('text.2')), short.join('\n'));
+   assert.deepEqual(failures({ ...theme, 'text.2': '#000000' }), []);
+@@ -34,7 +34,9 @@ const config = (brand: object) => {
+ 
+ test('the generator writes a theme that holds its contrast, and moves a brand role along the ramp when it must', () => {
+   assert.deepEqual(generateTheme(config({ hue: 250, lock: '#0a6fb8' })).moved, []);
+-  assert.ok(generateTheme(config({ hue: 95, lock: '#ffe066' })).moved.some((line) => line.startsWith('light')));
++  const { moved } = generateTheme(config({ hue: 95, lock: '#ffe066' }));
++  assert.ok(moved.some((line) => line.startsWith('light: the accent moved')), moved.join('\n'));
++  assert.ok(moved.some((line) => line.startsWith('dark: the accent\'s tint moved')), moved.join('\n'));
+ });
+ 
+ test('the generator takes the theme object as well as a path, and writes the four files into the folder it is given', () => {

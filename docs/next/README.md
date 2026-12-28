@@ -16,7 +16,11 @@ A plan for the sessions after [The page that is already finished](../essays/the-
 
 The map, recipes and element questions here give the first workers something to challenge. They are a start on the research. A link to a pattern proves neither that the pattern fits nor that the implementation passes. This directory proposes work. It makes no ruling, including on the five suggestions at the end of the earlier essay.
 
-## Open the next session here
+## Where to resume
+
+As of 28 December 2026 the [study](../../specs/006-next-key/README.md) has completed Phases 1 and 2. Read the [fifteen rulings](../../decisions.md#the-next-key-fifteen-rulings) and [the review before Phase 3](../../specs/006-next-key/reviews/5-before-phase-3.md). The [theme contract](3-theme.md) is next, and [written for colours](../../specs/006-next-key/theme.md), with [two rulings of its own](../../decisions.md#the-colours-an-app-ends-with-two-rulings). Use [the study’s tasks](../../specs/006-next-key/tasks.md) for the actual pilots and waves.
+
+## The original brief for Phase 1
 
 > Read the essay and the first phase in this folder, the [principles and contract](../../specs.md#principles) and, where present, the local Spec Kit constitution in `.specify/memory/constitution.md`. Record the revision you find and what changed since this plan. Take the integrator's seat. Begin with the map. Give separate readers the families in the map, then have another reader try to get by with less. Return one account of the tasks, the recipes, the evidence and the questions that would change public HTML. Stay in research until that account stands up. Do not start a component rewrite from a row in a table here.
 

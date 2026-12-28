@@ -1,0 +1,49 @@
+diff --git a/src/components/calendar.ts b/src/components/calendar.ts
+index 9e724fb..b2bd3ae 100644
+--- a/src/components/calendar.ts
++++ b/src/components/calendar.ts
+@@ -66,6 +66,8 @@ export class InsCalendar extends HTMLElement {
+ 
+   /** The date that has the tab stop: the one the person last reached. */
+   #focus = '';
++  /** The heading's name, which the grid is named by: a free one, kept from month to month. */
++  #title = '';
+ 
+   connectedCallback() {
+     if (!this.id) this.id = freeId(this, 'ins-calendar');
+@@ -76,6 +78,8 @@ export class InsCalendar extends HTMLElement {
+   }
+ 
+   disconnectedCallback() {
++    // The next tree may have the name already.
++    this.#title = '';
+     this.removeEventListener('command', this.#onCommand);
+     this.removeEventListener('keydown', this.#onKeydown);
+     this.removeEventListener('focusin', this.#onFocusin);
+@@ -148,7 +152,8 @@ export class InsCalendar extends HTMLElement {
+ 
+     const heading = document.createElement('header');
+     const name = document.createElement('h2');
+-    name.id = `${this.id}-title`;
++    this.#title ||= freeId(this, 'ins-calendar-title');
++    name.id = this.#title;
+     name.setAttribute('aria-live', 'polite');
+     name.textContent = title.format(at(`${month}-01`));
+     heading.append(
+diff --git a/src/components/combobox.ts b/src/components/combobox.ts
+index 37b9fea..1b27c17 100644
+--- a/src/components/combobox.ts
++++ b/src/components/combobox.ts
+@@ -185,10 +185,10 @@ export class InsCombobox extends HTMLElement {
+     this.#shown = this.#unfiltered ? texts.map((_, index) => index) : matches(input.value, texts);
+     this.#active = -1;
+     this.#list.replaceChildren(
+-      ...this.#shown.map((index, position) => {
++      ...this.#shown.map((index) => {
+         const choice = this.#choices[index];
+         const item = document.createElement('li');
+-        item.id = `${this.#list.id}-option-${position}`;
++        item.id = freeId(this, 'ins-combobox-option');
+         item.setAttribute('role', 'option');
+         item.textContent = choice.text;
+         if (choice.disabled) item.setAttribute('aria-disabled', 'true');

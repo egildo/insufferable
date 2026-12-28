@@ -182,15 +182,15 @@ index e3d9912..0a5ff0e 100644
      if (this.#open) this.hidePopover();
    };
 diff --git a/src/components/toolbar.md b/src/components/toolbar.md
-index 8a1540d..b1a7f5e 100644
+index 506c78a..762bcc2 100644
 --- a/src/components/toolbar.md
 +++ b/src/components/toolbar.md
 @@ -16,7 +16,7 @@ Its page is [`dev/toolbar.html`](../../dev/toolbar.html), which links back here.
  
  - **On itself:** `role="toolbar"`, and an `id`, `ins-toolbar-` and a number, when it has none.
  - **On each toggle button and each disclosure button,** a button that is its direct child: `commandfor`, naming the toolbar, unless the button names its own target; and `command`, `--press` for a toggle button and `--expand` for a disclosure button, unless the button names its own command; and `type="button"`, unless it has a `type`, since inside a form a button with a command and no type does nothing. An attribute the app wrote stands, so a button pointed elsewhere sends its command there, and the toolbar's default does not run for it. A `commandfor` a toolbar wrote is its own: a button moved into another toolbar is pointed at that one.
--- **On every button:** the roving `tabindex`, `0` on the button that holds the tab stop and `-1` on the others. The stop is the button last focused, and stays there if that one becomes `aria-disabled`. When it is gone, `disabled` or `hidden`, the stop goes to the first enabled button, or, if none is enabled, to the first that is only `aria-disabled`, so that Tab still finds the toolbar.
-+- **On every button:** the roving `tabindex`, `0` on the button that holds the tab stop and `-1` on the others. The stop is the button last focused, and stays there if that one becomes `aria-disabled`. When it is gone, `disabled` or `hidden`, the stop goes to the first button that is neither.
+-- **On every button:** the roving `tabindex`, `0` on the button that holds the tab stop and `-1` on the others. The stop is the button last focused, the one in focus when the script arrives included, and stays there if that one becomes `aria-disabled`. When it is gone, `disabled` or `hidden`, the stop goes to the first enabled button, or, if none is enabled, to the first that is only `aria-disabled`, so that Tab still finds the toolbar.
++- **On every button:** the roving `tabindex`, `0` on the button that holds the tab stop and `-1` on the others. The stop is the button last focused, the one in focus when the script arrives included, and stays there if that one becomes `aria-disabled`. When it is gone, `disabled` or `hidden`, the stop goes to the first button that is neither.
  - **On the element a disclosure button names:** `hidden` while the button's `aria-expanded` is not `"true"`, taken away while it is. A popover is shown and hidden instead, by `showPopover()`, with the button as its source, and `hidePopover()`; its `hidden` is taken away.
  - **On the button, in its default:** `aria-pressed` or `aria-expanded`, turned over. When the platform closes a popover a disclosure button names, by Escape or a click outside, it writes `aria-expanded="false"` on every button of the toolbar that names it, and `"true"` when the popover opens.
  
@@ -219,7 +219,7 @@ index 8a1540d..b1a7f5e 100644
  - **Enter and Space** are the button's own: they press the focused button, which sends its command.
  
 diff --git a/src/components/toolbar.ts b/src/components/toolbar.ts
-index ec56126..4dee1a1 100644
+index bba011e..aacbde5 100644
 --- a/src/components/toolbar.ts
 +++ b/src/components/toolbar.ts
 @@ -13,8 +13,8 @@
@@ -255,7 +255,7 @@ index ec56126..4dee1a1 100644
      this.addEventListener('keydown', this.#onKeydown);
      this.addEventListener('focusin', this.#onFocusin);
      this.#observer.observe(this, {
-@@ -79,6 +80,7 @@ export class InsToolbar extends HTMLElement {
+@@ -82,6 +83,7 @@ export class InsToolbar extends HTMLElement {
  
    disconnectedCallback() {
      this.removeEventListener('command', this.#onCommand);
@@ -263,7 +263,7 @@ index ec56126..4dee1a1 100644
      this.removeEventListener('keydown', this.#onKeydown);
      this.removeEventListener('focusin', this.#onFocusin);
      this.#observer.disconnect();
-@@ -93,7 +95,7 @@ export class InsToolbar extends HTMLElement {
+@@ -96,7 +98,7 @@ export class InsToolbar extends HTMLElement {
      set(this, 'role', 'toolbar');
      const buttons = this.#buttons;
      if (!this.#stop || !buttons.includes(this.#stop) || !isReachable(this.#stop)) {
@@ -272,7 +272,7 @@ index ec56126..4dee1a1 100644
      }
      for (const button of buttons) {
        const kind = this.#kindOf(button);
-@@ -156,6 +158,16 @@ export class InsToolbar extends HTMLElement {
+@@ -159,6 +161,16 @@ export class InsToolbar extends HTMLElement {
      return id ? (this.getRootNode() as Document | ShadowRoot).getElementById(id) : null;
    }
  
@@ -289,7 +289,7 @@ index ec56126..4dee1a1 100644
    #onCommand = (event: Event) => {
      const { command, source } = event as CommandEvent;
      if (event.defaultPrevented) return;
-@@ -172,7 +184,7 @@ export class InsToolbar extends HTMLElement {
+@@ -175,7 +187,7 @@ export class InsToolbar extends HTMLElement {
      const current = buttons.indexOf(event.target as HTMLButtonElement);
      if (current < 0) return;
      const vertical = this.getAttribute('aria-orientation') === 'vertical';
