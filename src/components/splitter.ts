@@ -25,7 +25,7 @@
  * Light DOM, as every element.
  */
 
-import { splitterValue } from '../keys.ts';
+import { notOurs, splitterValue } from '../keys.ts';
 
 /** Sets an attribute only when it differs, so the observer does not hear the element's own writes twice. */
 function set(element: Element, name: string, value: string) {
@@ -36,7 +36,7 @@ export class InsSplitter extends HTMLElement {
   #observer = new MutationObserver(() => this.#sync());
   /** The value Enter restores after a collapse. */
   #restore = 50;
-  #drag: { x: number; width: number; onLeft: boolean } | null = null;
+  #drag: { from: number; x: number; width: number; onLeft: boolean } | null = null;
 
   connectedCallback() {
     this.addEventListener('keydown', this.#onKeydown);
@@ -70,6 +70,8 @@ export class InsSplitter extends HTMLElement {
 
   set value(value: number) {
     set(this, 'aria-valuenow', String(Math.round(Math.min(100, Math.max(0, value)))));
+    // Sized at once: the observer would size the pane only after whoever hears the `input` that follows has read it.
+    if (this.isConnected) this.#sync();
   }
 
   get #pane() {
@@ -128,6 +130,7 @@ export class InsSplitter extends HTMLElement {
   }
 
   #onKeydown = (event: KeyboardEvent) => {
+    if (notOurs(event)) return;
     const value = this.value;
     const next = splitterValue(event.key, value, this.#paneOnLeft, this.#restore);
     if (next === null) return;
@@ -140,7 +143,7 @@ export class InsSplitter extends HTMLElement {
     const pane = this.#pane;
     if (!pane || event.button !== 0) return;
     this.setPointerCapture(event.pointerId);
-    this.#drag = { x: event.clientX, width: pane.getBoundingClientRect().width, onLeft: this.#paneOnLeft };
+    this.#drag = { from: this.value, x: event.clientX, width: pane.getBoundingClientRect().width, onLeft: this.#paneOnLeft };
   };
 
   #onPointermove = (event: PointerEvent) => {
@@ -151,9 +154,11 @@ export class InsSplitter extends HTMLElement {
 
   #onPointerup = (event: PointerEvent) => {
     if (!this.#drag) return;
+    const { from } = this.#drag;
     this.#drag = null;
     if (this.hasPointerCapture(event.pointerId)) this.releasePointerCapture(event.pointerId);
-    this.dispatchEvent(new Event('change', { bubbles: true }));
+    // As a range input: a press that left the value where it was has settled nothing.
+    if (this.value !== from) this.dispatchEvent(new Event('change', { bubbles: true }));
   };
 }
 

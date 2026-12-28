@@ -155,24 +155,18 @@ The same row. The stylesheet draws it, the sign on its reset included, and no sc
     <label for="weight">font-weight</label>
     <select id="weight" name="font-weight" aria-describedby="weight-source"><option>400</option><option selected>700</option></select>
     <button type="button" class="plain" aria-label="Reset font-weight" disabled><insufferable-icon name="restore"></insufferable-icon></button>
-    <small id="weight-source">unticked: 700 from <code>.name</code></small>
+    <p id="weight-source"><small>unticked: 700 from <code>.name</code></small></p>
   </div>
 </fieldset>
 ```
 
-The kit has no place for the last line. Until it does, the page adds one rule:
+The last line is a `<p>` after the reset. The kit gives it a line of its own under the value, and leaves a `small` where it is, since that may be a unit beside the value.
 
-```css
-div.property > small { grid-column: 3 / -1 }
-```
+Without that line there is no good place for the words. Last in the row, they fell under the mark and widened that column for every row. Before the reset, they squeezed the value from 144 to 26 px in a 320 px window. With it they stand under the value, and nothing overflowed from 280 to 480 px. A long name squeezes the value with or without them: beside `text-decoration-thickness` it keeps [35 px of the 144](../probes/recipe-whose-value-break-kit.mjs).
 
-The rule moves every `small` in the row, a unit beside the value too. If you write units that way, put these words in a `<p>` and aim the rule at that, as [the plan for the kit](../elements/panes.md#properties) does.
+A value that is only read is an `output` in a row with no mark, and lines up with the others.
 
-Without the rule there is no good place for the words. Last in the row, they fall under the mark and widen that column for every row. Before the reset, they squeeze the value from 144 to 26 px in a 320 px window. With it they stand under the value, and nothing overflowed from 280 to 480 px. A long name squeezes the value with or without them: beside `text-decoration-thickness` it keeps [35 px of the 144](../probes/recipe-whose-value-break-kit.mjs).
-
-A read value has no good row either: its name falls in the mark's column. Put the `dl` before the fieldset.
-
-When the notice of a conflict joins the source, `aria-describedby` holds two ids, and a script must add and remove its own id only. The one in [`dev/properties.html`](../../../dev/properties.html) reads the attribute as a single id, and then *Take theirs* does nothing.
+When the notice of a conflict joins the source, `aria-describedby` holds two ids, and a script must add and remove its own id only. The one in [`dev/properties.html`](../../../dev/properties.html) takes out the notice's id alone.
 
 ## The proof
 

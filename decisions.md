@@ -672,6 +672,8 @@ Thirteen tests pass. In the built-in browser at 1400 by 860, on `dev/shell.html`
 ## The narrow shell
 
 > **Ruled 30 October 2026:** an element, `ins-shell`, that makes the side panes popovers below a width. Built the same day. Its spec is in specs.md, under Shell.
+>
+> **Amended 27 December 2026,** in [the next key](#the-next-key-fifteen-rulings): the pane that holds the focus does not close. It opens over the main pane, so that nothing typed is lost. The others close as before.
 
 ### The ruling
 
@@ -933,6 +935,8 @@ In the built-in browser, light and dark: the seven demo pages; the slider moved 
 ## The combobox
 
 > **Ruled 31 October 2026,** as proposed: an element over the platform's `<input list>` and `<datalist>`, free-form values, and no words of its own. Built the same day.
+>
+> **Amended 27 December 2026,** in [the next key](#the-next-key-fifteen-rulings): Escape closes the list and nothing more. A second press no longer empties the field.
 
 ### What was considered
 

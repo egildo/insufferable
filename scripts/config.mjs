@@ -12,7 +12,7 @@ import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validPrefix } from '../dist/elements.js';
-import { loadSystem, writeCss } from './build.mjs';
+import { loadSystem, MARKS, writeCss } from './build.mjs';
 import { checkContrast, checkOverrides } from './check.mjs';
 import { iconSource, validIconName } from './icons.mjs';
 import { generateTheme } from './theme.mjs';
@@ -104,8 +104,9 @@ export function readConfig(path) {
   if (config.resolver !== undefined && !existsSync(resolve(dir, config.resolver))) {
     throw new Error(`The file ${say(config.resolver)} in "resolver" is not there: ${resolve(dir, config.resolver)}`);
   }
-  // iconSource throws naming the icon when neither the app's folder, ours nor Tabler's outline set has it.
-  for (const name of config.icons ?? []) iconSource(name, [join(dir, 'icons')]);
+  // iconSource throws naming the icon when neither the app's folder, ours nor Tabler's outline set has it, or when a
+  // drawing is off the grid. Our own five are asked too, since the app may draw one of them itself.
+  if (config.icons) for (const name of [...config.icons, ...MARKS]) iconSource(name, [join(dir, 'icons')]);
 
   return { config, dir };
 }
@@ -181,5 +182,5 @@ export async function buildApp(configPath) {
   const loaded = await loadSystem(resolver);
   checkOverrides(loaded.load.origins, join(packageDir, 'tokens'), config.theme ? [join(dir, 'theme', 'palette.tokens.json')] : []);
   checkContrast(loaded, [join(packageDir, 'tokens'), ...(config.theme ? [join(dir, 'theme')] : [])], dir);
-  return [await writeCss(resolver, out), ...moved].join('\n');
+  return [await writeCss(resolver, out, config.resolver ? undefined : dir), ...moved].join('\n');
 }

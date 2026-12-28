@@ -105,7 +105,7 @@ A tooltip is never where a person learns something they need: the control keeps 
 
 **Things that hold things.** A `section.card` is a surface with a hairline. A `section.empty` is a place with nothing in it yet, dashed. A `div.skeleton` stands where content will be, hidden from assistive technology, inside a region that says `aria-busy="true"`, and a sentence outside the region says what is waited for. An `insufferable-shell` is an application: a dock, side panes, a main pane, each pane a landmark, a splitter between two of them, and below a width the side panes open over the main one as popovers.
 
-**Small things beside a name.** None of these has a script or a command. A `small.tag` is a kind beside a name, "String", in small capitals; it is not a control, and a tag that does something is a button. A `small.status` is a mark, `ok`, `warn`, `danger`, `off` or `new`, each with a shape as well as a colour; its word is read by assistive technology and not shown, so a page that wants the word seen writes it beside. A count is the platform's `data` after a control's name, `<button>Messages <data value="3">3</data></button>`: it keeps the control's colour, and its figures are tabular, so a count that changes does not move the name. A key is the native `kbd`, drawn as a keycap; a chord is a `kbd` that holds one `kbd` per key, and only the keys inside are drawn.
+**Small things beside a name.** None of these has a script or a command. A `small.tag` is a kind beside a name, "String", in small capitals; it is not a control, and a tag that does something is a button. A `small.status` is a mark, `ok`, `warn`, `danger`, `off` or `new`, each with a shape as well as a colour; its word is read by assistive technology and not shown, so a page that wants the word seen writes it beside. A count is the platform's `data` after a name, in a control or in a pane's heading, `<button>Messages <data value="3">3</data></button>`: it keeps the colour around it, and its figures are tabular, so a count that changes does not move the name. A key is the native `kbd`, drawn as a keycap; a chord is a `kbd` that holds one `kbd` per key, and only the keys inside are drawn.
 
 **A row of controls.** An `insufferable-toolbar` holds buttons and gives them one tab stop, which the arrows move along. A button in it with `aria-pressed` is a toggle and sends `--press`; one with `aria-expanded` and `aria-controls` shows and hides what it names and sends `--expand`; any other is left as it is. Moving along the toolbar presses nothing.
 
@@ -114,7 +114,7 @@ A tooltip is never where a person learns something they need: the control keeps 
 **Composing.** Elements compose because none of them owns anything:
 
 - **A tag input** is `ul.chips` beside an `insufferable-combobox`. The combobox's `change` adds a chip; the chip's `--remove` takes it away. The app owns the list.
-- **An inspector** is `fieldset.properties`, its rows sharing one grid, each row a mark, a label, a field, a unit and a reset; a conflict is a callout in the row with two buttons that send `--accept` and `--dismiss`.
+- **An inspector** is `fieldset.properties`, its rows sharing one grid, each row a label and a value, with a mark, a unit, a reset and the words that say where the value comes from where it has them; a conflict is a callout in the row with two buttons that send `--accept` and `--dismiss`.
 - **A master–detail** is a shell with a tree in a side pane and the document in the main pane. The tree's `--select` sets what the main pane shows; the dock's `--expand` opens and closes the panes.
 - **A wizard** is a dialog whose body swaps and whose footer's buttons are the steps; the kit does not build it, because a wizard's state is the app's and nothing in it needs a keyboard of its own.
 
@@ -277,7 +277,7 @@ Two things to notice. The selected option is the accent with the text on it, and
 
 Listed under `tokens` in the config, it comes out as `--quince-listbox-max-height`, in rem, and FigCraft reads it with the rest. A token path under `ins` that the system does not define stops the build on purpose: the group is ours to name, yours is yours, and a typo in an override would otherwise become a custom property nothing reads.
 
-**Seventh, your icons.** Name them in the config, Tabler's by Tabler's names and your own as `icons/<name>.svg` beside it, and the build cuts them into your font under your prefix. `<quince-icon name="quince-mark">` then draws as any icon does, and the icon element warns against your list, not ours.
+**Seventh, your icons.** Name them in the config, Tabler's by Tabler's names and your own as `icons/<name>.svg` beside it, and the build cuts them into your font under your prefix. `<quince-icon name="quince-mark">` then draws as any icon does, and the icon element warns against your list, with the five that our elements draw.
 
 **What to put in a test.** Not the element: the functions. The kit tests `nextIndex`, `typeAhead`, `treeAction`, `moveDay` and the rest as pure functions with no DOM, and an element that routes every key through such a function has little left to be wrong. If your element needs a rule of its own, write it as a function first and test that.
 

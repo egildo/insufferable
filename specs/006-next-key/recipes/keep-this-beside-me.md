@@ -242,18 +242,18 @@ A plain skip link also overwrites the address after the `#`, where tabularius an
 
 ### The window narrows while someone types
 
-This is a change to the kit, ruled on 27 December and not built yet. Below 987 px the shell closes every side pane, so that none covers the document unasked. The [ruling](../../../decisions.md#the-narrow-shell) assumes that the person is in the document. If they are typing in the pane, their next letters go nowhere.
+The kit does this since the third wave of phase 3, as ruled on 27 December. Below 987 px the shell closed every side pane, so that none covered the document unasked. The [ruling](../../../decisions.md#the-narrow-shell) assumed that the person is in the document. If they were typing in the pane, their next letters went nowhere.
 
 | The pane that holds the focus | Next letters | Cost |
 | --- | --- | --- |
-| closes, as shipped | lost | they must notice, reopen it and find the field |
+| closes, as it did | lost | they must notice, reopen it and find the field |
 | **opens over the document at once** | kept | at 900 px it covers 322 of the document's 714 px, and shades the rest. One Escape uncovers it |
 | the same, but only its button closes it | kept | it stays in the way until they find the button |
 | stays in the row until they leave it | kept | at 600 px the document is 79 px wide. It moves when they press in it, so the first click can miss its button |
 
-I recommend the second, with one addition. The platform sends Escape back to whatever had the focus at the opening. Here that is the field, which has just been hidden, so the shell must send the focus to the dock's button. Widening again leaves the person in the field. Today a pane opened by its button loses the field then, in Chromium and Firefox. If the focus is in the document, nothing changes. All of it was observed on [an altered copy](../probes/recipe-keep-this-beside-me-lead-shell.mjs), fifteen lines longer than the built `shell.js`. One flaw is left: a pane opened by its button still sends `change` on the half-written word when the window widens, as it does today in Chromium and Firefox.
+The second was built, with one addition. The platform sends Escape back to whatever had the focus at the opening. Here that is the field, which has just been hidden, so the shell must send the focus to the dock's button. Widening again leaves the person in the field. A pane opened by its button lost the field then, in Chromium and Firefox. If the focus is in the document, nothing changes. All of it was observed first on [an altered copy](../probes/recipe-keep-this-beside-me-lead-shell.mjs), fifteen lines longer than the built `shell.js`. One flaw was left there: a pane opened by its button still sent `change` on the half-written word when the window widens, in Chromium and Firefox.
 
-**A separate repair, of one line.** In WebKit the shell sometimes stayed narrow after the window had widened. It remembers “narrow” in its custom states, and the WebKit we ran forgets such a set when nothing keeps it. Kept in a field, it forgot nothing ([observed](../probes/recipe-keep-this-beside-me-lead-states.mjs)). Installed Safari is unknown.
+**A separate repair, of one line.** In WebKit the shell sometimes stayed narrow after the window had widened, until the kit kept its states in a field. It remembers “narrow” in its custom states, and the WebKit we ran forgets such a set when nothing keeps it. Kept in a field, it forgot nothing ([observed](../probes/recipe-keep-this-beside-me-lead-states.mjs)). Installed Safari is unknown.
 
 ## Put away, or thrown away
 

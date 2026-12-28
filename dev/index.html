@@ -350,7 +350,7 @@
 
   <section id="combobox">
     <h3><a href="combobox.html">Combobox</a></h3>
-    <insufferable-combobox results="{n} results" empty="No matches">
+    <insufferable-combobox results="Results: {n}">
       <label>Variety <input list="variety" name="variety" placeholder="Champion"></label>
       <datalist id="variety">
         <option value="Champion">
@@ -407,7 +407,7 @@
     <div class="stack">
       <label>Upload, 40% <progress value="40" max="100"></progress></label>
       <label>Waiting for the server <progress></progress></label>
-      <p class="row"><progress class="spinner" aria-label="Loading"></progress> Loading the pantry</p>
+      <p class="row"><progress class="spinner" aria-hidden="true"></progress> Reading the pantry</p>
     </div>
   </section>
 

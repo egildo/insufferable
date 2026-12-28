@@ -8,7 +8,7 @@
  *
  * The markup is native: an `<input>` that names a `<datalist>`, inside the element.
  *
- *   <insufferable-combobox results="{n} results" empty="No matches">
+ *   <insufferable-combobox results="Results: {n}">
  *     <label>Fruit <input list="fruit" name="fruit"></label>
  *     <datalist id="fruit"><option value="Apple"><option value="Pear"></datalist>
  *   </insufferable-combobox>
@@ -22,7 +22,7 @@
  * and the element follows. `results` is the phrase announced as the list
  * changes, `{n}` for the number, and `empty` the line shown when nothing
  * matches. They are the app's words: with none, nothing is announced and an empty
- * list is not shown. A datalist option that is `disabled` cannot be chosen.
+ * list is not shown. A datalist option that is `disabled` is shown, and cannot be chosen.
  *
  * Events out, as the platform's own text field sends them: `input` while the
  * person types, and `input` then `change` when an option is chosen, with the
@@ -31,8 +31,8 @@
  *
  * The keyboard: Down and Up open the list and move the active option, and wrap;
  * Alt with an arrow opens or closes it without moving; Enter chooses the active
- * option, and is the form's when there is none; Escape closes the list, then
- * empties the field; Tab closes it and moves on. Home, End and the caret are
+ * option; with none it closes the list and is still the form's; Escape closes an open list and
+ * is otherwise not the element's; Tab closes it and moves on. Home, End and the caret are
  * the field's.
  *
  * It writes: on the field `role="combobox"`, `aria-autocomplete="list"`,
@@ -43,7 +43,7 @@
  * Light DOM, as every element.
  */
 
-import { comboboxAction, matches } from '../keys.ts';
+import { comboboxAction, matches, notOurs } from '../keys.ts';
 
 let count = 0;
 
@@ -77,6 +77,8 @@ export class InsCombobox extends HTMLElement {
   /** The choices shown now, as indexes into `#choices`. */
   #shown: number[] = [];
   #active = -1;
+  /** True when the app has taken away the option a key had reached: the next Enter does nothing but close. */
+  #gone = false;
   /** True while the element itself writes the field's value, so that its own `input` is not heard as typing. */
   #writing = false;
 
@@ -101,6 +103,9 @@ export class InsCombobox extends HTMLElement {
     this.removeEventListener('focusout', this.#onFocusout);
     this.#observer.disconnect();
     this.#datalistObserver.disconnect();
+    // Forgotten, so that an element put back elsewhere listens to its datalist again.
+    this.#datalist = null;
+    this.#choices = [];
     this.#close();
     // Without the element, the field is the platform's again.
     if (this.#input && this.#listId) this.#input.setAttribute('list', this.#listId);
@@ -108,10 +113,29 @@ export class InsCombobox extends HTMLElement {
     this.#status.remove();
   }
 
-  #datalistObserver = new MutationObserver(() => {
+  #datalistObserver = new MutationObserver(() => this.#follow());
+
+  /**
+   * Reads the datalist again, whether its options changed or another came in its place. While the list is open it is
+   * drawn again, and the option a key had reached stays reached if it is still there to choose.
+   */
+  #follow() {
+    const was = this.#choices[this.#shown[this.#active]];
     this.#read();
-    if (this.#isOpen) this.#render();
-  });
+    // A shut list is drawn again when it opens. Until then nothing is shown, so no index outlives its choice.
+    if (!this.#isOpen) {
+      this.#shown = [];
+      return;
+    }
+    this.#render();
+    if (!was) return;
+    this.#active = this.#shown.findIndex((index) => {
+      const choice = this.#choices[index];
+      return !choice.disabled && choice.value === was.value && choice.text === was.text;
+    });
+    this.#gone = this.#active < 0;
+    this.#mark();
+  }
 
   get #isOpen() {
     return this.#list.matches(':popover-open');
@@ -132,10 +156,12 @@ export class InsCombobox extends HTMLElement {
       input.removeAttribute('list');
     }
     const datalist = this.#listId ? (this.getRootNode() as Document | ShadowRoot).getElementById(this.#listId) : null;
-    if (datalist instanceof HTMLDataListElement && datalist !== this.#datalist) {
+    const source = datalist instanceof HTMLDataListElement ? datalist : null;
+    if (source !== this.#datalist) {
       this.#datalistObserver.disconnect();
-      this.#datalist = datalist;
-      this.#datalistObserver.observe(datalist, { childList: true, subtree: true, characterData: true, attributes: true });
+      this.#datalist = source;
+      if (source) this.#datalistObserver.observe(source, { childList: true, subtree: true, characterData: true, attributes: true });
+      this.#follow();
     }
     set(input, 'role', 'combobox');
     set(input, 'aria-autocomplete', 'list');
@@ -143,12 +169,11 @@ export class InsCombobox extends HTMLElement {
     set(input, 'aria-controls', this.#list.id);
     set(input, 'aria-expanded', String(this.#isOpen));
     set(input, 'autocomplete', 'off');
-    this.#read();
   }
 
-  /** The datalist's options as choices. */
+  /** The datalist's options as choices. Not from its `options`, which in Firefox leaves out the disabled ones. */
   #read() {
-    this.#choices = [...(this.#datalist?.options ?? [])].map((option) => ({
+    this.#choices = [...(this.#datalist?.querySelectorAll('option') ?? [])].map((option) => ({
       value: option.value,
       text: option.label || option.textContent?.trim() || option.value,
       disabled: option.disabled,
@@ -181,11 +206,11 @@ export class InsCombobox extends HTMLElement {
       line.textContent = empty;
       this.#list.append(line);
     }
-    this.#announce(this.#shown.length);
+    this.#announce(this.#shown.filter((index) => !this.#choices[index].disabled).length);
     this.#mark();
   }
 
-  /** The count, in the app's words, for the status line. */
+  /** The count of what can be chosen, in the app's words, for the status line. */
   #announce(total: number) {
     const phrase = this.getAttribute('results');
     this.#status.textContent = phrase && total ? phrase.replace('{n}', String(total)) : '';
@@ -219,6 +244,7 @@ export class InsCombobox extends HTMLElement {
   #close() {
     if (this.#isOpen) this.#list.hidePopover();
     this.#active = -1;
+    this.#gone = false;
     this.#status.textContent = '';
     if (this.#input) {
       set(this.#input, 'aria-expanded', 'false');
@@ -230,7 +256,8 @@ export class InsCombobox extends HTMLElement {
   #accept(position: number) {
     const input = this.#input;
     const choice = this.#choices[this.#shown[position]];
-    if (!input || !choice || choice.disabled) return;
+    if (!input || input.readOnly || !choice || choice.disabled) return;
+    this.#gone = false;
     this.#write(choice.value);
     input.dispatchEvent(new Event('change', { bubbles: true }));
     this.#close();
@@ -249,6 +276,11 @@ export class InsCombobox extends HTMLElement {
 
   #onInput = (event: Event) => {
     if (this.#writing || event.target !== this.#input) return;
+    this.#gone = false;
+    // Chromium and Firefox empty a search field on Escape and say `input`: that opens nothing, and counts nothing aloud.
+    // Words the person deletes are typing, and open the list.
+    const field = event.target as HTMLInputElement;
+    if (!field.value && field.type === 'search' && !this.#isOpen && !(event as InputEvent).inputType?.startsWith('delete')) return;
     this.#render();
     this.#open();
     if (!this.#list.childElementCount) this.#close();
@@ -256,22 +288,31 @@ export class InsCombobox extends HTMLElement {
 
   #onKeydown = (event: KeyboardEvent) => {
     const input = this.#input;
-    if (event.target !== input || !input) return;
+    // A field that may only be read keeps its value, so it is offered nothing; Escape still closes an open list.
+    if (event.target !== input || !input || (input.readOnly && !(event.key === 'Escape' && this.#isOpen))) return;
+    // Not the element's: somebody else's key, though Alt with Up or Down is this pattern's; and Shift with an arrow,
+    // which selects text.
+    const { defaultPrevented, isComposing, keyCode, altKey, ctrlKey, metaKey } = event;
+    const vertical = event.key === 'ArrowUp' || event.key === 'ArrowDown';
+    if (notOurs({ defaultPrevented, isComposing, keyCode, altKey: altKey && !vertical, ctrlKey, metaKey })) return;
+    if (event.shiftKey && event.key.startsWith('Arrow')) return;
+    if (this.#gone && event.key === 'Enter') {
+      event.preventDefault();
+      this.#close();
+      return;
+    }
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Escape') this.#gone = false;
     // Opening on Down shows what the field's text matches, not what was last shown.
     if (!this.#isOpen && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) this.#render();
     const action = comboboxAction(event.key, event.altKey, {
       open: this.#isOpen,
       active: this.#active,
       enabled: this.#shown.map((index) => !this.#choices[index].disabled),
-      hasText: input.value !== '',
     });
     if (!action) return;
-    if (event.key !== 'Tab') event.preventDefault();
+    // Enter with no option reached only shuts the list: the key stays the form's.
+    if (event.key !== 'Tab' && !(event.key === 'Enter' && action.accept === undefined)) event.preventDefault();
     if (action.accept !== undefined) this.#accept(action.accept);
-    if (action.clear) {
-      this.#write('');
-      return;
-    }
     if (action.open === false) this.#close();
     if (action.open === true) this.#open();
     if (action.active !== undefined && action.open !== false) {
@@ -281,7 +322,8 @@ export class InsCombobox extends HTMLElement {
   };
 
   #onFocusout = (event: FocusEvent) => {
-    if (!this.contains(event.relatedTarget as Node | null)) this.#close();
+    if (this.contains(event.relatedTarget as Node | null)) return;
+    this.#close();
   };
 
   #onClick = (event: MouseEvent) => {

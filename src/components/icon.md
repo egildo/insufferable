@@ -14,12 +14,12 @@ Its page is [`dev/icon.html`](../../dev/icon.html), which links back here.
 - **With a label,** `aria-label` or `aria-labelledby`: `role="img"`, and it takes `aria-hidden` away, so it is an image with that name.
 - **Without one:** `aria-hidden="true"`, and it takes `role` away, so it is decoration, hidden from assistive technology.
 
-It writes these when it is connected and whenever `name`, `aria-label` or `aria-labelledby` changes. It writes nothing else; a name it does not ship draws an empty box, and the script warns in the console, once for each name it is given, not again when the icon is moved: `<insufferable-icon name="…">: not one of the icons insufferable ships (src/icons.ts)`.
+It writes these when it is connected and whenever `name`, `aria-label` or `aria-labelledby` changes. It writes nothing else; a name it does not ship draws an empty box, and the script warns in the console, once for each name it is given, not again when the icon is moved: `<insufferable-icon name="…">: not in the list of icons. An app's list is "icons" in its insufferable.config.json; the system's is src/icons.ts`.
 
 ## Reads
 
 - **`name`,** the icon, checked against the list in `src/icons.ts`: ours, or an app's own, which its build writes in its `icons.js`.
-- **`aria-label` and `aria-labelledby`,** whether it is named.
+- **`aria-label` and `aria-labelledby`,** whether it is named. Label the icon or write the word beside it, not both: a button with an icon labelled “Search” and the word Search is called “Search Search”.
 - **No class.** It has one look.
 - **The tokens:** the group `ins.icon`, in `tokens/icon.tokens.json`: its type, `typography.icon`, and nothing else. Its face is the icon font, `font.family.icon`, named after the prefix as the font is, so the stylesheet names no family.
 
@@ -31,9 +31,9 @@ It writes these when it is connected and whenever `name`, `aria-label` or `aria-
 
 ### The shipped icons
 
-`src/icons.ts` lists the icons insufferable ships, by name. A name Tabler has takes Tabler's outline SVG and Tabler's own character, read from Tabler's stylesheet, since our stylesheets name some of those characters; any other name is `icons/<name>.svg`, a stroke drawing on Tabler's grid of 24 by 24, on a private-use character from U+F0000 on, a plane clear of Tabler's own. The build turns every stroke into one filled outline with [unstroke](https://github.com/tabler/unstroke), Tabler's own converter, writes the glyphs with opentype.js, and the rules. Twenty-eight icons make a font of 4.8 KB. To ship an icon, add its name to the list, and its SVG when it is not Tabler's. The list also exports the type `IconName`. A name is lower case letters and digits with single hyphens between them: what a file, a CSS attribute and a ligature can all carry.
+`src/icons.ts` lists the icons insufferable ships, by name. A name Tabler has takes Tabler's outline SVG and Tabler's own character, read from Tabler's stylesheet, since our stylesheets name some of those characters; any other name is `icons/<name>.svg`, a stroke drawing on Tabler's grid of 24 by 24, `viewBox="0 0 24 24"`, which the build refuses without, on a private-use character from U+F0000 on, a plane clear of Tabler's own. The build turns every stroke into one filled outline with [unstroke](https://github.com/tabler/unstroke), Tabler's own converter, writes the glyphs with opentype.js, and the rules. Twenty-eight icons make a font of 4.8 KB. To ship an icon, add its name to the list, and its SVG when it is not Tabler's. The list also exports the type `IconName`. A name is lower case letters and digits with single hyphens between them: what a file, a CSS attribute and a ligature can all carry.
 
-**An app names its own icons** in its config, beside the prefix: `"icons": ["home", "search", "acme-mark"]`. The same rule holds: a Tabler name is Tabler's icon, any other is `icons/<name>.svg` beside the config, and a file of the app's wins over a Tabler icon of the same name. The build draws the font at the app's weight, names it `<prefix>-icons`, and writes the rules under the app's prefix and, in the app's layout, an `icons.js` holding the app's list, so the icon element warns against the app's icons and not ours. Without the list, the app ships ours.
+**An app names its own icons** in its config, beside the prefix: `"icons": ["home", "search", "acme-mark"]`. The same rule holds: a Tabler name is Tabler's icon, any other is `icons/<name>.svg` beside the config, and a file of the app's wins over a Tabler icon of the same name. The build draws the font at the app's weight, names it `<prefix>-icons`, and writes the rules under the app's prefix and, in the app's layout, an `icons.js` holding the app's list, so the icon element warns against the app's icons and not ours. Without the list, the app ships ours. Five icons come with any list, since our own elements draw them: `arrow-down`, `arrow-up`, `chevron-left`, `chevron-right` and `selector`.
 
 ### Its drawing in the library
 
@@ -69,7 +69,7 @@ None of its own. Its colour is the text colour around it, so it owes what that t
 
 ## Without script
 
-The same drawing: the stylesheet draws the icon. It is not marked as decoration or as an image, and a name not shipped draws an empty box with no warning.
+The same drawing: the stylesheet draws the icon, and gives its character no spoken text, so a button's name is its words. It is not marked as decoration or as an image, and a name not shipped draws an empty box with no warning.
 
 Checked at the default and at the compact density: the close, restore, chevron, selector and search glyphs sit within half a pixel of the centre of an icon button, so the glyph's own drawing is the optical centre, and a button's hit area is the control's, unchanged. The glyph is the same size at both densities, so at the compact one it fills more of the control; the type tokens are not this element's to change.
 

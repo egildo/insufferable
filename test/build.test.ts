@@ -5,7 +5,7 @@ import { join, relative, resolve } from 'node:path';
 import { before, test } from 'node:test';
 import { elements } from '../src/elements.ts';
 // @ts-expect-error the build script is plain JavaScript
-import { loadSystem, writeCss } from '../scripts/build.mjs';
+import { iconCharacters, loadSystem, MARKS, writeCss } from '../scripts/build.mjs';
 
 const ICONS = ['check', 'quince-mark'];
 
@@ -92,7 +92,7 @@ test('the stylesheet names the app\'s font in the face and the icon rule, and no
 
 test('the app\'s list is in icons.js and in icons.d.ts', async () => {
   const { icons } = await import(join(quince, 'icons.js'));
-  assert.deepEqual(icons, ICONS);
+  assert.deepEqual(icons, [...ICONS, ...MARKS]);
   const types = readFileSync(join(quince, 'icons.d.ts'), 'utf8');
   assert.match(types, /"quince-mark"/);
   assert.doesNotMatch(types, /adjustments-horizontal/);
@@ -160,4 +160,15 @@ test('a form in a dialog hands the dialog\'s ground on to its footer, which stic
   const sheet = readFileSync('src/components/dialog.css', 'utf8');
   assert.match(sheet, /& > form > footer \{\s*position: sticky;[^}]*background-color: inherit;/);
   assert.match(sheet, /\ndialog > form \{[^}]*background-color: inherit;/);
+});
+
+test('every icon the kit draws for itself is one it always ships', () => {
+  const byCode = new Map(iconCharacters().map(({ name, code }: { name: string; code: string }) => [code, name]));
+  const read = (extension: string) => files('src/components').filter((file) => file.endsWith(extension)).map((file) => readFileSync(join('src/components', file), 'utf8')).join('\n');
+  const drawn = [
+    ...[...read('.css').matchAll(/content: '\\([0-9a-f]+)'/g)].map(([, code]) => byCode.get(code)),
+    // The calendar is the one script that writes an icon, and it names each where it calls for it.
+    ...[...read('calendar.ts').matchAll(/'(chevron-[a-z]+)'/g)].map(([, name]) => name),
+  ];
+  assert.deepEqual([...new Set(drawn)].sort(), [...MARKS].sort());
 });

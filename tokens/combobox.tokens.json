@@ -43,6 +43,12 @@
         "paddingInline": {
           "$value": "{ins.space.3}"
         },
+        "borderColor": {
+          "$value": "{ins.color.clear}"
+        },
+        "borderWidth": {
+          "$value": "{ins.border.2}"
+        },
         "borderRadius": {
           "$value": "{ins.radius.1}"
         },

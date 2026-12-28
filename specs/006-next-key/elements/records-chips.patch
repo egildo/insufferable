@@ -288,7 +288,7 @@ index 4debc34..d7bd806 100644
  
 -- **A tag input** is `ul.chips` beside an `insufferable-combobox`. The combobox's `change` adds a chip; the chip's `--remove` takes it away. The app owns the list.
 +- **A tag input** is `ul.chips` beside an `insufferable-combobox`. A suggestion taken, or Enter, adds a chip. Leaving the field does not, so not every `change` adds one: a click on Save would only make a chip. The chip's `--remove` takes it away. The app owns the list.
- - **An inspector** is `fieldset.properties`, its rows sharing one grid, each row a mark, a label, a field, a unit and a reset; a conflict is a callout in the row with two buttons that send `--accept` and `--dismiss`.
+ - **An inspector** is `fieldset.properties`, its rows sharing one grid, each row a label and a value, with a mark, a unit, a reset and the words that say where the value comes from where it has them; a conflict is a callout in the row with two buttons that send `--accept` and `--dismiss`.
  - **A master–detail** is a shell with a tree in a side pane and the document in the main pane. The tree's `--select` sets what the main pane shows; the dock's `--expand` opens and closes the panes.
  - **A wizard** is a dialog whose body swaps and whose footer's buttons are the steps; the kit does not build it, because a wizard's state is the app's and nothing in it needs a keyboard of its own.
 diff --git a/src/components/card.css b/src/components/card.css

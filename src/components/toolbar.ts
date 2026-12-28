@@ -13,8 +13,8 @@
  * Attributes in: `aria-pressed` on a toggle button says whether it is pressed;
  * `aria-expanded` on a disclosure button whether what it names is shown, and
  * the element keeps that element's `hidden` in step, or, for a popover, shows
- * and hides it, and hears the platform close it (Escape, a click outside); `disabled` or
- * `aria-disabled="true"` takes a button out of the walk; `aria-orientation=
+ * and hides it, and hears the platform close it (Escape, a click outside); `disabled`,
+ * `hidden` or `aria-disabled="true"` takes a button out of the walk; `aria-orientation=
  * "vertical"` on the element turns the walk to Up and Down.
  *
  * Commands out: each toggle button sends `--press` to the element, each
@@ -30,7 +30,7 @@
  */
 
 import { commands } from '../commands.ts';
-import { nextIndex } from '../keys.ts';
+import { nextIndex, notOurs } from '../keys.ts';
 
 let count = 0;
 
@@ -54,11 +54,13 @@ function aim(button: Element, id: string) {
   aimed.set(button, id);
 }
 
-const isEnabled = (button: HTMLButtonElement) => !button.disabled && button.getAttribute('aria-disabled') !== 'true';
+/** Whether a button can hold the tab stop. One with `aria-disabled` can: it keeps the focus it has. */
+const isReachable = (button: HTMLButtonElement) => !button.disabled && !button.hidden;
+const isEnabled = (button: HTMLButtonElement) => isReachable(button) && button.getAttribute('aria-disabled') !== 'true';
 
 export class InsToolbar extends HTMLElement {
   #observer = new MutationObserver(() => this.#sync());
-  /** The button that holds the tab stop: the last one focused, or the first enabled. */
+  /** The button that holds the tab stop: the last one focused, or the first enabled, or the first that can be reached. */
   #stop: HTMLButtonElement | null = null;
 
   connectedCallback() {
@@ -70,8 +72,11 @@ export class InsToolbar extends HTMLElement {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ['aria-pressed', 'aria-expanded', 'aria-controls', 'aria-disabled', 'disabled', 'aria-orientation'],
+      attributeFilter: ['aria-pressed', 'aria-expanded', 'aria-controls', 'aria-disabled', 'disabled', 'hidden', 'aria-orientation'],
     });
+    // Whoever is already on a button when the script arrives keeps their place.
+    const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
+    this.#stop = this.#buttons.find((button) => button === active) ?? this.#stop;
     this.#sync();
   }
 
@@ -90,18 +95,25 @@ export class InsToolbar extends HTMLElement {
   #sync() {
     set(this, 'role', 'toolbar');
     const buttons = this.#buttons;
-    if (!this.#stop || !buttons.includes(this.#stop) || !isEnabled(this.#stop)) {
-      this.#stop = buttons.find(isEnabled) ?? null;
+    if (!this.#stop || !buttons.includes(this.#stop) || !isReachable(this.#stop)) {
+      this.#stop = buttons.find(isEnabled) ?? buttons.find(isReachable) ?? null;
     }
     for (const button of buttons) {
       const kind = this.#kindOf(button);
       if (kind) {
         aim(button, this.id);
         if (!button.hasAttribute('command')) button.setAttribute('command', kind);
+        // Inside a form a button with a command and no type does nothing at all.
+        if (!button.hasAttribute('type')) button.setAttribute('type', 'button');
       }
       if (kind === commands.expand) this.#show(button);
-      set(button, 'tabindex', button === this.#stop ? '0' : '-1');
     }
+    this.#rove();
+  }
+
+  /** Writes the tab stop, and nothing else. */
+  #rove() {
+    for (const button of this.#buttons) set(button, 'tabindex', button === this.#stop ? '0' : '-1');
   }
 
   /** The command a button sends by its kind: `--press` for a toggle button, `--expand` for a disclosure button. */
@@ -120,7 +132,8 @@ export class InsToolbar extends HTMLElement {
     if (!target) return;
     const expanded = button.getAttribute('aria-expanded') === 'true';
     if (!target.hasAttribute('popover')) {
-      target.hidden = !expanded;
+      // Written only when it differs: a target inside the toolbar would wake the observer for ever.
+      target.toggleAttribute('hidden', !expanded);
       return;
     }
     // A popover: the platform shows it, and may close it, which the button then says.
@@ -157,6 +170,7 @@ export class InsToolbar extends HTMLElement {
   };
 
   #onKeydown = (event: KeyboardEvent) => {
+    if (notOurs(event)) return;
     const buttons = this.#buttons;
     const current = buttons.indexOf(event.target as HTMLButtonElement);
     if (current < 0) return;
@@ -171,7 +185,8 @@ export class InsToolbar extends HTMLElement {
     const button = event.target;
     if (!(button instanceof HTMLButtonElement) || button.parentElement !== this) return;
     this.#stop = button;
-    this.#sync();
+    // Not the whole of `#sync`: Escape in a pane sends the focus here while the pane is still closing.
+    this.#rove();
   };
 }
 

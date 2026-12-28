@@ -83,7 +83,6 @@ A gap is something a person asks for, or a fault found, that no element plan clo
 | --- | --- | --- |
 | Copy, clear, one more, show the password, all or none, tomorrow, skip link, the menu on a phone | the manual | [Samples](./shared.md#small-jobs-with-no-element); in `shared-manual.patch` |
 | A cited line, unread links, a range, grouped rows, a very long list, what changed | nobody yet | [Deferred](./shared.md#what-stays-unbuilt), each with what would reopen it |
-| The splitter sends `input` before it resizes, so an app's value text lags | panes | Call `#sync()` before sending; in no patch yet (reasoned) |
 | Heading level in `card.md` and `dialog.md`; the letter test in the manual | integrator | [Small ones](../decisions.md#three-small-ones-from-the-essay-and-the-map) |
 | The field in a property row is described by the whole notice, the names of its buttons included | panes | [Pointer and script change together](./panes.md#properties) |
 | The second grey on a selected row falls to 4.26 to 1 under a yellow brand, in dark, and the contrast gate does not hold that pair | [the theme](../../../docs/next/3-theme.md) | [The generator must be able to move the grey or the tint](./marks.md#tag) |

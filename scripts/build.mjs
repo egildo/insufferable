@@ -63,6 +63,12 @@ function houseFonts() {
   return { css, files };
 }
 
+/**
+ * The icons our own stylesheets and scripts draw, by character or by name: the sort marks, the tree's and the trail's
+ * chevron, the calendar's arrows. An app's list is added to these, so it cannot leave one out without knowing.
+ */
+export const MARKS = ['arrow-down', 'arrow-up', 'chevron-left', 'chevron-right', 'selector'];
+
 /** The prefix of the system's own elements, declared once in its resolver. */
 const SYSTEM_PREFIX = JSON.parse(readFileSync(at('tokens/insufferable.resolver.json'), 'utf8')).$extensions['dev.insufferable'].prefix;
 
@@ -96,7 +102,7 @@ function iconFont(system, names, dirs, family) {
   const weight = system.collections.get('insufferable').tokens.ins.border.icon.get('light').$value.value;
   const font = buildIconFont(characters.map(({ name, code }) => ({ name, code: Number.parseInt(code, 16) })), weight, dirs, family);
   const face = `@font-face {\n  font-family: "${family}";\n  font-style: normal;\n  font-weight: 400;\n  font-display: block;\n  src: url("./fonts/${family}.woff2") format("woff2");\n}`;
-  const css = [face, ...characters.map(({ name, code }) => `${SYSTEM_PREFIX}-icon[name='${name}']::before { content: "\\${code}"; }`)].join('\n');
+  const css = [face, ...characters.map(({ name, code }) => `${SYSTEM_PREFIX}-icon[name='${name}']::before { content: "\\${code}" / ""; }`)].join('\n');
   return { css, face, font };
 }
 
@@ -116,7 +122,7 @@ export async function loadSystem(resolver = at('tokens/insufferable.resolver.jso
   if (names !== undefined && !(Array.isArray(names) && names.length && names.every((name) => typeof name === 'string' && validIconName(name)))) {
     throw new Error('"icons" in the resolver\'s dev.insufferable extension is a list of icon names: lower case letters, digits and single hyphens between them.');
   }
-  return { system: new Resolver(document).resolveContextsToDesignSystem(), name: document.name, prefix, icons: names, dir: dirname(resolve(resolver)), load: loaded };
+  return { system: new Resolver(document).resolveContextsToDesignSystem(), name: document.name, prefix, icons: names && [...new Set([...names, ...MARKS])], dir: dirname(resolve(resolver)), load: loaded };
 }
 
 /**
@@ -144,12 +150,13 @@ function inlineImports(entry) {
 /**
  * The stylesheet for a resolver: the system's own, or an app's that extends it. The stylesheet names its tokens by
  * the resolver's name, `insufferable`, in its directives and in every `t()`, so an app's resolver keeps the name.
+ * `home` is the folder that holds the app's `icons/`: the config's, or the resolver's own when none is given.
  */
-export async function buildCss(resolver) {
+export async function buildCss(resolver, home) {
   const { system, name, prefix, icons: names, dir } = await loadSystem(resolver);
   if (name !== 'insufferable') throw new Error(`The resolver is named "${name}": an app's resolver keeps the name "insufferable", which the stylesheet refers to its tokens by.`);
   const family = iconFamily(system, prefix);
-  const icon = iconFont(system, names, names ? [join(dir, 'icons')] : [], family);
+  const icon = iconFont(system, names, names ? [join(home ?? dir, 'icons')] : [], family);
   const house = houseFonts().css;
   const input = inlineImports(at('src/index.css'))
     .replace('/*HOUSE_FONTS*/', () => house)
@@ -195,9 +202,9 @@ function writeScripts(out, prefix, names) {
  * writes these into `dist/`, where `tsc` has put the scripts. An app's build writes the scripts and their types as
  * well, whatever its resolver chooses, so that every app has the one layout of files and imports from itself.
  */
-export async function writeCss(resolver, out = at('dist')) {
+export async function writeCss(resolver, out = at('dist'), home) {
   if (resolver && resolve(out) === at('dist')) throw new Error(`An app's files are written beside its config, not into the system's own ${resolve(out)}.`);
-  const { css, fonts, iconFont: font, prefix, icons: names, family } = await buildCss(resolver);
+  const { css, fonts, iconFont: font, prefix, icons: names, family } = await buildCss(resolver, home);
   mkdirSync(resolve(out, 'fonts'), { recursive: true });
   if (resolver) writeScripts(out, prefix, names);
   writeFileSync(resolve(out, 'insufferable.css'), css, 'utf8');

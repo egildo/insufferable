@@ -58,16 +58,3 @@ index 48f3ee7..f2f1384 100644
  | `accent` on `surface`, the focus ring | 3 | 7.70 | 8.37 | gated, at 4.5 |
  
  The disabled text owes nothing: WCAG exempts an inactive control.
-diff --git a/src/components/tag.md b/src/components/tag.md
-index 9939c68..fd65adf 100644
---- a/src/components/tag.md
-+++ b/src/components/tag.md
-@@ -52,7 +52,7 @@ The pairs it forms, in light and in dark, measured on the hex values of the buil
- | `text.2` on `surface`, its words | 4.5 | 4.96 | 6.73 | gated |
- | `text.2` on `raised`, its words | 4.5 | 5.05 | 5.34 | gated |
- | `text.2` on `fill`, its words in a hovered row | 4.5 | 4.67 | 5.34 | gated |
--| `text.2` on `accentTint`, its words in a checked row | 4.5 | 4.79 | 6.43 | not gated: a brand of one's own can break it |
-+| `text.2` on `accentTint`, its words in a checked row | 4.5 | 4.79 | 6.43 | gated |
- | `line` on `surface`, its outline | none | 1.28 | 1.68 | an ornament: the words carry the meaning |
- 
- A tag does not go in a solid button, nor in a toggle: on `ink`, and on the `accent` of a pressed toggle, its grey falls far under 4.5. In an outlined or a plain button it falls to 3.86 in light and 4.01 in dark while the button is held down.

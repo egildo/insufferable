@@ -56,6 +56,26 @@ await group('shell', async ({ page, blank, expect }) => {
   await page.focus('#left-button'); await page.keyboard.press('ArrowDown')
   expect('control: the ring of a dock button has room inside the dock', await page.evaluate(() => { const b = getComputedStyle(document.activeElement), d = getComputedStyle(document.querySelector('.dock')); return parseFloat(b.outlineOffset) + parseFloat(b.outlineWidth) <= parseFloat(d.paddingInlineStart) }), true)
   expect('control: a dock with room does not scroll', await page.evaluate(() => { const d = document.querySelector('.dock'); return [d.scrollHeight - d.clientHeight, d.scrollWidth - d.clientWidth] }), [0, 0])
+
+  // Two panes at their widest squeeze no dock.
+  await size(page, 1100, 600); await blank(shell()); await settle(page)
+  const docks = () => page.$$eval('.dock', (all) => all.map((d) => Math.round(d.getBoundingClientRect().width)))
+  const wide = await docks()
+  for (const side of ['left', 'right']) { await page.focus(`insufferable-splitter[aria-controls=${side}]`); await page.keyboard.press('End') }
+  await settle(page)
+  expect('1100 px, End on both splitters: the docks as wide as before', await docks(), wide)
+
+  // Two panes open on one side, the focus in one: narrow and back, both are in the row.
+  const both = () => page.evaluate(() => ['left', 'extra'].map((id) => [document.getElementById(id).hidden, document.getElementById(`${id}-button`).getAttribute('aria-expanded')]))
+  const two = async () => { await size(page, 1300); await blank(shell()); await settle(page); await page.click('#extra-button'); await settle(page); await page.focus('#name') }
+  const open = [[false, 'true'], [false, 'true']]
+  await two(); await size(page, 800); await size(page, 1300)
+  expect('two panes on one side, narrow and wide: [hidden, expanded]', await both(), open)
+  await two()
+  for (const display of ['none', '']) { await page.evaluate((display) => { document.querySelector('insufferable-shell').style.display = display }, display); await settle(page) }
+  expect('the same, the shell not displayed and back', await both(), open)
+  await size(page, 1300); await blank(shell()); await settle(page); await size(page, 800); await page.click('#extra-button'); await settle(page); await size(page, 1300)
+  expect('control: a pane closed before and opened over the others takes its side\'s place', await both(), [[true, 'false'], [false, 'true']])
 })
 
 await group('room', async ({ page, base, blank, expect }) => {
@@ -152,8 +172,10 @@ await group('pages', async ({ page, base, expect, engine }) => {
   const errors = []; page.on('pageerror', (error) => errors.push(error.message))
   await page.goto(`${base}/dev/shell.html`); await settle(page)
   const value = () => page.evaluate(() => document.querySelector('insufferable-splitter[aria-controls=structure]').value)
+  await page.evaluate(() => { const bar = document.querySelector('insufferable-splitter[aria-controls=structure]'); bar.addEventListener('input', () => { window.heard = structure.getBoundingClientRect().width }) })
   const before = await value(); await page.locator('[data-by="20"]').click({ timeout: 2000 }).catch(() => {}); await settle(page)
   expect('dev/shell.html: Wider moves the splitter, and the page hears it', [await value() - before, (await page.locator('ol.log').last().textContent()).includes('structure at')], [20, true])
+  expect('and whoever hears it reads the new width', await page.evaluate(() => heard === structure.getBoundingClientRect().width && heard > 0), true)
   // The studio imports its sheets as modules, which the test's WebKit does not know.
   if (engine !== 'webkit') {
     await page.goto(`${base}/dev/studio.html`); await page.waitForTimeout(800)
@@ -245,7 +267,8 @@ await group('properties', async ({ page, blank, see, expect, engine }) => {
     ${row(`${mark('clear')}<label id="n2" for="v2">font-weight</label><select id="v2"><option>700</option></select>${reset}${words}`)}
     ${row(`${mark('bare')}<label id="n3" for="v3">color</label><input id="v3" value="black">${words}`)}
     ${row(`<label id="n4" for="v4">width</label><input id="v4" value="120"><small id="small">mm</small>`)}
-    ${row('<label id="n5" for="v5">Page</label><output id="v5">1 of 3</output>')}</fieldset></div>`
+    ${row('<label id="n5" for="v5">Page</label><output id="v5">1 of 3</output>')}
+    ${row('<label for="v6">gap</label><input id="v6" value="4"><span>of the app</span>')}</fieldset></div>`
   const box = (id) => page.evaluate((id) => { const e = document.getElementById(id) ?? document.querySelector(id), r = e.getBoundingClientRect(), f = document.querySelector('fieldset').getBoundingClientRect(), rtl = getComputedStyle(e).direction === 'rtl'; return { start: Math.round(rtl ? f.right - r.right : r.left - f.left), top: Math.round(r.top), bottom: Math.round(r.bottom), width: Math.round(r.width) } }, id)
   for (const dir of ['ltr', 'rtl']) {
     await blank(page1(dir)); await page.evaluate(() => document.fonts.ready)
@@ -255,6 +278,9 @@ await group('properties', async ({ page, blank, see, expect, engine }) => {
     const at = await page.evaluate(() => [...document.querySelectorAll('.source')].map((e) => Math.round(e.getBoundingClientRect().top)))
     expect(`${dir}: the words are below their value, with a reset and without`, [at[0] >= v2.bottom, at[1] >= v3.bottom], [true, true])
     expect(`${dir}: control: a unit in a small stays beside its value`, small.top < v4.bottom, true)
+    const ends = await page.evaluate(() => [1, 2, 3, 4, 5, 6].map((n) => getComputedStyle(document.getElementById(`v${n}`)).gridColumnEnd))
+    expect(`${dir}: a value with no unit ends before the reset's column, one with a unit does not`, ends, ['auto', '-2', '-2', 'auto', '-2', 'auto'])
+    expect(`${dir}: "1 of 3" is on one line`, await page.$eval('#v5', (e) => e.getClientRects().length === 1 && e.getBoundingClientRect().height < 1.5 * parseFloat(getComputedStyle(e).lineHeight)), true)
     see(`${dir}: widths of the five values`, [v1, v2, v3, v4, v5].map((v) => v.width))
   }
   // A long name, one word, runs over in the kit: the document's rules for names on their own line hold it.

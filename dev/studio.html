@@ -123,7 +123,7 @@
         <button aria-controls="rules">Local Styles <data value="3">3</data></button>
         <button aria-controls="values">Values <data value="6">6</data></button>
       </insufferable-tabs>
-      <button class="plain" aria-label="Close Styles"><insufferable-icon name="x"></insufferable-icon></button>
+      <button type="button" class="plain" commandfor="styles" command="--close" aria-label="Close Styles"><insufferable-icon name="x"></insufferable-icon></button>
     </header>
     <p><small>Stands for <code>&lt;amendments-pane&gt;</code> and <code>&lt;store-inspector&gt;</code>.</small></p>
     <div id="rules" class="cards">
@@ -263,6 +263,11 @@
     if (event.command === '--expand' && event.target.matches('insufferable-toolbar.dock')) {
       if (event.source.getAttribute('aria-expanded') === 'true') return;
       for (const other of event.target.querySelectorAll('button[aria-expanded="true"]')) other.setAttribute('aria-expanded', 'false');
+    }
+    if (event.command === '--close') {
+      const opener = root.querySelector(`button[aria-controls="${event.target.id}"]`);
+      opener.click();
+      opener.focus();
     }
     if (event.command === '--scheme') {
       const dark = event.source.getAttribute('aria-pressed') !== 'true';

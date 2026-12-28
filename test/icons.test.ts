@@ -55,6 +55,24 @@ test('an icon with no SVG, or a name a ligature cannot carry, fails the build, b
   assert.throws(() => buildIconFont([{ name: 'Not_A_Name', code: 0xf0000 }], 1.5, [], FAMILY), /Not_A_Name/);
 });
 
+test('a drawing off the 24px grid stops the build, naming the icon and its file', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ins-icons-'));
+  for (const box of ['viewBox="0 0 512 512"', 'viewBox="-12 -12 24 24"', 'width="24" height="24"']) {
+    writeFileSync(join(dir, 'acme-mark.svg'), `<svg ${box}><circle cx="12" cy="12" r="8"/></svg>`);
+    assert.throws(() => iconFont([{ name: 'acme-mark', code: 0xf0000 }], 1.5, [dir], FAMILY), /acme-mark.*24px grid.*acme-mark\.svg/);
+  }
+  for (const box of ['viewBox="0.0 0.0 24.0 24.0"', "viewBox = '0,0,24,24'"]) {
+    writeFileSync(join(dir, 'acme-mark.svg'), `<svg ${box}><circle cx="12" cy="12" r="8"/></svg>`);
+    assert.doesNotThrow(() => iconFont([{ name: 'acme-mark', code: 0xf0000 }], 1.5, [dir], FAMILY));
+  }
+  // A commented-out drawing is not read.
+  const drawn = (box: string) => `<svg viewBox="${box}"><circle cx="12" cy="12" r="8"/></svg>`;
+  writeFileSync(join(dir, 'acme-mark.svg'), `<!-- ${drawn('0 0 512 512')} -->${drawn('0 0 24 24')}`);
+  assert.doesNotThrow(() => iconFont([{ name: 'acme-mark', code: 0xf0000 }], 1.5, [dir], FAMILY));
+  writeFileSync(join(dir, 'acme-mark.svg'), `<!-- ${drawn('0 0 24 24')} -->${drawn('0 0 512 512')}`);
+  assert.throws(() => iconFont([{ name: 'acme-mark', code: 0xf0000 }], 1.5, [dir], FAMILY), /acme-mark.*24px grid/);
+});
+
 test('the icon element warns of a name it does not ship once, by name, however often it is connected', async () => {
   // No DOM in node: the least of an element, enough for the icon's own calls, stands in for the platform's.
   class Element {

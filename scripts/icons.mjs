@@ -28,6 +28,9 @@ const GRID = 24;
 const EM = 1000;
 const ASCENT = 900;
 
+/** Whether an SVG says it is drawn on that grid, compared as numbers, since a drawing tool may write `0.0 0.0 24.0 24.0`. */
+const onGrid = (svg) => `0,0,${GRID},${GRID}` === `${/<svg\b[^>]*\sviewBox\s*=\s*["']([^"']*)["']/.exec(svg.replace(/<!--[\s\S]*?-->/g, ''))?.[1].trim().split(/[\s,]+/).map(Number)}`;
+
 /** An icon's name: what a file, a CSS attribute and a ligature can all carry. */
 export const validIconName = (name) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(name);
 
@@ -35,7 +38,10 @@ export const validIconName = (name) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(name);
 export function iconSource(name, dirs = []) {
   for (const dir of [...dirs, join(root, 'icons'), tabler]) {
     const file = join(dir, `${name}.svg`);
-    if (existsSync(file)) return readFileSync(file, 'utf8');
+    if (!existsSync(file)) continue;
+    const svg = readFileSync(file, 'utf8');
+    if (!onGrid(svg)) throw new Error(`The icon "${name}" is not drawn on the 24px grid: ${file} needs viewBox="0 0 24 24"`);
+    return svg;
   }
   throw new Error(`No SVG for the icon "${name}": neither icons/${name}.svg nor Tabler's outline set has it`);
 }

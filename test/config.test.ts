@@ -49,9 +49,16 @@ test('a resolver beside a theme is refused, saying that the resolver replaces th
 test('a valid config comes back as it was written, with its folder', () => {
   const dir = folder();
   mkdirSync(join(dir, 'icons'));
-  writeFileSync(join(dir, 'icons/quince-mark.svg'), '<svg/>');
+  writeFileSync(join(dir, 'icons/quince-mark.svg'), '<svg viewBox="0 0 24 24"/>');
   const config = { prefix: 'quince', icons: ['check', 'quince-mark'], out: 'site' };
   assert.deepEqual(readConfig(withConfig(config, dir)), { config, dir });
+});
+
+test('a drawing off the grid is refused with the config, also one that takes the place of ours and is in no list', () => {
+  const dir = folder();
+  mkdirSync(join(dir, 'icons'));
+  writeFileSync(join(dir, 'icons/arrow-up.svg'), '<svg viewBox="0 0 48 48"/>');
+  assert.throws(() => readConfig(withConfig({ icons: ['check'] }, dir)), /"arrow-up".*24px grid/);
 });
 
 test('a full config composes the whole document, with every path relative to the output', () => {
@@ -184,4 +191,12 @@ test('a config builds whole, and a token path the system does not define stops t
   writeFileSync(join(bad, 'shape.tokens.json'), JSON.stringify({ ins: { radius: { 3: { $value: { value: 0, unit: 'px' } } } } }));
   await assert.rejects(buildApp(withConfig({ tokens: ['shape.tokens.json'] }, bad)), /ins\.radius\.3/);
   assert.ok(!existsSync(join(bad, 'insufferable.css')));
+});
+
+test('an app\'s own icons are read beside its config, wherever it writes', async () => {
+  const dir = folder();
+  mkdirSync(join(dir, 'icons'));
+  writeFileSync(join(dir, 'icons/quince-mark.svg'), '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8"/></svg>');
+  await buildApp(withConfig({ icons: ['quince-mark'], out: 'site' }, dir));
+  assert.match(readFileSync(join(dir, 'site/insufferable.css'), 'utf8'), /insufferable-icon\[name='quince-mark'\]/);
 });

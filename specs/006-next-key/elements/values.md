@@ -104,7 +104,7 @@ For several, the document now says to use checkboxes in a `fieldset`, which may 
 
 **Who pays.** Nobody: a short list keeps its width and its height (**observed**, all three). Beside a text field at 320, Firefox's short list stood out of its squeezed label and now stays inside it.
 
-**Remains.** A box that takes its width from the list (a table cell, an inline block, a float, an absolutely placed box) still grows with a long option in Firefox and Safari's engine, as shipped. The document says both this and Safari's case, and advises radio buttons for long options and checkboxes for several, whose words wrap everywhere.
+**Remains.** A box that takes its width from the list (a table cell, an inline block, a float, an absolutely placed box) still grows with a long option in Firefox and Safari's engine, as shipped. Only Chromium wraps a chosen or focused option. Firefox too keeps it on one line and cuts it, with no way to scroll to its end (tried with the wheel); that is as it was in 0.5.5. The document says both this and Safari's case, and advises radio buttons for long options and checkboxes for several, whose words wrap everywhere.
 
 ### Edits, in order
 

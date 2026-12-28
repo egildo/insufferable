@@ -39,6 +39,11 @@ fieldset.properties {
     @apply --ins-properties-name;
   }
 
+  /* A row with no mark: its name still stands under the other names, and its value under the other values. */
+  & > div.property > label:first-child {
+    grid-column: 2;
+  }
+
   & > div.property > input[type=checkbox] {
     appearance: none;
     margin: 0;
@@ -49,19 +54,34 @@ fieldset.properties {
     &:checked {
       background-image: radial-gradient(circle closest-side, currentColor 60%, transparent calc(60% + 0.5px));
     }
+
+    /* Forced colours drop the dot, and a ticked mark would look like a clear one: the platform's own box takes its place. */
+    @media (forced-colors: active) {
+      &,
+      &:checked {
+        appearance: auto;
+        background-image: none;
+      }
+    }
   }
 
   & > div.property > :is(input, select):not([type=checkbox]) {
     min-inline-size: 0;
   }
 
-  /* A value with no unit after it takes the unit's column too, which the other rows fill: its words would otherwise be cut short in a column narrower than the rows with a unit, with the reset kept at the one place. The value is the control that follows the name, so a unit, which also precedes the reset, keeps its own column. */
-  & > div.property > label + :is(input, select):not([type=checkbox]):has(+ button) {
+  /* A value with no unit takes the unit's column too, so that its words are not cut short. The value follows the name, so a unit keeps its own column. */
+  & > div.property > label + :is(input, select, output):not([type=checkbox]):is(:last-child, :has(+ :is(button, p, [role=note], [role=alert]))) {
     grid-column: 3 / -2;
   }
 
   & > div.property > button {
     grid-column: -2;
+  }
+
+  /* Where the value comes from, in words: a line of its own, under the value. */
+  & > div.property > p {
+    grid-column: 3 / -1;
+    margin: 0;
   }
 
   /* A notice, such as a conflict, is a callout under the row's controls, across every column. */

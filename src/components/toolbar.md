@@ -4,9 +4,9 @@
 
 ```html
 <insufferable-toolbar aria-label="Format">
-  <button class="plain" aria-pressed="false">Bold</button>
-  <button class="plain" aria-pressed="true">Italic</button>
-  <button class="plain">Clear</button>
+  <button type="button" class="plain" aria-pressed="false">Bold</button>
+  <button type="button" class="plain" aria-pressed="true">Italic</button>
+  <button type="button" class="plain">Clear</button>
 </insufferable-toolbar>
 ```
 
@@ -15,21 +15,21 @@ Its page is [`dev/toolbar.html`](../../dev/toolbar.html), which links back here.
 ## Writes
 
 - **On itself:** `role="toolbar"`, and an `id`, `ins-toolbar-` and a number, when it has none.
-- **On each toggle button and each disclosure button,** a button that is its direct child: `commandfor`, naming the toolbar, unless the button names its own target; and `command`, `--press` for a toggle button and `--expand` for a disclosure button, unless the button names its own command. An attribute the app wrote stands, so a button pointed elsewhere sends its command there, and the toolbar's default does not run for it. A `commandfor` a toolbar wrote is its own: a button moved into another toolbar is pointed at that one.
-- **On every button:** the roving `tabindex`, `0` on the button that holds the tab stop and `-1` on the others. The stop is the button last focused, or the first enabled one when that is gone or cannot be chosen.
+- **On each toggle button and each disclosure button,** a button that is its direct child: `commandfor`, naming the toolbar, unless the button names its own target; and `command`, `--press` for a toggle button and `--expand` for a disclosure button, unless the button names its own command; and `type="button"`, unless it has a `type`, since inside a form a button with a command and no type does nothing. An attribute the app wrote stands, so a button pointed elsewhere sends its command there, and the toolbar's default does not run for it. A `commandfor` a toolbar wrote is its own: a button moved into another toolbar is pointed at that one.
+- **On every button:** the roving `tabindex`, `0` on the button that holds the tab stop and `-1` on the others. The stop is the button last focused, the one in focus when the script arrives included, and stays there if that one becomes `aria-disabled`. When it is gone, `disabled` or `hidden`, the stop goes to the first enabled button, or, if none is enabled, to the first that is only `aria-disabled`, so that Tab still finds the toolbar.
 - **On the element a disclosure button names:** `hidden` while the button's `aria-expanded` is not `"true"`, taken away while it is. A popover is shown and hidden instead, by `showPopover()`, with the button as its source, and `hidePopover()`; its `hidden` is taken away.
 - **On the button, in its default:** `aria-pressed` or `aria-expanded`, turned over. When the platform closes a popover a disclosure button names, by Escape or a click outside, it writes `aria-expanded="false"` on every button of the toolbar that names it, and `"true"` when the popover opens.
 
-It writes these at once, and again whenever the app adds or removes a button, writes one of the attributes it watches, or focus moves to another of its buttons.
+It writes these at once, and again whenever the app adds or removes a button, or writes one of the attributes it watches. When focus moves to another of its buttons, only the `tabindex` changes.
 
 ## Reads
 
 - **No class of its own.** Its buttons are buttons, drawn by the button's rules, and take their variant from their own class: the page writes `class="plain"`. The shell's stylesheet reads `class="dock"` on it, a narrow column of disclosure buttons, each its icon over its word: see [Shell](./shell.md).
-- **On each button:** `aria-pressed`, which makes it a toggle button and says whether it is pressed; `aria-expanded` with `aria-controls`, which make it a disclosure button and say whether what it names is shown; `disabled` or `aria-disabled="true"`, which take it out of the walk and the command's default; and whether it has a `command`.
+- **On each button:** `aria-pressed`, which makes it a toggle button and says whether it is pressed; `aria-expanded` with `aria-controls`, which make it a disclosure button and say whether what it names is shown; `disabled`, `hidden` or `aria-disabled="true"`, which take it out of the walk and the command's default; and whether it has a `command`.
 - **On itself:** `aria-orientation`; `"vertical"` turns the walk to Up and Down. It changes the keys only: the stylesheet still lays the buttons in a row.
 - **On the element a disclosure button names:** whether it has `popover`, whether it is open (`:popover-open`), and the platform's `toggle` on it.
 - **Its direction,** `:dir(rtl)`, for the arrows.
-- It watches `aria-pressed`, `aria-expanded`, `aria-controls`, `disabled` and `aria-disabled` on its buttons, `aria-orientation` on itself, and the buttons coming and going. When a disclosure button names another element, the toolbar shows or hides that one, and leaves the one it named before as it stands.
+- It watches `aria-pressed`, `aria-expanded`, `aria-controls`, `disabled`, `hidden` and `aria-disabled` on its buttons, `aria-orientation` on itself, and the buttons coming and going. When a disclosure button names another element, the toolbar shows or hides that one, and leaves the one it named before as it stands.
 - **The tokens:** the group `ins.toolbar`, in `tokens/toolbar.tokens.json`: its gap, and nothing else.
 
 ## Sends
@@ -54,12 +54,13 @@ After the WAI-ARIA toolbar pattern:
 - **Right and Left** move to the next and the previous button, and wrap; right to left, Left is the next and Right the previous.
 - **With `aria-orientation="vertical"`,** Down and Up move instead, and the direction does not turn them.
 - **Home and End** go to the first and the last enabled button.
-- A disabled button is passed over. Moving only moves focus: it presses nothing.
+- A disabled button is passed over, and a hidden one. Moving only moves focus: it presses nothing.
+- A key with Alt, Control or Command is the browser's, and one that somebody has already cancelled is theirs: both are left alone.
 - **Enter and Space** are the button's own: they press the focused button, which sends its command.
 
 ## Focus
 
-One tab stop, held by the button last focused. The ring is the button's own: see [Button](./button.md#focus).
+One tab stop, held by the button last focused. A button that uses itself up, an Undo with nothing left, takes `aria-disabled="true"` and keeps the focus; `disabled` or `hidden` would drop the focus to the page. The attribute stops no click by itself, so what the button does asks for it first. The ring is the button's own: see [Button](./button.md#focus).
 
 ## Right to left
 

@@ -19,8 +19,8 @@
 <p>A text field with suggestions under it, for a value the person may also write themselves: the platform's own <code>&lt;input list&gt;</code> and <code>&lt;datalist&gt;</code>, drawn by the element. To pick one from a fixed list, use a <code>&lt;select&gt;</code>. Type “pe”, or press <kbd>↓</kbd>.</p>
 
 <div class="stack">
-  <insufferable-combobox results="{n} results" empty="No matches">
-    <label>Variety <input list="variety" name="variety" placeholder="Champion"></label>
+  <insufferable-combobox results="Results: {n}">
+    <label>Variety <input list="variety" name="variety" placeholder="Champion" aria-describedby="variety-hint"></label>
     <datalist id="variety">
       <option value="Champion">
       <option value="Vranja">
@@ -30,6 +30,7 @@
       <option value="Smyrna" disabled>
       <option value="Ekmek">
     </datalist>
+    <small id="variety-hint">A name that is not in the list is welcome.</small>
   </insufferable-combobox>
 
   <insufferable-combobox results="{n} risultati" empty="Nessun risultato" lang="it">
@@ -43,7 +44,7 @@
     </datalist>
   </insufferable-combobox>
 
-  <insufferable-combobox filter="none" results="{n} results" empty="No matches">
+  <insufferable-combobox filter="none" results="Results: {n}" empty="No matches">
     <label>City, narrowed by the app <input list="city" name="city"></label>
     <datalist id="city"></datalist>
   </insufferable-combobox>
@@ -53,7 +54,7 @@
     <datalist id="naw"><option value="سفرجل"><option value="تفاح"><option value="كمثرى"></datalist>
   </insufferable-combobox>
 
-  <insufferable-combobox results="{n} results" empty="No matches">
+  <insufferable-combobox results="Results: {n}" empty="No matches">
     <label>The fruit that came in overnight, as the grower wrote it on the crate <input list="crate" name="crate" placeholder="Cydonia"></label>
     <datalist id="crate">
       <option value="Cydonia oblonga, the common quince of the rose family, picked in October">

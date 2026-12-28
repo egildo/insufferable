@@ -34,6 +34,11 @@ select {
   padding-inline: calc(t(insufferable.ins.field.paddingInline) - t(insufferable.ins.field.borderWidth));
 }
 
+/* Chromium and WebKit let a closed select's long unbreakable word widen the page. A list is left to scroll. */
+select:not([multiple], [size]:not([size='1'])) {
+  overflow: clip;
+}
+
 input[type=file] {
   min-inline-size: 0;
   max-inline-size: 100%;

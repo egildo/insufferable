@@ -43,8 +43,9 @@
     <div class="property">
       <input type="checkbox" aria-label="Declare importo" checked>
       <label for="amount">importo</label>
-      <input id="amount" inputmode="decimal" value="130,72 €" aria-describedby="amount-conflict">
+      <input id="amount" inputmode="decimal" value="130,72 €" aria-describedby="amount-source amount-conflict">
       <button type="button" class="plain" aria-label="Reset importo"><insufferable-icon name="restore"></insufferable-icon></button>
+      <p id="amount-source"><small>unticked: 128,10 € from <code>.total</code></small></p>
       <div role="alert" class="warn" id="amount-conflict">
         <p>Changed elsewhere to <data value="131.04">131,04 €</data></p>
         <div>
@@ -73,19 +74,31 @@
         </div>
       </div>
     </div>
+    <div class="property">
+      <label for="measure">max-inline-size</label>
+      <input id="measure" inputmode="decimal" value="120">
+      <small>mm</small>
+    </div>
+    <div class="property">
+      <label for="leaf">page</label>
+      <output id="leaf">1 of 3</output>
+    </div>
   </fieldset>
 </form>
 <script>
   // The app owns the value: a notice's buttons only ask. It takes the other value, or keeps its own, and removes the notice.
   document.addEventListener('command', (event) => {
-    const notice = document.getElementById(event.target.getAttribute('aria-describedby'));
-    if (!notice?.matches('[role=alert]')) return;
+    const notice = event.source.closest('[role=alert]');
+    if (!notice) return;
     if (event.command === '--accept') {
       const data = notice.querySelector('data');
       event.target.value = event.target.id === 'amount' ? data.textContent : data.value;
     }
     if (event.command === '--accept' || event.command === '--dismiss') {
-      event.target.removeAttribute('aria-describedby');
+      // Only the notice's own id goes: the field may be described by other words too.
+      const others = event.target.getAttribute('aria-describedby').split(' ').filter((id) => id !== notice.id);
+      if (others.length) event.target.setAttribute('aria-describedby', others.join(' '));
+      else event.target.removeAttribute('aria-describedby');
       notice.remove();
       event.target.focus();
     }

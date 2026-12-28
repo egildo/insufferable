@@ -18,6 +18,8 @@ Its page is [`dev/listbox.html`](../../dev/listbox.html), which links back here.
 
 None. The platform keeps the choice; the stylesheet draws it.
 
+**For several, use checkboxes** in a [`fieldset`](./choice.md), which may scroll if they are many. In a list of several, `multiple`, one plain arrow or one letter replaces the whole set with a single option, and so does a plain click. Only Chromium with this stylesheet keeps the set. A set that took ten presses to make should not hang on one.
+
 ## Reads
 
 - **`size` above 1, or `multiple`,** `select:is([multiple], [size]:not([size='1']))`. No class.
@@ -27,13 +29,13 @@ None. The platform keeps the choice; the stylesheet draws it.
 
 ## Sends
 
-Nothing of its own. **The platform does the rest:** the choice, one or several (`multiple`, with Shift and the platform's modifier), the arrows, the form's value, `change`.
+Nothing of its own. **The platform does the rest:** the choice, one or several (`multiple`), the arrows, the form's value, `change`.
 
 ## Default
 
 The list is a field: its ground, edge and corners. **Exactly `size` rows show.** The platform makes the list `size` rows of its own height, so an option has no room above or below, `space.0` (0 px), and the list measures its content box where the field measures its border box: its padding and edge then add to the rows instead of hiding one. An option is a row in `color.text.1` on no ground, with `space.2` (8 px) along the line and corners of `radius.1` (8 px).
 
-**A long option stays in its box.** The list is at most as wide as the space it stands in (`max-inline-size`), so a long option no longer widens the page. An option is one line, cut short where the list ends; one that is chosen or has focus wraps, so that it can be read whole without script, and a key that reaches it shows it. A list that takes `size` rows shows fewer while a wrapped option is in it, and scrolls, as the platform's does. The platform's own list, where the browser has no customizable select, clips each option at its edge and does not wrap.
+**A long option stays in its box.** The list is at most as wide as the space it stands in (`max-inline-size`), so in Chromium and Firefox a long option does not widen the page. Two cases remain. In Safari's engine the list grows to its longest option: held narrower, it would cut that option with no way to scroll to its end. And a box that takes its width from the list, such as a table cell or a float, still grows with it in Firefox and Safari's engine. For long options, prefer radio buttons in a `fieldset`, whose words wrap in every browser. An option is one line, cut short where the list ends. In Chromium, one that is chosen or has focus wraps, so that it can be read whole without script, and a key that reaches it shows it. Firefox keeps that one on one line too and cuts it, with no way to scroll to its end. A list that takes `size` rows shows fewer while a wrapped option is in it, and scrolls, as the platform's does. The platform's own list, where the browser has no customizable select, clips each option at its edge and does not wrap; in Safari's engine it does not scroll sideways either.
 
 ## States
 
@@ -45,7 +47,7 @@ The list is a field: its ground, edge and corners. **Exactly `size` rows show.**
 
 ## Keyboard
 
-The platform's: the arrows move the choice, and in a list of several Shift and the platform's modifier extend it. **Where the platform lets an option take focus,** as Chrome's customizable select does, the arrows move focus and Space or Enter chooses.
+The platform's: the arrows move the choice. In a list of several a plain arrow or a letter replaces the set, and Shift or the platform's modifier extends it. **Where the platform lets an option take focus,** as Chrome's customizable select does, the arrows move focus, and Space or Enter chooses; in a list of several, Space or a plain click adds or takes away one option and leaves the others.
 
 ## Focus
 
@@ -74,7 +76,7 @@ The disabled text owes nothing: WCAG exempts an inactive control.
 
 ## Without script
 
-The same. The list, its choice and its keys are the platform's.
+The same. The list, its choice and its keys are the platform's. Without this stylesheet Chrome's list is the ordinary one, and its arrows move the choice.
 
 ## Not built
 

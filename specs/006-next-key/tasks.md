@@ -1,6 +1,6 @@
 # The order of work
 
-What phase 3 builds, now that [the decisions](./decisions.md) are ruled. Waves 0, 1 and 2 are built. The plans behind each task are in [the elements](./elements/README.md), and the couplings in [what each stylesheet depends on](./elements/dependencies.md).
+What phase 3 builds, now that [the decisions](./decisions.md) are ruled. Waves 0, 1, 2 and 3 are built. The plans behind each task are in [the elements](./elements/README.md), and the couplings in [what each stylesheet depends on](./elements/dependencies.md).
 
 See [the review before Phase 3](./reviews/5-before-phase-3.md) for additional cases in 3.4, 4.7, 5.1 and 7.1, and the removal recipe. They are repaired, with two more of the same kind in 3.1: each of those tasks ends with a patch of the second round, held by `node specs/006-next-key/probes/before-phase-3.mjs`. The [rulings](../../decisions.md#the-next-key-fifteen-rulings) are already in the archive.
 
@@ -152,7 +152,7 @@ Then the recipe *Did it take?* is stale in one line.
 ### 2.2 Field, choice, segmented, choices
 
 - Plan: [answers](./elements/answers.md)
-- Waits on: nothing (the dashed ring is in 4.1). Until the listbox (3.5) is in, Safari cuts a list's long chosen option: no release between the two
+- Waits on: nothing (the dashed ring is in 4.1). Until the listbox (3.5) was in, Safari cut a list's long chosen option, so there was to be no release between the two
 - Beside: the other tasks of wave 2
 - Files: `dev/choice.html`, `dev/choices.html`, `dev/field.html`, `dev/segmented.html`, `src/components/choice.css`, `src/components/choice.md`, `src/components/choicerow.component.kdl`, `src/components/choices.css`, `src/components/choices.md`, `src/components/field.css`, `src/components/field.md`, `src/components/segmented.css`, `src/components/segmented.md`, `tokens/choice.tokens.json`, `tokens/choices.tokens.json`
 - Join, files: `dev/demo.html`, `examples/app/index.html`, `manual.md`, `specs.md`
@@ -280,6 +280,8 @@ git apply specs/006-next-key/elements/shared-starter.patch
 ```
 
 ## Wave 3: what stood on the button, the fields and the tree
+
+> **Built 28 December 2026.** [The handover](./notes/wave-3-handover.md) says what was found on the way. Do not apply these patches again: the kit has them, with repairs they lack.
 
 ### 3.1 Shell, splitter and toolbar
 
@@ -663,7 +665,7 @@ After every module. No module keeps a count of its own.
 - Plan: [the theme contract](./theme.md#the-patch)
 - Waits on: 0.4
 - Beside: 7.1, but not in one checkout: both hold `menu.md`
-- Files: `src/components/button.md`, `src/components/listbox.md`, `src/components/menu.md`, `src/components/segmented.md`, `src/components/tag.md`
+- Files: `src/components/button.md`, `src/components/listbox.md`, `src/components/menu.md`, `src/components/segmented.md`
 
 ```sh
 git apply specs/006-next-key/elements/theme-words.patch

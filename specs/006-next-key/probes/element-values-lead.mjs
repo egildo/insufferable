@@ -3,7 +3,7 @@
 // for dist/ and dev/, and each case serves it first one and then the other: it says what the shipped kit does and what
 // the changed one does, so a repair that was no fault cannot pass.
 //   node element-values-lead.mjs                    everything; it takes about ten minutes
-//   node element-values-lead.mjs slider             one of: tests combobox listbox slider calendar
+//   node element-values-lead.mjs slider             one or more of: tests combobox listbox slider calendar
 //   node element-values-lead.mjs --without-escape   as if the author refused the second patch
 //   node element-values-lead.mjs --built            the repository's own dist/, after building, in place of the patched copy
 import { execFileSync } from 'node:child_process'
@@ -15,7 +15,7 @@ import { probe } from './browser.mjs'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url)).replace(/\/$/, '')
 const flags = process.argv.slice(2), built = flags.includes('--built'), escape = !flags.includes('--without-escape')
-const only = flags.find((flag) => !flag.startsWith('--')), wanted = (name) => !only || only === name
+const only = flags.filter((flag) => !flag.startsWith('--')), wanted = (name) => !only.length || only.includes(name)
 const temp = mkdtempSync(join(tmpdir(), 'values-'))
 process.on('exit', () => rmSync(temp, { recursive: true, force: true }))
 
@@ -66,7 +66,7 @@ if (wanted('combobox')) {
   const page_ = (attrs = 'filter="none" results="{n}"', field = '') => `<form id="f"><div id="p"><insufferable-combobox ${attrs}><label>Fruit <input id="i" list="v" name="i" ${field}></label><datalist id="v"><option value="Champion"><option value="Chinese quince"></datalist></insufferable-combobox></div><button>Send</button></form>
     <script>window.sent = []; f.addEventListener('submit', (e) => { e.preventDefault(); sent.push(i.value) }); addEventListener('keydown', (e) => { window.last = e.defaultPrevented })</script>${script('combobox')}`
   await probe('combobox', async ({ page, blank, expect }) => {
-    const { each, press } = await tools({ page })
+    const { each, press, use } = await tools({ page })
     const start = async (...args) => { await blank(page_(...args)); await page.waitForFunction(() => customElements.get('insufferable-combobox')); await page.focus('#i') }
     const rewrite = async (html) => { await page.evaluate((html) => { v.innerHTML = html }, html); await page.waitForTimeout(40) }
     const shown = () => page.$$eval('[role=option]', (all) => all.map((o) => o.textContent))
@@ -84,6 +84,37 @@ if (wanted('combobox')) {
     await each(expect, 'emptied, then filled when the answer comes: [open, seen] while empty, [open, seen] after', later, [[true, true], [true, true]], [[true, false], [true, true]])
     await each(expect, 'an option reached, the list emptied and filled, Enter: value, sent', async () => { await later(true); await press('Enter'); return state() }, ['ch', ['ch']], ['ch', []])
     await each(expect, 'emptied and left so, Enter: sent, open', async () => { await start(); await page.keyboard.type('ch'); await rewrite(''); await press('Enter'); return [(await state())[1], (await list())[0]] }, [['ch'], true], [['ch'], false])
+    // Repairs of wave 3, which the patches do not hold: with --built alone.
+    if (built) {
+      use(true)
+      await start('results="{n}"', 'type="search"'); await page.keyboard.type('ch'); await press('Escape', 'Escape')
+      expect('a search field, Escape twice: nothing open, nothing counted aloud', [(await list())[0], await page.textContent('[role=status]')], [false, ''])
+      await start(); await page.keyboard.type('ch'); await press('ArrowDown'); await rewrite('<option value="Cherry">'); await page.evaluate(() => p.append(p.firstElementChild)); await page.focus('#i'); await press('Enter')
+      expect('the reached option gone, the element moved, Enter: sent', (await state())[1], ['ch'])
+      const gone = async () => { await start(); await page.keyboard.type('ch'); await press('ArrowDown'); await rewrite('<option value="Cherry">') }
+      await gone(); await page.keyboard.type('e'); await press('Enter')
+      expect('the reached option gone, a letter, Enter: value, sent', await state(), ['che', ['che']])
+      await gone(); await press('ArrowDown', 'Enter')
+      expect('the reached option gone, Down, Enter: value, sent', await state(), ['Cherry', []])
+      await start(undefined, 'readonly value="Vranja"'); await press('ArrowDown')
+      expect('a readonly field, Down: open', (await list())[0], false)
+      const reached = async () => [(await list())[0], await page.$eval('#i', (i) => i.hasAttribute('aria-activedescendant'))]
+      await start(); await press('Alt+ArrowDown')
+      expect('Alt+Down: [open, an option reached]', await reached(), [true, false])
+      await start(); await press('Alt+ArrowUp')
+      expect('Alt+Up from shut: [open, an option reached]', await reached(), [true, false])
+      await press('Alt+ArrowUp')
+      expect('Alt+Up again shuts it', await reached(), [false, false])
+      const every = ['Champion', 'Chinese quince'], seen = async () => [(await list())[0], await shown()]
+      await start('results="{n}"', 'type="search"'); await page.keyboard.type('cha'); await press('Backspace', 'Backspace', 'Backspace')
+      expect('a search field emptied by Backspace, the list open: [open, options]', await seen(), [true, every])
+      await start('results="{n}"', 'type="search"'); await page.keyboard.type('c'); await press('Escape', 'Backspace')
+      expect('the same with the list shut: [open, options]', await seen(), [true, every])
+      await start('results="{n}"', 'type="search"'); await page.keyboard.type('cha'); await page.evaluate(() => { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })) })
+      expect('emptied by a script that says input, the list open: [open, options]', await seen(), [true, every])
+      await start(); await page.keyboard.type('ch'); await page.evaluate(() => { i.readOnly = true }); await press('Escape')
+      expect('made readonly while open, Escape: [open, value]', [(await list())[0], await page.inputValue('#i')], [false, 'ch'])
+    }
     const line = '<option value="" label="The first 1 of 9" disabled><option value="Champion">'
     const firefox = page.context().browser().browserType().name() === 'firefox'
     await each(expect, 'a line of the app\'s among the options: drawn, counted', async () => { await start(); await rewrite(line); await page.keyboard.type('c'); return [await shown(), await page.textContent('[role=status]')] }, firefox ? [['Champion'], '1'] : [['The first 1 of 9', 'Champion'], '2'], [['The first 1 of 9', 'Champion'], '1'])

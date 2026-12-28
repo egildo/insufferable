@@ -23,8 +23,11 @@
    */
   html, body { block-size: 100%; }
   body { display: flex; flex-direction: column; max-inline-size: none; margin: 0; }
-  body > insufferable-shell { flex: 1; min-block-size: 0; }
+  /* A pane at each side: the shell goes narrow before the main pane would, at the width its document gives. */
+  body > insufferable-shell { flex: 1; min-block-size: 0; --ins-size-shell-narrow: 74rem; }
   .page { inline-size: 100%; aspect-ratio: 210 / 297; max-inline-size: var(--ins-size-measure-3); margin-inline: auto; border: var(--ins-border-1) solid var(--ins-color-line); color-scheme: light; background-color: var(--ins-color-surface); }
+  /* Over the main pane, the pane has no splitter to move. */
+  .pane[popover] > .width { display: none; }
   .desk-of-pages { background: var(--ins-color-fill); padding: var(--ins-space-4); border-radius: var(--ins-radius-1); }
 </style>
 
@@ -39,6 +42,10 @@
     <header>
       <h2 id="structure-title">Structure <data value="26">26</data></h2>
     </header>
+    <p class="width">
+      <button type="button" data-by="-20" aria-label="Narrower: Structure">Narrower</button>
+      <button type="button" data-by="20" aria-label="Wider: Structure">Wider</button>
+    </p>
     <insufferable-tree aria-labelledby="structure-title">
       <ul>
         <li aria-expanded="true">
@@ -99,7 +106,7 @@
   <insufferable-splitter aria-controls="styles"></insufferable-splitter>
   <aside class="pane" id="styles" aria-labelledby="styles-title">
     <header>
-      <insufferable-tabs class="pill" aria-label="Styles">
+      <insufferable-tabs id="styles-title" class="pill" aria-label="Styles">
         <button aria-controls="rules">Local Styles <data value="3">3</data></button>
         <button aria-controls="values">Values <data value="6">6</data></button>
       </insufferable-tabs>
@@ -140,6 +147,16 @@
   // The app keeps each pane's size: it hears the splitters as it would a range input.
   document.addEventListener('change', (event) => {
     if (event.target.matches('insufferable-splitter')) log(`${event.target.getAttribute('aria-controls')} at ${event.target.value}`);
+  });
+
+  // A width without a drag: the two buttons move the splitter, and say so as its own keys do.
+  document.addEventListener('click', ({ target }) => {
+    const step = target.closest('[data-by]');
+    if (!step) return;
+    const splitter = document.querySelector(`insufferable-splitter[aria-controls="${step.closest('.pane').id}"]`);
+    const before = splitter.value;
+    splitter.value += Number(step.dataset.by);
+    if (splitter.value !== before) for (const type of ['input', 'change']) splitter.dispatchEvent(new Event(type, { bubbles: true }));
   });
 
   // The app: one pane per side. Opening a dock's button closes the dock's other open one.

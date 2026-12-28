@@ -106,9 +106,13 @@ insufferable-shell {
 }
 
 insufferable-toolbar.dock {
+  /* It scrolls, so it has no least width of its own: wide panes would squeeze it. */
+  flex-shrink: 0;
   flex-direction: column;
   flex-wrap: nowrap;
   align-self: start;
+  max-block-size: 100%;
+  overflow: auto;
   border-style: solid;
   @apply --ins-dock;
 
@@ -162,6 +166,14 @@ insufferable-splitter {
     @apply --ins-splitter-grip-long;
   }
 
+  /* Forced colours paint no ground, and every border: the grip is a border there, as wide as it was. */
+  @media (forced-colors: active) {
+    &::before {
+      inline-size: 0;
+      border-inline-start: t(insufferable.ins.splitter.grip.inlineSize) solid;
+    }
+  }
+
   &[hidden] {
     display: none;
   }
@@ -187,7 +199,9 @@ insufferable-shell > aside.pane:popover-open {
   }
 }
 
-insufferable-shell > main.pane ~ aside.pane:popover-open {
+/* The main pane is in :where(), so that the sheet of a phone, below, still wins. */
+
+insufferable-shell > :where(main.pane) ~ aside.pane:popover-open {
   inset-inline-start: auto;
   inset-inline-end: calc(t(insufferable.ins.shell.padding) + t(insufferable.ins.dock.button.inlineSize) + 2 * t(insufferable.ins.dock.padding) + 2 * t(insufferable.ins.dock.borderWidth) + t(insufferable.ins.shell.gap));
 }

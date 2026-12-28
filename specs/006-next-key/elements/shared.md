@@ -395,7 +395,7 @@ The first study asked who had checked landmarks, the count of rows in a long tab
 
 - **Landmarks:** repaired in the starter, the example and our own demonstration. A `header` inside a card made with `div` counts as the page's own, so a card is a `section` or an `article`, as its document has it.
 - **Counts:** if an app writes `aria-rowindex` because only a part of the rows is on the page, our sorting puts the numbers out of order. The app must cancel `--sort` and sort for itself. One sentence for `table.md`, with the records.
-- **Numbers as words:** an app that writes the splitter's `aria-valuetext`, “320 pixels”, must rewrite it at each `input`. The splitter sends that event before it has resized the pane, so the app measures the old width. One line for the [panes](./panes.md#splitter): in `#move`, call `this.#sync()` before sending `input`. **Reasoned** from the source, not built.
+- **Numbers as words:** an app that writes the splitter's `aria-valuetext`, “320 pixels”, must rewrite it at each `input`. Since the third wave its `value` sizes the pane at once, so the app measures the new width.
 - **Hiding roles:** nothing to do.
 
 **Not tried:** none of the four was run again. The first is held by the starter's test above, the second and third are sentences and a line that are not built here.

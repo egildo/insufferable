@@ -23,6 +23,11 @@ insufferable-combobox > ul[role=listbox] {
   border-style: solid;
   @apply --ins-combobox;
 
+  /* An app may empty the options and fill them when an answer comes: the list waits open, and shows nothing. */
+  &:empty {
+    visibility: hidden;
+  }
+
   /* An option is one line, cut short where the list ends; the active one wraps, so a key that reaches it shows it whole. */
   & > li {
     overflow: hidden;
@@ -31,7 +36,12 @@ insufferable-combobox > ul[role=listbox] {
     cursor: default;
     @apply --ins-combobox-option;
 
+    /* The clear border shows only where colours are forced, which paint every border: there it is the one mark of the
+       active option. It takes its width from the padding, so becoming active moves nothing. */
     &[aria-selected=true] {
+      border-style: solid;
+      padding-block: calc(t(insufferable.ins.combobox.option.paddingBlock) - t(insufferable.ins.combobox.option.borderWidth));
+      padding-inline: calc(t(insufferable.ins.combobox.option.paddingInline) - t(insufferable.ins.combobox.option.borderWidth));
       white-space: normal;
       overflow-wrap: anywhere;
     }

@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>insufferable · progress, spinner and meter</title>
+<title>insufferable · progress and spinner</title>
 <link rel="stylesheet" href="../dist/insufferable.css">
 <link rel="stylesheet" href="page.css">
 <link rel="help" href="../src/components/progress.md">
@@ -26,20 +26,11 @@
 <h2>On a raised surface</h2>
 <section class="card" aria-label="Upload">
   <label>Upload, 0% <progress value="0" max="100"></progress></label>
-  <label>Meter, 50 of 100 <meter min="0" max="100" low="60" high="85" optimum="0" value="50"></meter></label>
+  <label>Upload, 50% <progress value="50" max="100"></progress></label>
 </section>
 
 <h2>Spinner</h2>
-<p><code>&lt;progress class="spinner"&gt;</code>: the same element as a ring, for something with no end to show.</p>
-<p class="row"><progress class="spinner" aria-label="Loading"></progress> Loading the pantry</p>
-<p class="row"><button disabled><progress class="spinner" aria-label="Saving"></progress> Saving</button></p>
-
-<h2>Meter</h2>
-<p>The native <code>&lt;meter&gt;</code>: a measure in a known range. <code>low</code>, <code>high</code> and <code>optimum</code> sort the value into the best part, the middle and the worst.</p>
-<div class="stack fill">
-  <label>Disk used, 24 of 100 GB <meter min="0" max="100" low="60" high="85" optimum="0" value="24"></meter></label>
-  <label>Disk used, 72 of 100 GB <meter min="0" max="100" low="60" high="85" optimum="0" value="72"></meter></label>
-  <label>Disk used, 93 of 100 GB <meter min="0" max="100" low="60" high="85" optimum="0" value="93"></meter></label>
-  <label>Score, 8 of 10 <meter min="0" max="10" low="4" high="7" optimum="10" value="8"></meter></label>
-</div>
+<p><code>&lt;progress class="spinner"&gt;</code>: the same element as a ring, for something with no end to show. The words beside it say what is waited for, and the ring is hidden from assistive technology.</p>
+<p class="row"><progress class="spinner" aria-hidden="true"></progress> Reading the pantry</p>
+<p>A button that waits draws its own ring: <a href="button.html">see the button</a>.</p>
 </html>

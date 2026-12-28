@@ -38,7 +38,7 @@ The text colour, `color.text.1`, on the surface, `color.surface`, with an edge o
 
 **A label holding its field** stacks above it, `space.1` (5 px) apart, in the label style, `typography.label`, in `color.text.1`.
 
-**A field is never wider than what holds it,** a file input included: a select with a long option narrows to a phone, where Firefox and WebKit would widen the page. In a crowded table a field inside its own label gives way to the words beside it; there, name the field with `aria-label`, or give it a `min-inline-size`. A row of fields that cannot wrap squeezes them until they cannot be read; let it wrap.
+**A field is never wider than what holds it,** a file input included: a select with a long option narrows to a phone, where Firefox and WebKit would widen the page. A closed select also clips what reaches past it, or Chromium and WebKit would let a long word with no break widen the page. A [list](./listbox.md), with `size` or `multiple`, still widens it in WebKit. In a crowded table a field inside its own label gives way to the words beside it; there, name the field with `aria-label`, or give it a `min-inline-size`. A row of fields that cannot wrap squeezes them until they cannot be read; let it wrap.
 
 ## States
 

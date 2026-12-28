@@ -11,7 +11,7 @@
 <script type="module" src="page.js"></script>
 
 <section id="anatomy">
-  <p>A number after a control's name: a <code>data</code> whose <code>value</code> a machine can read.</p>
+  <p>A number after a name: a <code>data</code> whose <code>value</code> a machine can read.</p>
   <button data-sample>Messages <data value="3">3</data></button>
   <dl>
     <dt>The name</dt>
@@ -38,13 +38,16 @@
 </section>
 
 <section id="variants">
-  <p>No class: a count reads where it sits. Inside a <code>button</code>, a tab among them, a <code>summary</code>, a <code>label</code>, a <code>legend</code> or a tree row's name it is a count; a <code>data</code> in running text is left alone.</p>
+  <p>No class: a count reads where it sits. Inside a <code>button</code>, a tab among them, a <code>summary</code>, a <code>label</code>, a <code>legend</code>, a heading in a <code>header</code> or a tree row's name it is a count; a <code>data</code> in running text is left alone.</p>
   <div class="stack">
     <details data-sample>
       <summary>Ripe <data value="9">9</data></summary>
       <p>Nine quinces are ripe.</p>
     </details>
     <label data-sample><input type="checkbox"> Unread <data value="12">12</data></label>
+    <section class="pane" data-sample>
+      <header><h3>Structure <data value="26">26</data></h3></header>
+    </section>
     <p data-sample>The crate holds <data value="26">26</data> quinces.</p>
   </div>
 </section>
@@ -175,6 +178,11 @@
     <button class="solid">طباعة <data value="12">١٢</data></button>
     <label><input type="checkbox"> غير مقروء <data value="26">٢٦</data></label>
   </div>
+  <p>After a name that runs the other way, the count still comes after it.</p>
+  <fieldset>
+    <legend><span lang="ar">سفرجل</span> <data value="37">37</data></legend>
+    <label><input type="checkbox"> Ripe</label>
+  </fieldset>
 </section>
 
 <section id="composition">

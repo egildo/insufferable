@@ -99,7 +99,7 @@ test('a splitter goes to its ends, and Enter collapses and restores', () => {
   assert.equal(splitterValue('a', 40, true, 40), null);
 });
 
-const closed = { open: false, active: -1, enabled: [true, false, true], hasText: false };
+const closed = { open: false, active: -1, enabled: [true, false, true] };
 const showing = { ...closed, open: true };
 
 test('a combobox opens on Down at the first option and on Up at the last, passing over a disabled one', () => {
@@ -112,19 +112,19 @@ test('a combobox opens on Down at the first option and on Up at the last, passin
 
 test('Alt with an arrow opens or closes the list without moving the active option', () => {
   assert.deepEqual(comboboxAction('ArrowDown', true, closed), { open: true });
+  assert.deepEqual(comboboxAction('ArrowUp', true, closed), { open: true });
   assert.equal(comboboxAction('ArrowDown', true, showing), null);
   assert.deepEqual(comboboxAction('ArrowUp', true, showing), { open: false, active: -1 });
 });
 
 test('Enter chooses the active option, and is the form\'s when there is none', () => {
   assert.deepEqual(comboboxAction('Enter', false, { ...showing, active: 2 }), { accept: 2, open: false, active: -1 });
-  assert.equal(comboboxAction('Enter', false, showing), null);
+  assert.deepEqual(comboboxAction('Enter', false, showing), { open: false, active: -1 });
   assert.equal(comboboxAction('Enter', false, closed), null);
 });
 
-test('Escape closes the list, then empties the field', () => {
-  assert.deepEqual(comboboxAction('Escape', false, { ...showing, hasText: true }), { open: false, active: -1 });
-  assert.deepEqual(comboboxAction('Escape', false, { ...closed, hasText: true }), { clear: true });
+test('Escape closes an open list, and is not touched once it is closed', () => {
+  assert.deepEqual(comboboxAction('Escape', false, showing), { open: false, active: -1 });
   assert.equal(comboboxAction('Escape', false, closed), null);
 });
 

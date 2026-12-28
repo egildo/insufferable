@@ -1,7 +1,7 @@
 /*
  * listbox: the native `<select>` drawn as a list, with `size` above 1 or
- * `multiple`. The platform keeps the choice, walks it with the arrows (and
- * Shift and the platform's modifier for several), and gives the form its value.
+ * `multiple`. The platform keeps the choice, walks it with the arrows (in a list
+ * of several, one plain arrow may replace the set), and gives the form its value.
  * The select is a field, styled by the field's rule; its options are rows, the
  * chosen ones, `:checked`, in the accent. The platform makes the list `size`
  * rows tall, so the list measures its content box, where the field measures its
@@ -10,8 +10,11 @@
 
 select:is([multiple], [size]:not([size='1'])) {
   box-sizing: content-box;
-  max-inline-size: 100%;
+  /* No wider than its box. Firefox has no `stretch`, so there the padding is taken off by hand; the edge is inside it. */
+  max-inline-size: calc(100% - 2 * t(insufferable.ins.field.paddingInline));
   max-inline-size: stretch;
+  /* A field may shrink below its content; a list may not. Safari cuts a chosen option there, with no way to reach its end. */
+  min-inline-size: auto;
 }
 
 select:is([multiple], [size]:not([size='1'])) option {

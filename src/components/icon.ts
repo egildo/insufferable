@@ -27,7 +27,7 @@ export class InsIcon extends HTMLElement {
   attributeChangedCallback(attribute: string, old: string | null, name: string | null) {
     // The font holds only the shipped icons, so any other name draws an empty box.
     if (attribute === 'name' && name && name !== old && !(icons as readonly string[]).includes(name)) {
-      console.warn(`<insufferable-icon name="${name}">: not one of the icons insufferable ships (src/icons.ts)`);
+      console.warn(`<insufferable-icon name="${name}">: not in the list of icons. An app's list is "icons" in its insufferable.config.json; the system's is src/icons.ts`);
     }
     this.#sync();
   }

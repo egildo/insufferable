@@ -76,6 +76,15 @@ await probe('ordinary colours', async ({ page, base, blank, engine, see, expect 
   see('field alone in a grid of 180 px, px past it: shrinking only in a label, and as proposed', bare)
   if (!built) expect('field, the lesser rule: it leaves the grid', bare[0] > 0, true)
   expect('field, after: it does not', bare[1] <= 0, true)
+  // A closed select, a long word that cannot break. The sketch does not hold this rule: with --built alone.
+  if (built) {
+    const long = `<label>Season <select><option>${'Quittenbrot'.repeat(5)}</option></select></label>`, size = page.viewportSize()
+    for (const [wide, html] of [[320, long], [1280, `<div style="display: grid; grid-template-columns: 1fr 1fr">${long}<span></span></div>`.replace('Quittenbrot'.repeat(5), 'Quittenbrot'.repeat(30))]]) {
+      await page.setViewportSize({ width: wide, height: 600 }); await blank(html); await page.evaluate(() => document.fonts.ready)
+      expect(`field, a closed select with a long word, ${wide} px: [the page is no wider, the columns are even]`, await page.evaluate(() => { const grid = document.querySelector('div'); return [document.documentElement.scrollWidth <= innerWidth, !grid || new Set(getComputedStyle(grid).gridTemplateColumns.split(' ').map(parseFloat).map(Math.round)).size === 1] }), [true, true])
+    }
+    await page.setViewportSize(size)
+  }
   }
 
   if (wanted('choice')) {

@@ -59,7 +59,7 @@
 </section>
 
 <section id="variants">
-  <p>No class: a list of one choice is a <code>select</code> with <code>size</code> above 1; a list of several is one with <code>multiple</code>, chosen with Shift and the platform's modifier. Groups are the platform's <code>optgroup</code>.</p>
+  <p>No class: a list of one choice is a <code>select</code> with <code>size</code> above 1; a list of several is one with <code>multiple</code>. One plain arrow, letter or click can replace the whole set, so for several prefer checkboxes in a <code>fieldset</code>. Groups are the platform's <code>optgroup</code>.</p>
   <div class="stack">
     <label data-sample>Several
       <select multiple size="6">
@@ -188,17 +188,23 @@
 </section>
 
 <section id="composition">
-  <p>Beside a field and the form's buttons, in a form that reads its value.</p>
+  <p>Beside a field and the form's buttons, in a form that reads its value. One choice is a list; several are checkboxes, which one key cannot clear.</p>
   <form class="stack" id="basket">
     <label>Name <input name="name" placeholder="Quince"></label>
     <label>Fruit
-      <select name="fruit" multiple size="4">
+      <select name="fruit" size="4">
         <option selected>Apple</option>
         <option>Pear</option>
         <option>Quince</option>
         <option>Medlar</option>
       </select>
     </label>
+    <fieldset>
+      <legend>Packed in</legend>
+      <label><input type="checkbox" name="packing" value="Straw" checked> Straw</label>
+      <label><input type="checkbox" name="packing" value="Paper" checked> Paper</label>
+      <label><input type="checkbox" name="packing" value="Crate"> Crate</label>
+    </fieldset>
     <p class="row">
       <button type="reset" class="plain">Clear</button>
       <button class="solid">Add to the basket</button>
@@ -207,7 +213,7 @@
 </section>
 
 <section id="events">
-  <p>No element and no command: the platform's own <code>change</code>, and the form's own value, which the page writes.</p>
+  <p>No element and no command: the platform's own <code>change</code>, and the form's own value, which the page writes. Press one plain arrow in Several: in Firefox and Safari the two choices become one.</p>
   <form class="row" id="fruit">
     <label>One fruit
       <select name="one" size="5">

@@ -216,19 +216,16 @@ export interface ComboboxState {
   active: number;
   /** For each option shown, whether it can be chosen. */
   enabled: boolean[];
-  /** Whether the field holds any text. */
-  hasText: boolean;
 }
 
 /**
- * What a key asks of a combobox: show or hide the list (`open`), move the active option (`active`), choose an
- * option (`accept`), or empty the field (`clear`). Only what changes is present.
+ * What a key asks of a combobox: show or hide the list (`open`), move the active option (`active`), or choose
+ * an option (`accept`). Only what changes is present.
  */
 export interface ComboboxAction {
   open?: boolean;
   active?: number;
   accept?: number;
-  clear?: boolean;
 }
 
 /** The enabled option a step of `direction` from `active` reaches, wrapping, or -1 when none is enabled. */
@@ -250,7 +247,7 @@ function stepEnabled(enabled: boolean[], active: number, direction: 1 | -1): num
  * @param alt whether Alt is held
  */
 export function comboboxAction(key: string, alt: boolean, state: ComboboxState): ComboboxAction | null {
-  const { open, active, enabled, hasText } = state;
+  const { open, active, enabled } = state;
   switch (key) {
     case 'ArrowDown': {
       if (open && alt) return null;
@@ -260,16 +257,16 @@ export function comboboxAction(key: string, alt: boolean, state: ComboboxState):
     }
     case 'ArrowUp': {
       if (open && alt) return { open: false, active: -1 };
-      if (!open) return stepEnabled(enabled, 0, -1) < 0 ? null : { open: true, active: stepEnabled(enabled, 0, -1) };
+      if (!open) return alt ? { open: true } : stepEnabled(enabled, 0, -1) < 0 ? null : { open: true, active: stepEnabled(enabled, 0, -1) };
       const previous = stepEnabled(enabled, active, -1);
       return previous < 0 ? null : { active: previous };
     }
     case 'Enter':
-      return open && active >= 0 ? { accept: active, open: false, active: -1 } : null;
+      if (!open) return null;
+      return active >= 0 ? { accept: active, open: false, active: -1 } : { open: false, active: -1 };
     case 'Escape':
-      // Once to close the list, again to empty the field.
-      if (open) return { open: false, active: -1 };
-      return hasText ? { clear: true } : null;
+      // It closes what was opened. With the list shut the key is the page's: a dialog closes, the word stays.
+      return open ? { open: false, active: -1 } : null;
     case 'Tab':
       return open ? { open: false, active: -1 } : null;
     default:

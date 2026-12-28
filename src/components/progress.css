@@ -6,8 +6,9 @@
  *
  * `class="spinner"` is the same element drawn as a ring, for something that
  * has no end to show or no room for a bar: a native progress without a value,
- * so it is announced as busy. It takes its name from `aria-label` or from the
- * words beside it, and it turns, or stands still where motion is reduced.
+ * so it is busy by its own nature. The words beside it say what is waited for:
+ * they do not name it, so it is hidden from assistive technology with
+ * `aria-hidden="true"`. It turns, or stands still where motion is reduced.
  */
 
 progress:not(.spinner) {
@@ -39,12 +40,18 @@ progress:not(.spinner) {
     animation-timing-function: linear;
     animation-iteration-count: infinite;
     @apply --ins-progress-busy;
+
+    /* Without a value Firefox stretches the done part over the whole track. */
+    &::-moz-progress-bar {
+      background: none;
+    }
   }
 }
 
 progress.spinner {
   appearance: none;
   display: inline-block;
+  flex: none;
   box-sizing: border-box;
   vertical-align: text-bottom;
   border-style: solid;
@@ -74,8 +81,36 @@ progress.spinner {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  progress:indeterminate {
+  progress:not(.spinner):indeterminate,
+  progress.spinner {
     animation: none;
     background-position: 50% 0;
+  }
+}
+
+/*
+ * Forced colours take away every ground and gradient. The bar steps out of them, and draws its edge, its value and its
+ * light in the text colour of the place it stands in. Chromium gives the forced one only with the second word; Firefox
+ * does not know the word, and gives it with the first. The ring stays in them, and leaves one side open.
+ */
+@media (forced-colors: active) {
+  progress:not(.spinner) {
+    forced-color-adjust: none;
+    forced-color-adjust: preserve-parent-color;
+    border: 1px solid;
+    background-color: initial;
+    color: inherit;
+
+    &::-webkit-progress-value {
+      background-color: currentColor;
+    }
+
+    &::-moz-progress-bar {
+      background-color: currentColor;
+    }
+  }
+
+  progress.spinner {
+    border-block-end-style: none;
   }
 }

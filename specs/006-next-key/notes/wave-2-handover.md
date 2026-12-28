@@ -23,7 +23,7 @@ Twelve findings; one was wrong, eleven were taken up. None stopped anybody. The 
 ## Left as it is
 
 - **A press on its control closes a tooltip** in Firefox and WebKit, as the platform closes any hint. The document says so.
-- **Safari cuts a list box's long chosen option** until the list box itself is done, task 3.5. So no release between this wave and that task.
+- **Safari cuts a list box's long chosen option** until the list box itself is done, task 3.5. So no release between this wave and that task. Done in [wave 3](./wave-3-handover.md).
 - **The comment in `meter.css`** points to reasons that `progress.css` gets with task 3.6.
 - **A prefix changed after `insufferable init`:** the starter page keeps the old names, and the build says nothing. It was so before. A sentence in `guide.md` would do.
 - **Two hidden rules in a row:** `<hr><hr hidden><hr>` with nothing between shows two lines.

@@ -15,10 +15,10 @@
   <p>Buttons inside <code>insufferable-toolbar</code>, in a row with one tab stop. Its buttons are buttons, drawn by the button's rules: this page writes <code>class="plain"</code>.</p>
   <div class="stack">
     <insufferable-toolbar aria-label="Format" data-sample>
-      <button class="plain" aria-pressed="true">Bold</button>
-      <button class="plain" aria-pressed="false">Italic</button>
-      <button class="plain" aria-expanded="false" aria-controls="anatomy-find">Find</button>
-      <button class="plain">Clear</button>
+      <button type="button" class="plain" aria-pressed="true">Bold</button>
+      <button type="button" class="plain" aria-pressed="false">Italic</button>
+      <button type="button" class="plain" aria-expanded="false" aria-controls="anatomy-find">Find</button>
+      <button type="button" class="plain">Clear</button>
     </insufferable-toolbar>
   </div>
   <p id="anatomy-find">The find bar, which the Find button shows and hides.</p>
@@ -38,17 +38,17 @@
     <div class="light">
       <p>Light, whatever the page's scheme.</p>
       <insufferable-toolbar aria-label="Format, light">
-        <button class="plain" aria-pressed="true">Bold</button>
-        <button class="plain" aria-pressed="false">Italic</button>
-        <button class="plain">Clear</button>
+        <button type="button" class="plain" aria-pressed="true">Bold</button>
+        <button type="button" class="plain" aria-pressed="false">Italic</button>
+        <button type="button" class="plain">Clear</button>
       </insufferable-toolbar>
     </div>
     <div class="dark">
       <p>Dark, whatever the page's scheme.</p>
       <insufferable-toolbar aria-label="Format, dark">
-        <button class="plain" aria-pressed="true">Bold</button>
-        <button class="plain" aria-pressed="false">Italic</button>
-        <button class="plain">Clear</button>
+        <button type="button" class="plain" aria-pressed="true">Bold</button>
+        <button type="button" class="plain" aria-pressed="false">Italic</button>
+        <button type="button" class="plain">Clear</button>
       </insufferable-toolbar>
     </div>
   </div>
@@ -58,16 +58,16 @@
   <p>A row by default, its buttons taking their look from their own class: here icon buttons, <code>plain</code>.</p>
   <div class="stack">
     <insufferable-toolbar aria-label="Icons" data-sample>
-      <button class="plain" aria-label="Bold" aria-pressed="false"><insufferable-icon name="bold"></insufferable-icon></button>
-      <button class="plain" aria-label="Italic" aria-pressed="true"><insufferable-icon name="italic"></insufferable-icon></button>
-      <button class="plain" aria-label="Code" aria-pressed="false"><insufferable-icon name="code"></insufferable-icon></button>
+      <button type="button" class="plain" aria-label="Bold" aria-pressed="false"><insufferable-icon name="bold"></insufferable-icon></button>
+      <button type="button" class="plain" aria-label="Italic" aria-pressed="true"><insufferable-icon name="italic"></insufferable-icon></button>
+      <button type="button" class="plain" aria-label="Code" aria-pressed="false"><insufferable-icon name="code"></insufferable-icon></button>
     </insufferable-toolbar>
   </div>
   <p><code>class="dock"</code>, which the shell's stylesheet draws, is a narrow column of disclosure buttons, each its icon over its word; it is written with <code>aria-orientation="vertical"</code>, so the arrows are Up and Down.</p>
   <div class="stack">
     <insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Panes" data-sample>
-      <button aria-expanded="true" aria-controls="variants-structure"><insufferable-icon name="list-tree"></insufferable-icon> Structure</button>
-      <button aria-expanded="false" aria-controls="variants-resources"><insufferable-icon name="folder"></insufferable-icon> Resources</button>
+      <button type="button" aria-expanded="true" aria-controls="variants-structure"><insufferable-icon name="list-tree"></insufferable-icon> Structure</button>
+      <button type="button" aria-expanded="false" aria-controls="variants-resources"><insufferable-icon name="folder"></insufferable-icon> Resources</button>
     </insufferable-toolbar>
   </div>
   <p id="variants-structure">The structure pane.</p>
@@ -90,19 +90,19 @@
     <tbody>
       <tr>
         <th scope="row">Toolbar</th>
-        <td><insufferable-toolbar aria-label="At rest"><button class="plain" aria-pressed="false">Bold</button></insufferable-toolbar></td>
-        <td><insufferable-toolbar aria-label="Pressed"><button class="plain" aria-pressed="true">Bold</button></insufferable-toolbar></td>
-        <td><insufferable-toolbar aria-label="Expanded"><button class="plain" aria-expanded="true" aria-controls="states-find">Find</button></insufferable-toolbar></td>
-        <td><insufferable-toolbar aria-label="Disabled"><button class="plain" aria-pressed="false" disabled>Bold</button></insufferable-toolbar></td>
-        <td><insufferable-toolbar aria-label="Disabled by ARIA"><button class="plain" aria-pressed="false" aria-disabled="true">Bold</button></insufferable-toolbar></td>
+        <td><insufferable-toolbar aria-label="At rest"><button type="button" class="plain" aria-pressed="false">Bold</button></insufferable-toolbar></td>
+        <td><insufferable-toolbar aria-label="Pressed"><button type="button" class="plain" aria-pressed="true">Bold</button></insufferable-toolbar></td>
+        <td><insufferable-toolbar aria-label="Expanded"><button type="button" class="plain" aria-expanded="true" aria-controls="states-find">Find</button></insufferable-toolbar></td>
+        <td><insufferable-toolbar aria-label="Disabled"><button type="button" class="plain" aria-pressed="false" disabled>Bold</button></insufferable-toolbar></td>
+        <td><insufferable-toolbar aria-label="Disabled by ARIA"><button type="button" class="plain" aria-pressed="false" aria-disabled="true">Bold</button></insufferable-toolbar></td>
       </tr>
       <tr>
         <th scope="row"><code>dock</code></th>
-        <td><insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="At rest"><button aria-expanded="false" aria-controls="states-dock-1"><insufferable-icon name="folder"></insufferable-icon> Files</button></insufferable-toolbar></td>
+        <td><insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="At rest"><button type="button" aria-expanded="false" aria-controls="states-dock-1"><insufferable-icon name="folder"></insufferable-icon> Files</button></insufferable-toolbar></td>
         <td>The dock holds disclosure buttons, not toggles.</td>
-        <td><insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Expanded"><button aria-expanded="true" aria-controls="states-dock-2"><insufferable-icon name="folder"></insufferable-icon> Files</button></insufferable-toolbar></td>
-        <td><insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Disabled"><button aria-expanded="false" aria-controls="states-dock-3" disabled><insufferable-icon name="folder"></insufferable-icon> Files</button></insufferable-toolbar></td>
-        <td><insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Disabled by ARIA"><button aria-expanded="false" aria-controls="states-dock-4" aria-disabled="true"><insufferable-icon name="folder"></insufferable-icon> Files</button></insufferable-toolbar></td>
+        <td><insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Expanded"><button type="button" aria-expanded="true" aria-controls="states-dock-2"><insufferable-icon name="folder"></insufferable-icon> Files</button></insufferable-toolbar></td>
+        <td><insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Disabled"><button type="button" aria-expanded="false" aria-controls="states-dock-3" disabled><insufferable-icon name="folder"></insufferable-icon> Files</button></insufferable-toolbar></td>
+        <td><insufferable-toolbar class="dock" aria-orientation="vertical" aria-label="Disabled by ARIA"><button type="button" aria-expanded="false" aria-controls="states-dock-4" aria-disabled="true"><insufferable-icon name="folder"></insufferable-icon> Files</button></insufferable-toolbar></td>
       </tr>
     </tbody>
   </table>
@@ -116,13 +116,13 @@
 <section id="long-text">
   <p>A button's label stays on one line; the toolbar wraps its buttons, so in a narrow box they go onto the next line, and one longer than the box runs past its edge.</p>
   <insufferable-toolbar aria-label="Long">
-    <button class="plain" aria-pressed="false">Keep the draft for the whole kitchen</button>
-    <button class="plain">Clear every mark from the selection</button>
+    <button type="button" class="plain" aria-pressed="false">Keep the draft for the whole kitchen</button>
+    <button type="button" class="plain">Clear every mark from the selection</button>
   </insufferable-toolbar>
   <div class="narrow">
     <insufferable-toolbar aria-label="Long, narrow">
-      <button class="plain" aria-pressed="false">Keep the draft for the whole kitchen</button>
-      <button class="plain">Clear</button>
+      <button type="button" class="plain" aria-pressed="false">Keep the draft for the whole kitchen</button>
+      <button type="button" class="plain">Clear</button>
     </insufferable-toolbar>
   </div>
 </section>
@@ -131,10 +131,10 @@
   <p>The buttons run from the right, and the arrows follow the reading direction: Left moves to the next button.</p>
   <div dir="rtl" lang="ar">
     <insufferable-toolbar aria-label="تنسيق">
-      <button class="plain" aria-pressed="true">عريض</button>
-      <button class="plain" aria-pressed="false">مائل</button>
-      <button class="plain" aria-pressed="false" disabled>تسطير</button>
-      <button class="plain">مسح</button>
+      <button type="button" class="plain" aria-pressed="true">عريض</button>
+      <button type="button" class="plain" aria-pressed="false">مائل</button>
+      <button type="button" class="plain" aria-pressed="false" disabled>تسطير</button>
+      <button type="button" class="plain">مسح</button>
     </insufferable-toolbar>
   </div>
 </section>
@@ -142,30 +142,30 @@
 <section id="composition">
   <p>Over an editor: toggle buttons with icons, and a button that opens a menu, which the toolbar walks and leaves to the menu.</p>
   <insufferable-toolbar aria-label="Editor">
-    <button class="plain" aria-label="Undo"><insufferable-icon name="arrow-back-up"></insufferable-icon></button>
-    <button class="plain" aria-label="Redo"><insufferable-icon name="arrow-forward-up"></insufferable-icon></button>
-    <button class="plain" aria-label="Bold" aria-pressed="false"><insufferable-icon name="bold"></insufferable-icon></button>
-    <button class="plain" aria-label="Italic" aria-pressed="false"><insufferable-icon name="italic"></insufferable-icon></button>
-    <button class="plain" commandfor="insert" command="toggle-popover">Insert <insufferable-icon name="chevron-down"></insufferable-icon></button>
+    <button type="button" class="plain" aria-label="Undo"><insufferable-icon name="arrow-back-up"></insufferable-icon></button>
+    <button type="button" class="plain" aria-label="Redo"><insufferable-icon name="arrow-forward-up"></insufferable-icon></button>
+    <button type="button" class="plain" aria-label="Bold" aria-pressed="false"><insufferable-icon name="bold"></insufferable-icon></button>
+    <button type="button" class="plain" aria-label="Italic" aria-pressed="false"><insufferable-icon name="italic"></insufferable-icon></button>
+    <button type="button" class="plain" commandfor="insert" command="toggle-popover">Insert <insufferable-icon name="chevron-down"></insufferable-icon></button>
   </insufferable-toolbar>
   <insufferable-menu id="insert" popover>
-    <button>A picture</button>
-    <button>A table</button>
+    <button type="button">A picture</button>
+    <button type="button">A table</button>
   </insufferable-menu>
 </section>
 
 <section id="events">
   <p>A toggle button sends <code>--press</code> and a disclosure button <code>--expand</code>, and the frame writes each. The first toolbar keeps its own state. In the second the app owns it: it cancels every <code>--press</code>, turns the button over itself, and refuses to turn Strike on.</p>
   <insufferable-toolbar id="format" aria-label="Format">
-    <button class="plain" aria-pressed="false">Bold</button>
-    <button class="plain" aria-pressed="true">Italic</button>
-    <button class="plain" aria-pressed="false" disabled>Underline</button>
-    <button class="plain" aria-expanded="false" aria-controls="events-find">Find</button>
+    <button type="button" class="plain" aria-pressed="false">Bold</button>
+    <button type="button" class="plain" aria-pressed="true">Italic</button>
+    <button type="button" class="plain" aria-pressed="false" disabled>Underline</button>
+    <button type="button" class="plain" aria-expanded="false" aria-controls="events-find">Find</button>
   </insufferable-toolbar>
   <p id="events-find">The find bar.</p>
   <insufferable-toolbar id="more" aria-label="More">
-    <button class="plain" aria-pressed="false">Code</button>
-    <button class="plain" aria-pressed="false" id="strike">Strike</button>
+    <button type="button" class="plain" aria-pressed="false">Code</button>
+    <button type="button" class="plain" aria-pressed="false" id="strike">Strike</button>
   </insufferable-toolbar>
 </section>
 
