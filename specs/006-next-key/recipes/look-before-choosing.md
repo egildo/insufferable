@@ -72,14 +72,12 @@ Links stop serving when the lines are many, or when choosing acts on something e
 </script>
 ```
 
-- **Focus and selection** are two marks on two rows. Arrows move the first. Enter or a click moves the second, and sends the `--select` command.
+- **Focus and selection** are two marks on two rows. Arrows move the first. Enter, Space or a click moves the second, and sends the `--select` command.
 - **Refused:** the app cancels that command, as above. Focus stays on the refused row, selection on the old one.
 - **In a form** the tree sends nothing (observed). The same listener writes the chosen key in a hidden field, or sends it.
 - **Before its script** the tree is a nested list, all open, where nothing takes the focus and nothing can be chosen (observed). The `aria-` attributes mean nothing yet. If the script may not come, write the `select`, and let the script put the tree in its place (reasoned).
 - **Letters** reach open branches only. For the rest, offer a search field that opens the branch and focuses the row, and chooses nothing.
 - **Drawn again:** new rows lose the focus. If it was in the tree, and only then, the app focuses the row with the same key. The new rows must already carry `aria-expanded`, `aria-selected` and `tabindex="-1"`. The [tree specimen](./look-before-choosing-tree.html) has the lines.
-
-A fault to repair in the kit, not to copy: today Space scrolls the page, even inside a name typed quickly, and so does an arrow at either end ([observed](../probes/recipe-look-before-choosing-edges.mjs)).
 
 ## When arrows choose
 

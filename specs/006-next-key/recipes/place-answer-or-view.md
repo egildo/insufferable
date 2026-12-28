@@ -175,10 +175,10 @@ The kit writes the roles, names each panel after its tab and hides the panel tha
 
 ## Where am I, and is there more?
 
-**In the kit, the current link has to be drawn by the page**, except in the [breadcrumb](../../../src/components/breadcrumb.md) and the [pagination](../../../src/components/pagination.md). Name the `nav`, and take out the broad rule of the first page. That one beats the kit's own and repaints the page numbers.
+**The kit draws the current link**, in the text colour, heavier, on a thicker line; the [breadcrumb](../../../src/components/breadcrumb.md) and the [pagination](../../../src/components/pagination.md) draw theirs. Take out the broad rule of the first page, which beats the kit's own and repaints the page numbers. A menu that wants no lines names its `nav`:
 
 ```css
-nav[aria-label=Notebook] [aria-current] { color: var(--ins-color-text-1); font-weight: var(--ins-font-weight-medium); text-decoration: none }
+nav[aria-label=Notebook] a { text-decoration: none }
 ```
 
 **The last link of a trail** has the page's own address. The published example has `href="#"`, which jumps to the top and changes the address.

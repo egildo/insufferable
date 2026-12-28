@@ -1,6 +1,6 @@
 # The order of work
 
-What phase 3 builds, now that [the decisions](./decisions.md) are ruled. Waves 0 and 1 are built. The plans behind each task are in [the elements](./elements/README.md), and the couplings in [what each stylesheet depends on](./elements/dependencies.md).
+What phase 3 builds, now that [the decisions](./decisions.md) are ruled. Waves 0, 1 and 2 are built. The plans behind each task are in [the elements](./elements/README.md), and the couplings in [what each stylesheet depends on](./elements/dependencies.md).
 
 See [the review before Phase 3](./reviews/5-before-phase-3.md) for additional cases in 3.4, 4.7, 5.1 and 7.1, and the removal recipe. They are repaired, with two more of the same kind in 3.1: each of those tasks ends with a patch of the second round, held by `node specs/006-next-key/probes/before-phase-3.mjs`. The [rulings](../../decisions.md#the-next-key-fifteen-rulings) are already in the archive.
 
@@ -124,6 +124,8 @@ At the join, change the manual's “All, and none”: the table then passes over
 Each patch may be refused alone; the sorting's and the grid's build whatever is ruled. Add by hand two sentences in `table.md`, on `aria-rowindex` and on a held Enter ([the gaps](./elements/README.md#gaps-and-their-owners)), and the sample for fields in a table that the manual's small jobs leave to it.
 
 ## Wave 2: native controls, the button, the tree
+
+> **Built 28 December 2026.** [The handover](./notes/wave-2-handover.md) says what was found on the way. Do not apply these patches again: the kit has them, with repairs they lack.
 
 ### 2.1 Button
 

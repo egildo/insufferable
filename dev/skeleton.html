@@ -9,25 +9,27 @@
 <script type="module" src="page.js"></script>
 <p>What stands where content will be while it loads. It is decoration, hidden from assistive technology; the region that loads says so with <code>aria-busy</code>.</p>
 
-<p><button id="toggle" aria-pressed="false">Load the card</button></p>
+<p><button type="button" id="load">Load the card</button> <button type="button" id="fail">Let it fail</button> <button type="button" id="again">Read again</button></p>
+<p role="status" id="say">Reading Paola's card…</p>
 
-<article class="card" id="region" aria-busy="true" aria-labelledby="who">
+<article class="card" id="region" aria-busy="true" aria-label="Paola Esempio">
   <div class="skeleton" aria-hidden="true" style="font: var(--ins-heading-h3-font); inline-size: 50%"></div>
   <div class="skeleton" aria-hidden="true"></div>
   <div class="skeleton" aria-hidden="true" style="inline-size: 70%"></div>
 </article>
 
 <script type="module">
-  // The app: it says when the region is loaded, and swaps the skeletons for what they stood for.
+  // The app: it says how the reading ended, and swaps the skeletons for what they stood for, or for nothing. Here they are in the HTML because this page is about them; an app writes them from its script.
   const region = document.getElementById('region');
   const skeletons = region.innerHTML;
-  toggle.onclick = () => {
-    const loaded = region.getAttribute('aria-busy') === 'true';
-    region.setAttribute('aria-busy', String(!loaded));
-    toggle.textContent = loaded ? 'Show the skeleton' : 'Load the card';
-    region.innerHTML = loaded
-      ? '<h3 id="who">Paola Esempio</h3><p>Keeps the notebook, and the quince paste.</p><p>Last edited today, at noon.</p>'
-      : skeletons;
+  const show = (html, words, busy = false) => {
+    region.innerHTML = html;
+    region.setAttribute('aria-busy', String(busy));
+    if (html) say.after(region); else region.remove();
+    say.textContent = words;
   };
+  load.onclick = () => show('<h3>Paola Esempio</h3><p>Keeps the notebook, and the quince paste.</p><p>Last edited today, at noon.</p>', "Paola's card, as of now.");
+  fail.onclick = () => show('', "We could not read Paola's card. Press Read again to try once more.");
+  again.onclick = () => show(skeletons, "Reading Paola's card…", true);
 </script>
 </html>

@@ -15,7 +15,9 @@ const only = process.argv.slice(2), want = (name) => !only.length || only.includ
 const copy = mkdtempSync(join(tmpdir(), 'ins-actions-'))
 execFileSync('sh', ['-c', `git -C "${root}" archive cda1976 | tar -x -C "${copy}"`])
 symlinkSync(join(root, 'node_modules'), join(copy, 'node_modules'))
-for (const name of ['link', 'button', 'icon']) execFileSync('patch', ['-p1', '-s', '-i', fileURLToPath(new URL(`${name}.patch`, notes))], { cwd: copy })
+for (const name of ['link', 'button']) execFileSync('patch', ['-p1', '-s', '-i', fileURLToPath(new URL(`${name}.patch`, notes))], { cwd: copy })
+// The icon's as it was for that commit: today's is made for a later kit.
+execFileSync('patch', ['-p1', '-s'], { cwd: copy, input: execFileSync('git', ['-C', root, 'show', 'b8c6e38:specs/006-next-key/notes/elements/icon.patch']) })
 execFileSync('node_modules/.bin/tsc', { cwd: copy })
 execFileSync('node', ['scripts/build.mjs'], { cwd: copy })
 const SHIPPED = readFileSync(join(root, 'dist/insufferable.css'), 'utf8')

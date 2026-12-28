@@ -3,9 +3,12 @@
 The native `<input>` that takes text, `<textarea>` and `<select>`, each named by a `<label>`.
 
 ```html
-<label>Email <input type="email" required></label>
-<label>Season <select><option>Autumn</option><option>Winter</option></select></label>
+<label>Email <input type="email" name="email" required aria-describedby="email-hint"></label>
+<small id="email-hint">Used only for the receipt.</small>
+<label>Season <select name="season"><option>Autumn</option><option>Winter</option></select></label>
 ```
+
+A field without a `name` is not sent. A hint stands after the label, in view, tied by `aria-describedby`; inside the label it would become part of the field's name. A measure, 1,5 or 1.5, is a text field with `inputmode="decimal"` and a `pattern`, since a number field may send 1,5 as 15. It is sent as typed, comma or point, and the app reads both.
 
 Its page is [`dev/field.html`](../../dev/field.html), which links back here.
 
@@ -35,10 +38,13 @@ The text colour, `color.text.1`, on the surface, `color.surface`, with an edge o
 
 **A label holding its field** stacks above it, `space.1` (5 px) apart, in the label style, `typography.label`, in `color.text.1`.
 
+**A field is never wider than what holds it,** a file input included: a select with a long option narrows to a phone, where Firefox and WebKit would widen the page. In a crowded table a field inside its own label gives way to the words beside it; there, name the field with `aria-label`, or give it a `min-inline-size`. A row of fields that cannot wrap squeezes them until they cannot be read; let it wrap.
+
 ## States
 
 - **Invalid**, by `:user-invalid` or `aria-invalid="true"`: the edge turns `danger`, `color.danger`.
 - **Disabled**, by `disabled` or `aria-disabled="true"`: a grey fill, `color.fill`, grey text, `color.text.disabled`, and a light edge, `color.line`. `aria-disabled` only draws it: the field still takes typing, and the app refuses it. The placeholder greys with the value, `color.text.disabled`.
+- **Held**, by `readonly`: drawn as any other. It is reached, copied and sent, and not typed in, so the words beside it say why. A `select` has no `readonly`.
 
 ## Keyboard
 
@@ -72,4 +78,4 @@ The same. A field is a native element drawn by a stylesheet, and `:user-invalid`
 
 ## Not built
 
-A message under a field that says why it is refused: the app writes it beside the field as it likes. Sizes.
+A message under a field that says why it is refused: the app writes it beside the field, names it in `aria-describedby`, and takes away the words and `aria-invalid` when the answer changes. A button in place of the file input: the page writes one that calls the hidden input's `click()`. Sizes.

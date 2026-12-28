@@ -3,10 +3,12 @@
 The native `<input type="checkbox">` and `<input type="radio">`, drawn by the platform in the accent (`accent-color`), and the switch: a checkbox with `role="switch"`.
 
 ```html
-<label><input type="checkbox" checked> Ripe</label>
-<label><input type="radio" name="cook"> Baked</label>
+<label><input type="checkbox" name="ripe" checked> Ripe</label>
+<label><input type="radio" name="cook" value="baked"> Baked</label>
 <label><input type="checkbox" role="switch"> Notifications</label>
 ```
+
+Use a switch for what takes effect at once, outside a form. What waits for a button is a checkbox.
 
 Its page is [`dev/choice.html`](../../dev/choice.html), which links back here.
 
@@ -18,9 +20,9 @@ None. The stylesheet draws them, and nothing sets an attribute or a property on 
 
 - **The kind, as the platform's input type:** `checkbox` or `radio`; and `role="switch"` on a checkbox, which is both what it means and what draws it. Safari's `switch` attribute is not used: only Safari has it. No class.
 - **Checked is `:checked`,** the selection axis.
-- **`disabled`, or `aria-disabled="true"`,** which greys the label and the switch's track. The checkbox's and the radio button's own box is the platform's, and greys only for `disabled`.
+- **`disabled`, or `aria-disabled="true"`,** which greys the label and the switch's track. The checkbox's and the radio button's own box is the platform's, and greys only for `disabled`. An `aria-disabled` one still turns: the app turns it back.
 - **A label holding one,** `label:has(> input:is([type=checkbox], [type=radio]))`, which sits it beside its words.
-- **`aria-invalid="true"`, or the platform's `:user-invalid`,** which rings a checkbox or a radio button in the danger colour and turns a switch's edge to it.
+- **`aria-invalid="true"`, or the platform's `:user-invalid`,** which rings a checkbox or a radio button in the danger colour and turns a switch's edge to it. A refused question of radio buttons is marked once, on its group: `aria-invalid="true"` on a `fieldset` with `role="radiogroup"` rings each of its radio buttons.
 - **`indeterminate`,** the checkbox's third state, a property only script sets; the platform draws it.
 - **The platform's own state** `:focus-visible`.
 - **The tokens:** the groups `ins.choice`, `ins.checkbox` and `ins.switch`, in `tokens/choice.tokens.json`, and nothing outside them. Each of their tokens is an alias of a role or a scale.
@@ -38,8 +40,9 @@ Nothing of its own. Each sends what the platform's input sends: `input` and `cha
 ## States
 
 - **Checked**, the switch's track and edge take the accent, `color.accent`, and its thumb moves to the end. The checkbox and the radio button are the platform's, in the accent.
-- **Invalid**, `aria-invalid="true"` or `:user-invalid`: a checkbox or a radio button, whose own edge the platform draws and no stylesheet can colour, takes a ring of `ring.width` (2 px) in `color.danger`, `ring.outset` (2 px) outside it, at rest; a switch's track edge turns to `color.danger`. From the keyboard the ring is the accent's, so the place of the keyboard is not lost. The message that says why is the app's, beside the label, named by `aria-describedby`.
+- **Invalid**, `aria-invalid="true"` or `:user-invalid`: a checkbox or a radio button, whose own edge the platform draws and no stylesheet can colour, takes a ring of `ring.width` (2 px) in `color.danger`, `ring.outset` (2 px) outside it, at rest; a switch's track edge turns to `color.danger`. The browser rings every radio button of a refused question, and so does the mark on the group. From the keyboard the ring is the accent's, so the place of the keyboard is not lost. The message that says why is the app's, beside the label, named by `aria-describedby`.
 - **Disabled**, a label greys with its input, to `color.text.disabled`. The switch's track and edge turn light, `color.line`, on or off.
+- **In forced colours** a drawn thumb is not painted, so the switch is the platform's own checkbox, a tick when it is on. It is still a switch by its role.
 
 ## Keyboard
 

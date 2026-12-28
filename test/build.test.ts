@@ -132,7 +132,8 @@ test('the stylesheet lives in a shadow root as well as in a document', () => {
   // The tokens and the page's text are on the root of either tree, and nothing is left that only a document's root matches.
   assert.match(system, /@layer defaults \{\s*:root, :host \{\s*--ins-/);
   assert.match(system, /@layer ins\.base \{\s*:root, :host \{\s*color-scheme/);
-  assert.match(system, /@scope \(:root, :host\) to/);
+  // Firefox matches nothing in a scope that starts at a host and has a limit.
+  assert.doesNotMatch(system, /@scope[^{]*:host[^{]*\) to/);
   assert.doesNotMatch(system.replaceAll(':root, :host', ''), /:root|(^|[\s,}])html\b/);
 });
 

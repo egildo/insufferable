@@ -83,11 +83,8 @@ A gap is something a person asks for, or a fault found, that no element plan clo
 | --- | --- | --- |
 | Copy, clear, one more, show the password, all or none, tomorrow, skip link, the menu on a phone | the manual | [Samples](./shared.md#small-jobs-with-no-element); in `shared-manual.patch` |
 | A cited line, unread links, a range, grouped rows, a very long list, what changed | nobody yet | [Deferred](./shared.md#what-stays-unbuilt), each with what would reopen it |
-| An app that writes `aria-rowindex` and lets us sort | records | One sentence for `table.md`; in no patch yet |
 | The splitter sends `input` before it resizes, so an app's value text lags | panes | Call `#sync()` before sending; in no patch yet (reasoned) |
 | Heading level in `card.md` and `dialog.md`; the letter test in the manual | integrator | [Small ones](../decisions.md#three-small-ones-from-the-essay-and-the-map) |
-| A held Enter on a button that finishes its row, in a grid, goes through the whole list, because the focus moves to the next row's button ([observed](../recipes/read-work-or-write.md)) | records | One sentence for `table.md`: the app ignores `event.repeat` and offers a way back; in no patch yet |
-| Before its script a tree is an open list in which nobody can choose, and in a form it sends nothing. A tag inside a wrapper is taken for part of the row's name when one types | panes | Two sentences for `tree.md`; in no patch yet |
 | The field in a property row is described by the whole notice, the names of its buttons included | panes | [Pointer and script change together](./panes.md#properties) |
 | The second grey on a selected row falls to 4.26 to 1 under a yellow brand, in dark, and the contrast gate does not hold that pair | [the theme](../../../docs/next/3-theme.md) | [The generator must be able to move the grey or the tint](./marks.md#tag) |
 | The demo and the example app use tabs for Recipes, Pantry and Notes, which are places | integrator | Links, or a word on why they stay tabs |

@@ -4,7 +4,8 @@
  * the height of the line it stands for, `1lh`, and the bar is drawn in the middle of it, so that a page of lines
  * does not move when the words arrive. It pulses once in `ins.motion.sweep`; `class="circle"` is a round one the size of an avatar.
  * It is decoration: it is hidden from assistive technology, and the region that is loading says
- * so with `aria-busy="true"`, which the app takes off when the content is there. Where motion is
+ * so with `aria-busy="true"`, which the app takes off, with the skeletons, when the
+ * reading ends, well or badly. It says nothing, so a sentence outside the region says what is waited for. Where motion is
  * reduced it stands still.
  */
 

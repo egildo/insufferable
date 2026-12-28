@@ -129,16 +129,16 @@
 
   await check('Every element looks as it does in a document', sameLook);
 
-  await check('The tokens reach the root, and the button rules are scoped from the host', () => {
+  await check('The tokens reach the root, and the button rules reach a button and not a tab', () => {
     const button = kit.querySelector('button.solid');
     const tab = kit.querySelector('insufferable-tabs > button');
     const accent = getComputedStyle(button).getPropertyValue('--ins-color-accent');
     expect(accent, 'no --ins-color-accent on a button in the root');
     expect(getComputedStyle(button).borderTopStyle === 'solid', `a button's border is ${getComputedStyle(button).borderTopStyle}`);
-    expect(getComputedStyle(button).whiteSpace === 'nowrap' && getComputedStyle(button).justifyContent === 'center', 'the scoped button rule does not reach a button');
+    expect(getComputedStyle(button).whiteSpace === 'nowrap' && getComputedStyle(button).justifyContent === 'center', 'the button rule does not reach a button');
     const [mine, theirs] = [getComputedStyle(tab), reference.contentWindow.getComputedStyle(reference.contentDocument.querySelector('insufferable-tabs > button'))];
     expect(mine.borderTopStyle === theirs.borderTopStyle && mine.paddingInlineStart === theirs.paddingInlineStart, 'a tab is drawn as a button');
-    return `--ins-color-accent is ${accent.trim().slice(0, 60)}; a tab keeps its own look (the scope's limit holds)`;
+    return `--ins-color-accent is ${accent.trim().slice(0, 60)}; a tab keeps its own look`;
   });
 
   await check('The host is the page: it takes either scheme, and a heading takes the display style', () => {
@@ -251,7 +251,7 @@
       expect(control.interestForElement === hint, 'interestForElement does not resolve in the root');
       return `interestForElement is the hint, popover="${hint.getAttribute('popover')}"`;
     }
-    expect(hint.getAttribute('popover') === 'manual', `the hint is popover="${hint.getAttribute('popover')}"`);
+    expect(hint.getAttribute('popover') === 'hint', `the hint is popover="${hint.getAttribute('popover')}"`);
     const pointer = (type) => control.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, pointerType: 'mouse' }));
     pointer('pointerover');
     await wait(800);

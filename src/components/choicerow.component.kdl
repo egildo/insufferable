@@ -6,7 +6,8 @@
 // code, and the code computes to the monospace at the small size, which is the code style.
 // The radio button and the count are level with the title's first line, not with the middle of the row, as the stylesheet
 // has them; a drawing sets the radio button's offset by hand if the title wraps.
-// Not drawn: a description in plain words, which the web sets in the small style.
+// Not drawn: a description in plain words, which the web sets in the small style; the description of a disabled row,
+// which the web greys with the row; a row that holds a checkbox.
 component ChoiceRow tokens="{ins.choices.option}"
 description "One choice drawn as a row: a radio button, a title, what it reaches and a count. Checked, the accent's tint."
 

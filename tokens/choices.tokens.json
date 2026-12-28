@@ -1,12 +1,12 @@
 {
   "ins": {
     "choices": {
-      "$description": "Choice rows: fieldset class=choices holding labels, each a radio button, a title, a description in small and a count. The checked row sits on the accent's tint.",
+      "$description": "Choice rows: fieldset class=choices holding labels, each a radio button or a checkbox, a title, a description in small and a count. The checked row sits on the accent's tint.",
       "gap": {
         "$value": "{ins.space.1}"
       },
       "option": {
-        "$description": "One row: a label holding its radio button. Its states are its input's.",
+        "$description": "One row: a label holding its radio button or checkbox. Its states are its input's.",
         "$extensions": {
           "com.toghen": {
             "css": {

@@ -12,7 +12,8 @@
  *
  * The switch is the input itself, with no extra markup: its track is the
  * background, its thumb a circle in the surface colour, at the start and, checked,
- * at the end. Right to left, it is mirrored.
+ * at the end. Right to left, it is mirrored. Forced colours paint no gradient,
+ * so there the platform draws its own checkbox, unmirrored, whose tick is on.
  */
 
 label:has(> input:is([type=checkbox], [type=radio])) {
@@ -50,5 +51,13 @@ input[type=checkbox][role=switch] {
 
   &:dir(rtl) {
     scale: -1 1;
+  }
+
+  @media (forced-colors: active) {
+    appearance: auto;
+
+    &:dir(rtl) {
+      scale: none;
+    }
   }
 }

@@ -13,7 +13,7 @@
 <section id="anatomy">
   <p>A hint beside the control that names it with <code>interestfor</code>, hidden until the pointer rests on the control or the keyboard reaches it: try it on the button.</p>
   <p data-sample>
-    <button class="plain" aria-label="Search" interestfor="search-hint"><insufferable-icon name="search"></insufferable-icon></button>
+    <button type="button" class="plain" aria-label="Search" interestfor="search-hint"><insufferable-icon name="search"></insufferable-icon></button>
     <insufferable-tooltip id="search-hint" popover="hint">Search the notebook</insufferable-tooltip>
   </p>
   <dl>
@@ -28,15 +28,15 @@
     <div class="light">
       <p>Light, whatever the page's scheme.</p>
       <p>
-        <button class="plain" aria-label="Settings" interestfor="settings-light"><insufferable-icon name="settings"></insufferable-icon></button>
-        <insufferable-tooltip id="settings-light" popover="hint">Settings</insufferable-tooltip>
+        <button type="button" class="plain" aria-label="Settings" interestfor="settings-light"><insufferable-icon name="settings"></insufferable-icon></button>
+        <insufferable-tooltip id="settings-light" popover="hint">Settings of this notebook</insufferable-tooltip>
       </p>
     </div>
     <div class="dark">
       <p>Dark, whatever the page's scheme.</p>
       <p>
-        <button class="plain" aria-label="Settings" interestfor="settings-dark"><insufferable-icon name="settings"></insufferable-icon></button>
-        <insufferable-tooltip id="settings-dark" popover="hint">Settings</insufferable-tooltip>
+        <button type="button" class="plain" aria-label="Settings" interestfor="settings-dark"><insufferable-icon name="settings"></insufferable-icon></button>
+        <insufferable-tooltip id="settings-dark" popover="hint">Settings of this notebook</insufferable-tooltip>
       </p>
     </div>
   </div>
@@ -53,7 +53,7 @@
 <section id="long-text">
   <p>A long hint wraps at a narrow line. It sits on the top layer and takes its place from its control, so a narrow box holds the control and not the hint.</p>
   <div class="narrow">
-    <button interestfor="print-hint"><insufferable-icon name="printer"></insufferable-icon> Print</button>
+    <button type="button" interestfor="print-hint"><insufferable-icon name="printer"></insufferable-icon> Print</button>
     <insufferable-tooltip id="print-hint" popover="hint">Print the recipe on one page, with the notes, the list of what to buy and the times for each step, in the order they come</insufferable-tooltip>
   </div>
 </section>
@@ -61,7 +61,7 @@
 <section id="rtl">
   <div dir="rtl" lang="ar">
     <p>
-      <button class="plain" aria-label="بحث" interestfor="rtl-hint"><insufferable-icon name="search"></insufferable-icon></button>
+      <button type="button" class="plain" aria-label="بحث" interestfor="rtl-hint"><insufferable-icon name="search"></insufferable-icon></button>
       <insufferable-tooltip id="rtl-hint" popover="hint">ابحث في الدفتر</insufferable-tooltip>
     </p>
   </div>
@@ -70,11 +70,11 @@
 <section id="composition">
   <p>On a row of icon buttons, each already named, where the hint adds the words a sighted reader would otherwise guess.</p>
   <p class="row" data-sample>
-    <button class="plain" aria-label="Bold" interestfor="bold-hint"><insufferable-icon name="bold"></insufferable-icon></button>
+    <button type="button" class="plain" aria-label="Bold" interestfor="bold-hint"><insufferable-icon name="bold"></insufferable-icon></button>
     <insufferable-tooltip id="bold-hint" popover="hint">Bold</insufferable-tooltip>
-    <button class="plain" aria-label="Italic" interestfor="italic-hint"><insufferable-icon name="italic"></insufferable-icon></button>
+    <button type="button" class="plain" aria-label="Italic" interestfor="italic-hint"><insufferable-icon name="italic"></insufferable-icon></button>
     <insufferable-tooltip id="italic-hint" popover="hint">Italic</insufferable-tooltip>
-    <button class="plain" aria-label="Undo" interestfor="undo-hint"><insufferable-icon name="arrow-back-up"></insufferable-icon></button>
+    <button type="button" class="plain" aria-label="Undo" interestfor="undo-hint"><insufferable-icon name="arrow-back-up"></insufferable-icon></button>
     <insufferable-tooltip id="undo-hint" popover="hint">Undo the last change</insufferable-tooltip>
   </p>
 </section>
@@ -82,7 +82,7 @@
 <section id="events">
   <p>A hint is a popover, so the platform sends <code>toggle</code> on it as it shows and hides; it does not bubble, and the app hears it at the root in the capture phase. Rest the pointer on this button, or Tab to it.</p>
   <p>
-    <button interestfor="heard-hint">Save</button>
+    <button type="button" interestfor="heard-hint">Save</button>
     <insufferable-tooltip id="heard-hint" popover="hint">Save the recipe</insufferable-tooltip>
   </p>
 </section>

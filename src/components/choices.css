@@ -1,9 +1,10 @@
 /*
- * choices: a radio group drawn as rows, `<fieldset class="choices">` holding
- * `<label>`s, each its `<input type="radio">`, a title in a `<span>`, a
- * description in a `<small>` and, at the end, a count. The platform keeps one
- * checked, moves it with the arrows and gives the group one tab stop; the
- * checked row sits on the accent's tint. The legend names the group.
+ * choices: a group of radio buttons or checkboxes drawn as rows,
+ * `<fieldset class="choices">` holding `<label>`s, each its `<input>`, a title
+ * in a `<span>`, a description in a `<small>` and, at the end, a count. The
+ * platform keeps the choice and its keys; a checked row sits on the accent's
+ * tint. The legend names the group. A description breaks where it must, since
+ * a selector may have no other place to, and greys with its row.
  *
  * The mark and the count are level with the title's first line, as a choice's mark is with its
  * label's, and the description sits under the title, in the same column, so that a wrapped one
@@ -35,7 +36,12 @@ fieldset.choices {
 
   & > label > small {
     grid-area: description;
+    overflow-wrap: anywhere;
     @apply --ins-choices-option-description;
+  }
+
+  & > label:has(> input:disabled) > small {
+    color: inherit;
   }
 
   & > label > data {

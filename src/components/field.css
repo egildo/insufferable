@@ -13,6 +13,10 @@
  * the button beside it, where the edge added to the padding would make it two
  * pixels taller. A textarea's first line sits where an input's line does.
  *
+ * A field is never wider than what holds it: Firefox and WebKit would let a
+ * select's longest option widen the page. A file input, which the platform
+ * draws, keeps the same rule.
+ *
  * A disabled field's placeholder greys with its value, which it inherits.
  */
 
@@ -20,12 +24,19 @@
 textarea,
 select {
   box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   margin: 0;
   border-style: solid;
   outline-style: solid;
   @apply --ins-field;
   padding-block: calc(t(insufferable.ins.field.paddingBlock) - t(insufferable.ins.field.borderWidth));
   padding-inline: calc(t(insufferable.ins.field.paddingInline) - t(insufferable.ins.field.borderWidth));
+}
+
+input[type=file] {
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 ::placeholder {

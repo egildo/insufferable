@@ -103,7 +103,7 @@
 </section>
 
 <section id="long-text">
-  <p>The group grows with its words; in a narrow box the segments narrow instead, and their words wrap.</p>
+  <p>The group grows with its words; in a narrow box a segment that does not fit takes the next row.</p>
   <fieldset class="segmented">
     <legend>Sort</legend>
     <label><input type="radio" name="long" checked> By the day the crate came in</label>
@@ -115,8 +115,16 @@
       <label><input type="radio" name="long-narrow" checked> By the day the crate came in</label>
       <label><input type="radio" name="long-narrow"> By grower</label>
     </fieldset>
+    <fieldset class="segmented">
+      <legend>Format</legend>
+      <label><input type="radio" name="five" checked> Names</label>
+      <label><input type="radio" name="five"> Lines</label>
+      <label><input type="radio" name="five"> CSV</label>
+      <label><input type="radio" name="five"> Refs</label>
+      <label><input type="radio" name="five"> Ids</label>
+    </fieldset>
   </div>
-  <p>A segment's words wrap, to three lines or more, and the segments keep one height with their ground to the edge: the checked one stays visible and the radio keeps its tab stop. Arrow between them. At a phone's narrowest width the group stays within the page.</p>
+  <p>A segment longer than the group wraps its words, to three lines or more, and its ground stays whole: the checked one stays visible and the radio keeps its tab stop. Arrow between them. At a phone's narrowest width the group stays within the page.</p>
   <fieldset class="segmented">
     <legend>Delivery</legend>
     <label><input type="radio" name="wrap" checked> By the day the crate came in, newest first, then by the grower's name as written on it</label>

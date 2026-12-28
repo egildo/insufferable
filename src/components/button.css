@@ -13,38 +13,40 @@
  * stands still, an arc on a track, is the cue where motion is reduced.
  *
  * A tab, a menu item, a sortable column's title and a calendar's day are buttons too, styled by
- * their own element: `@scope … to (…)` keeps these rules out of all of them, so none has to undo
- * the others. The scope starts at the root of the app's tree: the document's, or its shadow root's host.
+ * their own element: the `:not()` keeps these rules out of all of them, so none has to undo the
+ * others, and the `:where()` keeps it from weighing, so the rule weighs what `button` does. It is
+ * not an `@scope … to (…)`, which Firefox does not match in a shadow root (Mozilla's bug 2023867).
  */
 
-@scope (:root, :host) to (insufferable-tabs, insufferable-menu, th[aria-sort], insufferable-calendar td) {
-  button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    padding-block: 0;
-    border-style: solid;
-    outline-style: solid;
-    white-space: nowrap;
-    @apply --ins-button;
+button:where(:not(:is(insufferable-tabs, insufferable-menu, th[aria-sort], insufferable-calendar td) *)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding-block: 0;
+  border-style: solid;
+  outline-style: solid;
+  white-space: nowrap;
+  @apply --ins-button;
 
-    /* The display above would outrank the browser's own [hidden]. */
-    &[hidden] {
-      display: none;
-    }
+  /* The display above would outrank the browser's own [hidden]. */
+  &[hidden] {
+    display: none;
   }
 
-  button[aria-label]:has(> insufferable-icon) {
+  /* A row short of room takes it from the words beside, not from the square. */
+  &[aria-label]:has(> insufferable-icon) {
+    flex: none;
     @apply --ins-button-icon;
   }
 
-  button[aria-busy='true'] {
+  &[aria-busy='true'] {
     position: relative;
     @apply --ins-button-busy;
 
+    /* Clear, not hidden: what is hidden leaves the button's name. */
     & > * {
-      visibility: hidden;
+      opacity: 0;
     }
 
     &::after {
@@ -54,6 +56,8 @@
       margin: auto;
       box-sizing: border-box;
       border-style: solid;
+      /* In forced colours Firefox draws an edge as clear as the text is, and the button's is clear. */
+      color: initial;
       animation: ins-spin linear infinite;
       @apply --ins-spinner;
       @apply --ins-button-busy-ring;
@@ -69,8 +73,39 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    button[aria-busy='true']::after {
+    &[aria-busy='true']::after {
       animation: none;
+    }
+  }
+
+  /* Forced colours leave one colour for every edge, so a shape says it: a ring with a side missing is seen to turn,
+     and a toggle that is on has a second edge inside the first. */
+  @media (forced-colors: active) {
+    &[aria-busy='true']::after {
+      border-block-end-style: none;
+    }
+
+    /* The browser greys what is `disabled` and not this. A busy one is left out: its words would show through the ring. */
+    &[aria-disabled='true']:not([aria-busy='true']) {
+      color: GrayText;
+      border-color: GrayText;
+    }
+
+    &[aria-pressed='true'] {
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: calc(2 * t(insufferable.ins.button.borderWidth));
+        border: calc(2 * t(insufferable.ins.button.borderWidth)) solid currentColor;
+        border-radius: inherit;
+      }
+
+      /* While it is busy its text is clear, and Firefox would draw this edge as clear. */
+      &[aria-busy='true']::before {
+        color: initial;
+      }
     }
   }
 }

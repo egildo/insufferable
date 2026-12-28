@@ -186,6 +186,9 @@ await group('keys', async ({ page, blank, expect }) => {
     if (how === 'taken') addEventListener('keydown', (e) => e.preventDefault(), { capture: true, once: true })
     document.activeElement.dispatchEvent(e); return document.activeElement.id })), ['Fruit', 'Fruit', 'Fruit', 'Fruit'])
 
+  await open(parts, 'Fruit'); await page.keyboard.type('qz'); await page.keyboard.press('Space'); expect('a letter that matches, one that does not, Space: the page stays', (await now())[2], 0)
+  await open(list('Fruit', 'Quince jelly', '<li id="Quince-paste"><span>Quince\n    paste</span></li>'), 'Fruit'); await page.keyboard.type('quince pa'); expect('a name that wraps in the source is found by "quince pa"', (await now())[1], 'Quince-paste')
+
   const boxed = list(`<li id="Jars" aria-expanded="true"><span><input type="checkbox" id="box" aria-label="Show jars"> <span id="word">Jars</span></span>${list('Lids')}</li>`, 'Sugar')
   for (const how of ['Space', 'click']) {
     await open(boxed, 'box'); how === 'click' ? await page.click('#box') : await page.keyboard.press('Space')
@@ -209,6 +212,16 @@ await group('rows', async ({ page, blank, expect, engine }) => {
   await page.evaluate(() => { const kept = document.querySelector('#t > ul').innerHTML; document.querySelector('#t > ul').innerHTML = kept }); await add('#t > ul', 'Franca')
   expect('rows put back from their own markup, then one more: no id twice', await page.evaluate(() => { const ids = [...document.querySelectorAll('#t [id]')].map((e) => e.id); return ids.length - new Set(ids).size }), 0)
   await open(list('<li id="own"><span id="mine">Own</span></li>')); expect('control: an id the page wrote stays', await page.getAttribute('#own', 'aria-labelledby'), 'mine')
+
+  await open(list(...Array.from({ length: 1000 }, (_, i) => `n${i}`)))
+  await page.evaluate(() => document.querySelector('#t > ul').insertAdjacentHTML('afterbegin', Array.from({ length: 1000 }, (_, i) => `<li><span>m${i}</span></li>`).join(''))); await settle(page)
+  expect('1000 rows put before 1000: ids, and different ones', await page.evaluate(() => { const ids = [...document.querySelectorAll('#t span')].map((e) => e.id).filter(Boolean); return [ids.length, new Set(ids).size] }), [2000, 2000])
+
+  await open(list('<li id="Jars"><span><input type="checkbox" id="box" aria-label="Show jars"> Jars</span></li>', 'Sugar')); await listen(page); await page.focus('#Sugar'); await page.click('#box')
+  const held = await where(page); await page.keyboard.press('Space'); await settle(page)
+  expect('a click on a box leaves it the focus, and Space then unticks it and chooses nothing', [held, await page.isChecked('#box'), await page.evaluate(() => sent.join())], ['box', false, ''])
+  await open(list('<li id="Jars"><span>Jars <button type="button" id="rename" onclick="field.focus()">Rename</button></span></li>', 'Sugar') + '<input id="field" aria-label="Name">'); await page.click('#rename')
+  expect('a button in a row that gives the focus to a field: the field keeps it', await page.evaluate(() => document.activeElement.id), 'field')
 
   const flat = list('Ada', 'Bruno', 'Carla')
   const press = async (key) => { await page.keyboard.press(key); await settle(page) }

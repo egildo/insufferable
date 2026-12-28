@@ -96,6 +96,7 @@ export function treeAction(key: string, current: number, rows: TreeRow[]): TreeA
       if (row.expanded === true) return { expand: current };
       return row.parent >= 0 ? { focus: row.parent } : null;
     case 'Enter':
+    case ' ':
       return { select: current };
     default:
       return null;

@@ -67,7 +67,7 @@ insufferable-tree li[role=treeitem] {
   }
 
   &[aria-expanded] > span::before {
-    content: '\ea61';
+    content: '\ea61' / '';
   }
 
   /* The chevron of a selected row takes the row's ink, which is the text on the accent when the tree has focus. */

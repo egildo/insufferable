@@ -17,7 +17,6 @@
   [role='tabpanel'] { padding-block: 1rem; }
   :is(#pantry, #notes):not([hidden]) { display: grid; gap: 1rem; justify-items: start; }
   form.pantry { display: grid; gap: 0.75rem; justify-items: start; }
-  hr { inline-size: 100%; }
 </style>
 
 <header>
@@ -109,13 +108,13 @@
 
   <h3>Add a variety</h3>
   <form class="pantry">
-    <label>Name <input placeholder="Portugal"></label>
-    <label>Kilograms <input type="number" value="25" aria-invalid="true" aria-describedby="most"></label>
-    <small id="most">The pantry holds 20 kilograms at most.</small>
-    <label>Season <select><option>Autumn</option><option>Winter</option></select></label>
-    <label><input type="checkbox" checked> Ripe</label>
-    <label><input type="checkbox"> For paste</label>
-    <label><input type="checkbox" role="switch" checked> Remind me to use it</label>
+    <label>Name <input name="name" placeholder="Portugal"></label>
+    <label>Kilograms <input name="kilograms" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" title="Digits, and at most two decimals" value="12.5" aria-describedby="decimals"></label>
+    <small id="decimals">With at most two decimals: 1.5 or 1,5.</small>
+    <label>Season <select name="season"><option>Autumn</option><option>Winter</option></select></label>
+    <label><input type="checkbox" name="ripe" checked> Ripe</label>
+    <label><input type="checkbox" name="paste"> For paste</label>
+    <label><input type="checkbox" name="remind" checked> Remind me to use it</label>
     <button class="solid">Add</button>
   </form>
 </section>

@@ -16,7 +16,7 @@ What it refuses, and what the refusal buys:
 - **ARIA is the selector.** A tab is selected because it has `aria-selected="true"`, and the stylesheet draws it selected because it has `aria-selected="true"`. One attribute carries both the meaning and the look, so the two cannot drift apart, and a state class, `.is-selected`, `.active`, has nothing left to do.
 - **The references are the specifications**, [MDN](https://developer.mozilla.org/) for how the platform behaves today, and the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/) for a widget's keyboard and roles. Another design system's habit is prior art, worth a look, never the reference. When the kit and a browser disagree, the kit checks the specification before it writes a workaround, and most of the time the disagreement was the kit's.
 
-The position has a price, and it is better named than hidden: **the kit leans on the platform of 2026.** Invoker Commands, the `popover` attribute, anchor positioning, `light-dark()`, `@scope`, custom states, `@starting-style`. Chrome has all of them. Firefox and Safari have most, and the kit is not yet checked in either. The kit carries exactly one fallback, the tooltip's, and the rule for it is written in the element: it stands until the platform has the feature everywhere, and is then deleted. A fallback kept past its day is the beginning of a framework.
+The position has a price, and it is better named than hidden: **the kit leans on the platform of 2026.** Invoker Commands, the `popover` attribute, anchor positioning, `light-dark()`, custom states, `@starting-style`. Chrome has all of them. Firefox and Safari have most, and the kit is not yet checked in either. The kit carries exactly one fallback, the tooltip's, and the rule for it is written in the element: it stands until the platform has the feature everywhere, and is then deleted. A fallback kept past its day is the beginning of a framework.
 
 ## 2. The page
 
@@ -87,7 +87,7 @@ The kit is small on purpose, and some of the restraint is the point. Before reac
 
 **A date in a form is `input type="date"`.** The calendar is a month on the page, to look at and to choose from. A date picker is the two composed: a field, a button beside it with `commandfor` naming a popover, and a calendar inside the popover whose `--select` the app hears and writes into the field.
 
-**One choice among a few, visible at once:** radios. As a `fieldset.segmented` they are joined segments, as a `fieldset.choices` they are rows with a title and a description. Both are the platform's radio group, and the stylesheet does the rest; neither has an element or a command.
+**One choice among a few, visible at once:** radios. As a `fieldset.segmented` they are joined segments, as a `fieldset.choices` they are rows with a title and a description. Both are the platform's radio group, and the stylesheet does the rest; neither has an element or a command. The rows take checkboxes too, for a choice of several.
 
 **Something that opens over the page.** Five things do, and the choice is the meaning:
 
@@ -103,7 +103,7 @@ A tooltip is never where a person learns something they need: the control keeps 
 
 **A message.** A `div[role=note]` is a note in the flow, part of the page. A `div[role=alert]` is one that appears after an action and must be announced. A toast is a message that comes without being asked, into a region that is in the page from the start, `div.toasts[role=status]`, so that what is put into it is announced politely. The app puts a toast in and takes it out, and the time-out is the app's, stopped while the pointer or focus is on it.
 
-**Things that hold things.** A `section.card` is a surface with a hairline. A `section.empty` is a place with nothing in it yet, dashed. A `div.skeleton` stands where content will be, hidden from assistive technology, inside a region that says `aria-busy="true"`. An `insufferable-shell` is an application: a dock, side panes, a main pane, each pane a landmark, a splitter between two of them, and below a width the side panes open over the main one as popovers.
+**Things that hold things.** A `section.card` is a surface with a hairline. A `section.empty` is a place with nothing in it yet, dashed. A `div.skeleton` stands where content will be, hidden from assistive technology, inside a region that says `aria-busy="true"`, and a sentence outside the region says what is waited for. An `insufferable-shell` is an application: a dock, side panes, a main pane, each pane a landmark, a splitter between two of them, and below a width the side panes open over the main one as popovers.
 
 **Small things beside a name.** None of these has a script or a command. A `small.tag` is a kind beside a name, "String", in small capitals; it is not a control, and a tag that does something is a button. A `small.status` is a mark, `ok`, `warn`, `danger`, `off` or `new`, each with a shape as well as a colour; its word is read by assistive technology and not shown, so a page that wants the word seen writes it beside. A count is the platform's `data` after a control's name, `<button>Messages <data value="3">3</data></button>`: it keeps the control's colour, and its figures are tabular, so a count that changes does not move the name. A key is the native `kbd`, drawn as a keycap; a chord is a `kbd` that holds one `kbd` per key, and only the keys inside are drawn.
 
@@ -150,9 +150,9 @@ Sooner or later an app needs an element the kit has not got. Write it the same w
 
 ```html
 <quince-listbox aria-label="Editor">
-  <div aria-selected="true"><span class="avatar" role="img" aria-label="">PE</span> <span>Paola Esempio</span> <small>Owner</small></div>
-  <div><span class="avatar" role="img" aria-label="">GR</span> <span>Giulio Rossi</span> <small>Reviewer</small></div>
-  <div aria-disabled="true"><span class="avatar" role="img" aria-label="">MB</span> <span>Marta Bianchi</span> <small>Away</small></div>
+  <div aria-selected="true"><span class="avatar" aria-hidden="true">PE</span> <span>Paola Esempio</span> <small>Owner</small></div>
+  <div><span class="avatar" aria-hidden="true">GR</span> <span>Giulio Rossi</span> <small>Reviewer</small></div>
+  <div aria-disabled="true"><span class="avatar" aria-hidden="true">MB</span> <span>Marta Bianchi</span> <small>Away</small></div>
 </quince-listbox>
 ```
 

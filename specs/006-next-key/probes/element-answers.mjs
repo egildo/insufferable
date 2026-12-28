@@ -111,6 +111,19 @@ await probe('ordinary colours', async ({ page, base, blank, engine, see, expect 
     if (!built) expect(`segmented: wrap alone puts List over Grid at ${wide}`, got[1] < 4, true)
     expect(`segmented: shipped and proposed do not at ${wide}`, [got[0], got[2]], [4, 4])
   }
+  // A repair of wave 2, which the sketch does not hold: with --built alone.
+  if (built) {
+    await page.setViewportSize({ width: 1280, height: 640 })
+    const group = '<fieldset class="segmented"><legend>View</legend><label><input type="radio" name="v" checked> List</label><label><input type="radio" name="v"> Grid</label></fieldset>'
+    const long = 'Everything that was picked, weighed and put down in the cellar this autumn, with the day it was done and the hands that did it, row by row, shelf by shelf'
+    const rows = async (html) => { await blank(html); await page.evaluate(() => document.fonts.ready); return page.$$eval('label', (all) => new Set(all.map((l) => Math.round(l.getBoundingClientRect().y))).size) }
+    const past = () => page.$eval('div', (row) => Math.max(0, Math.round(row.scrollWidth - row.clientWidth)))
+    const six = `<fieldset class="segmented"><legend>When</legend>${['Spring', 'Summer', 'Early autumn', 'Late autumn', 'Winter', 'All year'].map((word) => `<label><input type="radio" name="w"> ${word}</label>`).join('')}</fieldset>`
+    await blank(`<div style="display: flex; gap: 8px; width: 320px"><h2>${long}</h2>${six}</div>`); expect('six segments beside a long heading at 320: past the row', await past(), 0)
+    await blank(`<div style="display: flex; gap: 8px; width: 320px"><span>Season</span>${six}</div>`); expect('six segments beside a word at 320: past the row', await past(), 0)
+    expect('the group told not to shrink, beside a long heading at 1280: rows', await rows(`<div style="display: flex; gap: 8px"><h2>${long}</h2>${group.replace('class="segmented"', 'class="segmented" style="flex-shrink: 0"')}</div>`), 1)
+    expect('segmented alone in a narrow box and a narrow flex row: rows', [await rows(`<div style="width: 80px">${group}</div>`), await rows(`<div style="display: flex; width: 80px">${group}</div>`)], [2, 2])
+  }
   await page.setViewportSize({ width: 1100, height: 900 })
   }
 

@@ -3,10 +3,11 @@
 The native `<button>`. Its keyboard, focus and form behaviour are the platform's; the stylesheet draws it, and no script is involved.
 
 ```html
-<button>Keep it</button>
+<button type="button">Keep it</button>
 ```
 
-- **A tab, a menu item, a sortable column's title and a calendar's day are buttons too,** and each is drawn by its own element. The button's rules sit in `@scope (:root, :host) to (insufferable-tabs, insufferable-menu, th[aria-sort], insufferable-calendar td)`, so they reach none of them, and no element has to undo them. The scope starts at the root of the tree the app lives in: the document's, or the host of its shadow root.
+- **A tab, a menu item, a sortable column's title and a calendar's day are buttons too,** and each is drawn by its own element. The button's selector leaves out every button inside `insufferable-tabs`, `insufferable-menu`, `th[aria-sort]` and `insufferable-calendar td`, so its rules reach none of them, and no element has to undo them. It does so inside a `:where()`, so it weighs what `button` weighs, in a document and in a shadow root alike.
+- **Write `type="button"`** on every button that does not submit a form. Without it a button in a form submits, and one with a `command` does nothing. The samples here write it, since what is copied may land in a form.
 - **A count** after its name is a `<data>`: see [Count](./count.md).
 
 Its page is [`dev/button.html`](../../dev/button.html), which links back here.
@@ -20,16 +21,16 @@ None. The stylesheet draws the button, and nothing sets an attribute or a proper
 - **The variant, as its class:** outlined by default, `solid` for the main action, drawn in the ink, `color.ink`, with `color.onInk` on it: near-black with a light label in light, the reverse in dark. The accent marks what is selected, and a pressed toggle, not the main action. `plain` is for a quiet one.
 
   ```html
-  <button class="solid">Discard</button>
-  <button class="plain">Cancel</button>
+  <button type="button" class="solid">Discard</button>
+  <button type="button" class="plain">Cancel</button>
   ```
 
 - **`aria-pressed`,** which makes it a toggle button; `"true"` is pressed.
 - **`disabled`, or `aria-disabled="true"`.**
-- **`aria-label` with an icon inside,** which makes it an icon button: a button that holds an `<insufferable-icon>` and is named by `aria-label`, which an icon alone needs anyway, `button[aria-label]:has(> insufferable-icon)`. It is square, `ins.button.icon`: as wide as it is tall, `size.control` (34 px), with no padding. Pressed, it takes the accent as any button does: a wash, as other tools draw it, would fall under the 3:1 a state's mark wants.
+- **`aria-label` with an icon inside,** which makes it an icon button: a button that holds an `<insufferable-icon>` and is named by `aria-label`, which an icon alone needs anyway, `button[aria-label]:has(> insufferable-icon)`. It is square, `ins.button.icon`: as wide as it is tall, `size.control` (34 px), with no padding, and it keeps that width in a row short of room. Pressed, it takes the accent as any button does: a wash, as other tools draw it, would fall under the 3:1 a state's mark wants.
 
   ```html
-  <button class="plain" aria-label="Close"><insufferable-icon name="x"></insufferable-icon></button>
+  <button type="button" class="plain" aria-label="Close"><insufferable-icon name="x"></insufferable-icon></button>
   ```
 
 - **The platform's own states:** `:hover`, `:active`, `:focus-visible` and `:disabled`.
@@ -43,16 +44,24 @@ Nothing of its own. A button sends what the platform's button sends: `click`; a 
 
 Outlined: the text colour, `color.text.1`, on the surface, `color.surface`, with an edge of `color.lineStrong` at `border.1` (1 px) and corners of `radius.1` (8 px). It is `size.control` (34 px) tall at least, as a field is, so the two sit on one line; its padding along the line is `space.3` (13 px), and an icon inside sits beside the words, `space.2` (8 px) apart. Its words are in the label style, `typography.label`, centred, on one line, and it keeps no margin.
 
+**A long label** runs past a narrow box, since a button that could wrap would break short labels in every crowded table and row. The page that has the long label lets that one button wrap, and writes `&shy;` where one very long word may break.
+
+```html
+<button type="button" style="white-space: normal; max-inline-size: 100%; padding-block: var(--ins-space-1)">Save the draft and send it to the whole kitchen</button>
+```
+
 ## States
 
 - **Under the pointer** (`:hover`), the outlined and the plain button take the fill, `color.fill`; the solid one takes the strong ink, `color.inkStrong`, a step toward the page, and a pressed one the strong accent, `color.accentStrong`. The outlined button keeps its edge; the plain one shows none.
 - **Held down** (`:active`), a button goes one step on from under the pointer: the outlined and the plain one to the deep fill, `color.fillDeep`, where hover is the fill; the solid one back to the ink, `color.ink`, where hover is the strong ink; a pressed one to the deep accent, `color.accentDeep`, where hover is the strong one. A menu item and a segment do the same; links, tabs, the disclosure and the listbox's options do not.
-- **A toggle button** has `aria-pressed`; pressed (`"true"`) it takes the accent's ground and the text on it, `color.accent` and `color.onAccent`, in any variant, the strong accent under the pointer and the deep one held down. The fill would be 1.06:1 against the page in light and 1.26:1 in dark, under the 3:1 a state's mark wants.
+- **A toggle button** has `aria-pressed`; pressed (`"true"`) it takes the accent's ground and the text on it, `color.accent` and `color.onAccent`, in any variant, the strong accent under the pointer and the deep one held down. In forced colours, where every ground is the system's, a second edge inside the first says it. The fill would be 1.06:1 against the page in light and 1.26:1 in dark, under the 3:1 a state's mark wants.
 - **Disabled,** by `disabled` or `aria-disabled="true"`, it keeps its shape and loses its contrast: the disabled text, `color.text.disabled`, and nothing changes under the pointer. The outlined button stays on the surface with a light edge, `color.line`; the solid one gives up the ink for the fill, edge and ground, so it no longer reads as the way forward; the plain one stays clear.
 - **Hidden,** by `hidden`, it is not drawn: the stylesheet says so itself, since the display it gives a button would outrank the platform's.
 - **Pressed and disabled,** it keeps a grey ground, the deep fill, with the light edge and the disabled text, so the state still shows while nothing answers the pointer.
+- **In forced colours** the browser greys a button with `disabled`, and the stylesheet gives one with `aria-disabled="true"` the same system colour, `GrayText`, on its words and its edge. A tab, a menu item, a sortable column's title, a calendar's day and the pagination's links are not greyed by this rule; the pagination's buttons are. A button that is busy as well shows only the ring.
 
-- **Busy** (`aria-busy="true"`): the button keeps its words, its icon and its width, and does not draw them; a ring, the spinner's own size and turn, stands over the middle (`ins.button.busy`, `ins.button.busy.ring`, the solid button's own in `ins.button.busy.ring.solid`, and a pressed toggle's in `ins.button.busy.ring.pressed`, the arc in the text on the accent). The width is the same before, during and after the work, and the words come back where they were. Where motion is reduced the ring stands still, an arc on a track. The attribute is the platform's `aria-busy`; the app sets it and takes it off, and a button that should not be pressed twice is also `aria-disabled`: busy alone does not stop a click. Words written bare in the button are hidden by their colour, which forced colours set, so there they show under the ring; words in a `span` are hidden in every mode.
+- **Busy** (`aria-busy="true"`): the button keeps its words, its icon and its width, and does not draw them; a ring, the spinner's own size and turn, stands over the middle (`ins.button.busy`, `ins.button.busy.ring`, the solid button's own in `ins.button.busy.ring.solid`, and a pressed toggle's in `ins.button.busy.ring.pressed`, the arc in the text on the accent). The width is the same before, during and after the work, and the words come back where they were. Where motion is reduced the ring stands still, an arc on a track. The attribute is the platform's `aria-busy`; the app sets it and takes it off. It does not stop a click: the app's handler returns at once when the work has already begun. Do not add `aria-disabled` for that: it stops nothing, and it greys the ring. While it waits the button keeps its name. In forced colours the ring has a side missing, so that it is seen to turn; there, in Chrome, words written bare in the button show under it, since they are hidden by their colour, and words in a `span` do not.
+- **A form's `reset()`** gives back the fields and leaves `aria-pressed`, `aria-busy` and `aria-disabled` as they are: they are the app's.
 
 ## Keyboard
 

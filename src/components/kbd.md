@@ -9,6 +9,8 @@ Here a lone `kbd` is always drawn as a key, so text a reader types, a command or
 <kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd>
 ```
 
+**It only names a shortcut.** Writing a key beside a command does not make the key work: the app listens for it. The app also leaves it alone when `event.defaultPrevented` says an element has used it. A shortcut of a single letter, digit or sign can be [switched off or changed](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html), or works only while its own part has the focus, since a person who dictates may type letters they never meant to press.
+
 Its page is [`dev/kbd.html`](../../dev/kbd.html), which links back here.
 
 ## Writes

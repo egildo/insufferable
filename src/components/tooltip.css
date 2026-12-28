@@ -30,6 +30,13 @@ insufferable-tooltip {
   }
 }
 
+/* Forced colours take the ground away, and the hint would have no edge. */
+@media (forced-colors: active) {
+  insufferable-tooltip {
+    border: 1px solid;
+  }
+}
+
 :where([interestfor]) {
   @apply --ins-tooltip-trigger;
 }

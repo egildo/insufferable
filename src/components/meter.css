@@ -16,6 +16,7 @@ meter {
   inline-size: 100%;
   overflow: hidden;
   border: 0;
+  background-image: none;
   @apply --ins-meter;
 
   &::-webkit-meter-bar {
@@ -44,6 +45,10 @@ meter {
     @apply --ins-meter-worst;
   }
 
+  &::-moz-meter-bar {
+    background-image: none;
+  }
+
   &:-moz-meter-optimum::-moz-meter-bar {
     @apply --ins-meter-optimum;
   }
@@ -54,5 +59,28 @@ meter {
 
   &:-moz-meter-sub-sub-optimum::-moz-meter-bar {
     @apply --ins-meter-worst;
+  }
+}
+
+/* In forced colours the edge, the value and nothing else, in the text colour: the reasons are in progress.css. */
+@media (forced-colors: active) {
+  meter {
+    forced-color-adjust: none;
+    forced-color-adjust: preserve-parent-color;
+    border: 1px solid;
+    background-color: initial;
+    color: inherit;
+
+    &::-webkit-meter-optimum-value,
+    &::-webkit-meter-suboptimum-value,
+    &::-webkit-meter-even-less-good-value {
+      background-color: currentColor;
+    }
+
+    &:-moz-meter-optimum::-moz-meter-bar,
+    &:-moz-meter-sub-optimum::-moz-meter-bar,
+    &:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+      background-color: currentColor;
+    }
   }
 }

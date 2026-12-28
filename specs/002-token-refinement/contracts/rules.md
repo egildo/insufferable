@@ -31,7 +31,8 @@ The test is `test/rules.test.ts`. It reads the token files the resolver names an
 7. **A stylesheet reads no role or scale.** Every `t(insufferable.…)` in `src/components/*.css` names a token of
    an element.
 8. **A stylesheet names no easing by keyword** but `linear`, and no colour but `currentColor`. Inside a gradient
-   `transparent` draws a shape, the edge of a dot or of a sweep, and is no colour of a theme.
+   `transparent` draws a shape, the edge of a dot or of a sweep, and is no colour of a theme. Inside
+   `@media (forced-colors: active)`, where no theme's colour is left, `GrayText` may say what is unavailable.
 9. **A description is owed** by every primitive, scale step, role, palette step and every group of an element. An
    alias repeats no `$type`. The ladder is described once, itself and each of its two rows: a step of it is its
    own number and means nothing until a scale names it, so a step owes no words.

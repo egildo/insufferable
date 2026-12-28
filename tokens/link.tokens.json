@@ -34,6 +34,18 @@
         "outlineColor": {
           "$value": "{ins.ring.color}"
         }
+      },
+      "here": {
+        "$description": "The link to where the reader already is, aria-current: the text colour, a heavier weight and the thicker line, so that one of them is left where a page drops the line or a contrast theme sets the colour. Named here and not current, since current is a state of the vocabulary and its rule would outweigh the pagination's and the trail's.",
+        "color": {
+          "$value": "{ins.color.text.1}"
+        },
+        "fontWeight": {
+          "$value": "{ins.font.weight.medium}"
+        },
+        "textDecorationThickness": {
+          "$value": "{ins.border.2}"
+        }
       }
     }
   }

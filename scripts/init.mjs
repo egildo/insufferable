@@ -18,23 +18,30 @@ const PAGE = `<!doctype html>
 <title>A new app on insufferable</title>
 <link rel="stylesheet" href="insufferable.css">
 <script type="module" src="components/tabs.js"></script>
-<script type="module" src="components/icon.js"></script>
 <style>
   /* Layout only: every word on the page takes its type from the base layer. */
   body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
   [role='tabpanel'] { padding-block: 1rem; }
 </style>
 
-<h1>A new app</h1>
-<p>The look comes from <code>insufferable.config.json</code>. Change the brand's hue there, build again, and this page follows.</p>
-<p><button class="solid">A button</button></p>
+<main>
+  <h1>A new app</h1>
+  <p>The look comes from <code>insufferable.config.json</code>. Change the brand's hue there, build again, and this page follows.</p>
+  <p><button type="button" class="solid" commandfor="about" command="show-modal">What is on this page?</button></p>
 
-<app-tabs aria-label="Fruit">
-  <button aria-controls="apple">Apple</button>
-  <button aria-controls="pear">Pear</button>
-</app-tabs>
-<div id="apple">An apple.</div>
-<div id="pear">A pear.</div>
+  <app-tabs aria-label="Fruit">
+    <button type="button" aria-controls="apple">Apple</button>
+    <button type="button" aria-controls="pear">Pear</button>
+  </app-tabs>
+  <div id="apple"><h2>Apple</h2><p>Keeps all winter in a cool room.</p></div>
+  <div id="pear"><h2>Pear</h2><p>Ripens in a few days, from the inside out.</p></div>
+
+  <dialog id="about" closedby="any" aria-labelledby="about-title">
+    <header><h2 id="about-title">What is on this page?</h2></header>
+    <p>A button, a dialog and two tabs. Only the tabs have a script.</p>
+    <footer><button type="button" commandfor="about" command="close">Close</button></footer>
+  </dialog>
+</main>
 </html>
 `;
 

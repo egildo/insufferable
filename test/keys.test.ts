@@ -72,8 +72,9 @@ test('left closes an open node, or goes to the parent', () => {
   assert.equal(treeAction('ArrowLeft', 3, tree), null);
 });
 
-test('Enter selects', () => {
+test('Enter and Space select', () => {
   assert.deepEqual(treeAction('Enter', 1, tree), { select: 1 });
+  assert.deepEqual(treeAction(' ', 1, tree), { select: 1 });
 });
 
 test('type-ahead finds the next name, wrapping', () => {

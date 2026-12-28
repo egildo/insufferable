@@ -102,9 +102,14 @@
   </p>
   <p class="row">
     <label><input type="checkbox" aria-invalid="true"> Ripe, <code>aria-invalid="true"</code></label>
-    <label><input type="radio" name="state-invalid" aria-invalid="true"> Baked</label>
     <label><input type="checkbox" role="switch" aria-invalid="true"> Sound</label>
   </p>
+  <fieldset role="radiogroup" aria-invalid="true" aria-describedby="cook-why">
+    <legend>How will you cook it?</legend>
+    <label><input type="radio" name="state-invalid" value="baked"> Baked</label>
+    <label><input type="radio" name="state-invalid" value="stewed"> Stewed</label>
+    <small id="cook-why">Choose one. The mark is on the group, <code>role="radiogroup"</code>.</small>
+  </fieldset>
 </section>
 
 <section id="long-text">
@@ -151,10 +156,10 @@
       <label><input type="radio" name="cooking"> Stewed</label>
     </div>
   </fieldset>
-  <p>A switch beside a field and a button, on one line.</p>
+  <p>A checkbox beside a field and a button, on one line: it waits for Search, so it is not a switch.</p>
   <p class="row">
     <input type="search" aria-label="Search the recipes" placeholder="Quince">
-    <label><input type="checkbox" role="switch" checked> In season</label>
+    <label><input type="checkbox" checked> In season</label>
     <button class="solid">Search</button>
   </p>
 </section>

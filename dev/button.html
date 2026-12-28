@@ -12,7 +12,7 @@
 
 <section id="anatomy">
   <p>The native <code>button</code>, outlined by default.</p>
-  <button data-sample><insufferable-icon name="mail"></insufferable-icon> Messages <data value="3">3</data></button>
+  <button type="button" data-sample><insufferable-icon name="mail"></insufferable-icon> Messages <data value="3">3</data></button>
   <dl>
     <dt>The face</dt>
     <dd>Its ground, its edge and its corners, at the height of a control.</dd>
@@ -46,9 +46,9 @@
 <section id="variants">
   <p>Outlined by default; <code>class="solid"</code> for the main action, <code>class="plain"</code> for a quiet one.</p>
   <div class="stack">
-    <button data-sample>Outlined</button>
-    <button class="solid" data-sample>Solid</button>
-    <button class="plain" data-sample>Plain</button>
+    <button type="button" data-sample>Outlined</button>
+    <button type="button" class="solid" data-sample>Solid</button>
+    <button type="button" class="plain" data-sample>Plain</button>
   </div>
   <p>An icon sits beside the words.</p>
   <p class="row">
@@ -58,7 +58,7 @@
   </p>
   <p>A button holding an icon and named by <code>aria-label</code> is the icon button: square.</p>
   <div class="stack">
-    <button aria-label="Search" data-sample><insufferable-icon name="search"></insufferable-icon></button>
+    <button type="button" aria-label="Search" data-sample><insufferable-icon name="search"></insufferable-icon></button>
   </div>
   <p class="row">
     <button class="solid" aria-label="Favourite"><insufferable-icon name="heart"></insufferable-icon></button>
@@ -118,12 +118,13 @@
 </section>
 
 <section id="long-text">
-  <p>A label stays on one line: in a narrow box it runs past the edge.</p>
+  <p>A label stays on one line: in a narrow box it runs past the edge. The last one wraps, by the page's own word: <code>white-space: normal; max-inline-size: 100%; padding-block: var(--ins-space-1)</code>.</p>
   <p class="row">
     <button class="solid">Save the draft and send it to the whole kitchen</button>
   </p>
   <div class="narrow">
     <button class="solid">Save the draft and send it to the whole kitchen</button>
+    <button class="solid" style="white-space: normal; max-inline-size: 100%; padding-block: var(--ins-space-1)">Save the draft and send it to the whole kitchen</button>
   </div>
 </section>
 

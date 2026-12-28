@@ -12,3 +12,9 @@ a:any-link {
   outline-style: solid;
   @apply --ins-link;
 }
+
+/* Where the reader already is. The `:where()` keeps the attribute from weighing, so the breadcrumb and the pagination,
+   which mark their own current page, still win. */
+a:any-link:where([aria-current]:not([aria-current='false'], [aria-current=''])) {
+  @apply --ins-link-here;
+}

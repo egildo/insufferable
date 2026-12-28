@@ -10,6 +10,8 @@ A native radio group drawn as joined segments: `<fieldset class="segmented">` ho
 </fieldset>
 ```
 
+One segment is `checked` in the markup: a control left empty and refused shows nothing, and a reset returns to that one. Where the segments do not say by themselves what is asked, write the question beside the control and name the group by it, with `aria-labelledby`.
+
 Its page is [`dev/segmented.html`](../../dev/segmented.html), which links back here.
 
 ## Writes
@@ -30,7 +32,7 @@ Nothing of its own. **The platform does the rest:** one choice, the arrows move 
 
 ## Default
 
-The group is one edge of `color.lineStrong` at `border.1` (1 px), with corners of `radius.1` (8 px), no padding and no gap: the segments touch, and the group clips them to its corners. A segment's words are in the label style, `typography.label`, in `color.text.1` on no ground, with `space.2` (8 px) across the line and `space.3` (13 px) along it. The group grows with its words, up to the width of its box; with no room, the segments narrow and their words wrap, to three lines or more. The segments stay as tall as the tallest and their ground reaches the edge, so the checked one stays whole and the edges stay joined; the radio buttons keep their place, so the arrows still move the choice. The legend's containing block is the group, so that where a scrolling box holds it, the hidden legend does not widen the page.
+The group is one edge of `color.lineStrong` at `border.1` (1 px), with corners of `radius.1` (8 px), no padding and no gap: the segments touch, and the group clips them to its corners. A segment's words are in the label style, `typography.label`, in `color.text.1` on no ground, with `space.2` (8 px) across the line and `space.3` (13 px) along it. The group grows with its words, up to the width of its box; with no room, the segments that do not fit take the next row, and one longer than the group wraps its words; in a table cell they keep one row, and it is the table that grows. In a flex row, long words beside the group take their share of the width first, and the group may take a second row though the page has room; a header of a few short segments keeps one row with `flex-shrink: 0` on the group. The segments of a row stay as tall as the tallest; the radio buttons keep their place, so the arrows still move the choice. The legend's containing block is the group, so that where a scrolling box holds it, the hidden legend does not widen the page.
 
 ## States
 
@@ -38,6 +40,7 @@ The group is one edge of `color.lineStrong` at `border.1` (1 px), with corners o
 - **Under the pointer** a segment shows the fill, `color.fill`, and the checked one the strong accent, `color.accentStrong`.
 - **Held down** (`:active`) a segment takes the deep fill, `color.fillDeep`, as a button does, and the checked one the deep accent, `color.accentDeep`.
 - **Disabled**, a segment keeps no ground and greys its words, `color.text.disabled`; a checked one that is disabled, as in a disabled fieldset, keeps the line's grey ground, `color.line`, so the choice still shows.
+- **In forced colours** no ground is painted, so each segment shows its radio button, and the platform's dot marks the choice. A disabled group greys the radio buttons and not the words.
 
 ## Keyboard
 
@@ -74,4 +77,4 @@ The same. The group, its choice and its keys are the platform's.
 
 ## Not built
 
-Sizes. A visible legend: the group's name is hidden, and a label shown beside it is the page's. A single word longer than its segment: it is not broken, and the group clips it.
+Sizes. A visible legend: the group's name is hidden, and a label shown beside it is the page's. A single word longer than the group: it is not broken, and the group clips it. A refused look: a segmented control starts with a choice.

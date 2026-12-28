@@ -174,7 +174,7 @@ The shape follows `@toghen/ui`, written in TypeScript. `tsc` writes the modules 
 
 Four layers in one group, `ins`. **Primitives** hold the literals: the ladder `ins.quanta`, the palette, and the font sizes `ins.font.size`. **Scales** cut their steps from them: `ins.space`, `ins.border`, `ins.radius`, `ins.size`, `ins.motion`, `ins.shadow`, and the font's families, weights, line heights and letter spacings. **Roles** say what a step is for: the colours under `ins.color`, the text styles `ins.typography`, and the focus ring `ins.ring`. **Elements** are one group each, keyed by CSS property, and every token of an element is an alias of a role or of a scale: none holds a literal and none reads a primitive.
 
-A sub-element is a group nested in its element: `ins.dialog.header`, `ins.slider.thumb`, `ins.table.row`. A key is logical, `borderBlockEnd…` and never `borderBottom…`, and reads its own family: a padding reads a space, a corner a radius, an outline the ring. A stylesheet reads tokens of its own element only, and names no colour but `currentColor` and no easing by keyword but `linear`. These are eleven rules, written in `specs/002-token-refinement/contracts/rules.md` and held by `test/rules.test.ts`, which names the token that breaks one.
+A sub-element is a group nested in its element: `ins.dialog.header`, `ins.slider.thumb`, `ins.table.row`. A key is logical, `borderBlockEnd…` and never `borderBottom…`, and reads its own family: a padding reads a space, a corner a radius, an outline the ring. A stylesheet reads tokens of its own element only, and names no colour but `currentColor`, or `GrayText` for what is unavailable in forced colours, and no easing by keyword but `linear`. These are eleven rules, written in `specs/002-token-refinement/contracts/rules.md` and held by `test/rules.test.ts`, which names the token that breaks one.
 
 A state is a part: a subgroup named after its value, such as `ins.tabs.tab.selected`. The vocabulary in the `com.toghen` extension of `ins` spells each value as the platform does:
 
@@ -439,7 +439,7 @@ A list of removable values: `<ul class="chips">`, each item its text and a butto
 
 ### Choice rows
 
-A radio group drawn as rows: `<fieldset class="choices">` holding `<label>`s, each its `<input type="radio">`, a title in a `<span>`, what the choice reaches in a `<small>`, and a count. Its document is [`src/components/choices.md`](./src/components/choices.md).
+A group of radio buttons or of checkboxes drawn as rows: `<fieldset class="choices">` holding `<label>`s, each its `<input>`, a title in a `<span>`, what the choice reaches in a `<small>`, and a count. Its document is [`src/components/choices.md`](./src/components/choices.md).
 
 ### Property rows
 

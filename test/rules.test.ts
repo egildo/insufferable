@@ -138,7 +138,7 @@ const RULE = {
   nested: 'a sub-element is nested',
   word: 'a nested group is not a vocabulary word by accident',
   stylesheetReads: 'a stylesheet reads no role or scale',
-  stylesheetNames: 'a stylesheet names no easing by keyword but linear, and no colour but currentColor',
+  stylesheetNames: 'a stylesheet names no easing by keyword but linear, and no colour but currentColor, or GrayText in forced colours',
   description: 'a description is owed',
   type: 'an alias repeats no $type',
   written: 'a name written by hand exists',
@@ -243,10 +243,13 @@ const EASING = word('ease|ease-in|ease-out|ease-in-out|step-start|step-end');
 /** Inside a gradient `transparent` draws a shape, the edge of a dot or of a sweep, and is no colour of a theme. */
 const shape = (value: string) => (/gradient\(/i.test(value) ? value.replace(/(?<![\w-])transparent(?![\w-])/gi, '') : value);
 
+/** A block for forced colours, with its rules nested up to three deep. */
+const FORCED = /@media \(forced-colors: active\) \{(?:[^{}]|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\})*\}/g;
+
 /** Rule 8, over each declaration's value. A comment is blanked to spaces, so the lines still count true. */
 const stylesheetNames = (sheets: Text[]) =>
   sheets.flatMap(({ file, text }) => {
-    const bare = text.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' '));
+    const bare = text.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' ')).replace(FORCED, (block) => block.replace(/\bGrayText\b/g, 'currentColor'));
     return [...bare.matchAll(/([-\w]+)\s*:\s*([^;{}]*)(?=[;}])/g)]
       .filter(([property, , value]) => COLOUR.test(PAINTS.test(property) ? shape(value) : value.replace(NAMES, '')) || EASING.test(value))
       .map(({ 1: property, 2: value, index }) => failure(`${property}: ${value.trim()}`, where(file, bare, index), RULE.stylesheetNames));
@@ -383,6 +386,11 @@ test('a stylesheet names no easing by keyword but linear, and no colour but curr
   for (const name of ['ease-in-out', 'transparent', 'gray', 'Canvas', 'EASE-IN']) caught(failures, name, 'broken.css', RULE.stylesheetNames);
   assert.deepEqual(stylesheetNames([{ file: 'shape.css', text: 'a { background-image: linear-gradient(90deg, transparent, currentColor); }' }]), []);
   assert.equal(failures.length, 5, failures.join('\n'));
+  // What is unavailable may take the system's own grey, in forced colours alone, and no other system colour may be named there.
+  const forced = (colour: string) => stylesheetNames([{ file: 'forced.css', text: `a { @media (forced-colors: active) { &[x] { color: ${colour}; } } }` }]);
+  assert.deepEqual(forced('GrayText'), []);
+  caught(forced('Canvas'), 'Canvas', 'forced.css', RULE.stylesheetNames);
+  caught(stylesheetNames([{ file: 'plain.css', text: 'a { @media (forced-colors: active) { b { gap: 0; } } color: GrayText; }' }]), 'GrayText', 'plain.css', RULE.stylesheetNames);
   none(stylesheetNames(stylesheets));
 });
 

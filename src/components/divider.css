@@ -1,16 +1,19 @@
 /*
  * divider: the native `<hr>`, a thematic break. A line across in the line
- * colour, with room above and below; the browser's inset border is cleared. A divider straight
- * after another draws no line and takes no room, so that two of them, one after a conditional
- * part has gone, read as one.
+ * colour, with room above and below; the browser's inset border is cleared. So are the auto margins that centre
+ * it: in a grid or a flex column they shrink the line to nothing. A divider straight after
+ * another is not drawn, so that two of them, when the part between has gone, are one.
  */
 
 hr {
+  margin-inline: 0;
+  align-self: stretch;
+  justify-self: stretch;
   border: 0;
   border-block-start-style: solid;
   @apply --ins-divider;
 }
 
-hr + hr {
-  @apply --ins-divider-adjoined;
+hr:not([hidden]) + hr {
+  display: none;
 }

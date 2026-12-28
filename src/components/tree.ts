@@ -13,7 +13,7 @@
  * closed.
  *
  * Commands out: a node sends `--select` when it is chosen (a click on its row,
- * or Enter) and `--expand` when it is opened or closed (a click on its
+ * Enter or Space) and `--expand` when it is opened or closed (a click on its
  * chevron, or the arrows). A node is an `li`, which cannot send a command
  * through `commandfor`, so the element builds the same `CommandEvent` and sends
  * it to itself, with the node as its source: the app hears it at the root, in
@@ -24,7 +24,7 @@
  */
 
 import { commands } from '../commands.ts';
-import { treeAction, typeAhead } from '../keys.ts';
+import { notOurs, treeAction, typeAhead } from '../keys.ts';
 
 let count = 0;
 
@@ -50,7 +50,7 @@ export class InsTree extends HTMLElement {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ['aria-expanded', 'aria-selected'],
+      attributeFilter: ['aria-expanded', 'aria-selected', 'hidden'],
     });
     this.#sync();
   }
@@ -66,9 +66,16 @@ export class InsTree extends HTMLElement {
     return [...this.querySelectorAll<HTMLLIElement>(':scope > ul li')];
   }
 
-  /** The nodes a reader can reach: every node whose ancestors are all open. */
+  /** The nodes a reader can reach: every node whose ancestors are all open, and that no `hidden` takes away. */
   get #visible() {
-    return this.#nodes.filter((node) => !node.parentElement?.closest('li[aria-expanded="false"]'));
+    return this.#nodes.filter((node) => !node.closest('li[hidden]') && !node.parentElement?.closest('li[aria-expanded="false"]'));
+  }
+
+  /** A name for a row that nothing else has, from its place on: a number alone is taken again by the next row put there. */
+  #freeId(from: number) {
+    const root = this.getRootNode() as Document | ShadowRoot;
+    while (root.getElementById(`${this.id}-row-${from}`)) from++;
+    return `${this.id}-row-${from}`;
   }
 
   /** Writes roles, wiring and the tab stop from `aria-expanded` and `aria-selected`. */
@@ -83,7 +90,7 @@ export class InsTree extends HTMLElement {
       if (!node.hasAttribute('aria-selected')) node.setAttribute('aria-selected', 'false');
       const row = rowOf(node);
       if (row) {
-        if (!row.id) row.id = `${this.id}-row-${index}`;
+        if (!row.id) row.id = this.#freeId(index);
         set(node, 'aria-labelledby', row.id);
       }
       const group = groupOf(node);
@@ -133,6 +140,15 @@ export class InsTree extends HTMLElement {
     const row = (event.target as Element).closest?.('li[role="treeitem"] > span');
     const node = row?.parentElement;
     if (!row || !(node instanceof HTMLLIElement) || !this.contains(node)) return;
+    // A control in the row keeps its own click, and the focus: ticking a box chooses nothing.
+    const control = (event.target as Element).closest<HTMLElement>('a[href], button, input, select, textarea, label');
+    if (control && row.contains(control)) {
+      // WebKit leaves the focus on the row. What the control's own handler gave it to keeps it.
+      const field = control instanceof HTMLLabelElement ? control.control : control;
+      const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
+      if (!active || active.contains(control)) field?.focus();
+      return;
+    }
     this.#focus(node);
     // The chevron is the row's ::before, at its start: a click there opens or closes the node.
     const box = row.getBoundingClientRect();
@@ -145,6 +161,7 @@ export class InsTree extends HTMLElement {
   };
 
   #onKeydown = (event: KeyboardEvent) => {
+    if (notOurs(event)) return;
     const node = event.target;
     if (!(node instanceof HTMLLIElement) || node.getAttribute('role') !== 'treeitem') return;
     const visible = this.#visible;
@@ -160,17 +177,25 @@ export class InsTree extends HTMLElement {
       parent: visible.indexOf(each.parentElement?.closest('li') as HTMLLIElement),
       expanded: groupOf(each) ? each.getAttribute('aria-expanded') === 'true' : undefined,
     }));
-    const action = treeAction(key, current, rows);
+    // A space that follows a letter within the half second is part of the name; any other chooses, as Enter does.
+    const searching = key === ' ' && this.#typed !== '' && event.timeStamp - this.#typedAt < 500;
+    const action = searching ? null : treeAction(key, current, rows);
+    // These are the tree's even where they lead nowhere, so the page does not scroll. They end a search.
+    if (['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(key)) {
+      event.preventDefault();
+      this.#typed = '';
+    }
     if (action) {
       event.preventDefault();
       if ('focus' in action) this.#focus(visible[action.focus]);
       else if ('expand' in action) this.#send(commands.expand, visible[action.expand]);
-      else this.#send(commands.select, visible[action.select]);
+      else if (!event.repeat) this.#send(commands.select, visible[action.select]);
       return;
     }
 
     // Type-ahead: a printable character, alone or in quick succession.
-    if (event.key.length === 1 && event.key !== ' ' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    if (event.key.length === 1) {
+      if (searching) event.preventDefault();
       const now = event.timeStamp;
       this.#typed = now - this.#typedAt < 500 ? this.#typed + event.key : event.key;
       this.#typedAt = now;
@@ -179,7 +204,8 @@ export class InsTree extends HTMLElement {
         [...(rowOf(each)?.childNodes ?? [])]
           .filter((part) => !(part instanceof Element && part.matches('small.tag')))
           .map((part) => part.textContent)
-          .join(''),
+          .join('')
+          .replace(/\s+/g, ' '),
       );
       const found = typeAhead(this.#typed, current, names);
       if (found >= 0) {

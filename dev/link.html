@@ -36,12 +36,13 @@
 </section>
 
 <section id="states">
-  <p>Hover and focus are yours to try: point at a link, reach it with Tab. A link has no attribute state of its own; an <code>a</code> with no <code>href</code> is no link to the platform, and stays text.</p>
+  <p>Hover and focus are yours to try: point at a link, reach it with Tab. <code>aria-current</code> marks the link to where the reader already is; an <code>a</code> with no <code>href</code> is no link to the platform, and stays text.</p>
   <table>
     <thead>
       <tr>
         <th scope="col">Variant</th>
         <th scope="col">At rest</th>
+        <th scope="col">Current</th>
         <th scope="col">No <code>href</code></th>
       </tr>
     </thead>
@@ -49,6 +50,7 @@
       <tr>
         <th scope="row">Link</th>
         <td><a href="#states">Cydonia oblonga</a></td>
+        <td><a href="#states" aria-current="page">Cydonia oblonga</a></td>
         <td><a>Cydonia oblonga</a></td>
       </tr>
     </tbody>
@@ -72,6 +74,12 @@
 <section id="composition">
   <p>In running text, between words that are not links.</p>
   <p>A quince is the fruit of <a href="#composition">Cydonia oblonga</a>, a small tree of the rose family. Raw it is hard and sour; <a href="#composition">cooked</a>, it turns pink and fragrant.</p>
+  <p>In a site's menu, where one link is the page the reader is on.</p>
+  <nav class="row" aria-label="Site" data-sample>
+    <a href="#composition">Pantry</a>
+    <a href="#composition" aria-current="page">Harvest</a>
+    <a href="#composition">Recipes</a>
+  </nav>
   <p>In a heading and in small print, in their fonts.</p>
   <h3>Read <a href="#composition">the season's list</a></h3>
   <p><small>Picked on <a href="#composition">the first of October</a>.</small></p>

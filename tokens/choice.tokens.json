@@ -31,6 +31,17 @@
     },
     "checkbox": {
       "$description": "A native checkbox or radio button, drawn by the platform in the accent.",
+      "$extensions": {
+        "com.toghen": {
+          "css": {
+            "parts": {
+              "validity": {
+                "invalid": ":is(:user-invalid, [aria-invalid=true], [role=radiogroup][aria-invalid=true] [type=radio])"
+              }
+            }
+          }
+        }
+      },
       "accentColor": {
         "$value": "{ins.color.accent}"
       },

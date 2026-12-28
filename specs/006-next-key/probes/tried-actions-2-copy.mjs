@@ -12,7 +12,8 @@ export function copy(...patches) {
   const at = mkdtempSync(join(tmpdir(), 'ins-tried2-'))
   execFileSync('sh', ['-c', `git -C "${root}" archive cda1976 | tar -x -C "${at}"`])
   symlinkSync(join(root, 'node_modules'), join(at, 'node_modules'))
-  for (const name of patches) execFileSync('patch', ['-p1', '-s', '-i', join(root, `specs/006-next-key/notes/elements/${name}.patch`)], { cwd: at })
+  // Each as it was for that commit: today's icon.patch is made for a later kit.
+  for (const name of patches) execFileSync('patch', ['-p1', '-s'], { cwd: at, input: execFileSync('git', ['-C', root, 'show', `b8c6e38:specs/006-next-key/notes/elements/${name}.patch`]) })
   execFileSync('node_modules/.bin/tsc', { cwd: at })
   execFileSync('node', ['scripts/build.mjs'], { cwd: at })
   return { at, css: readFileSync(join(at, 'dist/insufferable.css'), 'utf8') }

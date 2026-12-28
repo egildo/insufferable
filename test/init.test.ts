@@ -30,10 +30,12 @@ test('the page links the stylesheet, imports the scripts and names its elements 
   init(dir);
   const { prefix } = JSON.parse(readFileSync(join(dir, 'insufferable.config.json'), 'utf8'));
   const page = readFileSync(join(dir, 'index.html'), 'utf8');
-  for (const part of ['href="insufferable.css"', 'src="components/tabs.js"', 'src="components/icon.js"', '<h1>', '<p>', 'class="solid"', `<${prefix}-tabs `]) {
+  for (const part of ['href="insufferable.css"', 'src="components/tabs.js"', '<main>', '<h1>', '<p>', 'class="solid"', `<${prefix}-tabs `]) {
     assert.ok(page.includes(part), part);
   }
-  for (const id of page.matchAll(/aria-controls="([^"]+)"/g)) assert.ok(page.includes(`id="${id[1]}"`), `no panel for ${id[1]}`);
+  for (const id of page.matchAll(/(?:aria-controls|aria-labelledby|commandfor)="([^"]+)"/g)) assert.ok(page.includes(`id="${id[1]}"`), `nothing is called ${id[1]}`);
+  // Copied into a form, a button with a command and no type does nothing at all.
+  for (const [button] of page.matchAll(/<button[^>]*>/g)) assert.match(button, / type="button"/);
 });
 
 test('a second init refuses, naming the config', () => {

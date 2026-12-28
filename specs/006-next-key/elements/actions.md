@@ -125,7 +125,7 @@ Firefox accepts a scope that starts at a host, and accepts a limit, but matches 
 **Considered**
 
 - **An underline for the toggle that is on.** It does not reach a button that holds only an icon (**reasoned**: a line decorates text, and the icon is a box of its own).
-- **Letting every label wrap,** which the [scout](../notes/elements/button-long-words.md) proposed. With his rule, “Take theirs” beside a column of prose falls from one line to two, in a table at 1280 px and in a row at 800 (**observed**, all three). Short labels are the common case and long ones the exception. So the label stays on one line, and the document gives the page two declarations for the one long button: `white-space: normal; max-inline-size: 100%`.
+- **Letting every label wrap,** which the [scout](../notes/elements/button-long-words.md) proposed. With his rule, “Take theirs” beside a column of prose falls from one line to two, in a table at 1280 px and in a row at 800 (**observed**, all three). Short labels are the common case and long ones the exception. So the label stays on one line, and the document gives the page three declarations for the one long button: `white-space: normal; max-inline-size: 100%; padding-block: var(--ins-space-1)`.
 
 **What it costs.** A scoped rule wins a tie over one that is not scoped. An app that writes its own rule for `button` inside `ins.components`, with the same weight and after ours, used to lose and now wins. No page of ours does this. Rules outside the layers win, as before.
 

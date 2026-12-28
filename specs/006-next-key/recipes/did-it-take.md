@@ -165,12 +165,11 @@ The attribute stops nothing, so the handler asks. Nor does it change the look: t
 
 ## With the kit
 
-Link its [stylesheet](../../../README.md) and the markup above needs no change. The kit draws the ring and keeps the button's width. Four things need care as it ships.
+Link its [stylesheet](../../../README.md) and the markup above needs no change. The kit draws the ring and keeps the button's width. Three things need care.
 
 - **Write `type="button"`** on the buttons of a toolbar, the tabs, a sortable column and a chip whenever they stand in a form. The kit's examples leave it out, and there [the buttons are dead](../map/working.md#did-it-take-and-am-i-still-on-the-button) (observed; the chip by the same rule).
-- **Do not add `aria-disabled` to a busy button**, though [its document](../../../src/components/button.md) says to. It stops nothing, and on a solid button the ring's arc fades to 1.06:1 in light (observed).
-- **Write a busy button's words bare.** In a `span` they lose the button's name for as long as it is busy (observed).
-- **In forced colours**, emulated, Chromium closes the ring into a circle with the words showing under it, and Firefox draws neither (observed). The sentence is then all there is.
+- **Do not add `aria-disabled` to a busy button.** It stops nothing, and on a solid button the ring's arc fades to 1.06:1 in light (observed).
+- **Put a busy button's words in a `span`.** They keep the button's name. In forced colours, emulated, Chromium shows bare words under the ring.
 
 ## What breaks it
 
