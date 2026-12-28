@@ -9,7 +9,8 @@
  * pointed at the brand, so a change to the system's roles reaches every generated theme. Four
  * roles are written values tied to the neutral, the paper, the raised surface, the text on the ink (the paper again) and the dark desk, and are computed.
  * The gate then measures every pair the elements use, in both themes. A solid brand role that falls short moves
- * along the ramp until it holds, and the generator says so; a theme that cannot hold is refused, and nothing is written.
+ * along the ramp until it holds, as the dark tint may by one step, and the generator says so; a theme that cannot hold
+ * is refused, and nothing is written. What the app's own files change afterwards, `checkContrast` measures.
  */
 
 import { spawnSync } from 'node:child_process';
@@ -89,7 +90,8 @@ export function generateTheme(configOrPath, out = resolve(dirname(configOrPath),
       dark: { desk: oklchToHex(0.165, chroma, hue) },
     };
     // A solid brand role that falls short moves along the ramp, darker in light and lighter in dark, until its
-    // pairs hold; the generator says how far. If the ramp runs out the theme is refused.
+    // pairs hold; the generator says how far. If the ramp runs out the theme is refused. A pale brand also makes the
+    // dark tint too light for the quieter words: it goes one step darker, to where any other brand's tint already is.
     const steps = ['25', '50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
     const solid = ['accent', 'accentStrong', 'accentDeep'];
     const partial = {};
@@ -98,13 +100,13 @@ export function generateTheme(configOrPath, out = resolve(dirname(configOrPath),
       const file = read(at(`tokens/theme.${mode}.tokens.json`));
       const direction = mode === 'light' ? 1 : -1;
       let tried;
-      for (let shift = 0; shift <= 4; shift++) {
+      for (const [shift, sunk] of [0, 1, 2, 3, 4].flatMap((n) => (mode === 'dark' ? [[n, 0], [n, 1]] : [[n, 0]]))) {
         const roles = {};
         for (const [role, value] of Object.entries(file.ins.color)) {
           if (role.startsWith('$') || typeof value.$value !== 'string') continue;
           const [, step] = /^\{palette\.blue\.(\d+)\}$/.exec(value.$value) ?? [];
           if (!step) continue;
-          const at = solid.includes(role) ? Math.min(11, Math.max(0, steps.indexOf(step) + direction * shift)) : steps.indexOf(step);
+          const at = solid.includes(role) ? Math.min(11, Math.max(0, steps.indexOf(step) + direction * shift)) : steps.indexOf(step) + (role === 'accentTint' ? sunk : 0);
           roles[role] = { $value: `{palette.brand.${steps[at]}}` };
         }
         for (const [role, hex] of Object.entries(computed[mode] ?? {})) roles[role] = { $value: color(hex) };
@@ -115,6 +117,7 @@ export function generateTheme(configOrPath, out = resolve(dirname(configOrPath),
         if (!problems.length) {
           partial[mode] = { ins: { color: { $type: 'color', ...roles } } };
           if (shift) moved.push(`${mode}: the accent moved ${shift} step${shift > 1 ? 's' : ''} ${mode === 'light' ? 'darker' : 'lighter'} to hold its contrast`);
+          if (sunk) moved.push(`${mode}: the accent's tint moved 1 step darker to hold the contrast of the words on it`);
           break;
         }
       }
@@ -122,7 +125,7 @@ export function generateTheme(configOrPath, out = resolve(dirname(configOrPath),
     }
     // The blue's words name the steps the solid accent reads before any move; a brand that moved says so, or its
     // description would name a step the role no longer reads.
-    if (moved.length) palette.palette.brand.$description += ` In this theme the solid accent has moved: ${moved.join('; ')}.`;
+    if (moved.length) palette.palette.brand.$description += ` In this theme the accent has moved: ${moved.join('; ')}.`;
 
     const stack = (name, ...rest) => ({ $value: [name, ...rest], $type: 'fontFamily' });
     const fonts = {

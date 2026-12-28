@@ -18,12 +18,14 @@ test('an OKLCH colour becomes its hex, and a colour outside the gamut loses chro
 });
 
 test('the gate names a pair that falls short, and none that holds', () => {
-  const theme = { 'text.1': '#000000', 'text.2': '#777777', surface: '#ffffff', raised: '#ffffff', fill: '#ffffff', fillDeep: '#ffffff', sunk: '#ffffff', pasteboard: '#ffffff', okTint: '#ffffff', lineStrong: '#777777', accent: '#000000', accentStrong: '#000000', onAccent: '#ffffff', ink: '#000000', inkStrong: '#000000', onInk: '#ffffff', accentTint: '#ffffff', danger: '#000000', dangerTint: '#ffffff', ok: '#000000', warn: '#000000', warnTint: '#ffffff' };
+  const theme = { 'text.1': '#000000', 'text.2': '#777777', surface: '#ffffff', raised: '#ffffff', fill: '#ffffff', fillDeep: '#ffffff', sunk: '#ffffff', pasteboard: '#ffffff', okTint: '#ffffff', lineStrong: '#777777', accent: '#000000', accentStrong: '#000000', accentDeep: '#000000', onAccent: '#ffffff', ink: '#000000', inkStrong: '#000000', onInk: '#ffffff', accentTint: '#ffffff', danger: '#000000', dangerTint: '#ffffff', ok: '#000000', warn: '#000000', warnTint: '#ffffff' };
   const short = failures(theme);
   assert.ok(short.length > 0 && short.every((line) => line.startsWith('text.2')), short.join('\n'));
   assert.deepEqual(failures({ ...theme, 'text.2': '#000000' }), []);
   const { sunk, ...without } = { ...theme, 'text.2': '#000000' };
   assert.match(failures(without).join('\n'), /no colour for sunk/);
+  // A hair under the limit is not printed as the limit.
+  assert.match(failures({ ...theme, 'text.1': '#007881', sunk: '#f0edea' }).join('\n'), /^text\.1 #007881 on sunk #f0edea: 4\.49, owes 4\.5$/m);
 });
 
 const config = (brand: object) => {
@@ -34,7 +36,9 @@ const config = (brand: object) => {
 
 test('the generator writes a theme that holds its contrast, and moves a brand role along the ramp when it must', () => {
   assert.deepEqual(generateTheme(config({ hue: 250, lock: '#0a6fb8' })).moved, []);
-  assert.ok(generateTheme(config({ hue: 95, lock: '#ffe066' })).moved.some((line) => line.startsWith('light')));
+  const { moved } = generateTheme(config({ hue: 95, lock: '#ffe066' }));
+  assert.ok(moved.some((line) => line.startsWith('light: the accent moved')), moved.join('\n'));
+  assert.ok(moved.some((line) => line.startsWith('dark: the accent\'s tint moved')), moved.join('\n'));
 });
 
 test('the generator takes the theme object as well as a path, and writes the four files into the folder it is given', () => {

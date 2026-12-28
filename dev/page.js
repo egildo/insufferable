@@ -91,18 +91,21 @@ document.addEventListener('command', (event) => {
   log(`command ${event.command} from "${named(event.source)}" to #${event.target.id}`);
 }, { capture: true });
 
-// Under every sample, its markup, read from the element as it stands, so a change to it shows at once. What an
-// element writes on itself once it runs, an icon's `aria-hidden` among it, is shown as well: it is the page.
-for (const sample of document.querySelectorAll('[data-sample]')) {
+// Under every sample, its markup as this page's own file has it: what a reader is meant to copy. What an element
+// writes once it runs, a name or a `commandfor` among it, belongs to this one element, and would point a copy at it.
+// A sample is the file's own, in the file's order, so no script may add, take out or move one before this runs.
+const written = fetch(location.href).then((page) => page.text())
+  .then((text) => new DOMParser().parseFromString(text, 'text/html').querySelectorAll('[data-sample]'))
+  .catch(() => []);
+for (const [index, sample] of document.querySelectorAll('[data-sample]').entries()) {
   const details = document.createElement('details');
   details.innerHTML = '<summary>Markup</summary><pre><code></code></pre>';
   const code = details.querySelector('code');
-  const draw = () => {
-    const lines = sample.outerHTML.replaceAll(' data-sample=""', '').split('\n');
+  written.then((samples) => {
+    if (!samples[index]) return details.remove();
+    const lines = samples[index].outerHTML.replaceAll(' data-sample=""', '').split('\n');
     const indent = lines.at(-1).match(/^\s*/)[0];
     code.textContent = lines.map((line) => (line.startsWith(indent) ? line.slice(indent.length) : line)).join('\n');
-  };
-  draw();
-  new MutationObserver(draw).observe(sample, { attributes: true, childList: true, subtree: true, characterData: true });
+  });
   sample.after(details);
 }

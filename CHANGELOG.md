@@ -4,6 +4,9 @@
 
 - **A table can be worked from the keyboard.** `<insufferable-table grid>` is a grid in the Authoring Practices' sense, without editing: one Tab stop, the arrows, Home, End, Page Up and Page Down from cell to cell, the header among them, and a focus that moves to the next row when its own goes. A table without the attribute is as it was. New: `gridMove` in `keys.js`, and the properties `--ins-table-gridcell-*` for a focused cell's ring.
 - **A dialog's footer covers what scrolls beneath it, in a form too.** A footer in a form had no ground, and the fields showed through; the form now hands the dialog's ground on. The header and the footer of a dialog and of a drawer reach its sides, so a field's focus ring does not show beside them.
+- **A key that is somebody else's.** `notOurs` in `keys.js` says whether a key was already used, is part of a composition, or is held with Alt, Control or Command. Ask it first in an element of your own and leave such a key alone, as the manual's list box does.
+- **The manual and the guide are in the package,** since the kit's own documents link to them. The manual gains the small jobs that are not elements: a button that copies, clears, steps, shows a password or ticks all; what day tomorrow is; the link past the menu.
+- **The build measures the colours an app ends with.** A colour in an app's own token file, or on its own resolver, that breaks a pair stops the build, and the message names the scheme, both roles, the file, the ratio and what is owed. A see-through colour in one of those roles stops it too. An app that built before may stop here: give the role a colour that holds. Six more pairs are measured. A brand pinned very pale has its `accentTint` one step darker in dark, and the build says so.
 
 ## 0.5.5 — 2026-12-21
 

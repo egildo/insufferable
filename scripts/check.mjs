@@ -10,8 +10,10 @@
  * written inline in a resolver is attributed to the resolver document, and contexts of a modifier count as any set.
  */
 
-import { realpathSync } from 'node:fs';
-import { sep } from 'node:path';
+import { readFileSync, realpathSync } from 'node:fs';
+import { relative, sep } from 'node:path';
+import { normalizeColorToSRGB01 } from '@toghen/lib';
+import { failures, pairs } from '../dist/color.js';
 
 /**
  * Every `ins.*` path an app file defines must also be defined by a system file, and every `palette.*` step by the
@@ -44,4 +46,56 @@ export function checkOverrides(origins, systemDir, palettes = []) {
       throw new Error(`The token ${path} in ${files[0]} is not a step of the generated palette: ${held}. A step comes from the palette's config, through the generator.`);
     }
   }
+}
+
+/**
+ * The pairs of roles the elements use, measured on the colours the app ends with: its own files come after the
+ * generated theme, and a supplied resolver never met the generator. Every context the resolver declares is measured.
+ * Nothing is moved, since a colour the app wrote is the app's word: throws naming the context, the pair and the app's
+ * files that set either role, from `dir`, the config's folder. The first argument is what `loadSystem` gives;
+ * `folders` those no app writes in, the package's `tokens/` and the generated `theme/`.
+ */
+export function checkContrast({ system, name, load }, folders, dir) {
+  if (name !== 'insufferable') return; // writeCss says so, in its own words.
+  const inside = folders.map((folder) => realpathSync(folder) + sep);
+  const roles = [...new Set(pairs.flatMap(({ role, on }) => [role, on]))];
+  const { tokens } = system.collections.get(name);
+  const at = (tree, path) => path.split('.').reduce((node, key) => node?.[key], tree);
+  // `origins` lists every file that defines a token, whatever its scheme, and those a later file overrides. So a file
+  // is named only if its own value is the one read, or if it holds the token elsewhere and we cannot tell.
+  const wrote = (file, path, read) => {
+    const own = at(JSON.parse(readFileSync(file, 'utf8')), path)?.$value;
+    if (own === undefined || JSON.stringify(own) === JSON.stringify(read)) return true;
+    try {
+      return String(Object.values(normalizeColorToSRGB01(own))) === String(Object.values(normalizeColorToSRGB01(read)));
+    } catch {
+      return false; // An alias that is not the one read, or a value no colour can be made of.
+    }
+  };
+  // The app's files that set a token, or one it reads: a role is often changed by changing its step of the palette.
+  const written = (path, mode) => {
+    const read = at(tokens, path)?.get?.(mode)?.$value;
+    const [, next] = /^\{(.+)\}$/.exec(read) ?? [];
+    const files = (load.origins.get(path) ?? []).map((file) => realpathSync(file)).filter((file) => !inside.some((folder) => file.startsWith(folder)) && wrote(file, path, read));
+    return [...files.map((file) => relative(realpathSync(dir), file)), ...(next ? written(next, mode) : [])];
+  };
+  const short = system.collections.get(name).getModes().flatMap((mode) => {
+    const source = (role) => {
+      const files = [...new Set(written(`ins.color.${role}`, mode))];
+      return files.length ? ` (${files.join(', ')})` : '';
+    };
+    const theme = Object.fromEntries(roles.map((role) => {
+      let color;
+      try {
+        color = normalizeColorToSRGB01(system.resolveValue(`${name}.ins.color.${role}`, mode));
+      } catch (error) {
+        throw new Error(`${mode}: ${role}${source(role)} cannot be measured: ${error.message}`);
+      }
+      const { r, g, b, a } = color;
+      if (a < 1) throw new Error(`${mode}: ${role}${source(role)} is see-through, so its contrast cannot be measured. Write the colour it makes on its ground.`);
+      return [role, `#${[r, g, b].map((channel) => Math.round(channel * 255).toString(16).padStart(2, '0')).join('')}`];
+    }));
+    return failures(theme, source).map((line) => `${mode}: ${line}`);
+  });
+  if (short.length) throw new Error(`The colours do not hold their contrast:\n  ${short.join('\n  ')}`);
 }

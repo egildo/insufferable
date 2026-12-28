@@ -54,6 +54,8 @@ document.addEventListener('command', (event) => {
 
 State the platform already holds stays with the platform: whether a popover or a dialog is open, focus, the text being typed into a field. Built-in commands such as `show-modal` and `toggle-popover` go straight to their element. An app that wants to know reads the platform's own events, such as `toggle` and `close`.
 
+**The oldest browser** is the first that has the `command` and `commandfor` attributes, which our own markup needs. A newer refinement may be used where an older browser loses only the refinement.
+
 ### The standard: a page and a document
 
 Every element is shown by a page and told by a document, both written to one standard, so that a reader who knows one element knows where to look in every other. The button is the model: [its page](./dev/button.html) and [its document](./src/components/button.md).
@@ -82,7 +84,7 @@ An element's page is `dev/<element>.html`, named as its stylesheet. It links the
 <section id="events">…</section>
 ```
 
-- **Eight sections, in this order:** anatomy, variants, states, long text, right to left, composition, events, and the markup. The page writes the first seven. The frame draws the eighth, under every element marked `data-sample`, from that element as it stands in the page, so the markup shown is never a copy that drifts. A section with nothing to show says so in one sentence.
+- **Eight sections, in this order:** anatomy, variants, states, long text, right to left, composition, events, and the markup. The page writes the first seven. The frame draws the eighth, under every element marked `data-sample`, from the page's own file, so the markup shown is never a copy that drifts, and never holds what a script wrote. A section with nothing to show says so in one sentence.
 - **The anatomy** shows the element once, its parts named, then twice more, in a box of class `light` and a box of class `dark`, so the two schemes are seen side by side whatever the page's own.
 - **The variants** show one of each class the element reads.
 - **The states** are a table: the variants down, the attribute states across, each cell the element as an app writes it. No class, attribute or rule imitates hover, press or focus; those are the reader's to try.
@@ -101,7 +103,7 @@ The frame is `dev/page.css` and `dev/page.js`, written once, so that a page is i
 - a heading for each section, from its id, but for a section the page has named already, as a tab names its panel;
 - a box under a state table wider than the page, which scrolls sideways and, while the table is wider, is a region named by the section's heading that takes focus, so that a keyboard scrolls it too;
 - the event log;
-- the markup under each sample;
+- the markup under each sample, as the page's file has it;
 - the classes a page may use: `row`, `stack`, `fill` with `stack` for a column whose items take its width, as a bar's must, `light`, `dark` and `narrow`. The space around a row or a column gives way to the kit's own rules, so a card or an empty state that holds one keeps its children's margins at nothing.
 
 Without its script a page still shows its sections; it loses the header, the headings and the space they open between sections, the log and the markup.
@@ -314,7 +316,7 @@ The brand is a hue, and optionally a colour pinned to the `600` step, as the sys
 
 The palette is gosfuig's: the system's own families with the neutral changed and a `brand` family in place of the blue. The roles are not a second table. They are the system's own theme files with every reference to the blue pointed at the brand, so a change to the system's roles reaches every generated theme. Four roles are written values tied to the neutral, and are computed from it in OKLCH: the paper, the raised surface and the text on the ink in light, and the desk in dark.
 
-**The gate.** The generator measures every pair of roles the elements use, in both themes: text on surface, raised and fill; the edge of a control, 3:1; the accent on surface, fill and its tint; the text on the accent; the ink, and the text on it, under the pointer too; danger, ok and warn. The pairs and the ratios they owe are in `src/color.ts`. A brand role that falls short moves along the ramp, darker in light and lighter in dark, a step at a time, and the generator says how far; a theme that cannot hold is refused, with every pair named, nothing is written, and the build stops. The stock system passes unmoved.
+**The gate.** The generator measures every pair of roles the elements use, in both themes: text on surface, raised and fill; the edge of a control, 3:1; the accent on surface, fill and its tint; the text on the accent; the quieter text on that tint; the ink, and the text on it, under the pointer too; danger, ok and warn. The pairs and the ratios they owe are in `src/color.ts`. A brand role that falls short moves along the ramp, darker in light and lighter in dark, a step at a time, and the generator says how far; a theme that cannot hold is refused, with every pair named, nothing is written, and the build stops. A pale brand's tint is too light in dark for the quieter words on it, and goes one step darker. The stock system passes unmoved. The build then measures the same pairs once more on the colours the app ends with, after its own files, or on a resolver of its own, in light and in dark. There it moves nothing, since a colour the app wrote is the app's word: a pair that falls short stops the build before the stylesheet, with the context, both roles, the files that set them, the ratio and what is owed.
 
 ### Typography
 

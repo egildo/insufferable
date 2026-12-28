@@ -249,7 +249,7 @@ One thing beside them is repaired in other plans. Inside a form, a button with a
 
 The manual says twice that an element with a missing word warns in the console. Only the calendar does (**observed**, all eleven). The sentence becomes: an element given no word mostly says nothing, so read your names in the browser's accessibility panel. New warnings would be code in ten modules for a fault that shows in one look.
 
-**“What day is tomorrow?”** is `addDays` from `dates.js`. The trap is today. `toISOString()` gives the day in London, and half an hour after midnight in Rome that is yesterday (**observed**). The manual now says how to write it. `Temporal`, the platform's new dates, does it better, and needs a Safari released on 14 December 2026 ([read](https://github.com/mdn/browser-compat-data/blob/main/javascript/builtins/Temporal.json)). It can wait for the ruling on [the oldest browser](../map.md#for-the-author).
+**“What day is tomorrow?”** is `addDays` from `dates.js`. The trap is today. `toISOString()` gives the day in UTC, and half an hour after midnight in Rome that is yesterday (**observed**). The manual now says how to write it, the month and the day in two digits. `Temporal`, the platform's new dates, does it better, and needs a Safari released on 14 December 2026 ([read](https://github.com/mdn/browser-compat-data/blob/main/javascript/builtins/Temporal.json)). It can wait for the ruling on [the oldest browser](../map.md#for-the-author).
 
 **Left for later:** a misspelt `min` or `max` leaves the calendar without that bound, and nobody hears of it. The browser's own date field is as silent. The first tool that uses the calendar with bounds reopens this.
 
@@ -299,7 +299,7 @@ A page shows before its scripts arrive, and somebody may already be reading, typ
 
 **After.** [`dev/page.js`](../../../dev/page.js) reads the page's own file once and shows each sample from there. The observer that redrew it goes. The specification's two sentences on the frame change with it.
 
-**What it costs.** The block no longer follows what one does to the sample. That is what the browser's inspector is for, and each document lists what its element writes. A sample made by a script would show nothing. There is none.
+**What it costs.** The block no longer follows what one does to the sample. That is what the browser's inspector is for, and each document lists what its element writes. A sample that a script adds, takes out or moves shifts the blocks of those after it. No page has one.
 
 **Proof and exit.** `frame --built`: no block holds a generated name, out of 82 on the composed copy. The control is today's kit, where ten of 79 do. To back out, revert the file. There is no changelog line, since the frame does not ship.
 

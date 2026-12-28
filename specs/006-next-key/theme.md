@@ -1,6 +1,6 @@
 # What a theme can change, and what still holds
 
-The contract for the first task of phase 3, [as the order asks](../../docs/next/3-theme.md#before-the-first-parallel-change). It covers colours only, because that is where a build could succeed and leave words nobody can read. The patch is written and tried, and [the two questions it raised](./decisions.md#two-about-the-theme) were ruled on 28 December, as recommended. The look of the default belongs to phase 5.
+The contract for the first task of phase 3, [as the order asks](../../docs/next/3-theme.md#before-the-first-parallel-change). It covers colours only, because that is where a build could succeed and leave words nobody can read. The patch is in the kit since 28 December, and [the two questions it raised](./decisions.md#two-about-the-theme) were ruled the same day, as recommended. The look of the default belongs to phase 5.
 
 A few words first. A **role** is a colour named by its job: `accent` marks what is chosen, `text.2` is the quieter text, `surface` is the page. A **tint** is the faint ground of a chosen row, `accentTint`. The **palette** holds each hue in twelve **steps**, from 25, nearly white, to 950, nearly black, and a role points at a step. A **resolver** is the file that says which token files are read, and in what order.
 
@@ -23,7 +23,7 @@ All six hold in our own colours. Only the first can be broken by a brand: a very
 
 ## What the build promises, by how the app sets its colours
 
-| The app | Colours measured | If a pair falls short | Until the patch is in |
+| The app | Colours measured | If a pair falls short | Before the patch |
 | --- | --- | --- | --- |
 | Sets a role in its own CSS | None | Nothing is said, and whoever writes the colour checks it | The same |
 | Has a `theme` in its config | The generated ones, then all of them again at the end | The generator moves the brand along its ramp and says so. If that is not enough, the build stops | The generated ones only |
@@ -50,7 +50,7 @@ The colours do not hold their contrast:
   light: text.1 #fcfbf9 (override.json) on surface #fcfbf9: 1.00, owes 4.5
 ```
 
-The brackets name a file only when the app wrote that colour, or the palette step it points at. If both its light and its dark file set the role, both are named.
+The brackets name a file only when the app wrote that colour, or the palette step it points at. Of two files that set the role to different colours, the one that counts in that scheme is named; if the colour is the same, both are. A file read by a fragment, `tokens.json#/group`, may be named without cause, or left out.
 
 **A resolver of its own** goes through the same measure, and its message has the same form. A test holds this case, the override, a changed palette step, a see-through colour, and an `oklch` colour that passes.
 
@@ -68,4 +68,4 @@ A colour outside sRGB, the range every screen can show, is measured as the neare
 
 ## For whoever adds a colour
 
-Put the pair in `src/color.ts`, with what it owes, before drawing it. Then run `node specs/006-next-key/probes/theme-pairs.mjs`: it fails on any pair of words and ground that the list does not hold, on the pages of `dev/`. A state that no page shows is not seen, so show it on the element's page. The probe reads words only. Marks, edges and rings are still put in the list by hand.
+Put the pair in `src/color.ts`, with what it owes, before drawing it. Then run `node specs/006-next-key/probes/theme-pairs.mjs`: it fails on any pair of words and ground that the list does not hold, on the pages of `dev/`. A state that no page shows is not seen, so show it on the element's page. The probe reads words only. Marks, edges and rings are still put in the list by hand. Until [task 4.6](./tasks.md#46-breadcrumb-pagination-disclosure) is in, the probe stays red on two lines that are the pagination's: `on-accent` on `fill` and on `fill-deep`.

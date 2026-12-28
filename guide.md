@@ -82,7 +82,7 @@ Every key may be left out, and a config of `{}` builds our own look in your fold
 - **`icons`** names the icons you ship, below.
 - **`out`** is where the build writes, when not beside the config. `theme/` stays beside the config.
 
-The theme is measured. The build checks the pairs of colours listed in `src/color.ts`, in light and dark: 4.5:1 for text, 3:1 for the edge of a control. A basic element's document lists the pairs it owes under "Contrast"; a pair the list does not hold is not gated. A brand colour that falls short moves along its ramp, darker in light and lighter in dark, and the build says how far.
+The theme is measured. The build checks the pairs of colours listed in `src/color.ts`, in light and dark: 4.5:1 for text, 3:1 for the edge of a control. A basic element's document lists the pairs it owes under "Contrast"; a pair the list does not hold is not gated. A brand colour that falls short moves along its ramp, darker in light and lighter in dark, and the build says how far. A colour in a file of yours is measured as it ends up, and is never moved: if a pair falls short the build stops. What you write in your own CSS, and an element's token you point at another role, nobody measures but you.
 
 **What the build writes,** always in this shape, so your page always imports from the same place:
 
@@ -114,6 +114,7 @@ icons.js, icons.d.ts          your icons, or ours when you name none
 - **A prefix or an icon name that cannot be one:** the value and the rule.
 - **An icon that is neither Tabler's nor a file of yours:** its name.
 - **A theme whose brand cannot hold the contrast:** each pair that falls short, and the theme is refused.
+- **A colour of yours that breaks a pair:** the scheme, the two roles, the file that sets each, the ratio and what is owed. A see-through colour in one of these roles stops the build too, since nobody can say what is behind it, and so does `currentColor`, which has no value until it is used.
 - **A `resolver` beside other keys:** that your own resolver replaces the composed one, and the other keys do not apply.
 
 **Your icons.** The system ships the icons its elements use, by Tabler's names. `icons` replaces that list with yours. A name Tabler has is Tabler's icon. Any other name is a file of yours, `icons/<name>.svg` beside the config: strokes on a 24px grid, as Tabler draws them, with `stroke="currentColor"` and no fill. A file of yours wins over a Tabler icon of the same name. The build draws every icon at your `ins.border.icon` weight, writes `<quince-icon name="quince-mark">` into the stylesheet and lists your icons in `icons.js`, so the icon element warns against your icons and not ours. A name is lower case letters and digits with single hyphens between them.
@@ -126,7 +127,7 @@ icons.js, icons.d.ts          your icons, or ours when you name none
 { "resolver": "my.resolver.json" }
 ```
 
-The build then reads your W3C Resolver document as it is, composes nothing and generates no theme. The document keeps the name `insufferable`, since the stylesheet refers to every token by it, and it carries the prefix and the icons in its own extension, `"$extensions": { "dev.insufferable": { "prefix": "quince", "icons": ["search"] } }`. You then keep what the config kept for you: the paths into our package, the theme modifier, and the icon font's name, `ins.font.family.icon` set to `<prefix>-icons`, which the build checks. The check on token paths holds here too. Most apps never need this.
+The build then reads your W3C Resolver document as it is, composes nothing and generates no theme. The document keeps the name `insufferable`, since the stylesheet refers to every token by it, and it carries the prefix and the icons in its own extension, `"$extensions": { "dev.insufferable": { "prefix": "quince", "icons": ["search"] } }`. You then keep what the config kept for you: the paths into our package, the theme modifier, and the icon font's name, `ins.font.family.icon` set to `<prefix>-icons`, which the build checks. The checks on token paths and on contrast hold here too. Most apps never need this.
 
 ## What you may change
 

@@ -213,14 +213,16 @@ if (part('small')) await probe('small: all that show, and a password', async ({ 
 })
 
 if (part('frame')) await probe('frame: the markup under each sample', async ({ page, base, expect }) => {
-  const made = {}; let blocks = 0
+  const made = {}; let blocks = 0, samples = 0
   for (const name of globSync('dev/*.html').map((f) => f.slice(4, -5)).sort()) {
     await page.goto(`${base}/dev/${name}.html`); await page.waitForTimeout(250)
     const texts = await page.$$eval('[data-sample] + details > pre > code', (all) => all.map((c) => c.textContent))
     blocks += texts.filter(Boolean).length
+    samples += await page.$$eval('[data-sample]', (all) => all.length)
     const n = texts.filter((t) => /="ins-[a-z]+-|role="(tab|menuitem|treeitem)"|--select/.test(t)).length
     if (n) made[name] = n
   }
+  expect('a filled block under every sample', blocks, samples)
   if (built) expect(`no block shows what a script wrote (${blocks} blocks)`, made, {})
   else expect(`today blocks show names a script made (${blocks} blocks, ${JSON.stringify(made)})`, Object.keys(made).length > 0, true)
-}, { engines: ['chromium'] })
+})

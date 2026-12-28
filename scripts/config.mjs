@@ -13,7 +13,7 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validPrefix } from '../dist/elements.js';
 import { loadSystem, writeCss } from './build.mjs';
-import { checkOverrides } from './check.mjs';
+import { checkContrast, checkOverrides } from './check.mjs';
 import { iconSource, validIconName } from './icons.mjs';
 import { generateTheme } from './theme.mjs';
 
@@ -178,7 +178,8 @@ export async function buildApp(configPath) {
     writeFileSync(resolver, `${JSON.stringify(composeResolver(config, dir, out, packageDir), null, 2)}\n`, 'utf8');
   }
 
-  const { load } = await loadSystem(resolver);
-  checkOverrides(load.origins, join(packageDir, 'tokens'), config.theme ? [join(dir, 'theme', 'palette.tokens.json')] : []);
+  const loaded = await loadSystem(resolver);
+  checkOverrides(loaded.load.origins, join(packageDir, 'tokens'), config.theme ? [join(dir, 'theme', 'palette.tokens.json')] : []);
+  checkContrast(loaded, [join(packageDir, 'tokens'), ...(config.theme ? [join(dir, 'theme')] : [])], dir);
   return [await writeCss(resolver, out), ...moved].join('\n');
 }

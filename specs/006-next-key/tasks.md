@@ -30,6 +30,8 @@ A task may start before its wave's turn if everything it waits on is joined and 
 
 ## Wave 0: common ground
 
+> **Built 28 December 2026.** [The handover](./notes/wave-0-handover.md) says what was found on the way. Do not apply these four patches again: the kit has them, with repairs they lack.
+
 The integrator, alone and in this order, before any worker starts. Write the sentence on the oldest browser into `specs.md` ([question](./decisions.md#which-is-the-oldest-browser-the-kit-supports)).
 
 ### 0.1 Keys that are not ours
@@ -112,6 +114,8 @@ git apply specs/006-next-key/elements/records-table-sorting.patch
 git apply specs/006-next-key/elements/records-table-grid.patch
 git apply specs/006-next-key/elements/records-table-headings.patch
 ```
+
+At the join, change the manual's “All, and none”: the table then passes over a row marked `hidden`, where today it takes its box too.
 
 Each patch may be refused alone; the sorting's and the grid's build whatever is ruled. Add by hand two sentences in `table.md`, on `aria-rowindex` and on a held Enter ([the gaps](./elements/README.md#gaps-and-their-owners)), and the sample for fields in a table that the manual's small jobs leave to it.
 

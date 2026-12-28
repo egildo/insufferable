@@ -65,17 +65,24 @@ export const pairs: { role: string; on: string; owes: number }[] = [
   { role: 'accent', on: 'fill', owes: 4.5 },
   { role: 'accentStrong', on: 'surface', owes: 4.5 },
   { role: 'onAccent', on: 'accent', owes: 4.5 },
+  { role: 'onAccent', on: 'accentStrong', owes: 4.5 },
+  { role: 'onAccent', on: 'accentDeep', owes: 4.5 },
   // The main action: the ink is its ground, the text on it, and the ink under the pointer; the ink is also a control's
   // boundary against the page.
   { role: 'onInk', on: 'ink', owes: 4.5 },
   { role: 'onInk', on: 'inkStrong', owes: 4.5 },
   { role: 'ink', on: 'surface', owes: 3 },
-  // The focus ring, drawn inside a menu item on the raised menu, on the sunk ground while the item is under the
-  // pointer, and on the deep fill inside a menu item or a chip's remove button while it is pressed.
-  { role: 'accent', on: 'raised', owes: 3 },
+  // A link on a card, at rest and under the pointer. The first is also the focus ring inside a menu item.
+  { role: 'accent', on: 'raised', owes: 4.5 },
+  { role: 'accentStrong', on: 'raised', owes: 4.5 },
+  // The focus ring inside a menu item: on the sunk ground while the item is under the pointer, and on the deep fill
+  // inside a menu item or a chip's remove button while it is pressed.
   { role: 'accent', on: 'sunk', owes: 3 },
   { role: 'accent', on: 'fillDeep', owes: 3 },
   { role: 'text.1', on: 'accentTint', owes: 4.5 },
+  // The quieter words of a checked choice, and a tag or code in a selected row; a face with nobody's picture.
+  { role: 'text.2', on: 'accentTint', owes: 4.5 },
+  { role: 'accentDeep', on: 'accentTint', owes: 4.5 },
   { role: 'accent', on: 'accentTint', owes: 4.5 },
   { role: 'accentStrong', on: 'accentTint', owes: 4.5 },
   { role: 'danger', on: 'surface', owes: 4.5 },
@@ -96,12 +103,15 @@ export const pairs: { role: string; on: string; owes: number }[] = [
   { role: 'warn', on: 'surface', owes: 4.5 },
 ];
 
-/** The pairs of a theme, `role -> hex`, that fall under their ratio: a line of words for each. */
-export function failures(theme: Record<string, string>): string[] {
+/**
+ * The pairs of a theme, `role -> hex`, that fall under their ratio: a line of words for each. `source` may say after a
+ * role's colour where it comes from.
+ */
+export function failures(theme: Record<string, string>, source: (role: string) => string = () => ''): string[] {
   return pairs.flatMap(({ role, on, owes }) => {
     const missing = [role, on].filter((name) => !theme[name]);
     if (missing.length) return [`${role} on ${on}: the theme has no colour for ${missing.join(' or ')}`];
     const ratio = contrast(theme[role], theme[on]);
-    return ratio < owes ? [`${role} ${theme[role]} on ${on} ${theme[on]}: ${ratio.toFixed(2)}, owes ${owes}`] : [];
+    return ratio < owes ? [`${role} ${theme[role]}${source(role)} on ${on} ${theme[on]}${source(on)}: ${(Math.floor(ratio * 100) / 100).toFixed(2)}, owes ${owes}`] : [];
   });
 }

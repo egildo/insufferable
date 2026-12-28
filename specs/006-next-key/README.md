@@ -1,6 +1,6 @@
 # What the next key means, looked into
 
-A study of what people come to do with a tool made from this kit, and of how little HTML would serve them. It asks two things of every element: what may I do next, and what have I committed myself to? All at `cda1976`, version 0.5.5. Two phases are done. The first wrote [the map](./map.md) of 184 things a person says, and nineteen [recipes](./recipes/README.md). The second read [every element](./elements/README.md) against them and wrote the plans. Nothing in the kit has been changed.
+A study of what people come to do with a tool made from this kit, and of how little HTML would serve them. It asks two things of every element: what may I do next, and what have I committed myself to? All at `cda1976`, version 0.5.5. Two phases are done. The first wrote [the map](./map.md) of 184 things a person says, and nineteen [recipes](./recipes/README.md). The second read [every element](./elements/README.md) against them and wrote the plans. The third builds them: its common ground, [wave 0](./notes/wave-0-handover.md), is in the kit since 28 December, and no element has been changed yet.
 
 **In ten minutes**, read this page. **In half an hour**, read [the decisions](./decisions.md). **In an afternoon**, open [the recipes](./recipes/README.md) at a sentence you recognise. Start with [All of these, and only these](./recipes/all-of-these.md), [Keep this beside me](./recipes/keep-this-beside-me.md) and [I pressed it. Did it take?](./recipes/did-it-take.md).
 
@@ -32,6 +32,8 @@ Three small ones, and [the choices that stand unless you object](./decisions.md#
 Of the essay's five ideas, two are amended ([no control before it can act](./decisions.md#may-a-control-show-before-it-can-act), and panels as passages), one is declined, [the calendar that begins as a date field](./decisions.md#should-the-calendar-begin-as-a-date-field), and two are to be adopted, [the letter test and the two sentences of guidance](./decisions.md#three-small-ones-from-the-essay-and-the-map).
 
 ## How to start phase 3
+
+Wave 0, step 2 below, is built. The pilots are next.
 
 Read [the review after the rulings](./reviews/5-before-phase-3.md) alongside this handoff. It tests the joined patches, adds four cases to repeat and makes the case for keeping the theme work first. A second round has answered it, on 28 December: the four faults are repaired in the patches and the recipe, a few more of the same kind were found and repaired, and [the theme contract](./theme.md) is written, with its patch. [What the last reader found](./reviews/6-second-round.md).
 

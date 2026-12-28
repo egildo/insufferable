@@ -112,6 +112,8 @@
     "src/",
     "icons/",
     "contracts/config.schema.json",
+    "guide.md",
+    "manual.md",
     "scripts/build.mjs",
     "scripts/check.mjs",
     "scripts/cli.mjs",

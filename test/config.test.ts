@@ -109,6 +109,70 @@ test('the written document loads, and an app\'s radius and icon family win with 
   assert.ok(readFileSync(path, 'utf8').startsWith('{"description":"Written by insufferable build'));
 });
 
+test('the colours an app ends with are measured: one that breaks a pair stops the build, with its scheme, its file and what is owed', async () => {
+  const text = (value: unknown) => JSON.stringify({ ins: { color: { text: { 1: { $value: value } } } } });
+  const theme = { brand: { hue: 250 }, neutral: { hue: 80, chroma: 0.005 } };
+  const build = (config: object, value: unknown) => {
+    const dir = folder();
+    writeFileSync(join(dir, 'ours.json'), text(value));
+    return { dir, built: buildApp(withConfig(config, dir)) };
+  };
+  const short = build({ theme, dark: ['ours.json'] }, '{ins.color.surface}');
+  await assert.rejects(short.built, (error: Error) => /dark: text\.1 #\w+ \(ours\.json\) on surface #\w+: 1\.00, owes 4\.5/.test(error.message) && !error.message.includes('light: '));
+  assert.ok(!existsSync(join(short.dir, 'insufferable.css')));
+  await assert.rejects(build({ dark: ['ours.json'] }, { colorSpace: 'srgb', components: [1, 1, 1], alpha: 0.9 }).built, /text\.1 \(ours\.json\) is see-through/);
+  await build({ theme, light: ['ours.json'] }, { colorSpace: 'oklch', components: [0.2, 0.02, 80] }).built;
+
+  // The role is ours and its step of the palette is the app's: the file is named all the same.
+  const step = folder();
+  writeFileSync(join(step, 'step.json'), JSON.stringify({ palette: { brand: { 600: { $value: { colorSpace: 'srgb', components: [0.8, 0.8, 0.8] } } } } }));
+  await assert.rejects(buildApp(withConfig({ theme, tokens: ['step.json'] }, step)), /light: accent #cccccc \(step\.json\) on surface/);
+
+  // A resolver of the app's own meets no generator, and is measured all the same.
+  const own = folder();
+  writeFileSync(join(own, 'ours.json'), text('{ins.color.surface}'));
+  writeFileSync(join(own, 'my.resolver.json'), JSON.stringify(composeResolver({ prefix: 'quince', light: ['ours.json'] }, own, own, CHECKOUT)));
+  await assert.rejects(buildApp(withConfig({ resolver: 'my.resolver.json' }, own)), /light: text\.1 #\w+ \(ours\.json\) on surface/);
+});
+
+test('the message names only the files whose own value was read, and a resolver with no name is left to the build', async () => {
+  const role = (name: object) => JSON.stringify({ ins: { color: name } });
+  const white = { colorSpace: 'srgb', components: [1, 1, 1] };
+  const black = { colorSpace: 'srgb', components: [0, 0, 0] };
+  const refused = async (config: object, files: Record<string, string>) => {
+    const dir = folder();
+    for (const [file, text] of Object.entries(files)) writeFileSync(join(dir, file), text);
+    return buildApp(withConfig(config, dir)).then(() => assert.fail('it built'), (error: Error) => error.message);
+  };
+
+  // A file of the other scheme sets the role too.
+  const other = await refused({ light: ['light.json'], dark: ['dark.json'] }, { 'light.json': role({ text: { 1: { $value: black } } }), 'dark.json': role({ surface: { $value: white } }) });
+  assert.match(other, /dark: text\.1 #\w+ on surface #ffffff \(dark\.json\)/);
+  assert.doesNotMatch(other, /light\.json/);
+
+  // The system's theme comes after the `tokens` files, so theirs is overridden, odd as its value may be.
+  for (const $value of [white, { colorSpace: 'srgb', components: ['{no.such}', 0, 0] }]) {
+    const overridden = await refused({ tokens: ['base.json'], light: ['surface.json'] }, { 'base.json': role({ text: { 1: { $value } } }), 'surface.json': role({ surface: { $value: black } }) });
+    assert.match(overridden, /light: text\.1 #\w+ on surface #000000 \(surface\.json\)/);
+    assert.doesNotMatch(overridden, /base\.json/);
+  }
+
+  // A colour whose parts are tokens is the file's all the same; one with no value of its own is refused by its role.
+  const parts = { app: { n: { $type: 'number', $value: 0.8 } }, ins: { color: { lineStrong: { $value: { colorSpace: 'srgb', components: ['{app.n}', '{app.n}', '{app.n}'] } } } } };
+  assert.match(await refused({ light: ['light.json'] }, { 'light.json': JSON.stringify(parts) }), /light: lineStrong #cccccc \(light\.json\) on surface/);
+  assert.match(await refused({ light: ['light.json'] }, { 'light.json': role({ lineStrong: { $value: 'currentColor' } }) }), /light: lineStrong \(light\.json\) cannot be measured/);
+
+  // A resolver of the app's own: a role written in the document itself, and a document with no name.
+  const mine = (change: (document: any) => void) => {
+    const dir = folder();
+    const document = composeResolver({}, dir, dir, CHECKOUT);
+    change(document);
+    return refused({ resolver: 'my.resolver.json' }, { 'my.resolver.json': JSON.stringify(document) });
+  };
+  assert.match(await mine((document) => document.modifiers.theme.contexts.light.push(JSON.parse(role({ surface: { $value: black } })))), /light: text\.1 #\w+ on surface #000000 \(my\.resolver\.json\)/);
+  assert.match(await mine((document) => delete document.name), /The resolver is named/);
+});
+
 test('a config builds whole, and a token path the system does not define stops the build before the stylesheet', async () => {
   const dir = folder();
   writeFileSync(join(dir, 'shape.tokens.json'), JSON.stringify({ ins: { radius: { 1: { $value: { value: 0, unit: 'px' } } } } }));

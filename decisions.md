@@ -1359,7 +1359,7 @@ Figma itself; the TTF installed and typed in FigCraft for an app's font (the sys
 
 ## The colours an app ends with, two rulings
 
-> **Ruled 28 December 2026.** Both as recommended, from [the theme contract](./specs/006-next-key/theme.md); the options and their prices are in [the study](./specs/006-next-key/decisions.md#two-about-the-theme). Not built yet: the patch goes in as [task 0.4](./specs/006-next-key/tasks.md#04-the-colours-an-app-ends-with).
+> **Ruled 28 December 2026.** Both as recommended, from [the theme contract](./specs/006-next-key/theme.md); the options and their prices are in [the study](./specs/006-next-key/decisions.md#two-about-the-theme). Built the same day, as [task 0.4](./specs/006-next-key/tasks.md#04-the-colours-an-app-ends-with), and not released yet.
 
 - **An app's own colour that breaks a pair stops the build,** which names the scheme, the two roles, the app's file, the ratio and what is owed. The colours are measured as they end up, after the app's files, on a supplied resolver too. The build never changes a colour the app wrote. Until now only the generated theme was measured. The price is that an app that builds today may stop at its next upgrade. What an app writes in its own CSS is still measured by nobody.
 - **A pale brand's tint goes one step darker in dark,** from 900 to 950, when the quieter words on it would fall short, and the build says so. No other brand changes. The alternative was to refuse every brand pinned very pale.

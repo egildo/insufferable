@@ -118,7 +118,27 @@ A tooltip is never where a person learns something they need: the control keeps 
 - **A master–detail** is a shell with a tree in a side pane and the document in the main pane. The tree's `--select` sets what the main pane shows; the dock's `--expand` opens and closes the panes.
 - **A wizard** is a dialog whose body swaps and whose footer's buttons are the steps; the kit does not build it, because a wizard's state is the app's and nothing in it needs a keyboard of its own.
 
-**The words are the app's.** No element ships a word. The combobox's "{n} results", the calendar's "Previous month", a toast's text, an empty state's heading: the app writes them, in its language, and sets them as attributes or content. An element that needs a word and has none warns once in the console. The reason is plain: a kit that ships words ships English, and an app in another language is then half in English forever.
+**A button beside a field, or beside a text.** These are too small to be elements. Each is a `button type="button"` and a few lines of the app's own.
+
+- **Copy.** The browser may refuse, and outside HTTPS it has no clipboard at all: then select the text, so that the person can copy it. The `role="status"` is in the page from the start, empty.
+
+  ```js
+  const copy = (text, said) => (navigator.clipboard?.writeText(text.textContent) ?? Promise.reject()).then(
+    () => { said.textContent = 'Copied'; },
+    () => { getSelection().selectAllChildren(text); said.textContent = 'Not copied. The text is selected: copy it from the keyboard'; },
+  );
+  ```
+
+- **Clear.** `field.value = ''`, then `field.dispatchEvent(new Event('input', { bubbles: true }))` so that the app hears of it, then `field.focus()`. Beside a combobox leave out `bubbles`, or the list opens; listen then on the field itself.
+- **One more, one less.** `field.stepUp()` and `field.stepDown()` keep to `min`, `max` and `step`; send `input` after them, as above. Do not disable the button at the limit: the focus would be lost.
+- **Show the password.** `field.type = 'text'`, and `'password'` again, with `aria-pressed` on the button. Turn it back before the form is sent, or the browser may keep the password among the words it suggests.
+- **All, and none.** Set `checked` on every box that is not `disabled` and for which `checkVisibility()` is true, so that a box the filter hides is left alone; then send a bubbling `change` from each. In a table the box in the header of `<insufferable-table>` does it: it takes a hidden row's box too, and sends only its own `change`.
+
+**Tomorrow.** `addDays` in `insufferable/dates.js` counts from a date written `2026-12-31`, and gives any other text back as it came. Write today from `getFullYear()`, `getMonth() + 1` and `getDate()`, the month and the day in two digits, as `String(n).padStart(2, '0')` writes them. `toISOString()` gives the day in UTC, which just after midnight in Rome is still yesterday.
+
+**The way in, and the way round.** A page with much before its content starts with a link, `<a href="#main">Skip to the content</a>`, and has a `<main id="main" tabindex="-1">`. A site's menu is a `nav` with its links in a row that wraps. On a phone it takes two lines, and hides nothing.
+
+**The words are the app's.** No element ships a word. The combobox's "{n} results", the calendar's "Previous month", a toast's text, an empty state's heading: the app writes them, in its language, and sets them as attributes or content. An element given no word mostly says nothing: the calendar alone warns once in the console, when its two buttons have no names. So read your names in the browser's accessibility panel. The reason is plain: a kit that ships words ships English, and an app in another language is then half in English forever.
 
 ## 6. Your own element, in this manner
 
@@ -143,7 +163,7 @@ Sooner or later an app needs an element the kit has not got. Write it the same w
 ```ts
 // quince-listbox.ts: a single-select listbox whose options hold more than text.
 // Delete it when the customizable select can hold an avatar in an option.
-import { nextIndex } from './keys.js';          // beside your stylesheet, or 'insufferable/keys.js'
+import { nextIndex, notOurs } from './keys.js'; // beside your stylesheet, or 'insufferable/keys.js'
 
 let count = 0;
 const set = (element: Element, name: string, value: string) => {
@@ -206,6 +226,7 @@ export class QuinceListbox extends HTMLElement {
   };
 
   #onKeydown = (event: KeyboardEvent) => {
+    if (notOurs(event)) return;                 // already used, or a chord of the browser's or the app's
     const options = this.#options;
     const current = options.indexOf(event.target as HTMLElement);
     if (current < 0) return;
@@ -220,7 +241,7 @@ export class QuinceListbox extends HTMLElement {
 if (!customElements.get('quince-listbox')) customElements.define('quince-listbox', QuinceListbox);
 ```
 
-Read it against the kit's own tabs element and the shape is the same, because the shape is the contract. The element gives itself an id when it has none, so a command can name it. It writes consequences, `role`, `tabindex`, `aria-selected="false"`, and reads choices, `aria-selected="true"`, `aria-disabled`. It sets an attribute only when it differs, so its own writes do not wake the observer twice. The keyboard is `nextIndex` from the kit, vertical, which already wraps, passes over a disabled option and knows Home and End; type-ahead is one more call, `typeAhead`, as the tree does it. An app that owns the selection hears `--select` at the root with `event.target` the listbox, cancels, and writes `aria-selected` itself. Nothing is stored. Nothing is rendered: the options are the app's markup, unchanged.
+Read it against the kit's own tabs element and the shape is the same, because the shape is the contract. The element gives itself an id when it has none, so a command can name it. It writes consequences, `role`, `tabindex`, `aria-selected="false"`, and reads choices, `aria-selected="true"`, `aria-disabled`. It sets an attribute only when it differs, so its own writes do not wake the observer twice. The keyboard is `nextIndex` from the kit, vertical, which already wraps, passes over a disabled option and knows Home and End; `notOurs`, asked first, leaves alone a key that is somebody else's; type-ahead is one more call, `typeAhead`, as the tree does it. An app that owns the selection hears `--select` at the root with `event.target` the listbox, cancels, and writes `aria-selected` itself. One thing more, when the script is late: the person has already started. So an element reads what is open, focused or ticked before it writes anything. Nothing is stored. Nothing is rendered: the options are the app's markup, unchanged.
 
 **Fifth, the stylesheet.** Your element's rules go in your own stylesheet, after the kit's, and read the kit's roles, so a theme reaches your element as it reaches ours. The state selectors are the same spellings the kit uses.
 
@@ -286,7 +307,7 @@ A role comes with its companions: the accent with `accentStrong`, `accentDeep`, 
 
 **What to keep.** The names. The stylesheet refers to every token by name, the FigCraft component files refer to them by name, and an app that renames one has to rebuild the world. Override values, add groups of your own, rename nothing.
 
-**Why we measure.** A brand colour chosen by eye is the commonest way an interface fails the people with the least sight to spare. The config's `theme` generates a palette from a hue and a neutral, points the system's roles at it, and then measures the pairs of roles listed in `src/color.ts`, in both schemes: text on each surface at 4.5:1, a control's edge at 3:1, the text on the accent, the statuses. A basic element's document lists the pairs it owes under "Contrast"; a pair the list does not hold is not gated. A brand role that falls short moves along its ramp a step at a time, and the build says how far it moved; a brand that cannot hold is refused with every pair named. The stock system passes unmoved. The first step up, a role set by hand in CSS, measures nothing, and is fine for a prototype; an app that will be used builds from a config.
+**Why we measure.** A brand colour chosen by eye is the commonest way an interface fails the people with the least sight to spare. The config's `theme` generates a palette from a hue and a neutral, points the system's roles at it, and then measures the pairs of roles listed in `src/color.ts`, in both schemes: text on each surface at 4.5:1, a control's edge at 3:1, the text on the accent, the statuses. A basic element's document lists the pairs it owes under "Contrast"; a pair the list does not hold is not gated. A brand role that falls short moves along its ramp a step at a time, and the build says how far it moved; a brand that cannot hold is refused with every pair named. Colours from your own token files are measured after that, as they end up, and never moved: a pair that falls short stops the build. The stock system passes unmoved. The first step up, a role set by hand in CSS, measures nothing, and is fine for a prototype; an app that will be used builds from a config.
 
 **The three steps up**, in full in [guide.md](./guide.md):
 
@@ -300,7 +321,7 @@ A role comes with its companions: the accent with `accentStrong`, `accentDeep`, 
 
 ## 8. Words, languages, direction
 
-**No element ships a word**, as said in section 5, and the reason bears repeating as a rule for an element of yours: a word in an element is a word in one language. Take words as attributes or content, warn once when one is missing, and let the app translate.
+**No element ships a word**, as said in section 5, and the reason bears repeating as a rule for an element of yours: a word in an element is a word in one language. Take words as attributes or content, warn once when a control would have no name, and let the app translate.
 
 **The language is the page's.** The calendar writes the month, the weekdays and the numerals with `Intl` in the nearest `lang`, and takes the week's first day from the language's week info unless the app says otherwise. The table sorts text in the page's language, digits by value. An element of yours that formats anything does the same: read `lang`, use `Intl`, ship no format string.
 
@@ -314,9 +335,11 @@ There is almost none, and that is a position. A state changes at once: a tab sel
 
 **Look at it.** Every stylesheet in `src/components` has a page of its name in `dev/`, which a test holds; the spinner and the splitter, which have no stylesheet of their own, are shown on the progress page and the shell page. Serve the folder, open `dev/index.html` or an element's page, switch the system scheme, narrow the window, press Tab and the arrows. An app built from a config looks at its own page the same way; the Theme switch on every page of `dev/`, on `dev/demo.html` among them, and `examples/app` show the two theming routes side by side.
 
+**Read it as a letter.** Turn off the stylesheet and read the page aloud, from top to bottom; then print it. What makes no sense there makes no sense to whoever hears the page instead of seeing it.
+
 **Measure it.** The colours the build checks are listed in `src/color.ts` as pairs with the ratio each owes. An app's own element that puts two roles together that the list does not pair should check the pair once, in both schemes. The kit's rule of thumb: 4.5:1 for text, 3:1 for the edge of a control and for a graphic that carries meaning, and a state's mark should never be colour alone, which is why a status has a shape as well as a colour and a link is always underlined.
 
-**Test the rules, not the DOM.** `pnpm test` runs the kit's tests with Node's own test runner and type stripping, no browser, because what is tested is the pure functions: the keyboard walks, the date arithmetic, the filtering, the config's refusals, the build's layout. The same run reads the tokens and the stylesheets against the rules of the element tokens, and the pages and the documents against the standard of [specs.md](./specs.md#the-standard-a-page-and-a-document). An element is thin by design, and a test that mounts one proves little the function tests did not.
+**Test the rules, not the DOM.** `pnpm test` runs the kit's tests with Node's own test runner and type stripping, no browser, because what is tested is the pure functions: the keyboard walks, the date arithmetic, the filtering, the config's refusals, the build's layout. The same run reads the tokens and the stylesheets against the rules of the element tokens, and the pages and the documents against the standard of [specs.md](./specs.md#the-standard-a-page-and-a-document). A function test cannot see what a person meets: where the focus lands, what a ring looks like, what a dialog covers. Try those in a browser, by hand, on the element's page: press every key, print the page, turn on forced colours.
 
 **Browsers.** Checked in Chrome. Firefox and Safari are not yet checked, and the honest expectation is that anchor positioning and `interestfor` are where they will differ first. The tooltip carries its fallback; the menu and the popover open where the browser puts a popover when anchor positioning is missing, which is usable and not pretty. Screen readers and touch are not yet checked on the newer elements either. These are the open items, written down so they are not mistaken for a position.
 

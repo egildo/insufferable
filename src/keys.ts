@@ -1,5 +1,6 @@
 /**
- * The keyboard, as pure functions: no element, no event, so a test can hold them.
+ * The keyboard, as pure functions: no element, and of the event only `notOurs` reads anything but the key, so a test
+ * can hold them.
  *
  * Tabs follow the WAI-ARIA Authoring Practices
  * (https://www.w3.org/WAI/ARIA/apg/patterns/tabs/): in a horizontal tab list
@@ -11,6 +12,17 @@
  * (https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/): the arrows are Up and
  * Down, and the reading direction does not turn them.
  */
+
+/**
+ * Whether a key belongs to somebody else: already used, part of a composition, or a chord with Alt, Control or
+ * Command, which is the browser's or the app's. A handler asks this first and leaves such a key alone; a chord that
+ * its pattern names is excepted there, beside the key it goes with. Shift is not asked about: it makes a capital in
+ * type-ahead, and a year in the calendar.
+ *
+ * `keyCode` 229 is the older mark of an input method's key, and a browser may send it without `isComposing`.
+ */
+export const notOurs = (event: Pick<KeyboardEvent, 'defaultPrevented' | 'isComposing' | 'keyCode' | 'altKey' | 'ctrlKey' | 'metaKey'>) =>
+  event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.altKey || event.ctrlKey || event.metaKey;
 
 /**
  * The index a key moves to, or -1 when it moves nowhere (another key, or nothing enabled).

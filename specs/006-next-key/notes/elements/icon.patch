@@ -21,7 +21,7 @@ index c86a6a4..f3f2d88 100644
  - **An icon that is neither Tabler's nor a file of yours:** its name.
 +- **A drawing of yours off the 24px grid:** the icon and its file.
  - **A theme whose brand cannot hold the contrast:** each pair that falls short, and the theme is refused.
- - **A colour of yours that breaks a pair:** the scheme, the two roles, the file that sets each, the ratio and what is owed. A see-through colour in one of these roles stops the build too, since nobody can say what is behind it.
+ - **A colour of yours that breaks a pair:** the scheme, the two roles, the file that sets each, the ratio and what is owed. A see-through colour in one of these roles stops the build too, since nobody can say what is behind it, and so does `currentColor`, which has no value until it is used.
  - **A `resolver` beside other keys:** that your own resolver replaces the composed one, and the other keys do not apply.
  
 -**Your icons.** The system ships the icons its elements use, by Tabler's names. `icons` replaces that list with yours. A name Tabler has is Tabler's icon. Any other name is a file of yours, `icons/<name>.svg` beside the config: strokes on a 24px grid, as Tabler draws them, with `stroke="currentColor"` and no fill. A file of yours wins over a Tabler icon of the same name. The build draws every icon at your `ins.border.icon` weight, writes `<quince-icon name="quince-mark">` into the stylesheet and lists your icons in `icons.js`, so the icon element warns against your icons and not ours. A name is lower case letters and digits with single hyphens between them.

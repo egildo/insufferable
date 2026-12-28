@@ -1,8 +1,17 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { comboboxAction, gridMove, matches, nextIndex, splitterValue, treeAction, typeAhead } from '../src/keys.ts';
+import { comboboxAction, gridMove, matches, nextIndex, notOurs, splitterValue, treeAction, typeAhead } from '../src/keys.ts';
 
 const all = [true, true, true];
+
+test('a key that is somebody else\'s is left alone, and Shift does not make it so', () => {
+  const plain = { defaultPrevented: false, isComposing: false, keyCode: 39, altKey: false, ctrlKey: false, metaKey: false };
+  assert.equal(notOurs(plain), false);
+  assert.equal(notOurs({ ...plain, shiftKey: true } as typeof plain), false);
+  for (const theirs of [{ defaultPrevented: true }, { isComposing: true }, { keyCode: 229 }, { altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
+    assert.equal(notOurs({ ...plain, ...theirs }), true, JSON.stringify(theirs));
+  }
+});
 
 test('the arrows move and wrap', () => {
   assert.equal(nextIndex('ArrowRight', 0, all), 1);
