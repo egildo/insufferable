@@ -18,5 +18,29 @@
   <insufferable-calendar id="ar" lang="ar" dir="rtl" value="2026-11-12" previous="الشهر السابق" next="الشهر التالي"></insufferable-calendar>
 </div>
 
+<h2>Beside a date field</h2>
+<p>The field holds the answer and goes with the form; the month helps to find it. The page joins the two.</p>
+<form class="stack" id="picking">
+  <label>Pick on <input type="date" name="on" id="on" min="2026-11-01" max="2026-12-31"></label>
+  <insufferable-calendar id="month" month="2026-11" min="2026-11-01" max="2026-12-31" previous="Previous month" next="Next month">
+    <p>Type the date in the field above.</p>
+  </insufferable-calendar>
+</form>
+
+<script type="module">
+  const on = document.getElementById('on'), month = document.getElementById('month');
+  const follow = () => {
+    const day = on.validity.valid ? on.value : '';
+    month.setAttribute('value', day);
+    if (day) month.setAttribute('month', day.slice(0, 7));
+  };
+  follow();
+  addEventListener('pageshow', follow); // Chromium gives a date back only now
+  on.addEventListener('change', follow);
+  month.addEventListener('command', ({ command, source }) => {
+    if (command === '--select' && source.ariaDisabled !== 'true') on.value = source.value;
+  });
+</script>
+
 <h2>What the app hears</h2>
 </html>

@@ -63,31 +63,20 @@ await probe('all or one part', async ({ page, base, engine, see, expect }) => {
     await context.close()
   }
 
-  // 3. paper, with the page's rule and without
-  for (const rule of [true, false]) {
-    await page.unrouteAll()
-    if (!rule) await page.route(`**${at}`, async (route) => {
-      const response = await route.fetch()
-      const body = await response.text()
-      const stripped = body.replace(/@media print \{ details::details-content[^\n]*\n/, '\n')
-      if (stripped === body) throw new Error('print rule not stripped')
-      await route.fulfill({ response, body: stripped })
-    })
-    await page.emulateMedia({ media: 'screen' })
-    await open(page, base)
-    expect(`screen: words drawn (rule ${rule})`, await drawn(page), [])
-    await page.emulateMedia({ media: 'print' })
-    await page.waitForTimeout(200)
-    expect(`print media, rule ${rule}: words drawn`, await drawn(page), rule ? ['paiolo', 'chinois'] : [])
-    if (engine === 'chromium') {
-      const dir = mkdtempSync(join(tmpdir(), 'ins-pdf-'))
-      await page.pdf({ path: join(dir, 'p.pdf'), format: 'A4' })
-      const text = execFileSync('pdftotext', [join(dir, 'p.pdf'), '-'], { encoding: 'utf8' })
-      rmSync(dir, { recursive: true })
-      expect(`PDF, rule ${rule}: words`, words.filter((w) => text.includes(w)), rule ? ['paiolo', 'chinois'] : [])
-    }
+  // 3. paper: the kit's own rule draws the closed folds
+  await page.emulateMedia({ media: 'screen' })
+  await open(page, base)
+  expect('screen: words drawn', await drawn(page), [])
+  await page.emulateMedia({ media: 'print' })
+  await page.waitForTimeout(200)
+  expect('print media: words drawn', await drawn(page), ['paiolo', 'chinois'])
+  if (engine === 'chromium') {
+    const dir = mkdtempSync(join(tmpdir(), 'ins-pdf-'))
+    await page.pdf({ path: join(dir, 'p.pdf'), format: 'A4' })
+    const text = execFileSync('pdftotext', [join(dir, 'p.pdf'), '-'], { encoding: 'utf8' })
+    rmSync(dir, { recursive: true })
+    expect('PDF: words', words.filter((w) => text.includes(w)), ['paiolo', 'chinois'])
   }
-  await page.unrouteAll()
   await page.emulateMedia({ media: 'screen' })
 
   // 4 and 6. comparing, and width

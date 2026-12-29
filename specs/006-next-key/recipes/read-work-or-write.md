@@ -90,7 +90,7 @@ Before the script, or without the kit, this is a plain table in a form, and ever
 
 **The harmless button comes first**, in every form on this page. Enter on a checkbox [presses the first submit button](./README.md#enter-in-a-form). With no button above this table, Enter on order 43's box finished order 41 (observed in three engines).
 
-**Give each control its own column.** With two in one cell the arrows stop at the cell, and every such button becomes a Tab stop again: 21 for ten orders, against one. A [menu](./what-else.md) in the cell has one stop too, but in a grid Down also opens the menu of the row just left. Until the kit mends that, prefer two columns.
+**Give each control its own column.** With two in one cell the arrows stop at the cell, and every such button becomes a Tab stop again: 21 for ten orders, against one. A [menu](./what-else.md) in the cell has one stop too: Down moves to the next row, and Enter opens the menu.
 
 **Finish takes the row away.** Without script the server does it, and the page comes back shorter. A script removes the `tr` when the server has agreed, and the grid puts the focus on the next Finish. So a second Enter finishes the next order, and a held one goes on to the end of the list (observed). [Ignore the repeats](./put-me-back.md) of a held key, and give a finished order [a way back](./let-me-have-it-back.md).
 

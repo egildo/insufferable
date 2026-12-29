@@ -144,14 +144,14 @@
     <button class="solid">Search</button>
   </form>
   <p>In a dialog's footer, the main action last.</p>
-  <p><button commandfor="discard" command="show-modal">Discard the draft</button></p>
+  <p><button commandfor="discard" command="show-modal">Delete the notebook</button></p>
   <dialog id="discard" aria-labelledby="discard-title" data-sample>
-    <header><h2 id="discard-title">Discard the draft?</h2></header>
-    <p>The note you are writing will be lost.</p>
+    <header><h2 id="discard-title">Delete the Quince notebook?</h2></header>
+    <p>All fourteen pages go, for everyone who reads it. No copy is kept.</p>
     <form method="dialog">
       <footer>
-        <button value="keep" class="plain">Keep it</button>
-        <button value="discard" class="solid">Discard</button>
+        <button value="keep" class="plain" autofocus>Keep it</button>
+        <button value="delete" class="solid">Delete the notebook</button>
       </footer>
     </form>
   </dialog>

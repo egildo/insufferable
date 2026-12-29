@@ -3,7 +3,7 @@
  * with an item for each page: a link where each page is an address, a button
  * where the app swaps the page itself. The current page has
  * `aria-current="page"` and takes the accent; a page out of reach has
- * `aria-disabled="true"`. The previous and next items hold an icon and are named
+ * `aria-disabled="true"`, and as a link no `href`. The previous and next items hold an icon and are named
  * by `aria-label`. The element keeps no state: it is the app that says which
  * page is current. The page numbers are tabular figures, so that every digit
  * takes the same width and the row does not move as the current page changes;
@@ -24,6 +24,7 @@ ul.pagination {
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
+    inline-size: auto;
     margin: 0;
     padding-block: 0;
     border: 0;
@@ -32,5 +33,12 @@ ul.pagination {
     font-variant-numeric: tabular-nums;
     text-decoration: none;
     @apply --ins-pagination-item;
+  }
+
+  /* Forced colours take the ground away, so the current page is underlined there. */
+  @media (forced-colors: active) {
+    & > li > [aria-current=page] {
+      text-decoration: underline 3px;
+    }
   }
 }

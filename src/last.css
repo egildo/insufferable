@@ -1,0 +1,35 @@
+/*
+ * last: what holds for every element at once, that `hidden` hides and that forced colours keep one focus ring. The
+ * layer comes after the components', so no rule here has to outrank a component's own selector. An app's unlayered
+ * rule still wins.
+ */
+
+/* The kit gives many elements a display of their own, and any author's display outranks the browser's [hidden]. What
+   is `until-found` stays the browser's: it hides the words and keeps the box, so that Find in page can open it. */
+[hidden]:not([hidden='until-found' i]) {
+  display: none;
+}
+
+/* The kit keeps a clear outline on every control, so that the focus ring can fade in. Forced colours paint a clear
+   outline as a solid one, and every control would then look focused. So only the focus keeps a ring. The controls
+   are named, so that a ring an app's own element draws on itself, by `:host`, is left alone. A refused field or
+   choice keeps a dashed one until it has the focus, which then shows as a solid one. Three controls need a word of
+   their own: a tree shows its ring on the row's words, the splitter's has no style at rest in the browser's own sheet,
+   and a busy button's words are clear, and Firefox draws its ring in the colour of the words. */
+@media (forced-colors: active) {
+  :is(a, button, input, select, textarea, summary, option, th, td, fieldset.segmented, [role='treeitem'] > span):not(:focus-visible, fieldset.segmented:has(:focus-visible), [role='treeitem']:focus-visible > span) {
+    outline-style: none;
+  }
+
+  :is(input, select, textarea):is(:user-invalid, [aria-invalid='true'], [role='radiogroup'][aria-invalid='true'] [type='radio']):not(:focus-visible) {
+    outline-style: dashed;
+  }
+
+  insufferable-splitter:focus-visible {
+    outline-style: solid;
+  }
+
+  button[aria-busy='true']:focus-visible {
+    color: initial;
+  }
+}

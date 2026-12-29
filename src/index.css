@@ -1,6 +1,6 @@
 /*
- * The design system's stylesheet, in three layers. The token layer declares; the
- * base and the components read. The base sets the page's text in the house
+ * The design system's stylesheet, in four layers. The token layer declares; the
+ * base and the components read; the last holds for every element at once. The base sets the page's text in the house
  * fonts, whose faces the build writes in at the top. A component's states are parts of its token group, nested in
  * the component's own rule by `@apply`. An app's own rules come after this
  * sheet, unlayered.
@@ -9,7 +9,7 @@
  * polyfill ignores a layered `@mixin`. The build inlines each `@import` as a
  * block of its layer.
  */
-@layer ins.tokens, ins.base, ins.components;
+@layer ins.tokens, ins.base, ins.components, ins.last;
 
 /*HOUSE_FONTS*/
 
@@ -58,3 +58,5 @@
 @import './components/empty.css' layer(ins.components);
 @import './components/drawer.css' layer(ins.components);
 @import './components/calendar.css' layer(ins.components);
+
+@import './last.css' layer(ins.last);

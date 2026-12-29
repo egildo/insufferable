@@ -52,8 +52,7 @@ insufferable-calendar {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    border-style: solid;
-    outline-style: solid;
+    border-style: none;
     font-variant-numeric: tabular-nums;
     cursor: default;
     position: relative;
@@ -62,7 +61,14 @@ insufferable-calendar {
     /* The rows touch, so the focus ring on a day's edge lies over its neighbours' edges: the day in focus is drawn
        above them, and no neighbour's ground covers its ring. */
     &:focus-visible {
+      outline-style: solid;
       z-index: 1;
+    }
+
+    /* Only a marked day has a border: today a fine one, the chosen day a clear one twice as thick, which shows where
+       colours are forced and the fill is not drawn. The focus ring has no clear stroke at rest, which would box every day there. */
+    &:is([aria-current=date], [aria-selected=true] > *) {
+      border-style: solid;
     }
 
     /* Today's ring is the border, which a chosen day's fill would cover to its edge. The chosen

@@ -7,12 +7,13 @@ A trail of where the page sits: `<nav aria-label="Breadcrumb">` holding an `<ol 
   <ol class="breadcrumb">
     <li><a href="/notebook">Notebook</a></li>
     <li><a href="/notebook/recipes">Recipes</a></li>
-    <li><a href="#" aria-current="page">Quince paste</a></li>
+    <li><a href="/notebook/recipes/quince-paste" aria-current="page">Quince paste</a></li>
   </ol>
 </nav>
 ```
 
-- **The page itself is last,** `aria-current="page"`, in the text colour and a medium weight (`ins.breadcrumb.page`), with no underline.
+- **The page itself is last,** `aria-current="page"`, in the text colour and a medium weight (`ins.breadcrumb.page`), with no underline. It is a link to its own address, or a `span`, and is drawn alike. The link loads the page again, and without whatever the address carried beyond it, such as a query: where that matters, write the `span`.
+- **The trail draws only `page`.** A trail of things that are not pages marks its present step `aria-current="true"`: a link takes the kit's current-link look, and a `span` is the app's to draw.
 - **The mark between two steps** is the tree's chevron (a glyph of the icon font, `ins.breadcrumbSeparator`), drawn by the stylesheet with empty alternative text so nobody hears it, and mirrored right to left. It sits at the end of its step, so a trail that wraps never starts a line with one.
 - **A long name wraps within itself,** at any letter when it has no space (a path, a long title), so a trail never runs past the page: checked at 320 px.
 - **No script.**

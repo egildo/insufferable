@@ -17,7 +17,7 @@ Every element it ships is named under [Elements](#elements) and described in its
 1. **Tokens are W3C design tokens.** They are written in the [Format](https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/) and the [Resolver](https://www.w3.org/community/reports/design-tokens/CG-FINAL-resolver-20251028/), and read and resolved by `@toghen/lib`.
 2. **The stylesheet is written with `@toghen/postcss`.** The tokens become custom properties, cascade layers and mixins at build time.
 3. **The selectors are the states themselves.** A state is styled by the ARIA attribute that means it, or by the native pseudo-class where the element is native: `:checked` on a checkbox, `[aria-selected='true']` on a tab. Never a class: a class says what kind of thing an element is, not what state it is in. One attribute is both the meaning and the look.
-4. **A native element first.** A custom element only where script is needed, and then it wraps native markup that already works without script. This is the pattern known as HTML Web Components.
+4. **A native element first.** A custom element only where script is needed, and then it wraps native markup that already works without script. This is the pattern known as HTML Web Components. The calendar is the exception: the month it draws needs the script, so a date in a form is `input type="date"`, with the calendar beside it.
 5. **A native element is styled by its element name,** in the components layer: `details`, not a class on it. The page's HTML stays bare, and an app's own unlayered rules win over the layer. A custom element is styled by its own name, as `insufferable-tabs`.
 6. **A variant is a class.** HTML asks a class to say what the content is, and keeps `data-*` for data no other attribute fits; a kind of button is what `class` is for, and CSS has its own syntax for it. A variant has no ARIA meaning, so it does not borrow one. The stylesheet pairs each class with its element, as `button.solid`, so an app's class of the same name elsewhere is left alone, and `data-*` stays the app's.
 7. **ARIA is written as attributes.** ARIA set through `ElementInternals` creates no attribute, so no selector could read it.
@@ -152,6 +152,7 @@ insufferable/
 │   ├── dates.ts                     the calendar's arithmetic, as pure functions
 │   ├── color.ts                     OKLCH to hex, contrast, and the pairs of roles the theme owes a ratio
 │   ├── base.css                     the page's text, in the house fonts
+│   ├── last.css                     what holds for every element: `hidden` hides, and one focus ring in forced colours
 │   └── components/                  one stylesheet per element, a component file for FigCraft, and a module where it needs script
 ├── scripts/
 │   ├── build.mjs                    the system's build: dist/insufferable.css, dist/fonts.css, dist/fonts/, and an app's layout
@@ -255,7 +256,7 @@ The scheme is the element's `color-scheme`. The theme modifier is written with `
 
 ### Theming an app
 
-An app themes insufferable with its own CSS after the stylesheet. The stylesheet's rules are in the layers `ins.tokens`, `ins.base` and `ins.components`, and an unlayered rule beats every layered one, so an app's `:root` rule wins with no `!important` and no knowledge of the order; an app that lives in a shadow root writes the same rule on `:host`, in a stylesheet adopted after this one. It sets a role, and everything that reads the role follows, since every element's token refers to a role and never a literal.
+An app themes insufferable with its own CSS after the stylesheet. The stylesheet's rules are in the layers `ins.tokens`, `ins.base`, `ins.components` and `ins.last`, and an unlayered rule beats every layered one, so an app's `:root` rule wins with no `!important` and no knowledge of the order; an app that lives in a shadow root writes the same rule on `:host`, in a stylesheet adopted after this one. It sets a role, and everything that reads the role follows, since every element's token refers to a role and never a literal.
 
 ```css
 :root {
@@ -455,7 +456,7 @@ A key of the keyboard, drawn as a keycap: `<kbd>`, and a chord as a `<kbd>` that
 
 ### Log
 
-The lines of something that happened, in order: `<ol class="log">`, each line a `<time datetime>`, a status and what happened, in the small style. Its document is [`src/components/log.md`](./src/components/log.md).
+The lines of something that happened, in order: `<ol class="log">`, each line a `<time datetime>`, a status if it has one, and what happened, in the small style. Its document is [`src/components/log.md`](./src/components/log.md).
 
 ### Tree
 

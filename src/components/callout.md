@@ -7,6 +7,7 @@ A note set apart from the text around it, styled by its role. There is no native
 ```
 
 - **It holds any flow content,** paragraphs, lists, an icon, a link; its first and last child sit flush with its edges.
+- **Its words say its kind.** Without colour, in forced colours or in grey, the three kinds are one drawing: write "Not saved: the notebook is full", not "The notebook is full". Where several must be told apart at a glance, begin with an empty [status](./status.md) mark, whose shape remains: `<p><small class="status danger"></small> Not saved: the notebook is full.</p>`.
 - **The warning is drawn in three places,** and each says it in words and not in colour alone: the callout, whose bar is `color.warn` and whose words say what changed and to what; the toast, whose `class="warn"` bar is the same colour on the raised surface; and the log's line, whose status draws a triangle as well as the amber. The composition section of the page draws the three together. In grey the callout and the toast are told from a plain one by their words, and the log line by its triangle.
 
 Its page is [`dev/callout.html`](../../dev/callout.html), which links back here.
@@ -17,7 +18,7 @@ None.
 
 ## Reads
 
-- **Its role:** `role="note"` for a note that is part of the page; `role="alert"` for one that appears after an action and must be announced.
+- **Its role:** `role="note"` for a note that is part of the page; `role="alert"` for one that appears after an action and must interrupt.
 - **The variant, as its class:** the accent by default; `warn` for what should be heeded before going on; `danger` for what has gone wrong or will be lost.
 
   ```html
@@ -29,7 +30,19 @@ None.
 
 ## Sends
 
-Nothing. The platform announces an alert when it is added to the page, so an app adds a `role="alert"` callout after the action it answers; one already in the page as it loads is not announced.
+Nothing. What it does for an app is arrive, stay and leave.
+
+- **It arrives whole.** The platform announces an alert when it is added to the page, so an app adds a `role="alert"` callout, with its words, after the action it answers. One already in the page as it loads is not announced. Do not leave an empty one waiting: it is drawn, a tinted box with nothing in it.
+- **It interrupts.** For news that can wait its turn, put a note into a `role="status"` that has been in the page, empty, from the start. The status draws nothing of its own, though in a flex or grid column with a gap it still takes one gap. In a [property row](./properties.md) this does not hold: there the notice must be the row's own child.
+
+  ```html
+  <div role="status"></div>
+  <!-- the app puts one in: -->
+  <div role="note" class="warn"><p>11 of 12 printed. Did not print: 7.</p></div>
+  ```
+
+- **It stays beside its subject,** the button that was pressed or the field that changed. If it lands out of view, the app scrolls to it.
+- **It leaves when its reason ends:** the save that succeeds, the choice that is made. The app takes it out, and if the focus was inside, first moves it to what the callout spoke of. No clock does, and it needs no close button.
 
 ## Default
 

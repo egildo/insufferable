@@ -1,10 +1,14 @@
 # Status
 
-A status: `<small class="status ok">Synced</small>`. A mark: its word is read by assistive technology and not shown, so a page that wants the word seen writes it beside.
+A status: a mark, and its word. Write the word once. Beside the mark, everyone reads it, and the mark is empty. Inside the mark, assistive technology reads it and the eye does not, for a place with no room for a word.
 
 ```html
-<small class="status ok">Synced</small> Synced
+<small class="status ok"></small> Synced
+<small class="status ok">Synced</small>
 ```
+
+- **Prefer the word beside.** Without it a reader has to know what a green dot means, and on paper, where a colour may be lost, the word is the answer.
+- **A mark announces nothing.** News that somebody waits for is a sentence in a `role="status"`.
 
 Its page is [`dev/status.html`](../../dev/status.html), which links back here.
 
@@ -33,11 +37,11 @@ None.
 
 ## Default
 
-Without a kind, a grey dot, `color.text.2`: `size.dot` (8 px) square, round, filled and edged in its colour at `border.2` (2 px). The word inside is pushed out of sight and kept on one line, and the mark sits on the middle of the text around it.
+Without a kind, a grey dot, `color.text.2`: `size.dot` (8 px) square, round, filled and edged in its colour at `border.2` (2 px). On paper and in forced colours, where a ground is not drawn, its border reaches the middle, so the mark stays filled. The word inside, if there is one, is pushed out of sight and kept on one line, and the mark sits on the middle of the text around it.
 
 ## States
 
-None of its own: a status is itself a state, written as its kind. Each has its own shape as well as its colour, since colour alone says nothing to some readers (WCAG's use of colour).
+None of its own: a status is itself a state, written as its kind. A shape goes with the colour, since colour alone says nothing to some readers (WCAG's use of colour): a disc, a triangle, a square, a ring. The disc serves three, the grey dot, `ok` and `new`, so where two of those can stand together the word goes beside them.
 
 ## Keyboard
 
@@ -66,6 +70,8 @@ The pairs it forms, in light and in dark, measured on the hex values of the buil
 ## Without script
 
 The same.
+
+Without the stylesheet too, the word is there once.
 
 A warning and a count of three digits on one line read without colour: the warning is a triangle and its word is beside it, the count is a figure.
 

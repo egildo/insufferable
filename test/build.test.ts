@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFil
 import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { before, test } from 'node:test';
+import postcss from 'postcss';
 import { elements } from '../src/elements.ts';
 // @ts-expect-error the build script is plain JavaScript
 import { iconCharacters, loadSystem, MARKS, writeCss } from '../scripts/build.mjs';
@@ -135,6 +136,66 @@ test('the stylesheet lives in a shadow root as well as in a document', () => {
   // Firefox matches nothing in a scope that starts at a host and has a limit.
   assert.doesNotMatch(system, /@scope[^{]*:host[^{]*\) to/);
   assert.doesNotMatch(system.replaceAll(':root, :host', ''), /:root|(^|[\s,}])html\b/);
+});
+
+test('what holds for every element comes after every element', () => {
+  const system = readFileSync('dist/insufferable.css', 'utf8');
+  assert.match(system, /^@layer ins\.tokens, ins\.base, ins\.components, ins\.last;/m);
+  const last = system.slice(system.indexOf('@layer ins.last {'));
+  assert.match(last, /\[hidden\]:not\(\[hidden='until-found' i\]\) \{\s*display: none;/);
+  assert.match(last, /@media \(forced-colors: active\) \{\s*:is\([^{]+:not\([^{]+\) \{\s*outline-style: none;/);
+  assert.match(last, /\[type='radio'\]\):not\(:focus-visible\) \{\s*outline-style: dashed;/);
+});
+
+test('every outline drawn at rest belongs to a control that forced colours clear by name', () => {
+  // Read from the built sheet, so tokens and mixins are resolved. It cannot see outlines set by a script, by a page or by a
+  // shadow root's own styles, and it takes a subject by its tag and class alone: what else a listed selector asks is not judged.
+  const names: string[] = [];
+  const drawn: string[] = [];
+  // Splits where `at` matches outside every bracket.
+  const split = (text: string, at = /,/) => {
+    const parts = [''];
+    let depth = 0;
+    for (const c of text) {
+      depth += '(['.includes(c) ? 1 : ')]'.includes(c) ? -1 : 0;
+      if (!depth && at.test(c)) parts.push('');
+      else parts[parts.length - 1] += c;
+    }
+    return parts.map((part) => part.trim()).filter(Boolean);
+  };
+  const full = (rule: any): string[] => {
+    let parent = rule.parent;
+    while (parent && parent.type !== 'rule') parent = parent.parent;
+    const own = split(rule.selector);
+    return parent ? full(parent).flatMap((outer) => own.map((one) => one.includes('&') ? one.replaceAll('&', outer) : `${outer} ${one}`)) : own;
+  };
+  // What is drawn inside a forced-colours query is meant to be seen there.
+  const forced = (node: any): boolean => !!node && ((node.type === 'atrule' && node.params.includes('forced-colors')) || forced(node.parent));
+  postcss.parse(readFileSync('dist/insufferable.css', 'utf8')).walkDecls(/^outline(-style)?$/, ({ value, parent }) => {
+    const selector = (parent as any).selector as string;
+    if (value === 'none' && selector.startsWith(':is(') && selector.includes(':not(:focus-visible')) names.push(...split(selector.slice(4, selector.indexOf('):not('))));
+    else if (!forced(parent) && /solid|dashed|dotted|double|groove|ridge|inset|outset|auto|var\(/.test(value)) drawn.push(...full(parent));
+  });
+  assert.ok(names.includes('button'), 'the list of last.css was not found');
+
+  const exceptions = [
+    /::-(webkit-slider|moz-range)-(runnable-track|track|thumb)$/, // the slider's parts: no element rule reaches them, and it draws them for forced colours itself
+    /^insufferable-splitter(?![\w-])/, // the splitter: the browser gives it no style at rest, and last.css draws its focus
+  ];
+  const unnamed = drawn.filter((selector) => {
+    if (/:focus/.test(selector.replace(/:not\(:focus[\w-]*\)/g, ''))) return false;
+    if (exceptions.some((exception) => exception.test(selector))) return false;
+    const plain = selector.replaceAll(/['"]/g, '');
+    const subject = split(plain, /[\s>+~]/).at(-1)!;
+    const group = /^:(?:is|where)\((.*)\)$/.exec(subject);
+    const each = group ? split(group[1]) : [subject];
+    return !each.every((one) => names.some((name) => {
+      if (name.includes('>')) return plain.endsWith(' > span') && plain.includes(name.replaceAll(/['"]/g, '').split(' ')[0]);
+      const [tag, ...classes] = name.split('.');
+      return new RegExp(`^${tag}(?![\\w-])`).test(one) && classes.every((c) => one.includes(`.${c}`));
+    }));
+  });
+  assert.deepEqual(unnamed, [], 'name it in src/last.css, or forced colours paint it at rest');
 });
 
 test('fonts.css holds every face the stylesheet declares, and nothing else', () => {

@@ -3,8 +3,9 @@
  * content, opened by a button whose `command` is `toggle-popover` and whose `commandfor` names it.
  * Whether it is open is `:popover-open`, the platform's, and light dismiss and Escape are too.
  * It sits on a raised surface under the button that opens it: anchor positioning takes that button
- * as its anchor, and flips the panel above when there is no room below, and to the other side of the button when there is none toward the end of the line. Without anchor
- * positioning it opens where the browser puts a popover. What it holds is laid out in one column,
+ * as its anchor, and flips the panel above when there is no room below, and to the other side of the button when there is none toward the end of the line, and stands
+ * across the button when neither side is wide enough. It takes the width of what it holds, never more than the window's, so that it is not squeezed
+ * beside its button; taller than the window, it scrolls. Without anchor positioning it opens in the window's top corner. What it holds is laid out in one column,
  * its children spaced by its gap and keeping no margin of their own. An `<aside>` is left alone:
  * the shell makes its side panes popovers, and draws them itself.
  */
@@ -13,7 +14,12 @@
   box-sizing: border-box;
   margin: 0;
   border-style: solid;
+  overflow-wrap: break-word;
+  grid-template-columns: minmax(0, 1fr);
   @apply --ins-popover;
+  inline-size: max-content;
+  max-inline-size: min(t(insufferable.ins.popover.maxInlineSize), calc(100dvw - 2 * t(insufferable.ins.popover.marginBlock)));
+  max-block-size: calc(100dvh - 2 * t(insufferable.ins.popover.marginBlock));
 
   & > * {
     margin: 0;
@@ -28,7 +34,7 @@
   :is(div, section)[popover] {
     inset: auto;
     position-area: block-end span-inline-end;
-    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, block-end, block-start;
     margin-inline: 0;
   }
 }

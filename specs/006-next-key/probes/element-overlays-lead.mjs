@@ -162,6 +162,47 @@ if (want('menu')) await probe('menu', async (t) => {
   await same(t, 'nine items', stage(nine()), ['menu'], '#m', 'button:last-of-type', 0)
   await same(t, 'two short items', stage('<insufferable-menu id="m" popover><button type="button">Cut</button><button type="button">Copy</button></insufferable-menu>'), ['menu'], '#m', 'button:last-of-type', 0)
   await same(t, 'an item with a key', stage(long), ['menu'], '#m', 'button:last-of-type', 2)
+
+  // Repairs made in the kit after the plans: held against the repository's own dist/, built or not.
+  const mended = cases(t, root)
+  const inside = `<button type="button" commandfor="pop" command="toggle-popover" id="po">Open</button><div id="pop" popover>${opener()}<insufferable-menu id="m" popover><button type="button" id="one">Cut</button></insufferable-menu></div><script>window.had = 'never'; one.onclick = () => { had = document.activeElement.id }</script>`
+  const within = (then) => async () => {
+    await page.click('#po'); await wait(page); await page.focus('#o'); await press(page, 'Enter')
+    const got = await then()
+    return [...got, await focused(page), await page.evaluate(() => pop.matches(':popover-open'))]
+  }
+  await mended('a menu in a popover, after Escape: focus, popover open', { html: inside, names: ['menu'], was: ['body', true], is: ['o', true], run: within(async () => { await press(page, 'Escape'); return [] }) })
+  await mended('a menu in a popover, after an item: focus as the item acts, after, popover open', { html: inside, names: ['menu'], was: ['one', 'body', true], is: ['o', 'o', true], run: within(async () => { await press(page, 'Enter'); return [await page.evaluate(() => had)] }) })
+  await mended('a menu in a popover, after hidePopover(): focus at once, later, popover open', { html: inside, names: ['menu'], was: ['one', 'body', true], is: ['o', 'o', true], run: within(async () => { const now = await page.evaluate(() => { m.hidePopover(); return document.activeElement.id }); await wait(page); return [now] }) })
+  await mended('a menu in a shadow root, opened by script from a field outside it, then Escape: open, focus', {
+    html: `<input id="field"><div id="host"></div><script>const r = host.attachShadow({ mode: 'open' }); r.innerHTML = '<button type="button" id="o" commandfor="m" command="toggle-popover">More</button><insufferable-menu id="m" popover><button type="button">Cut</button></insufferable-menu>'</script>`,
+    names: ['menu'], was: [true, engine === 'chromium' ? 'body' : 'field'], is: [true, 'field'],
+    run: async () => { await page.focus('#field'); await page.evaluate(() => host.shadowRoot.getElementById('m').showPopover({ source: host.shadowRoot.getElementById('o') })); await wait(page); const open = await page.evaluate(() => host.shadowRoot.getElementById('m').matches(':popover-open')); await press(page, 'Escape'); return [open, await focused(page)] },
+  })
+  await mended('a menu in a popover, closed and opened again at once by togglePopover(), then Escape: focus, popover open', { html: inside, names: ['menu'], was: ['body', true], is: ['o', true], run: within(async () => { await page.evaluate(() => { m.togglePopover(); m.togglePopover() }); await wait(page); await press(page, 'Escape'); return [] }) })
+  // The app's listener comes after the element's own, which has by then seen the focus in the menu.
+  for (const [how, close] of [['Escape', () => press(page, 'Escape')], ['an item', () => press(page, 'Enter')], ['hidePopover()', () => page.evaluate(() => m.hidePopover())]])
+    await mended(`the app moves the focus as ${how} closes the menu: focus`, { html: opener() + nine('<input id="field">'), names: ['menu'], was: 'field', is: 'field', run: async () => { await page.evaluate(() => m.addEventListener('beforetoggle', (e) => { if (e.newState === 'closed') field.focus() })); await page.focus('#o'); await press(page, 'Enter'); await close(); await wait(page); return focused(page) } })
+  // WebKit gives a clicked button's focus to whatever around it can take it, here beyond the shadow root; Chromium gives nothing back in one.
+  await mended('a menu in a shadow root inside a focusable main, opened by a click, then Escape: focus in the root', {
+    html: `<main id="main" tabindex="-1"><div id="host"></div></main><script>host.attachShadow({ mode: 'open' }).innerHTML = '<button type="button" id="o" commandfor="m" command="toggle-popover">More</button><insufferable-menu id="m" popover><button type="button">Cut</button></insufferable-menu>'</script>`,
+    names: ['menu'], was: engine === 'firefox' ? 'o' : 'none', is: 'o',
+    run: async () => { await page.click('#o'); await wait(page); await press(page, 'Escape'); return page.evaluate(() => host.shadowRoot.activeElement?.id ?? 'none') },
+  })
+  // Where the focus is when a script opens the menu, and the element around the button is not what has it.
+  const byScript = (focus) => async () => { await page.evaluate(focus); await page.evaluate(() => m.showPopover({ source: o })); await wait(page); await press(page, 'Escape'); return page.evaluate(() => { let a = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return a.id || a.localName }) }
+  const unit = opener() + '<insufferable-menu id="m" popover><button type="button" id="one">Cut</button></insufferable-menu>'
+  await mended('opened by script from a field in the shadow root the button is slotted into, then Escape: focus', { html: `<div id="host">${unit}</div><script>host.attachShadow({ mode: 'open' }).innerHTML = '<input id="field"><slot></slot>'</script>`, names: ['menu'], was: 'field', is: 'field', run: byScript(() => host.shadowRoot.getElementById('field').focus()) })
+  await mended('opened by script from the editable text the button stands in, then Escape: focus', { html: `<div id="text" contenteditable>Some words ${unit}</div>`, names: ['menu'], was: 'text', is: 'text', run: byScript(() => text.focus()) })
+  await mended('slotted into a focusable main, opened by a click, then Escape: focus', { html: `<div id="host">${unit}</div><script>host.attachShadow({ mode: 'open' }).innerHTML = '<main id="main" tabindex="-1"><slot></slot></main>'</script>`, names: ['menu'], was: engine === 'webkit' ? 'main' : 'o', is: 'o', run: async () => { await page.click('#o'); await wait(page); await press(page, 'Escape'); return page.evaluate(() => (host.shadowRoot.activeElement ?? document.activeElement).id) } })
+  await mended('a shadow root in a shadow root inside a focusable main, opened by a click, then Escape: focus', {
+    html: `<div id="outer"></div><script>outer.attachShadow({ mode: 'open' }).innerHTML = '<main id="main" tabindex="-1"><div id="inner"></div></main>'; outer.shadowRoot.getElementById('inner').attachShadow({ mode: 'open' }).innerHTML = '${unit.replace(' aria-label="More for "', '')}'</script>`,
+    names: ['menu'], was: { chromium: 'body', firefox: 'o', webkit: 'main' }[engine], is: 'o',
+    run: async () => { await page.click('#o'); await wait(page); await press(page, 'Escape'); return page.evaluate(() => { let a = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return a.id || a.localName }) },
+  })
+  await mended('Up is refused once by the app, then a click: item', { html: opener() + nine(), names: ['menu'], was: 'i8', is: 'i0', run: async () => { await page.evaluate(() => m.addEventListener('beforetoggle', (e) => e.preventDefault(), { once: true })); await page.focus('#o'); await press(page, 'ArrowUp'); await page.click('#o'); await wait(page); return focused(page) } })
+  await mended('the app empties the menu in toggle, once it has closed: the item has acted, items left', { html: opener() + `<insufferable-menu id="m" popover><button type="button" commandfor="out" command="--cut">Cut</button></insufferable-menu><output id="out"></output>`, names: ['menu'], was: ['--cut', 0], is: ['--cut', 0], run: async () => { await page.evaluate(() => { out.addEventListener('command', (e) => { out.value = e.command }); m.addEventListener('toggle', (e) => { if (e.newState === 'closed') m.replaceChildren() }) }); await page.focus('#o'); await press(page, 'Enter', 'Enter'); return page.evaluate(() => [out.value, m.children.length]) } })
+  await mended('Control+Down leaves it open, Control+Tab closes it: open after each', { html: opener() + nine(), names: ['menu'], was: [true, false], is: [true, false], run: async () => { await page.focus('#o'); await press(page, 'Enter'); const open = () => page.evaluate(() => m.matches(':popover-open')); await press(page, 'Control+ArrowDown'); const first = await open(); await press(page, 'Control+Tab'); return [first, await open()] } })
 })
 
 // ---- popover ----

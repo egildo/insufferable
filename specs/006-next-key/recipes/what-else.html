@@ -203,18 +203,16 @@ document.addEventListener('contextmenu', (event) => {
   else open()
 })
 
-// Until the menu does these itself.
 addEventListener('beforetoggle', (event) => {
-  if (event.newState !== 'open' || !event.target.matches('insufferable-menu, dialog')) return
+  if (event.newState !== 'open') return
   if (event.target.matches('insufferable-menu')) event.target.removeAttribute('style') // where the pointer put it last time
-  event.source?.focus() // WebKit does not focus a pressed button, and would have nowhere to return to
+  if (event.target.matches('dialog')) event.source?.focus() // WebKit does not focus a pressed button, and would have nowhere to return to
 }, true)
+// Until the menu refuses what is aria-disabled.
 addEventListener('click', (event) => {
-  const item = event.target.closest('insufferable-menu > button')
-  if (item?.ariaDisabled === 'true') {
-    event.preventDefault()
-    event.stopPropagation()
-  } else item?.parentElement.hidePopover() // before the item acts: a dialog then remembers the menu's button
+  if (event.target.closest('insufferable-menu > button')?.ariaDisabled !== 'true') return
+  event.preventDefault()
+  event.stopPropagation()
 }, true)
 
 // The popover of links closes when the person has gone elsewhere: to a heading of this page, or on by Tab.

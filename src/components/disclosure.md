@@ -11,6 +11,16 @@ The native `<details>` and its `<summary>`: a line that opens to show what it ho
 
 - **The platform does the rest:** it opens and closes the details on a click, Enter or Space, works without script, and keeps at most one open in a group that shares a `name`.
 - **The selectors are the element names,** `details` and `details > summary`, as every native element is styled, in the components layer, so an app's own unlayered rules win over them.
+- **A link into it opens it,** when the `id` is on something after the `summary`. On the details, the summary or a heading in the summary, the link arrives and opens nothing. Put it on the first thing after the summary, or near it: farther in, the passage is in view and the summary is not.
+- **A shared `name` closes what somebody was reading.** Give it only where two are never wanted together.
+- **What a field needs is not kept in it.** A description read from inside a closed details may be lost, and a required field in one stops the form with no sign. Keep both outside, or open the details when the form is refused:
+
+  ```js
+  form.addEventListener('invalid', ({ target }) => {
+    for (let fold = target.closest('details'); fold; fold = fold.parentElement.closest('details')) fold.open = true;
+    target.offsetHeight; // WebKit gives the field the focus only once the open details has been laid out
+  }, true);
+  ```
 
 Its page is [`dev/disclosure.html`](../../dev/disclosure.html), which links back here.
 
@@ -39,6 +49,8 @@ Closed, the summary alone, in an edge of `color.line` at `border.1` (1 px) with 
 - **Under the pointer** (`:hover`), the summary takes the accent, `color.accent`, as a link does, to show that it opens; the chevron takes it too.
 - **Grouped.** A details that follows another lies over its edge by `border.1` (1 px), by a negative margin, so that two that touch show one rule and not two; one that is set apart, by a gap or by anything between them, is not pulled out of its place by more than that pixel. A details inside another keeps its own edge, inside the outer one's padding, so no two rules meet. Opening one moves nothing sideways in itself: if the page then needs a scrollbar, the page's width changes by the bar's, and the app avoids that by reserving the gutter on the root, `scrollbar-gutter: stable`.
 - **Closed,** the chevron points at the line's end; **open,** down. Right to left the same square turns the other way, since its edges are on the other side, and the chevron points at the left.
+- **Linked to,** what the link names stops short of the top of the window, so that a summary just above it stays in view. Under a header that stays in place, give the box that scrolls a `scroll-padding`, which adds to this room; a `scroll-margin` of the app's own replaces it.
+- **On paper** a closed details is printed open, with the room below that an open one has, since nobody can press a sheet of paper. The chevron still points as closed. To print one as it stands, as with the answers to a quiz, the app writes `@media print { .answers:not([open])::details-content { display: none } }`.
 - **Open** (`[open]`), it shows what it holds and keeps `space.3` (13 px) below it, so that its edge does not touch the text.
 
 ## Keyboard

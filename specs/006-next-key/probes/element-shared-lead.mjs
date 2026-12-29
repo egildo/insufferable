@@ -35,7 +35,7 @@ if (part('ring')) await probe('ring: forced colours, the controls of every page'
   for (const name of pages) {
     await page.goto(`${base}/dev/${name}.html`); await page.waitForTimeout(250)
     await page.addStyleTag({ content: still + (built ? '' : over(forced)) })
-    lit.push(...await page.evaluate((name) => [...new Set([...document.querySelectorAll('body *')].filter((e) => { const s = getComputedStyle(e); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) && e.checkVisibility() && !e.matches(':focus-visible, :has(:focus-visible), :user-invalid, [aria-invalid=true], .narrow') }).map((e) => `${name}: ${e.localName}`))], name))
+    lit.push(...await page.evaluate((name) => [...new Set([...document.querySelectorAll('body *')].filter((e) => { const s = getComputedStyle(e); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) && e.checkVisibility() && !e.matches(':focus-visible, :has(:focus-visible), :user-invalid, [aria-invalid=true], [role=radiogroup][aria-invalid=true] [type=radio], .narrow') }).map((e) => `${name}: ${e.localName}`))], name))
     const all = await page.$$('a[href], button, input, select, textarea, summary, [tabindex]'), kinds = new Set()
     for (const e of all) {
       const kind = await e.evaluate((e) => {
@@ -92,6 +92,27 @@ if (part('ring') || asked.includes('exceptions')) await probe('ring: the excepti
     return [seen, fine, off]
   })(), [true, 'none', 'dashed'])
   expect('focus is seen on a field, a busy button, a row and the splitter', ['busy', 'field', 'row', 'split'].filter((id) => last[id] < 60), [])
+}, { engines: ['chromium', 'firefox'], forcedColors: 'active' })
+
+// What the list of controls in last.css leaves alone: a ring an app's element draws by :host, and the parent of a focused control.
+if (part('ring')) await probe('ring: what the rule leaves alone', async ({ page, blank, expect }) => {
+  await blank(`<app-field></app-field><app-box>Mine</app-box>
+    <details><summary id="sum"><a id="link" href="#x">Help</a></summary>words</details>
+    <insufferable-tree aria-label="Doc"><ul><li><span id="row">Section <button type="button" id="go">Go</button></span></li></ul></insufferable-tree>
+    <fieldset class="segmented" id="seg"><legend>View</legend><label><input type="radio" name="v" id="radio" checked> List</label><label><input type="radio" name="v"> Grid</label></fieldset>
+    <script>for (const [name, css, inner] of [['app-field', ':host(:focus-within) { outline: 2px solid }', '<input id="in">'], ['app-box', ':host { outline: 2px dashed }', '<slot></slot>']]) customElements.define(name, class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<style>' + css + '</style>' + inner } })</script>
+    <script type="module" src="/dist/components/tree.js"></script>`)
+  await page.waitForFunction(() => customElements.get('insufferable-tree'))
+  const styles = (focus, ...read) => page.evaluate(([focus, read]) => {
+    const find = (id) => document.getElementById(id) ?? document.querySelector(id) ?? document.querySelector('app-field').shadowRoot.getElementById(id)
+    if (focus) find(focus).focus({ focusVisible: true })
+    return read.map((id) => getComputedStyle(find(id)).outlineStyle)
+  }, [focus, read])
+  expect('an app element keeps its permanent dashed ring', await styles(null, 'app-box'), ['dashed'])
+  expect("an app element's ring for the focus within", await styles('in', 'app-field'), ['solid'])
+  expect('a link in a summary rings alone: link, summary', await styles('link', 'link', 'sum'), ['solid', 'none'])
+  expect('a button in a tree row rings alone: button, row', await styles('go', 'go', 'row'), ['solid', 'none'])
+  expect('a segmented control rings when its radio has the focus', await styles('radio', 'seg'), ['solid'])
 }, { engines: ['chromium', 'firefox'], forcedColors: 'active' })
 
 const paper = '@media print { pre { white-space: pre-wrap; overflow-wrap: break-word; } mark { print-color-adjust: exact; } }'

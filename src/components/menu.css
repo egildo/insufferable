@@ -3,8 +3,9 @@
  * `command="toggle-popover"`. Open is `:popover-open`, the platform's. The menu
  * sits on a raised surface, under the button that opens it: anchor positioning
  * takes that button as its anchor, and flips the menu above when there is no
- * room below, and to the other side of the button when there is none toward the end of the line. Without anchor positioning it opens where the browser puts a
- * popover. An `hr` between items is the divider's line, with less room. The
+ * room below, and to the other side of the button when there is none toward the end of the line, and stands
+ * across the button when neither side is wide enough. It is as wide as its longest item, and no wider or taller than the window: past that its
+ * items wrap, and it scrolls. Without anchor positioning it opens in the window's top corner. A key says its own width, or WebKit counts it short. An `hr` between items is the divider's line, with less room. The
  * browser centres an `hr` by auto margins along the line, which in the menu's
  * grid shrink it to nothing: they are cleared, so the line runs across.
  */
@@ -12,7 +13,12 @@
 insufferable-menu {
   margin: 0;
   border-style: solid;
+  overflow-wrap: anywhere;
   @apply --ins-menu;
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: calc(100dvw - 2 * t(insufferable.ins.menu.marginBlock));
+  max-block-size: calc(100dvh - 2 * t(insufferable.ins.menu.marginBlock));
 }
 
 insufferable-menu:popover-open {
@@ -23,7 +29,7 @@ insufferable-menu:popover-open {
   insufferable-menu {
     inset: auto;
     position-area: block-end span-inline-end;
-    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, block-end, block-start;
     margin-inline: 0;
   }
 }
@@ -35,13 +41,7 @@ insufferable-menu > button {
   border: 0;
   outline-style: solid;
   text-align: start;
-  white-space: nowrap;
   @apply --ins-menu-item;
-
-  /* The display above would outrank the browser's own [hidden]. */
-  &[hidden] {
-    display: none;
-  }
 }
 
 /*
@@ -64,6 +64,7 @@ insufferable-menu > button > insufferable-icon {
 }
 
 insufferable-menu > button > kbd {
+  inline-size: max-content;
   min-block-size: 0;
   margin-block: calc(-1 * t(insufferable.ins.menu.item.key.marginBlock));
 }

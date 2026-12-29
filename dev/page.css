@@ -111,14 +111,6 @@ pre {
 }
 
 /*
- * The event log is the kit's own log; a line of it has no status, so what happened takes the status's column
- * too. The rule reads the line, not the list: a log a page shows as a sample keeps its status and its grid.
- */
-ol.log > li > time + span {
-  grid-column: 2 / -1;
-}
-
-/*
  * The themed look, the block of the themed demo, set by the theme switch. It is the one place in `dev/` where a
  * colour is a literal, because an app's theme is literal values, written after the kit's sheet and unlayered.
  */

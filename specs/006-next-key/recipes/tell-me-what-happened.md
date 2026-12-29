@@ -250,11 +250,7 @@ Never put a failure there. The Authoring Practices [advise against](https://www.
 
 ## With the kit
 
-The message that stays is a [callout](../../../src/components/callout.md): add `class="danger"` or `class="warn"` to the element with the role. The history is a [log](../../../src/components/log.md): `<ol class="log">`, each line a `time`, a [status](../../../src/components/status.md) mark and the words in a `span`. That mark is a drawing and announces nothing. A [toast](../../../src/components/toast.md) goes in `<div class="toasts" role="status">`. It has no buttons, and the page must hide it on paper:
-
-```css
-@media print { .toasts { display: none } }
-```
+The message that stays is a [callout](../../../src/components/callout.md): add `class="danger"` or `class="warn"` to the element with the role. The history is a [log](../../../src/components/log.md): `<ol class="log">`, each line a `time`, a [status](../../../src/components/status.md) mark and the words in a `span`. That mark is a drawing and announces nothing. A [toast](../../../src/components/toast.md) goes in `<div class="toasts" role="status">`. It has no buttons, and the kit does not print it.
 
 ## What the page may change
 

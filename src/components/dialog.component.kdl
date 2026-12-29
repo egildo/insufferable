@@ -12,8 +12,8 @@ properties {
     VARIANT size regular small large
     VARIANT kind dialog alert
     VARIANT modality modal floating
-    TEXT Title default="Discard the draft?"
-    TEXT Text default="The quince recipe you are writing will be lost."
+    TEXT Title default="Delete the Quince notebook?"
+    TEXT Text default="All fourteen pages go, for everyone who reads it. No copy is kept."
 }
 
 guard small { is (input)size small }

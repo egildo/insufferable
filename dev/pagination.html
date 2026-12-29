@@ -12,23 +12,23 @@
 <p><code>&lt;nav aria-label="Pagination"&gt;</code> holding a <code>&lt;ul class="pagination"&gt;</code>. An item is a link, or a button where the app swaps the page itself. The current page has <code>aria-current="page"</code>.</p>
 <nav aria-label="Pagination">
   <ul class="pagination">
-    <li><a href="#" aria-label="Previous page" aria-disabled="true"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
-    <li><a href="#" aria-current="page">1</a></li>
-    <li><a href="#">2</a></li>
-    <li><a href="#">3</a></li>
-    <li><a href="#">4</a></li>
-    <li><a href="#" aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></a></li>
+    <li><a role="link" aria-disabled="true" aria-label="Previous page"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
+    <li><a href="?p=1" aria-current="page">1</a></li>
+    <li><a href="?p=2">2</a></li>
+    <li><a href="?p=3">3</a></li>
+    <li><a href="?p=4">4</a></li>
+    <li><a href="?p=2" aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></a></li>
   </ul>
 </nav>
 
 <h2>Buttons</h2>
 <nav aria-label="Pagination, as buttons">
   <ul class="pagination">
-    <li><button aria-label="Previous page"><insufferable-icon name="chevron-left"></insufferable-icon></button></li>
-    <li><button>1</button></li>
-    <li><button aria-current="page">2</button></li>
-    <li><button>3</button></li>
-    <li><button aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></button></li>
+    <li><button type="button" aria-label="Previous page"><insufferable-icon name="chevron-left"></insufferable-icon></button></li>
+    <li><button type="button">1</button></li>
+    <li><button type="button" aria-current="page">2</button></li>
+    <li><button type="button">3</button></li>
+    <li><button type="button" aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></button></li>
   </ul>
 </nav>
 
@@ -36,17 +36,29 @@
 <p>Three-digit pages keep their width, and the row wraps in a narrow page rather than run past it.</p>
 <nav aria-label="Pagination, many pages">
   <ul class="pagination">
-    <li><a href="#" aria-label="Previous page"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
-    <li><a href="#">1</a></li>
-    <li><a href="#">98</a></li>
-    <li><a href="#">99</a></li>
-    <li><a href="#" aria-current="page">100</a></li>
-    <li><a href="#">101</a></li>
-    <li><a href="#">102</a></li>
-    <li><a href="#">999</a></li>
-    <li><a href="#">1000</a></li>
-    <li><a href="#">1001</a></li>
-    <li><a href="#" aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></a></li>
+    <li><a href="?p=99" aria-label="Previous page"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
+    <li><a href="?p=1">1</a></li>
+    <li><a href="?p=98">98</a></li>
+    <li><a href="?p=99">99</a></li>
+    <li><a href="?p=100" aria-current="page">100</a></li>
+    <li><a href="?p=101">101</a></li>
+    <li><a href="?p=102">102</a></li>
+    <li><a href="?p=999">999</a></li>
+    <li><a href="?p=1000">1000</a></li>
+    <li><a href="?p=1001">1001</a></li>
+    <li><a href="?p=101" aria-label="Next page"><insufferable-icon name="chevron-right"></insufferable-icon></a></li>
+  </ul>
+</nav>
+
+<h2>Right to left</h2>
+<p>The page swaps the two icons, since the stylesheet does not turn them.</p>
+<nav aria-label="Pagination, right to left" dir="rtl" lang="ar">
+  <ul class="pagination">
+    <li><a href="?p=1" aria-label="الصفحة السابقة"><insufferable-icon name="chevron-right"></insufferable-icon></a></li>
+    <li><a href="?p=1">1</a></li>
+    <li><a href="?p=2" aria-current="page">2</a></li>
+    <li><a href="?p=3">3</a></li>
+    <li><a href="?p=3" aria-label="الصفحة التالية"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
   </ul>
 </nav>
 </html>

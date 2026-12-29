@@ -65,3 +65,19 @@ details > summary:dir(rtl)::before {
 details[open] > summary:dir(rtl)::before {
   rotate: -45deg;
 }
+
+/* A link brings its target to the top of the window: the room keeps the summary above it in view. */
+details :target {
+  scroll-margin-block-start: 8rem;
+}
+
+/*
+ * Nobody can press a sheet of paper, so a closed details prints open. The room below is on the content and not on the
+ * details, so that an app that takes the content away takes the room with it.
+ */
+@media print {
+  details:not([open])::details-content {
+    content-visibility: visible;
+    padding-block-end: t(insufferable.ins.disclosure.open.paddingBlockEnd);
+  }
+}

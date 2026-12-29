@@ -11,15 +11,15 @@
 <script type="module" src="page.js"></script>
 
 <section id="anatomy">
-  <p>A mark, <code>&lt;small class="status ok"&gt;</code>: its word is read and not shown, so a page that wants the word seen writes it beside.</p>
-  <p data-sample><small class="status ok">Synced</small> Synced</p>
+  <p>A mark, <code>&lt;small class="status ok"&gt;</code>: a page that wants its word seen writes it beside, and leaves the mark empty.</p>
+  <p data-sample><small class="status ok"></small> Synced</p>
   <dl>
     <dt>The mark</dt>
     <dd>A dot the size of a dot, filled and edged in its colour.</dd>
     <dt>The shape</dt>
-    <dd>Its own for each status, so that colour is not the only thing that tells them apart.</dd>
+    <dd>A disc, a triangle, a square or a ring, so that colour is not the only thing that tells them apart. The grey dot, <code>ok</code> and <code>new</code> share the disc.</dd>
     <dt>The word</dt>
-    <dd>Inside it and pushed out of sight, so a screen reader reads it and the eye sees only the mark.</dd>
+    <dd>Beside it. Where there is no room, inside it and pushed out of sight, so a screen reader reads it and the eye sees only the mark.</dd>
   </dl>
   <div class="row">
     <div class="light">
@@ -77,18 +77,18 @@
 </section>
 
 <section id="long-text">
-  <p>The word is never shown, however long; the mark keeps its size, and the words written beside it wrap as text does.</p>
+  <p>The mark keeps its size, however long the words beside it, which wrap as text does.</p>
   <div class="narrow">
-    <p><small class="status warn">The font was not embedded</small> The font Source Sans 3 was not embedded, and the system's was used in its place.</p>
+    <p><small class="status warn"></small> The font Source Sans 3 was not embedded, and the system's was used in its place.</p>
   </div>
 </section>
 
 <section id="rtl">
   <div dir="rtl" lang="ar">
     <p class="row">
-      <small class="status ok">متزامن</small> متزامن
-      <small class="status warn">تغيّر</small> تغيّر
-      <small class="status danger">مفقود</small> مفقود
+      <small class="status ok"></small> متزامن
+      <small class="status warn"></small> تغيّر
+      <small class="status danger"></small> مفقود
     </p>
   </div>
 </section>

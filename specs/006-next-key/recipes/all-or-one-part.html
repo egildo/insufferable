@@ -7,10 +7,6 @@
 <script type="module" src="../../../dist/components/tabs.js"></script>
 <style>
   main { max-inline-size: 40rem; margin-inline: auto; padding: 1rem; }
-  /* A link into a fold stops at its target: this leaves room above it for the fold's title. */
-  details :target { scroll-margin-block-start: 8rem }
-  /* The kit has no print rule today: this one puts closed folds on paper. */
-  @media print { details::details-content { content-visibility: visible } }
 </style>
 
 <main>

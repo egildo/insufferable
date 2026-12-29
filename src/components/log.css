@@ -1,7 +1,7 @@
 /*
  * log: `<ol class="log">`, the lines in the order they happened. Each line is
- * a `<time datetime>`, a status and what happened, on one grid so the times
- * and the dots line up.
+ * a `<time datetime>`, a status if it has one, and what happened, in an element,
+ * on one grid so the times, the dots and the words line up.
  */
 
 ol.log {
@@ -28,5 +28,12 @@ ol.log {
 
   & > li > small.status {
     align-self: center;
+  }
+
+  /* What happened stands in its own column, with a mark before it or without, and a long path breaks. */
+  & > li > :not(time, small.status) {
+    grid-column: 3;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
 }

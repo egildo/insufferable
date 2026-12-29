@@ -197,7 +197,7 @@ A click on a button in Safari does not focus it, [by design](https://developer.m
 
 ## From a menu
 
-As the kit's menu ships, it closes after its item has acted. The dialog remembers an item that is about to vanish, and on closing the focus is lost, in every engine and by key too (observed). [`dialog.md`](../../../src/components/dialog.md) promises otherwise. The repair belongs in the menu, which should close first. With that change and `tabindex="0"` on the menu's button, the platform returned by itself in the three engines, by key and by click (observed on an altered copy). Until then, these lines serve every dialog that a button opens with `command`, from a menu or not, and also when all the rows share one menu:
+The kit's menu closes before its item acts, and focuses its button if the browser has not. So a dialog that the item opens returns there by itself, unless the menu is in a popover and the dialog outside it: the dialog closes that popover, and the button with it. Where the app's menu does otherwise, these lines serve every dialog that a button opens with `command`, from a menu or not, and also when all the rows share one menu:
 
 ```js
 const openers = new WeakMap()

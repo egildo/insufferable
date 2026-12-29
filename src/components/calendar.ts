@@ -8,8 +8,8 @@
  *   <insufferable-calendar value="2026-11-02" previous="Previous month" next="Next month"></insufferable-calendar>
  *
  * The element draws a heading with the month's name between two buttons, and a table of the weeks,
- * a day to a cell, a button in each. Without script there is nothing to see: the markup is the
- * element's own.
+ * a day to a cell, a button in each. What stands inside it is seen until the script arrives, and is
+ * then replaced.
  *
  * Attributes in: `value` is the chosen date, `YYYY-MM-DD`; `month` is the month shown, `YYYY-MM`,
  * which is the value's when it is not set, and today's when there is no value; `min` and `max`
@@ -125,7 +125,10 @@ export class InsCalendar extends HTMLElement {
     const [min, max] = [this.#date('min'), this.#date('max')];
     const [value, now, first] = [this.#value, today(), this.#firstDay];
     const lang = this.#lang;
-    const hadFocus = this.contains((this.getRootNode() as Document | ShadowRoot).activeElement);
+    const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
+    const hadFocus = this.contains(active);
+    // Which part of the heading has the focus, if one has: its two buttons stand round the name.
+    const part = [...this.querySelectorAll('header > *')].findIndex((child) => child === active);
 
     const stop = this.#stop(month);
     const title = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -189,7 +192,9 @@ export class InsCalendar extends HTMLElement {
     }
 
     this.replaceChildren(heading, table);
-    if (hadFocus) this.#button(stop)?.focus();
+    // A month button keeps the focus, so that a second press turns another month and never chooses a day.
+    if (part >= 0) (heading.children[part] as HTMLElement).focus();
+    else if (hadFocus) this.#button(stop)?.focus();
   }
 
   #button(date: string) {
@@ -206,7 +211,9 @@ export class InsCalendar extends HTMLElement {
 
   #onFocusin = (event: FocusEvent) => {
     const button = event.target;
-    if (button instanceof HTMLButtonElement && button.closest('td')) this.#focus = button.value;
+    if (!(button instanceof HTMLButtonElement) || !button.closest('td')) return;
+    this.#focus = button.value;
+    for (const day of this.querySelectorAll<HTMLButtonElement>('td > button')) day.tabIndex = day === button ? 0 : -1;
   };
 
   #onKeydown = (event: KeyboardEvent) => {

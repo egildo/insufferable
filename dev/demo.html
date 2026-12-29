@@ -84,7 +84,7 @@
   </insufferable-toolbar>
   <p>Next time, less sugar and a stick of cinnamon in the water.</p>
   <p class="row">
-    <button commandfor="discard" command="show-modal">Discard the draft</button>
+    <button commandfor="discard" command="show-modal">Delete the notebook</button>
     <button class="solid"><insufferable-icon name="check"></insufferable-icon> Keep it</button>
   </p>
 
@@ -145,11 +145,11 @@
 </script>
 
 <dialog id="discard" aria-labelledby="discard-title">
-  <h2 id="discard-title">Discard the draft?</h2>
-  <p>The note you are writing will be lost.</p>
+  <h2 id="discard-title">Delete the Quince notebook?</h2>
+  <p>All fourteen pages go, for everyone who reads it. No copy is kept.</p>
   <form method="dialog" class="row">
-    <button value="keep" class="plain">Keep it</button>
-    <button value="discard" class="solid">Discard</button>
+    <button value="keep" class="plain" autofocus>Keep it</button>
+    <button value="delete" class="solid">Delete the notebook</button>
   </form>
 </dialog>
 </html>

@@ -129,6 +129,9 @@
   <p>A callout sends nothing. An alert is announced by the platform when it is added, so the app adds one after an action: this button does.</p>
   <p><button id="save" class="solid">Save the recipe</button></p>
   <div id="outcome"></div>
+  <p>News that can wait its turn is a note put into a <code>role="status"</code>, which is here from the start and draws nothing.</p>
+  <p><button id="print">Print twelve labels</button></p>
+  <div role="status" id="printed"></div>
 </section>
 
 <script type="module">
@@ -138,6 +141,11 @@
   document.getElementById('save').addEventListener('click', () => {
     document.getElementById('outcome').innerHTML = '<div role="alert" class="danger"><p>The recipe has no title.</p></div>';
     log('alert added: "The recipe has no title."');
+  });
+
+  document.getElementById('print').addEventListener('click', () => {
+    document.getElementById('printed').innerHTML = '<div role="note" class="warn"><p>11 of 12 printed. Did not print: 7.</p></div>';
+    log('note put into the status: "11 of 12 printed. Did not print: 7."');
   });
 
   // The form in the composition stays on the page.

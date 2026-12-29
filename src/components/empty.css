@@ -39,7 +39,7 @@
     gap: inherit;
   }
 
-  & > :is(h1, h2, h3, h4) {
+  & > :is(h1, h2, h3, h4, h5, h6) {
     @apply --ins-empty-heading;
   }
 
@@ -50,7 +50,7 @@
 
 @container (inline-size < 20rem) {
   :is(section, div).empty {
-    & > :is(h1, h2, h3, h4) {
+    & > :is(h1, h2, h3, h4, h5, h6) {
       @apply --ins-empty-narrow-heading;
     }
 

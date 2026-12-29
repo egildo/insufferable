@@ -83,7 +83,7 @@ index 79bc0e3..ba13c16 100644
 @@ -22,7 +22,7 @@ Its page is [`dev/menu.html`](../../dev/menu.html), which links back here.
  ## Writes
  
- - **On itself:** `role="menu"`; an `id`, `ins-menu-` and a number, when it has none; and `aria-labelledby`, naming its opening button, so the menu takes the button's name. Where several buttons open one menu, it is named by the one that did. Opened from something that does not name it in `commandfor`, a row at the pointer, it keeps the name the app gave.
+ - **On itself:** `role="menu"`; an `id`, `ins-menu-` and a number, when it has none; and `aria-labelledby`, naming its opening button, so the menu takes the button's name. Where several buttons open one menu, it is named by the one that did. Opened from something that does not name it in `commandfor`, a row at the pointer, it keeps the name the app gave, if no button names it.
 -- **On its opening button,** the one that opened it, or, before that, the first in its tree whose `commandfor` names the menu: an `id`, the menu's id and `-opener`, with a number if that is taken, when it has none.
 +- **On its opening button,** the one that opened it, or, before that, the first in its tree whose `commandfor` names the menu: an `id`, the menu's id, `-opener-` and a number, when it has none.
  - **On each item,** a button that is its direct child: `role="menuitem"` and `tabindex="-1"`, which takes the items out of the page's tab order.

@@ -116,6 +116,9 @@
           "backgroundColor": {
             "$value": "{ins.color.accent}"
           },
+          "borderWidth": {
+            "$value": "{ins.border.2}"
+          },
           "hover": {
             "$description": "The chosen day under the pointer darkens its accent, as the fill does on the other days.",
             "backgroundColor": {

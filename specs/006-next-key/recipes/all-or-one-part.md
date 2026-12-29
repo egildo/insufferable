@@ -82,10 +82,10 @@ The figures are in a table, for the reader who compares. The methods are in fold
 
 **The first line of CSS keeps the title in view.** A link brings its target to the top of the window, so the word “Spain”, just above, is cut off. The margin must be taller than the summary. With a longer title, which wrapped at 320 px, `3rem` failed and `8rem` held. A title of more than three lines may need more.
 
-**The second line puts closed folds on paper.** Nobody can press a sheet of paper. For a quiz, whose answers must stay hidden, give that fold `class="answers"` and add an exception:
+**The second line puts closed folds on paper.** Nobody can press a sheet of paper. The kit has this line and the one above, so a page with its stylesheet needs neither. For a quiz, whose answers must stay hidden, give that fold `class="answers"` and add an exception:
 
 ```css
-@media print { .answers::details-content { content-visibility: hidden } }
+@media print { .answers:not([open])::details-content { display: none } }
 ```
 
 A script that opens the folds before printing is the lesser answer. The plain one lost the passage that was already open in a group sharing a `name`.
@@ -183,7 +183,7 @@ A longer title, or the kit's stylesheet, leaves the page of folds intact. Moving
 
 ## The view
 
-Leave it on the page until it is too long. Put the facts people compare in a table. Then fold the rest, separately, with the `id` inside and the two lines of CSS. The reader pays a press for each part, and the page pays two lines. In return, a wrong guess about the reader costs her a second press.
+Leave it on the page until it is too long. Put the facts people compare in a table. Then fold the rest, separately, with the `id` inside. The reader pays a press for each part. In return, a wrong guess about the reader costs her a second press.
 
 Keep a shared `name` for short parts that exclude each other, and tabs for the views of a tool. Tabs cost the reader the link, Find, paper and comparison, and the app can buy back only the link and paper.
 

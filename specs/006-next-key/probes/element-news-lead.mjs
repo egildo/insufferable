@@ -2,6 +2,7 @@
 // Run: node specs/006-next-key/probes/element-news-lead.mjs
 // Once the plans are built and `pnpm build` has run, add --built: it then holds dist/ itself to them, and adds nothing.
 // --hidden, with either, tries the shared rule for `hidden` on every element of the kit's pages; elements/shared.md owns that rule.
+import { readFileSync } from 'node:fs'
 import { probe } from './browser.mjs'
 
 const RULES = `
@@ -93,17 +94,10 @@ const SIMPLE = `let atEnd = true;
 const follow = () => { if (atEnd) box.scrollTop = box.scrollHeight; };
 box.addEventListener('scroll', () => { atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 2; });
 new ResizeObserver(follow).observe(box);`
-const FOLLOW = `let atEnd = true, last = 0;
-const follow = () => {
-  if (box.clientHeight && box.scrollTop < last && box.scrollHeight - box.scrollTop - box.clientHeight >= 2) atEnd = false;
-  if (atEnd) { box.scrollTop = box.scrollHeight; if (box.clientHeight) last = box.scrollTop; }
-};
-box.addEventListener('scroll', () => {
-  const end = box.scrollHeight - box.scrollTop - box.clientHeight < 2;
-  atEnd = end || (atEnd && box.scrollTop >= last);
-  last = box.scrollTop;
-});
-new ResizeObserver(follow).observe(box);`
+// The document's script, read out of log.md; `adding` names the box itself.
+const DOC = readFileSync(new URL('../../../src/components/log.md', import.meta.url), 'utf8').match(/```js\n([\s\S]*?)```/)[1]
+const FOLLOW = DOC.replace(/^const box = .*\n/, '')
+if (FOLLOW === DOC) throw new Error("log.md's script no longer names its box on a line of its own")
 const RECIPE = `let was; const follow = () => { if (was) box.scrollTop = box.scrollHeight; };`
 const adding = (id, script) => `{ const box = document.getElementById('${id}'); ${script}
   window.add = (n) => { for (let i = 0; i < n; i++) { ${script === RECIPE ? 'was = box.scrollHeight - box.scrollTop - box.clientHeight < 2;' : ''} box.querySelector('ol').insertAdjacentHTML('beforeend', '<li><time datetime="10:43">10:43</time> <small class="status ok">Done</small> <span>Printed a label</span></li>'); follow() } }
@@ -132,9 +126,9 @@ await probe('log: following the end in a pane that closes', async ({ page, base,
     await page.evaluate(() => up(100)); await settle()
     const held = await page.evaluate(() => at())
     await page.evaluate(() => add(5)); await settle()
-    expect('gone up to read, her place holds', await page.evaluate(() => at()), held)
+    expect('gone up to read, their place holds', await page.evaluate(() => at()), held)
     await shut(); await page.evaluate(() => add(5)); await open()
-    expect('gone up, closed and opened: she is not taken to the end', await ended(), false)
+    expect('gone up, closed and opened: they are not taken to the end', await ended(), false)
     await page.evaluate(() => up(-1e6)); await settle(); await page.evaluate(() => add(5))
     expect('back at the end, it follows again', await ended(), true)
   }
@@ -148,6 +142,24 @@ await probe('log: following the end in a box that shrinks', async ({ page, blank
     await page.evaluate(() => { add(1); document.getElementById('run').style.blockSize = '200px' }); await page.waitForTimeout(150)
     expect(`${name}: still at the end`, await page.evaluate(() => ended()), script === FOLLOW)
   }
+})
+
+// The app takes lines from the head: the log keeps its last twenty.
+await probe('log: following the end while the oldest lines go', async ({ page, blank, see, expect }) => {
+  await blank(`<style>#run { block-size: 200px; overflow: auto }</style><div id="run" role="log" aria-live="off" aria-label="Print run" tabindex="0"><ol class="log"></ol></div><script>${adding('run', FOLLOW).slice(0, -1)}
+    let n = 0; window.keep = (more) => new Promise((done) => { const one = () => { const ol = document.querySelector('#run ol'); ol.insertAdjacentHTML('beforeend', '<li id="l' + ++n + '"><time datetime="10:43">10:43</time> <span>Line ' + n + '</span></li>'); while (ol.children.length > 20) ol.firstElementChild.remove(); follow(); if (--more) setTimeout(one, 30); else done() }; one() }) }</script>`)
+  const settle = () => page.waitForTimeout(150)
+  await page.evaluate(() => keep(40)); await settle()
+  expect('after 40 lines, 20 kept, still at the end', await page.evaluate(() => [document.querySelectorAll('#run li').length, ended()]), [20, true])
+  await page.evaluate(() => up(100)); await settle()
+  const held = await page.evaluate(() => { const top = document.getElementById('run').getBoundingClientRect().top, li = [...document.querySelectorAll('#run li')].find((li) => li.getBoundingClientRect().bottom > top); return [li.id, Math.round(li.getBoundingClientRect().top - top), Math.round(li.getBoundingClientRect().height)] })
+  await page.evaluate(() => keep(5)); await settle()
+  const moved = await page.evaluate(([id, was]) => Math.round(document.getElementById(id).getBoundingClientRect().top - document.getElementById('run').getBoundingClientRect().top) - was, held)
+  see('a line is this high', held[2])
+  expect('gone up, 5 more and 5 gone: their line moves by', moved, 0)
+  expect('and they are not taken to the end', await page.evaluate(() => ended()), false)
+  await page.evaluate(() => up(-1e6)); await settle(); await page.evaluate(() => keep(10)); await settle()
+  expect('back at the end, it follows again', await page.evaluate(() => ended()), true)
 })
 
 // ---------- hidden, owned by the shared plan

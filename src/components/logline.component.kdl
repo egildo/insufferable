@@ -1,4 +1,4 @@
-// LogLine: one line of a log, ol class=log: a time, a status and what happened. Source: ins.log in
+// LogLine: one line of a log, ol class=log: a time, a status if it has one, and what happened. Source: ins.log in
 // tokens/log.tokens.json. The status is an instance of Status, ok by default.
 // The time is in its own style, {ins.log.time.font}, the monospace at the small size, in its own grey, as the web
 // draws it.

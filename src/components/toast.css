@@ -9,7 +9,8 @@
  * each toast in, and takes it out when its time is up, or when its close
  * button sends `--dismiss`: the stylesheet keeps no state, and a time-out must
  * stop while the pointer or the focus is on the toast. A toast comes in with a
- * short fade and rise, which stands still where motion is reduced.
+ * short fade and rise, which stands still where motion is reduced. On paper the
+ * region is not drawn.
  *
  * Fixed to the window, the region is not in the top layer: a menu open over it
  * covers it, and a modal dialog makes it inert, so a toast a dialog raises
@@ -48,5 +49,12 @@
 @media (prefers-reduced-motion: reduce) {
   .toast {
     transition: none;
+  }
+}
+
+/* A passing message means nothing on paper, where it would lie over the text of every sheet. */
+@media print {
+  .toasts {
+    display: none;
   }
 }

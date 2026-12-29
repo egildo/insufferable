@@ -1,8 +1,8 @@
 /*
  * dialog: the native `<dialog>`. Whether it is open is the platform's: a button
  * opens it with `command="show-modal"` and closes it with `command="close"`, both naming it in
- * `commandfor`, and Escape closes it. The platform has no command that opens a dialog without
- * making it modal: an app that wants one calls `show()`. Open, it lays out what
+ * `commandfor`, and Escape closes it. No command calls `show()`:
+ * an app that wants a dialog that is not modal does. Open, it lays out what
  * it holds in one column, its children spaced by its gap and keeping no margin of their own, and
  * scrolls if that is too tall; modal, it lays the shade over the page, and not modal, it floats on
  * the shadow.
@@ -32,7 +32,9 @@ dialog {
     @apply --ins-dialog-header;
 
     & > :is(h1, h2, h3, h4) {
+      min-inline-size: 0;
       margin: 0;
+      overflow-wrap: anywhere;
     }
   }
 
@@ -104,6 +106,20 @@ dialog[open] {
 dialog > form {
   display: contents;
   background-color: inherit;
+}
+
+/* In a window this low, a phone on its side or a page at 400%, a title of two lines and the actions would leave no room
+   between them: they scroll with the rest. A media query reads no token; 30rem is 480 px. */
+@media (max-height: 30rem) {
+  dialog > header,
+  dialog > footer,
+  dialog > form > footer {
+    position: static;
+  }
+
+  dialog {
+    scroll-padding-block: t(insufferable.ins.dialog.padding);
+  }
 }
 
 dialog::backdrop {

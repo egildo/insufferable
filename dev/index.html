@@ -95,14 +95,14 @@
 
   <section id="dialog">
     <h3><a href="dialog.html">Dialog</a></h3>
-    <p><button commandfor="discard" command="show-modal">Discard the draft</button></p>
+    <p><button commandfor="discard" command="show-modal">Delete the notebook</button></p>
     <dialog id="discard" aria-labelledby="discard-title">
-      <header><h2 id="discard-title">Discard the draft?</h2></header>
-      <p>The quince recipe you are writing will be lost.</p>
+      <header><h2 id="discard-title">Delete the Quince notebook?</h2></header>
+      <p>All fourteen pages go, for everyone who reads it. No copy is kept.</p>
       <form method="dialog">
         <footer>
-          <button value="keep" class="plain">Keep it</button>
-          <button value="discard" class="solid">Discard</button>
+          <button value="keep" class="plain" autofocus>Keep it</button>
+          <button value="delete" class="solid">Delete the notebook</button>
         </footer>
       </form>
     </dialog>
@@ -184,10 +184,10 @@
   <section id="status">
     <h3><a href="status.html">Status</a></h3>
     <p class="row">
-      <small class="status ok">Synced</small> Synced
-      <small class="status warn">Changed</small> Changed
-      <small class="status danger">Missing</small> Missing
-      <small class="status off">Off</small> Off
+      <small class="status ok"></small> Synced
+      <small class="status warn"></small> Changed
+      <small class="status danger"></small> Missing
+      <small class="status off"></small> Off
     </p>
   </section>
 
@@ -393,7 +393,7 @@
     <h3><a href="pagination.html">Pagination</a></h3>
     <nav aria-label="Pagination">
       <ul class="pagination">
-        <li><a href="#pagination" aria-label="Previous page" aria-disabled="true"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
+        <li><a role="link" aria-disabled="true" aria-label="Previous page"><insufferable-icon name="chevron-left"></insufferable-icon></a></li>
         <li><a href="#pagination" aria-current="page">1</a></li>
         <li><a href="#pagination">2</a></li>
         <li><a href="#pagination">3</a></li>

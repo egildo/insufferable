@@ -3,16 +3,17 @@
 The native `popover` attribute on a `<div>` or a `<section>`: a panel of any content, under the button that opens it. There is no custom element and no insufferable command.
 
 ```html
-<button commandfor="share" command="toggle-popover">Share</button>
-<div id="share" popover aria-labelledby="share-title">
+<button type="button" commandfor="share" command="toggle-popover">Share</button>
+<div id="share" popover role="group" aria-labelledby="share-title">
   <h3 id="share-title">Share the recipe</h3>
   <label>Send to <input type="email" name="to"></label>
-  <button class="solid">Send</button>
+  <button type="button" class="solid">Send</button>
 </div>
 ```
 
 - **A panel that must be answered is a dialog,** and a list of actions a menu; the popover is for what a person may glance at and leave: a form of two fields, a colour, a definition.
-- **Named** by its heading, `aria-labelledby`, or by `aria-label`. It has no role of its own: an app that opens it as a dialog says `role="dialog"`.
+- **Named** by its heading, `aria-labelledby`, or by `aria-label`, with `role="group"`: a `div` has no role of its own, and ARIA allows no name on one without. An app that opens it as a dialog says `role="dialog"`.
+- **`type="button"`** on its button and on those inside, since in a form a button with a command and no type does nothing, and one with neither sends the form.
 
 Its page is [`dev/popover.html`](../../dev/popover.html), which links back here.
 
@@ -34,9 +35,9 @@ What the platform's popover sends: `beforetoggle` and `toggle`, with the `newSta
 
 ## Default
 
-Closed, nothing shows. Open, the surface is the menu's, wider and padded: the raised ground, `color.raised`, in the text colour, `color.text.1`, an edge of `color.line` at `border.1` (1 px), corners of `radius.2` (13 px), padding of `space.3` (13 px) and the raised shadow, `shadow.raised`, at most `size.measure.3` (521 px) wide. What it holds is laid out in one column, spaced by `space.2` (8 px), its children with no margin of their own.
+Closed, nothing shows. Open, the surface is the menu's, wider and padded: the raised ground, `color.raised`, in the text colour, `color.text.1`, an edge of `color.line` at `border.1` (1 px), corners of `radius.2` (13 px), padding of `space.3` (13 px) and the raised shadow, `shadow.raised`, as wide as what it holds, at most `size.measure.3` (521 px), never wider nor taller than the window less `space.1` (5 px) at each edge; it scrolls when it holds more. A word longer than the panel breaks, and a table wider than it scrolls sideways inside it, its words whole. What it holds is laid out in one column, spaced by `space.2` (8 px), its children with no margin of their own.
 
-It is placed by anchor positioning under the button that opens it, at its start, `space.1` (5 px) apart, and flips above when there is no room below, as the menu does, and to the other side of the button when there is none toward the end of the line, so that near the window's edge it opens inward. The content of a popover is `space.3` (13 px) from its edge. Without anchor positioning it opens where the browser puts a popover.
+It is placed by anchor positioning under the button that opens it, at its start, `space.1` (5 px) apart, and flips above when there is no room below, as the menu does, and to the other side of the button when there is none toward the end of the line, so that near the window's edge it opens inward, and across the button when neither side is wide enough. In a window lower than what it holds it covers its button, until it closes. The content of a popover is `space.3` (13 px) from its edge. Without anchor positioning it opens in the window's top corner.
 
 ## States
 
@@ -45,7 +46,7 @@ It is placed by anchor positioning under the button that opens it, at its start,
 
 ## Keyboard
 
-The platform's. Escape closes it unless it is manual; Tab moves through what it holds.
+The platform's. Escape closes it unless it is manual; Tab moves through what it holds, and out of it: it then stays open, over whatever comes next. A page that wants it closed listens for `focusin` on the document, and calls `hidePopover()` when the focus lands outside it and its button.
 
 ## Focus
 

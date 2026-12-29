@@ -268,7 +268,7 @@ The engines were Playwright's Chromium 153, Firefox 155 and WebKit 26.6, alike u
 
 Another panel, or a longer name, leaves this recipe intact. Putting a passage behind a tab that somebody else must be sent to breaks it.
 
-**A fault in the kit.** Under emulated forced colours, the selected tab, the current page number and the checked segment looked like their neighbours in Chromium and Firefox. The link survives, because it loses its underline. WebKit kept the kit's colours, so it says nothing. This belongs to the elements.
+**A fault in the kit.** Under emulated forced colours, the selected tab, the current page number and the checked segment looked like their neighbours in Chromium and Firefox. The page number and the segment are marked now; the tab waits for wave 5. The link survives, because it loses its underline. WebKit kept the kit's colours, so it says nothing. This belongs to the elements.
 
 **Unknown.**
 
