@@ -1,14 +1,11 @@
 /*
- * toast: a message that comes and goes without being asked for. `<div class="toasts"
+ * toast: a short word that something was done. `<div class="toasts"
  * role="status">` is the region: it sits in the page from the start, empty, so
- * that what is put into it is announced, politely; a toast that must interrupt
- * is `role="alert"`. It is fixed to a corner of the window, its toasts one
- * above another, and lets the pointer through everywhere but on a toast.
- * A toast is a `<div class="toast">` holding its words and, where it can be
- * undone or closed, buttons; `class="warn"` is a warning and `class="danger"` an error. The app puts
- * each toast in, and takes it out when its time is up, or when its close
- * button sends `--dismiss`: the stylesheet keeps no state, and a time-out must
- * stop while the pointer or the focus is on the toast. A toast comes in with a
+ * that what is put into it is announced, politely. It is fixed to a corner of
+ * the window, and lets the pointer through everywhere but on a toast.
+ * A toast is a `<div class="toast">` holding its words, and nothing to press.
+ * The app puts it in, in place of the last, and takes it out when its time is
+ * up: the stylesheet keeps no state. A toast comes in with a
  * short fade and rise, which stands still where motion is reduced. On paper the
  * region is not drawn.
  *

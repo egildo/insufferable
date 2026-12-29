@@ -12,10 +12,10 @@
 <p><code>&lt;section class="card"&gt;</code>: a surface that holds its own content, the raised colour with a hairline. Its children are spaced by the card, and keep no margin of their own.</p>
 <div class="stack fill">
   <article class="card" aria-labelledby="quince">
-    <h2 id="quince">Quince paste</h2>
+    <h2 id="quince"><a href="#quince">Quince paste</a></h2>
     <p>Quinces are hard and sour raw, and turn rose-red and fragrant when cooked long.</p>
     <p class="row"><small class="tag">Preserve</small> <small class="tag">Autumn</small></p>
-    <p class="row"><button class="solid">Open</button> <button>Share</button></p>
+    <p class="row"><button type="button" id="share-quince" aria-labelledby="share-quince quince">Share</button></p>
   </article>
   <section class="card" aria-labelledby="pantry">
     <h2 id="pantry">Pantry</h2>
@@ -26,31 +26,40 @@
 <p>In a list that asks for it, <code>class="cards"</code>, cards that follow one another share one rule; above, in a stack with a gap, each keeps its edges. A list of rules, each with its chips, which wrap inside the card and so above its lower rule:</p>
 <div class="cards">
   <article class="card" aria-label="Rule #riepilogo p">
-    <p><code>#riepilogo p</code></p>
+    <p tabindex="-1"><code>#riepilogo p</code></p>
     <ul class="chips" id="rule-1" aria-label="Declarations of #riepilogo p">
-      <li><code>hyphens: none</code> <button commandfor="rule-1" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
-      <li><code>letter-spacing: -0.5pt</code> <button commandfor="rule-1" command="--remove" value="spacing" aria-label="Remove letter-spacing: -0.5pt"><insufferable-icon name="x"></insufferable-icon></button></li>
-      <li><code>font-feature-settings: "liga" 1</code> <button commandfor="rule-1" command="--remove" value="features" aria-label="Remove font-feature-settings: liga"><insufferable-icon name="x"></insufferable-icon></button></li>
+      <li><code>hyphens: none</code> <button type="button" commandfor="rule-1" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
+      <li><code>letter-spacing: -0.5pt</code> <button type="button" commandfor="rule-1" command="--remove" value="spacing" aria-label="Remove letter-spacing: -0.5pt"><insufferable-icon name="x"></insufferable-icon></button></li>
+      <li><code>font-feature-settings: "liga" 1</code> <button type="button" commandfor="rule-1" command="--remove" value="features" aria-label="Remove font-feature-settings: liga"><insufferable-icon name="x"></insufferable-icon></button></li>
     </ul>
   </article>
   <article class="card" aria-label="Rule .envelope .name">
-    <p><code>.envelope .name</code></p>
+    <p tabindex="-1"><code>.envelope .name</code></p>
     <ul class="chips" id="rule-2" aria-label="Declarations of .envelope .name">
-      <li><code>font-weight: 700</code> <button commandfor="rule-2" command="--remove" value="weight" aria-label="Remove font-weight: 700"><insufferable-icon name="x"></insufferable-icon></button></li>
+      <li><code>font-weight: 700</code> <button type="button" commandfor="rule-2" command="--remove" value="weight" aria-label="Remove font-weight: 700"><insufferable-icon name="x"></insufferable-icon></button></li>
     </ul>
   </article>
   <article class="card" aria-label="Rule .amount">
-    <p><code>.amount</code></p>
+    <p tabindex="-1"><code>.amount</code></p>
     <ul class="chips" id="rule-3" aria-label="Declarations of .amount">
-      <li><code>text-align: end</code> <button commandfor="rule-3" command="--remove" value="align" aria-label="Remove text-align: end"><insufferable-icon name="x"></insufferable-icon></button></li>
+      <li><code>text-align: end</code> <button type="button" commandfor="rule-3" command="--remove" value="align" aria-label="Remove text-align: end"><insufferable-icon name="x"></insufferable-icon></button></li>
     </ul>
   </article>
 </div>
 <h2>Below the list</h2>
 <script type="module">
-  // The app removes the value a command names.
-  document.addEventListener('command', ({ command, source }) => {
-    if (command === '--remove') source.closest('li').remove();
+  // The app removes the value a command names, and hands the focus on: after the last, to the rule's name above.
+  document.addEventListener('command', ({ command, source, target }) => {
+    if (command !== '--remove') return;
+    const item = source.closest('li');
+    const next = item.nextElementSibling ?? item.previousElementSibling;
+    item.remove();
+    (next?.querySelector('button') ?? target.previousElementSibling).focus();
+  }, { capture: true });
+
+  // A held Enter would empty the list.
+  document.addEventListener('keydown', (event) => {
+    if (event.repeat && event.key === 'Enter' && event.target.closest('.chips button')) event.preventDefault();
   }, { capture: true });
 </script>
 </html>

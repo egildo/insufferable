@@ -73,7 +73,7 @@ Read [the small parts](../../decisions.md#the-small-parts), [the second slice](.
 | --- | --- |
 | [Callout](../../src/components/callout.md) | Compare a note present at load and a conflict arriving during editing. Verify urgency and association with the field |
 | [Status](../../src/components/status.md) | Compare the mark alone with one beside its word. Check duplicate speech and distinguish kinds with colour removed |
-| [Toast](../../src/components/toast.md) | Deliver two messages while typing. Find Undo by keyboard. Pause, dismiss and recover after the transient message goes |
+| [Toast](../../src/components/toast.md) | Deliver two messages while typing: the second replaces the first. Find what the message said after it has gone |
 | [Log](../../src/components/log.md) | Read history in order, then append lines while inspecting an old entry. Decide what merits a live announcement |
 | [Progress](../../src/components/progress.md) | Compare zero to absent value, completion and failure. Verify name, numeric equivalent and what is announced |
 | [Spinner](../../src/components/spinner.md) | Compare decoration and the sole cue of pending work. Stop motion and keep the button's name and width |

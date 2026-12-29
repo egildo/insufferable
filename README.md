@@ -30,8 +30,8 @@ Link the stylesheet, import the elements the page uses and write HTML. Tabs need
 <script type="module" src="node_modules/insufferable/dist/components/tabs.js"></script>
 
 <insufferable-tabs aria-label="Fruit">
-  <button aria-controls="apple">Apple</button>
-  <button aria-controls="pear">Pear</button>
+  <button type="button" aria-controls="apple">Apple</button>
+  <button type="button" aria-controls="pear">Pear</button>
 </insufferable-tabs>
 <div id="apple">An apple.</div>
 <div id="pear">A pear.</div>

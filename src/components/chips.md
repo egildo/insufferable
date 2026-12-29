@@ -5,13 +5,15 @@ A list of removable values: `<ul class="chips">`, each item its text and a butto
 ```html
 <ul class="chips" id="declarations" aria-label="Declarations">
   <li><code>hyphens: none</code>
-    <button commandfor="declarations" command="--remove" value="hyphens"
+    <button type="button" commandfor="declarations" command="--remove" value="hyphens"
             aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
 </ul>
 ```
 
-- **It is a list,** so it is announced with its count, and each value with its place.
+- **It is a list,** and Chromium counts its items. WebKit keeps a list without bullets as a list only inside a `<nav>` or with `role="list"`: write the role where the number matters. No screen reader has been heard on either.
 - **Each button is named by what it removes,** in `aria-label`, since every one draws the same ×. The removal is said by the button, its shape and its name, and not by colour: in grey it still reads as a cross in a circle at the chip's end, and a screen reader hears "Remove hyphens: none". Its target is the circle of `size.icon` (21 px), clear of every other target in the list, which meets the target-size success criterion of WCAG 2.2 (2.5.8) by its spacing.
+- **A value that may be long** stands in one `<code>` or `<span>`, all of it, and breaks inside its chip wherever it must: `<li><span><code>font-family:</code> <code>Georgia, serif</code></span> …`. Side by side in the chip, two parts keep their words whole, and one with nowhere to break runs out and takes the button with it. So does bare text: a path or an address goes in a `<code>` or a `<span>`.
+- **The box round the list may grow to the longest word instead.** In the page, in a pane, and as the child of a card, an empty state or a dialog, it does not. A flex row, a grid of the page's own, a wrapper inside one of those three, a `<fieldset>` and a table cell do, and there the page sets the limit: `min-inline-size: 0` on the list in the grid, on the wrapper and on the fieldset, a `min-inline-size` of its own on the list in the row, `table-layout: fixed` and a width on the table.
 - **A chip that does not fit wraps within the list,** between chips, and a list in a card or a pane wraps above the card's lower rule, since the card pads it (`ins.card`).
 - **No default and no script.** A list that removed its own items would hold state the app owns, and nothing in it needs a keyboard of its own: the buttons are in the tab order.
 
@@ -30,7 +32,27 @@ None.
 
 ## Sends
 
-The command `--remove`, from each button to the list (`commandfor` its id), with the value in the button's `value`. The app, hearing it at the root, removes the value, and moves the focus to the next button or the one before, since the one that had it is gone.
+The command `--remove`, from each button to the list (`commandfor` its id), with the value in the button's `value`. Each button says `type="button"`: without it, a button with a command does nothing inside a form.
+
+The app, hearing the command at the root, removes the value and names the next place for the focus, since the one that had it is gone: the next button, or the one before, or, after the last chip, the field that adds. A held Enter would empty the list, and then send the form from the field, so its repeats are ignored in both:
+
+```js
+addEventListener('keydown', (event) => {
+  if (event.repeat && event.key === 'Enter' && (event.target === field || event.target.closest('.chips button'))) event.preventDefault()
+}, true)
+
+document.addEventListener('command', ({ command, source }) => {
+  const list = source.closest('.chips')
+  if (command !== '--remove' || !list) return
+  const place = [...list.querySelectorAll('button')].indexOf(source)
+  remove(source.value) // the app's own; it may refuse, and then says why
+  if (source.isConnected) return
+  const left = document.getElementById(list.id)?.querySelectorAll('button') ?? []
+  ;(left[place] ?? left[place - 1] ?? field).focus()
+}, true)
+```
+
+`remove` and `field` are the app's. With no field that adds, the place is the list's heading, with `tabindex="-1"`. An app that draws the list again keeps its `id`. One whose answer comes later splits `remove` in two: the listener, now `async`, awaits the answer, then counts the place, and only then takes the chip away, since another chip may have gone in the meantime. It then moves the focus only if nothing has it, `document.activeElement === document.body`: the person may have gone elsewhere.
 
 ## Default
 

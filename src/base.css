@@ -50,3 +50,17 @@ h3 {
 :is(code, samp, pre) {
   @apply --ins-code;
 }
+
+/* A long line of code folds, on the screen and on paper: a narrow window then scrolls one way only, and a sheet, which
+   does not scroll, keeps the end. An app whose columns are aligned writes `white-space: pre`. */
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* On paper a browser takes the grounds away, and the ground is all a mark is. */
+@media print {
+  mark {
+    print-color-adjust: exact;
+  }
+}

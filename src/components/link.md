@@ -37,6 +37,7 @@ Nothing of its own. A link sends what the platform's link sends: `click`, and th
 
 - **Under the pointer** (`:hover`) the strong accent, `color.accentStrong`, and the line thickens from `border.1` (1 px) to `border.2` (2 px), so the change is not the colour's alone.
 - **Where the reader already is** (`aria-current`, `ins.link.here`), the words take the text colour, `color.text.1`, and `font.weight.medium` (500), and the line is `border.2` (2 px) thick. It still leads to its address and still says so with its line, so nothing more changes under the pointer. In a menu whose page takes the lines away, the colour and the weight are left. The breadcrumb and the pagination draw their own current page, and win.
+- **In a `<mark>`** it takes the mark's own colour, also under the pointer, and keeps its line: the accent is chosen against the page, and in dark it is 1.93:1 on the browser's yellow.
 - **Without `href`** it is not a link, and stays text.
 
 ## Keyboard

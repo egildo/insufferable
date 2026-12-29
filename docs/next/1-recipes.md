@@ -86,7 +86,7 @@ If simultaneous reading is valuable, stop here. If switching in place is the tas
 </insufferable-tabs>
 ```
 
-The [module](../../src/components/tabs.ts) makes the strip a tablist, buttons tabs and sections tabpanels. The first enabled tab is the default in the absence of a marked choice. Each panel takes its name from its tab. Inspect the resulting ids, `aria-labelledby`, `hidden` and tab stops. Decide what a repeated heading contributes when entering a panel by heading navigation. A count, icon or inline translation can make blindly copying a heading's text a poor way to name a tab.
+The [module](../../src/components/tabs.ts) makes the strip a tablist, buttons tabs and sections tabpanels. With no marked choice, the tab with the focus, or whose panel has it, is the default, and otherwise the first enabled one. Each panel takes its name from its tab. Inspect the resulting ids, `aria-labelledby`, `hidden` and tab stops. Decide what a repeated heading contributes when entering a panel by heading navigation. A count, icon or inline translation can make blindly copying a heading's text a poor way to name a tab.
 
 | Experiment in a horizontal left-to-right strip | Expected observation or question to settle |
 | --- | --- |

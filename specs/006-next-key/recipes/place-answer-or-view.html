@@ -151,9 +151,4 @@
   })
   addEventListener('hashchange', follow)
   follow()
-
-  // Until the kit leaves these to the browser: Alt or Cmd with Left is Back.
-  tabs.addEventListener('keydown', (event) => {
-    if (/^(Arrow|Home|End)/.test(event.key) && (event.altKey || event.ctrlKey || event.metaKey)) event.stopPropagation()
-  }, true)
 </script>

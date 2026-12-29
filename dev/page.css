@@ -102,12 +102,19 @@ body > header.frame {
   color-scheme: dark;
 }
 
-/* The markup under a sample, and any code a page shows: on the sunk ground, scrolling rather than wrapping. */
+/* The markup under a sample, and any code a page shows: on the sunk ground, its columns kept, so that on the screen it
+   scrolls where the kit's code folds. Paper does not scroll, and there it folds. */
 pre {
   padding: var(--ins-space-2) var(--ins-space-3);
   border-radius: var(--ins-radius-1);
   background-color: var(--ins-color-sunk);
-  overflow-x: auto;
+}
+
+@media screen {
+  pre {
+    white-space: pre;
+    overflow-x: auto;
+  }
 }
 
 /*

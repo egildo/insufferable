@@ -176,8 +176,8 @@
   <section id="chips">
     <h3><a href="chips.html">Chips</a></h3>
     <ul class="chips" id="declarations" aria-label="Declarations">
-      <li><code>hyphens: none</code> <button commandfor="declarations" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
-      <li><code>font-size: 11pt</code> <button commandfor="declarations" command="--remove" value="font-size" aria-label="Remove font-size: 11pt"><insufferable-icon name="x"></insufferable-icon></button></li>
+      <li><code>hyphens: none</code> <button type="button" commandfor="declarations" command="--remove" value="hyphens" aria-label="Remove hyphens: none"><insufferable-icon name="x"></insufferable-icon></button></li>
+      <li><code>font-size: 11pt</code> <button type="button" commandfor="declarations" command="--remove" value="font-size" aria-label="Remove font-size: 11pt"><insufferable-icon name="x"></insufferable-icon></button></li>
     </ul>
   </section>
 
@@ -431,8 +431,8 @@
   <section id="toast">
     <h3><a href="toast.html">Toast</a></h3>
     <p class="row">
-      <button id="toast-saved">Save the recipe</button>
-      <button id="toast-failed">Fail to save</button>
+      <button type="button" id="toast-saved">Save the recipe</button>
+      <button type="button" id="toast-copied">Copy the recipe</button>
     </p>
   </section>
 </section>
@@ -440,27 +440,19 @@
 <div class="toasts" role="status"></div>
 
 <script type="module">
-  // The app: it puts each toast in, and takes it out when its time is up or its close button asks.
+  // The app: one message at a time, for six seconds.
   const region = document.querySelector('.toasts');
-  let count = 0;
-  function toast(text, { danger = false, undo = false } = {}) {
+  let timer;
+  function toast(text) {
     const item = document.createElement('div');
-    item.className = danger ? 'toast danger' : 'toast';
-    item.id = `toast-${++count}`;
-    if (danger) item.setAttribute('role', 'alert');
-    item.innerHTML = `<p></p>${undo ? '<button class="plain">Undo</button>' : ''}<button class="plain" aria-label="Dismiss" commandfor="${item.id}" command="--dismiss"><insufferable-icon name="x"></insufferable-icon></button>`;
-    item.querySelector('p').textContent = text;
-    region.append(item);
-    let timer = setTimeout(() => item.remove(), danger ? 12000 : 6000);
-    const stop = () => clearTimeout(timer);
-    const start = () => (timer = setTimeout(() => item.remove(), 3000));
-    item.addEventListener('pointerenter', stop); item.addEventListener('focusin', stop);
-    item.addEventListener('pointerleave', start); item.addEventListener('focusout', start);
+    item.className = 'toast';
+    item.append(document.createElement('p'));
+    item.firstChild.textContent = text;
+    region.replaceChildren(item);
+    clearTimeout(timer);
+    timer = setTimeout(() => region.replaceChildren(), 6000);
   }
-  document.addEventListener('command', (event) => {
-    if (event.command === '--dismiss') event.source.closest('.toast').remove();
-  }, { capture: true });
-  document.getElementById('toast-saved').onclick = () => toast('Quince paste saved.', { undo: true });
-  document.getElementById('toast-failed').onclick = () => toast('The recipe could not be saved. The notebook is full.', { danger: true });
+  document.getElementById('toast-saved').onclick = () => toast('Quince paste saved.');
+  document.getElementById('toast-copied').onclick = () => toast('Copied the recipe, 12 lines.');
 </script>
 </html>

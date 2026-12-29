@@ -20,6 +20,11 @@
   border-style: solid;
   @apply --ins-card;
 
+  /* A card is a grid, which would grow to the longest word of a list of chips. */
+  & > ul.chips {
+    min-inline-size: 0;
+  }
+
   & > * {
     margin: 0;
   }

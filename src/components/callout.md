@@ -8,7 +8,7 @@ A note set apart from the text around it, styled by its role. There is no native
 
 - **It holds any flow content,** paragraphs, lists, an icon, a link; its first and last child sit flush with its edges.
 - **Its words say its kind.** Without colour, in forced colours or in grey, the three kinds are one drawing: write "Not saved: the notebook is full", not "The notebook is full". Where several must be told apart at a glance, begin with an empty [status](./status.md) mark, whose shape remains: `<p><small class="status danger"></small> Not saved: the notebook is full.</p>`.
-- **The warning is drawn in three places,** and each says it in words and not in colour alone: the callout, whose bar is `color.warn` and whose words say what changed and to what; the toast, whose `class="warn"` bar is the same colour on the raised surface; and the log's line, whose status draws a triangle as well as the amber. The composition section of the page draws the three together. In grey the callout and the toast are told from a plain one by their words, and the log line by its triangle.
+- **The warning is drawn in two places,** and each says it in words and not in colour alone: the callout, whose bar is `color.warn` and whose words say what changed and to what; and the log's line, whose status draws a triangle as well as the amber. The composition section of the page draws the two together. In grey the callout is told from a plain one by its words, and the log line by its triangle.
 
 Its page is [`dev/callout.html`](../../dev/callout.html), which links back here.
 

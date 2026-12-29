@@ -115,6 +115,17 @@ if (part('ring')) await probe('ring: what the rule leaves alone', async ({ page,
   expect('a segmented control rings when its radio has the focus', await styles('radio', 'seg'), ['solid'])
 }, { engines: ['chromium', 'firefox'], forcedColors: 'active' })
 
+if (part('paper') && built) await probe('paper: a link in a mark, in a dark app', async ({ page, blank, expect }) => {
+  await blank('<style>:root { color-scheme: dark }</style><p><mark>Quinces, <a id="in" href="#x">picked late</a></mark>, and <a id="out" href="#x">medlars</a>.</p>')
+  const colour = (id) => page.$eval(`#${id}`, (e) => getComputedStyle(e).color)
+  for (const media of ['screen', 'print']) {
+    await page.emulateMedia({ media })
+    expect(`${media}: it takes the mark's colour, one outside does not`, [await colour('in'), await colour('out') !== 'rgb(0, 0, 0)'], ['rgb(0, 0, 0)', true])
+  }
+  await page.emulateMedia({ media: 'screen' }); await page.hover('#in')
+  expect('under the pointer too', await colour('in'), 'rgb(0, 0, 0)')
+})
+
 const paper = '@media print { pre { white-space: pre-wrap; overflow-wrap: break-word; } mark { print-color-adjust: exact; } }'
 const inBase = (rules) => `@layer ins.base { ${rules} }`
 if (part('paper')) await probe('paper: what a browser prints, A4, backgrounds off', async ({ page, blank, see, expect }) => {

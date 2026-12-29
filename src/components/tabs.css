@@ -3,8 +3,8 @@
  * a tab that cannot be chosen is `disabled` or `aria-disabled="true"`. The
  * selected tab's line sits on the strip's own line. The tabs keep to one line
  * each, so a strip too narrow for them scrolls along itself, never the page;
- * the browser brings the focused tab into view, and its ring, drawn inside,
- * is not cut. The strip's line is the group's inset shadow and not its border,
+ * the element brings the focused tab wholly into view, and its ring, drawn
+ * inside, is not cut. The strip's line is the group's inset shadow and not its border,
  * since a scrolling box cuts at its padding edge what a border would lend the
  * selected tab to draw on.
  *
@@ -40,4 +40,19 @@ insufferable-tabs.pill > button {
   margin: 0;
   border-block-end-style: none;
   @apply --ins-tabs-pill-tab;
+}
+
+/*
+ * Forced colours paint the clear line under every tab, and take away the pill's ground. So there only the selected
+ * tab keeps its line, the others the room of it, and the selected pill is underlined.
+ */
+@media (forced-colors: active) {
+  insufferable-tabs:not(.pill) > button:not([aria-selected=true]) {
+    border-block-end-style: none;
+    margin-block-end: t(insufferable.ins.tabs.tab.borderBlockEndWidth);
+  }
+
+  insufferable-tabs.pill > button[aria-selected=true] {
+    text-decoration: underline 3px;
+  }
 }

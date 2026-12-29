@@ -46,7 +46,7 @@ Every sheet also has its own `tokens/<name>.tokens.json`, its document and its p
 | table | `table.ts`: `thead`/`tbody` checkboxes, `th[aria-sort] > button`, `data`/`time`, `[hidden], [popover], dialog`; `gridMove`. `button.css` excludes its sort buttons. Sort marks are icon glyphs by code point. `th`, `td` reach calendar | calendar, choice |
 | tabs | excluded by `button.css`; `tabs.ts` writes `role`, `hidden`, `tabindex` on panels anywhere in the root; `--select` shared with calendar; `nextIndex`. `scripts/init.mjs` writes a page with tabs | button (the scope line) |
 | tag | tree rows restyle it, and `tree.ts` leaves `small.tag` out of type-ahead; TreeRow drawing uses Tag | tree |
-| toast | `callout.css` under `role="alert"`; `--dismiss` | callout |
+| toast | `callout.css` under `role="alert"`, for the apps that still write one | callout |
 | toolbar | `toolbar.ts` sets `commandfor`, `aria-expanded`, and `hidden` or `popover` state on any element named by `aria-controls`; `nextIndex` | shell, menu |
 | tooltip | `:where([interestfor])` on any control; `tooltip.ts` writes `aria-describedby` there | alone |
 | tree | `data`, `code`, `small.tag`; chevron is an icon glyph; `treeAction`, `typeAhead` | count, tag |

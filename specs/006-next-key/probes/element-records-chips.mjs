@@ -1,6 +1,7 @@
 // A long value must stay in its chip, and a short one must not be broken by a neighbour that wants room. Which declaration does both?
 // Each candidate is laid over the rules of 0.5.5, written out in `before`, so the answer is the same whether or not the change is in the kit.
 // Once it is in and built, add the word chips, and the built sheet is judged as it stands: node …/element-records-chips.mjs chips
+// Then come the cases found at the join of wave 5: chips of two parts, a swatch, and the boxes the kit draws as grids.
 import { probe } from './browser.mjs'
 
 const before = 'article.card > ul.chips { min-inline-size: auto } ul.chips > li { min-inline-size: auto; overflow-wrap: normal } ul.chips > li > :is(code, span) { min-inline-size: auto; overflow-wrap: inherit }'
@@ -58,3 +59,25 @@ await probe('chips: long and short', async ({ page, base, blank, see, expect }) 
     }
   }
 }, { viewport: { width: 700, height: 700 } })
+
+if (process.argv.includes('chips')) await probe('chips: two parts, a swatch, and the boxes that are grids', async ({ page, blank, expect }) => {
+  const sentence = 'Quinces that fell before they were ripe and medlars'
+  const lines = () => page.evaluate(() => { const w = document.createTreeWalker(document.querySelector('.chips li'), NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const at = n.data.indexOf('Label'); if (at < 0) continue; const r = document.createRange(); r.setStart(n, at); r.setEnd(n, at + 5); return new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size } })
+  const reach = () => page.evaluate(() => { const box = (document.querySelector('dialog') ?? document.getElementById('box')); return [...document.querySelectorAll('.chips button')].every((b) => b.getBoundingClientRect().right + box.scrollLeft <= box.getBoundingClientRect().right) && box.scrollWidth <= box.clientWidth })
+  for (const [name, value, whole] of [
+    ['a name, then words', `<span>Label</span> <span>${sentence}</span>`, true],
+    ['words, then a name', `<span>${sentence}</span> <span>Label</span>`, true],
+    ['a name and a long word in one span', `<span><code>Label</code> <code>${LONG}</code></span>`, true],
+    ['a bare name, then a long word', `Label <span>${LONG}</span>`, true],
+  ]) for (const width of [150, 220, 300]) {
+    await blank(`<div id="box" style="width:${width}px">${list(value)}</div>`)
+    expect(`${name}, ${width} px: the short word whole, the button in reach`, [await lines(), await reach()], [1, whole])
+  }
+  await blank(`<div id="box" style="width:300px">${list(`<span class="swatch" style="display:inline-block;inline-size:12px;block-size:12px"></span> Quince`)}</div>`)
+  expect('an empty span with a width of its own keeps it', await page.$eval('.swatch', (e) => e.getBoundingClientRect().width), 12)
+  const boxes = { card: `<section class="card" id="box"><h2>T</h2>${code}</section>`, empty: `<section class="empty" id="box"><h2>T</h2>${code}</section>`, dialog: `<dialog><header><h2>T</h2></header>${code}</dialog>`, 'a form in a dialog': `<dialog><form method="dialog"><header><h2>T</h2></header>${code}<footer><button>OK</button></footer></form></dialog>` }
+  for (const [name, html] of Object.entries(boxes)) {
+    await blank(html); await page.evaluate(() => document.querySelector('dialog')?.showModal())
+    expect(`${name}: the long word folds and the button is in reach`, [await reach(), await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)], [true, true])
+  }
+}, { viewport: { width: 320, height: 640 } })

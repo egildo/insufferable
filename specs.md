@@ -356,7 +356,7 @@ The base layer sets, by element name:
 
 - **The page** in the body style, the text colour and the surface (`ins.page`), in either colour scheme.
 - **Every heading** with 24px above it and 8px below, in the body style in bold (`ins.heading`); `h1`, `h2` and `h3` then take the display, title and heading styles (`ins.heading.h1` to `h3`).
-- **Small print and a caption** in the small style (`ins.small`), and **code, `samp` and `pre`** in the monospace (`ins.code`). A key, `kbd`, is not code: it is a keycap, drawn by its own stylesheet, [`src/components/kbd.css`](./src/components/kbd.css), and told in [its document](./src/components/kbd.md).
+- **Small print and a caption** in the small style (`ins.small`), and **code, `samp` and `pre`** in the monospace (`ins.code`); a long line in a `pre` folds, and on paper a `mark` keeps its ground. A key, `kbd`, is not code: it is a keycap, drawn by its own stylesheet, [`src/components/kbd.css`](./src/components/kbd.css), and told in [its document](./src/components/kbd.md).
 
 Everything else inherits, and keeps the browser's own margins: paragraphs, lists, quotes. The base sets no line length; that is the page's. The type page in `dev/` shows the styles, both families across their axes, and an article that uses them all.
 
@@ -496,7 +496,7 @@ A short hint beside the control that explains it: `<insufferable-tooltip popover
 
 ### Toast
 
-A message that comes and goes without being asked for: a region, `<div class="toasts" role="status">`, and its items, `<div class="toast">`. Its document is [`src/components/toast.md`](./src/components/toast.md).
+A short word that something was done, for a press that is out of view or gone: a region, `<div class="toasts" role="status">`, and its items, `<div class="toast">`. Its document is [`src/components/toast.md`](./src/components/toast.md).
 
 ### Combobox
 
@@ -540,7 +540,7 @@ A command is named after the ARIA state it sets, as a verb: `aria-selected` give
 | `--press` | a toggle button in a toolbar | `aria-pressed` on the button, turned over |
 | `--expand` | a tree node, a disclosure button in a toolbar | `aria-expanded` on the node, turned over |
 | `--remove` | a chip's button | nothing: it asks the app to remove the value, and has no default |
-| `--dismiss` | a toast's close button, a conflict's "Keep mine" | nothing: it asks the app to put the notice away, and has no default |
+| `--dismiss` | a conflict's "Keep mine" | nothing: it asks the app to put the notice away, and has no default |
 | `--accept` | a notice's button, a conflict's "Take theirs" | nothing: it asks the app to take the value the notice offers, and has no default |
 | `--sort` | a sortable column's button | `aria-sort` on its header, `none` on the others, and the rows in that order |
 | `--show` | a calendar's month buttons | the calendar's `month`, from the button's `value` |

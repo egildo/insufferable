@@ -1,7 +1,7 @@
 {
   "ins": {
     "toast": {
-      "$description": "A message that comes and goes without being asked for: the raised surface and its shadow, a bar at the start in the accent, the words and, when it can be undone or closed, buttons. It comes in with a short fade and rise on the shared curve, quick enough not to hold up what it reports. class=warn is a warning and class=danger an error.",
+      "$description": "A short word that something was done: the raised surface and its shadow, a bar at the start in the accent, and the words. It comes in with a short fade and rise on the shared curve, quick enough not to hold up what it reports. class=warn and class=danger still colour the bar, for apps that have them.",
       "$extensions": {
         "com.toghen": {
           "css": {
@@ -71,7 +71,7 @@
         }
       },
       "region": {
-        "$description": "The region toasts stack in, one above another: fixed to the end corner of the window, as wide as a narrow column, and never wider than the window less its margins. It is a live region that sits in the page from the start, so that what is put into it is announced, and it lets the pointer through everywhere but on a toast.",
+        "$description": "The region a toast is put into, one at a time: fixed to the end corner of the window, as wide as a narrow column, and never wider than the window less its margins. It is a live region that sits in the page from the start, so that what is put into it is announced, and it lets the pointer through everywhere but on a toast.",
         "insetBlockEnd": {
           "$value": "{ins.space.3}"
         },

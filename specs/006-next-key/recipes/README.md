@@ -64,7 +64,7 @@ With no submit button at all, a form with a single text field is still sent.
 
 ### A button says what it is
 
-A `<button>` without a `type` sends its form. If it also has a `command` or a `commandfor`, inside a form it does [neither thing](https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element), and no error says so. With `popovertarget` it sends the form and opens nothing. **Every button that does not send says `type="button"`.** The kit's examples leave it out for the tabs and the chip.
+A `<button>` without a `type` sends its form. If it also has a `command` or a `commandfor`, inside a form it does [neither thing](https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element), and no error says so. With `popovertarget` it sends the form and opens nothing. **Every button that does not send says `type="button"`.** The toolbar, the tabs and the table write it once their script is there; a chip's button has only what the page gives it.
 
 ### A form inside a form
 

@@ -1,23 +1,22 @@
 # Toast
 
-A message that comes and goes without being asked for: a region, `<div class="toasts" role="status">`, and its items, `<div class="toast">`.
+A short word that something was done, for a press that is out of view or gone: a region, `<div class="toasts" role="status">`, and what it holds, `<div class="toast">`.
 
 ```html
 <div class="toasts" role="status"></div>
-<!-- the app puts one in: -->
-<div class="toast" id="saved">
-  <p>Quince paste saved.</p>
-  <button class="plain">Undo</button>
-  <button class="plain" aria-label="Dismiss" commandfor="saved" command="--dismiss"><insufferable-icon name="x"></insufferable-icon></button>
-</div>
+<!-- the app puts one in, in place of the last: -->
+<div class="toast"><p>Quince paste saved.</p></div>
 ```
 
-- **The region sits in the page from the start, empty,** so that what is put into it is announced, politely. A toast that must interrupt is `role="alert"`, `class="warn"` makes it a warning and `class="danger"` an error.
-- **No element, and no state.** The app puts each toast in and takes it out, as it does a chip. The time-out is the app's, and it must stop while the pointer or focus is on the toast (WCAG 2.2.1). The close button sends `--dismiss`, which the app hears at the root.
-- **Placement:** fixed to the end corner of the window (`ins.toast.region`), `size.measure.2` (322 px) wide, its toasts one above another, and the region lets the pointer through everywhere but on a toast.
-- **The surface** is the card's raised colour with the menu's shadow and a bar at the start, in the accent, the warning or the danger (`ins.toast`). The bar is colour alone, so a warning or an error says so in its words as well, as the log's line does with its status: "Changed elsewhere to 131,04 €", not a bare "Conflict". The bar owes 3:1 on the raised colour: the warning's holds 5.18 in light and 5.07 in dark, the danger's 5.71 in both.
+- **It may be missed, so nothing may depend on it.** Its words are for what the page shows or keeps elsewhere. Where the button is in view, a line beside it says the same nearer and covers nothing.
+- **Nothing to press, and no failure.** An Undo would leave with its message, and take the focus with it. What must be answered, undone or known for the next step is a [callout](./callout.md) beside its subject, which stays. News about the whole page, "This page is out of date", goes in a line at its head that does not scroll away.
+- **The region sits in the page from the start, empty,** so that what is put into it is announced, politely.
+- **One at a time.** The next message replaces the last. Piled up, the first ones leave the window at the top, where no wheel brings them back.
+- **No element, and no state.** The app puts the toast in and takes it out. The time-out is the app's; the page uses six seconds.
+- **Placement:** fixed to the end corner of the window (`ins.toast.region`), `size.measure.2` (322 px) wide, and the region lets the pointer through everywhere but on a toast.
+- **The surface** is the card's raised colour with the menu's shadow and a bar at the start in the accent (`ins.toast`). `class="warn"` and `class="danger"` still colour the bar, for apps that have them; do not write new ones.
 - **Not on paper.** A fixed region would print on every sheet, over the text.
 - **Not in the top layer.** A menu open over it covers it, and a modal dialog makes everything outside the dialog inert, a toast included: a toast a dialog raises goes in a region inside that dialog.
 - **Motion:** a toast comes in with a fade and a short rise, `motion.medium` (233 ms), from `@starting-style`. It leaves at once, since the app removes it. Where motion is reduced, it simply appears.
 
-Not built: a toast in the top layer; a limit on how many show at once; the time-out, which is the app's.
+Not built: a toast in the top layer; the time-out, and the removal of the last message, which are the app's.

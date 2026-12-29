@@ -17,7 +17,7 @@ index f42b0bf..6bb7abe 100644
  
 -- **On each tab:** `aria-selected`, which says which one is in front; `disabled`, `hidden` or `aria-disabled="true"`, which takes it out of the walk and the command's default; `aria-controls`, the id of its panel, looked up in the element's own tree, the document or the shadow root; and whether it has a `command`. It watches `aria-selected`, `aria-controls`, `disabled`, `aria-disabled` and `hidden` on the tabs, and the tabs coming and going, so an app that writes them is followed. A panel a tab no longer names is left as it stands: an app that takes a tab away, or points it at another panel, takes the old panel away too, and puts the focus on the tab now selected if it was on the one that went.
 +- **On each tab:** `aria-selected`, which says which one is in front; `disabled` or `hidden`, which takes it out of the walk; `aria-disabled="true"`, which leaves it in the walk and refuses the choice; `aria-controls`, the id of its panel, looked up in the element's own tree, the document or the shadow root; and whether it has a `command`. It watches `aria-selected`, `aria-controls`, `disabled`, `aria-disabled` and `hidden` on the tabs, and the tabs coming and going, so an app that writes them is followed. A panel a tab no longer names is left as it stands: an app that takes a tab away, or points it at another panel, takes the old panel away too, and puts the focus on the tab now selected if it was on the one that went.
- - **`hidden` on a panel** is the element's to write. An app's own `display` on a panel outranks it, so write that on the panel `:not([hidden])`.
+ - **`hidden` on a panel** is the element's to write. An app's own `display` on a panel outranks it, so write that `display` in a rule that ends in `:not([hidden])`.
  - **Its direction,** `:dir(rtl)`, for the arrows.
  - **A count** after a tab's name is a `<data>`: see [Count](./count.md).
 @@ -44,7 +44,7 @@ It writes these at once, again whenever the app adds or removes a tab or writes
@@ -58,9 +58,9 @@ index 771f22a..8371492 100644
 @@ -8,7 +8,7 @@
   *
   * Attributes in: `aria-selected` on a tab says which one is in front, and the
-  * element shows that tab's panel and hides the others. `disabled` or
+  * element shows that tab's panel and hides the others. `disabled`, `hidden` or
 - * `aria-disabled="true"` takes a tab out of the choice.
-+ * `aria-disabled="true"` takes a tab out of the choice; the arrows pass over the first and stop at the second.
++ * `aria-disabled="true"` takes a tab out of the choice; the arrows pass over the first two and stop at the third.
   *
   * Commands out: each tab sends `--select` to the element, unless it names
   * another command, or another target with its own `commandfor`. Unless the app

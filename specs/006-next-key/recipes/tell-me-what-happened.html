@@ -102,7 +102,7 @@ function record(text, kind = 'ok', word = 'Done') {
 function echo(text) {
   const item = make('<div class="toast"><p></p></div>');
   item.firstElementChild.textContent = text;
-  $('.toasts').append(item);
+  $('.toasts').replaceChildren(item);
   setTimeout(() => item.remove(), 6000);
 }
 

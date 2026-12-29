@@ -44,10 +44,10 @@
 </insufferable-tabs>
 
 <article id="recipes">
-  <h2>Quince paste <small class="tag">Draft</small></h2>
+  <h2 tabindex="-1">Quince paste <small class="tag">Draft</small></h2>
   <ul class="chips" id="labels" aria-label="Labels">
-    <li>Preserve <button commandfor="labels" command="--remove" value="preserve" aria-label="Remove Preserve"><insufferable-icon name="x"></insufferable-icon></button></li>
-    <li>Autumn <button commandfor="labels" command="--remove" value="autumn" aria-label="Remove Autumn"><insufferable-icon name="x"></insufferable-icon></button></li>
+    <li>Preserve <button type="button" commandfor="labels" command="--remove" value="preserve" aria-label="Remove Preserve"><insufferable-icon name="x"></insufferable-icon></button></li>
+    <li>Autumn <button type="button" commandfor="labels" command="--remove" value="autumn" aria-label="Remove Autumn"><insufferable-icon name="x"></insufferable-icon></button></li>
   </ul>
   <p>Quinces are hard and sour raw, and turn rose-red and fragrant when cooked long. In Spain the paste is <em>membrillo</em>, eaten with Manchego; in Italy it is <em>cotognata</em>, cut into squares and rolled in sugar.</p>
 
@@ -138,9 +138,18 @@
 </section>
 
 <script type="module">
-  // The app: it removes a label the chip list asks it to.
-  document.addEventListener('command', (event) => {
-    if (event.command === '--remove') event.source.closest('li').remove();
+  // The app: it removes a label the chip list asks it to, and hands the focus on: after the last, to the heading above.
+  document.addEventListener('command', ({ command, source, target }) => {
+    if (command !== '--remove') return;
+    const item = source.closest('li');
+    const next = item.nextElementSibling ?? item.previousElementSibling;
+    item.remove();
+    (next?.querySelector('button') ?? target.previousElementSibling).focus();
+  }, { capture: true });
+
+  // A held Enter would empty the list.
+  document.addEventListener('keydown', (event) => {
+    if (event.repeat && event.key === 'Enter' && event.target.closest('.chips button')) event.preventDefault();
   }, { capture: true });
 </script>
 

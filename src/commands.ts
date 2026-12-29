@@ -25,7 +25,7 @@ export const commands = {
   show: '--show',
   /** Asks the app to take the other value a notice offers, a conflict's: the one changed elsewhere. No default. */
   accept: '--accept',
-  /** Asks the app to dismiss the sending notice, a toast or a conflict's: it keeps what it has. No default. */
+  /** Asks the app to dismiss the sending notice, such as a conflict's: it keeps what it has. No default. */
   dismiss: '--dismiss',
 } as const;
 

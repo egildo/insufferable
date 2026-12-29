@@ -18,3 +18,9 @@ a:any-link {
 a:any-link:where([aria-current]:not([aria-current='false'], [aria-current=''])) {
   @apply --ins-link-here;
 }
+
+/* On a mark's ground the link takes the mark's own colour: the accent is chosen against the page, and in dark it is
+   1.93:1 on the browser's yellow. */
+mark a:any-link {
+  color: inherit;
+}

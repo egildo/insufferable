@@ -7,7 +7,7 @@
  * every panel shows and the buttons do nothing.
  *
  * Attributes in: `aria-selected` on a tab says which one is in front, and the
- * element shows that tab's panel and hides the others. `disabled` or
+ * element shows that tab's panel and hides the others. `disabled`, `hidden` or
  * `aria-disabled="true"` takes a tab out of the choice.
  *
  * Commands out: each tab sends `--select` to the element, unless it names
@@ -21,7 +21,7 @@
  */
 
 import { commands } from '../commands.ts';
-import { nextIndex } from '../keys.ts';
+import { nextIndex, notOurs } from '../keys.ts';
 
 let count = 0;
 
@@ -45,7 +45,7 @@ function aim(button: Element, id: string) {
   aimed.set(button, id);
 }
 
-const isEnabled = (tab: HTMLButtonElement) => !tab.disabled && tab.getAttribute('aria-disabled') !== 'true';
+const isEnabled = (tab: HTMLButtonElement) => !tab.disabled && !tab.hidden && tab.getAttribute('aria-disabled') !== 'true';
 
 export class InsTabs extends HTMLElement {
   #observer = new MutationObserver(() => this.#sync());
@@ -60,7 +60,7 @@ export class InsTabs extends HTMLElement {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ['aria-selected', 'aria-controls', 'aria-disabled', 'disabled'],
+      attributeFilter: ['aria-selected', 'aria-controls', 'aria-disabled', 'disabled', 'hidden'],
     });
     this.#sync();
   }
@@ -81,30 +81,45 @@ export class InsTabs extends HTMLElement {
     return id ? (this.getRootNode() as Document | ShadowRoot).getElementById(id) : null;
   }
 
+  /** A name for a tab that has none: its place, or the next number that nothing in the tree has taken. */
+  #freeId(from: number) {
+    const root = this.getRootNode() as Document | ShadowRoot;
+    while (root.getElementById(`${this.id}-tab-${from}`)) from++;
+    return `${this.id}-tab-${from}`;
+  }
+
   /** Writes roles, wiring, the tab stop and the panels from `aria-selected`. */
   #sync() {
     set(this, 'role', 'tablist');
     const tabs = this.#tabs;
     const enabled = tabs.map(isEnabled);
     const marked = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
-    // A list that marks no tab shows its first enabled one, as a native list box shows its first option.
-    const selected = marked >= 0 ? marked : enabled.indexOf(true);
+    // A list that marks no tab selects the one with the focus, or whose panel has it, so that a script that comes late
+    // takes nothing from whoever is writing there; else its first enabled one, as a native list box shows its first option.
+    const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
+    const held = tabs.findIndex((tab, index) => enabled[index] && (tab === active || this.#panelOf(tab)?.contains(active)));
+    const selected = marked >= 0 ? marked : held >= 0 ? held : enabled.indexOf(true);
     const stop = enabled[selected] ? selected : enabled.indexOf(true);
 
     tabs.forEach((tab, index) => {
       set(tab, 'role', 'tab');
       aim(tab, this.id);
+      // Inside a form, a button with a command and no type does nothing at all.
+      if (!tab.hasAttribute('type')) tab.setAttribute('type', 'button');
       if (!tab.hasAttribute('command')) tab.setAttribute('command', commands.select);
       set(tab, 'aria-selected', String(index === selected));
       set(tab, 'tabindex', index === stop ? '0' : '-1');
 
       const panel = this.#panelOf(tab);
       if (!panel) return;
-      if (!tab.id) tab.id = `${this.id}-tab-${index}`;
+      if (!tab.id) tab.id = this.#freeId(index);
       set(panel, 'role', 'tabpanel');
-      set(panel, 'aria-labelledby', tab.id);
+      // Two tabs may name one panel: it shows for either, and is named by the one in front.
+      const front = selected >= 0 && panel === this.#panelOf(tabs[selected]);
+      if (!front || index === selected) set(panel, 'aria-labelledby', tab.id);
       if (!panel.hasAttribute('tabindex')) panel.tabIndex = 0;
-      panel.hidden = index !== selected;
+      // Asked first, since a write that changes nothing would wake the observer for ever from a panel inside the strip.
+      if (panel.hidden !== !front) panel.hidden = !front;
     });
   }
 
@@ -132,6 +147,7 @@ export class InsTabs extends HTMLElement {
   };
 
   #onKeydown = (event: KeyboardEvent) => {
+    if (notOurs(event)) return;
     const tabs = this.#tabs;
     const current = tabs.indexOf(event.target as HTMLButtonElement);
     if (current < 0) return;

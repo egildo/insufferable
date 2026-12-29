@@ -1,6 +1,6 @@
 /*
  * chips: `<ul class="chips">`, a list of removable values. Each item is its
- * text and a button holding an icon, named by what it removes
+ * text, in one `<code>` or `<span>` where it may be long, and a button holding an icon, named by what it removes
  * (`aria-label="Remove hyphens: none"`). The button sends `--remove` to the
  * list (`commandfor` its id) with its `value`, and the app, hearing it at the
  * root, removes the value. There is no default: a list that removes its own
@@ -19,7 +19,15 @@ ul.chips {
     display: inline-flex;
     align-items: center;
     border-style: solid;
+    min-inline-size: 0;
     @apply --ins-chips-chip;
+  }
+
+  /* A long value breaks where it must, so its button stays in reach. Not `anywhere`: beside a long text that would
+     set a short value one letter to a line. And only a value in one part: of two, the short one would break as well. */
+  & > li:not(:has(> :is(code, span) ~ :is(code, span))) > :is(code, span) {
+    min-inline-size: 0;
+    overflow-wrap: break-word;
   }
 
   & > li > button {
@@ -32,4 +40,11 @@ ul.chips {
     outline-style: solid;
     @apply --ins-chips-chip-remove;
   }
+}
+
+/* An open dialog is a grid, which would grow to the longest word of the list. A card and an empty state are grids too,
+   and say the same in their own sheets. */
+dialog > ul.chips,
+dialog > form > ul.chips {
+  min-inline-size: 0;
 }

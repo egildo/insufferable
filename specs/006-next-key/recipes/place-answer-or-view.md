@@ -113,7 +113,7 @@ Use tabs when the two lists are long, and nobody needs both. Whether a passage m
 </section>
 ```
 
-The kit writes the roles, names each panel after its tab and hides the panel that is not in front. `type="button"` matters inside a form. Without it, a tab pressed before the script arrives sends the form, and afterwards it [does nothing at all](./README.md#a-button-says-what-it-is) (observed).
+The kit writes the roles, names each panel after its tab and hides the panel that is not in front. `type="button"` matters inside a form. Without it, a tab pressed before the script arrives sends the form; the script, once there, [writes it](./README.md#a-button-says-what-it-is).
 
 **May tabs have an address?** Yes, if it only remembers. It is still a view: no new tab opens, the title stays, and a server cannot send the right panel first.
 
@@ -131,11 +131,6 @@ The kit writes the roles, names each panel after its tab and hides the panel tha
   })
   addEventListener('hashchange', follow)
   follow()
-
-  // Until the kit leaves these to the browser: Alt or Cmd with Left is Back.
-  tabs.addEventListener('keydown', (event) => {
-    if (/^(Arrow|Home|End)/.test(event.key) && (event.altKey || event.ctrlKey || event.metaKey)) event.stopPropagation()
-  }, true)
 </script>
 ```
 
@@ -153,8 +148,6 @@ The kit writes the roles, names each panel after its tab and hides the panel tha
 **The last row is where this ends.** If the order must survive a search, it is part of the question. Put it in the form and let the server answer `?q=quince&order=date`: it was a place. The same holds if somebody needs By date in a new tab, or if the server must fetch it. Write links in a `nav`. The kit has no drawing of those as tabs.
 
 **Four limits.** The address holds one choice, so only one strip on a page can remember. The script that [follows a link into a panel](./all-or-one-part.md#when-it-must-be-a-panel) does not go with this one: the passage shows, but `#order=date` takes the place of its address (observed). Give a strip one of the two, or let the app join them in one listener. Before the script arrives both lists show, and then one goes. An address that is the `id` of a panel would also ask the browser to scroll there (reasoned).
-
-**The last lines mend the kit.** Without them, a tab takes Alt+Left or Cmd+Left for a plain Left. It cancels the key and chooses another tab. In WebKit, where Playwright has the shortcut, Cmd+Left then stayed on the page, and with these lines it went back (observed). Use them with any tabs, remembered or not.
 
 **List or Grid** needs no script. The [segmented control](../../../src/components/segmented.md) is a group of radio buttons. Keep it outside any form, or the choice is sent.
 
@@ -268,11 +261,11 @@ The engines were Playwright's Chromium 153, Firefox 155 and WebKit 26.6, alike u
 
 Another panel, or a longer name, leaves this recipe intact. Putting a passage behind a tab that somebody else must be sent to breaks it.
 
-**A fault in the kit.** Under emulated forced colours, the selected tab, the current page number and the checked segment looked like their neighbours in Chromium and Firefox. The page number and the segment are marked now; the tab waits for wave 5. The link survives, because it loses its underline. WebKit kept the kit's colours, so it says nothing. This belongs to the elements.
+**A fault in the kit.** Under emulated forced colours, the selected tab, the current page number and the checked segment looked like their neighbours in Chromium and Firefox. All three are marked now. The link survives, because it loses its underline. WebKit kept the kit's colours, so it says nothing. This belongs to the elements.
 
 **Unknown.**
 
-- **Back from a tab** in installed browsers. Put the keyboard on one of the kit's tabs and press Alt+Left or Cmd+Left, with and without the last lines of the script.
+- **Back from a tab** in installed browsers. Put the keyboard on one of the kit's tabs and press Alt+Left or Cmd+Left.
 - **Safari on Back**, after a link. Open a long page, Tab to a link near its end, press Enter, go Back, press Tab. The next link should have the focus. The same journey in Firefox needs a hand as well: the probe saw the focus return and could not press Tab.
 - **What a screen reader says** of `aria-current` and of the disabled link. The [published results](https://a11ysupport.io/tech/aria/aria-current_attribute) for the first are from 2018 to 2021.
 - **The swap in installed browsers.** [MDN's data](https://github.com/mdn/browser-compat-data/blob/main/api/NavigateEvent.json) gives Safari 27.3 for the part that holds the address back (read).

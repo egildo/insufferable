@@ -32,6 +32,11 @@
     white-space: normal;
   }
 
+  /* As in a card: a grid would grow to the longest word of a list of chips. */
+  & > ul.chips {
+    min-inline-size: 0;
+  }
+
   & > :has(> button) {
     display: flex;
     flex-wrap: wrap;
