@@ -1,6 +1,6 @@
 # What the next key means, looked into
 
-A study of what people come to do with a tool made from this kit, and of how little HTML would serve them. It asks two things of every element: what may I do next, and what have I committed myself to? All at `cda1976`, version 0.5.5. Two phases are done. The first wrote [the map](./map.md) of 184 things a person says, and nineteen [recipes](./recipes/README.md). The second read [every element](./elements/README.md) against them and wrote the plans. The third builds them: its common ground, [wave 0](./notes/wave-0-handover.md), is in the kit since 28 December, and no element has been changed yet.
+A study of what people come to do with a tool made from this kit, and of how little HTML would serve them. It asks two things of every element: what may I do next, and what have I committed myself to? All at `cda1976`, version 0.5.5. Two phases are done. The first wrote [the map](./map.md) of 184 things a person says, and nineteen [recipes](./recipes/README.md). The second read [every element](./elements/README.md) against them and wrote the plans. The third builds them: its common ground, [wave 0](./notes/wave-0-handover.md), is in the kit since 28 December, and waves 1 to 6 have changed the elements.
 
 **In ten minutes**, read this page. **In half an hour**, read [the decisions](./decisions.md). **In an afternoon**, open [the recipes](./recipes/README.md) at a sentence you recognise. Start with [All of these, and only these](./recipes/all-of-these.md), [Keep this beside me](./recipes/keep-this-beside-me.md) and [I pressed it. Did it take?](./recipes/did-it-take.md).
 
@@ -33,7 +33,7 @@ Of the essay's five ideas, two are amended ([no control before it can act](./dec
 
 ## How to start phase 3
 
-Waves 0 to 5 are built, steps 2 and 3 below and the first four waves of step 4. Wave 6 is next.
+Waves 0 to 6 are built, steps 2 and 3 below and the first five waves of step 4. Wave 7 is next.
 
 Read [the review after the rulings](./reviews/5-before-phase-3.md) alongside this handoff. It tests the joined patches, adds four cases to repeat and makes the case for keeping the theme work first. A second round has answered it, on 28 December: the four faults are repaired in the patches and the recipe, a few more of the same kind were found and repaired, and [the theme contract](./theme.md) is written, with its patch. [What the last reader found](./reviews/6-second-round.md).
 

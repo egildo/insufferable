@@ -253,23 +253,30 @@ Observed. In Chromium the platform does the showing, and closes both layers with
 
 **Case.** “Why can't I send it to Ada?” On the keyboard the item is passed over, and its reason is too faint: 2.56 to 1 in light, 2.71 in dark, where text needs 4.5.
 
-**Who refuses.** The October ruling in [`decisions.md`](../../../decisions.md) says that an `aria-disabled` tab still sends its command, and the element's default ignores it. A menu cannot do the same, because its item's command goes to somebody else, a dialog for instance, that does not know. One sentence covers both: *the element refuses, and the press is still heard.*
+**Who refuses.** The October ruling in [`decisions.md`](../../../decisions.md) says that an `aria-disabled` tab still sends its command, and the element's default ignores it. The menu and the toolbar do the same with a command that starts with `--`: it goes out, and whoever answers it can read `event.source` and refuse. A dialog, a popover or a form cannot, so what would reach one is stopped. One sentence covers all three: *what could not know better is stopped, and the press is still heard.*
 
 | | The tabs and the toolbar | The menu |
 | --- | --- | --- |
-| The command | its own goes out; what a toolbar button points elsewhere is stopped | is stopped |
+| A command that starts with `--` | goes out, to any target | goes out, to any target |
+| Anything else the button would do | is stopped, by cancelling the click | is stopped, by cancelling the click |
 | The element's own act | is refused | the menu stays open, and keeps the focus |
-| The app hears | the command, or else the click, already cancelled | the click, already cancelled |
+| The app hears | the command, or else the click, already cancelled | the command, or else the click, already cancelled |
 
-So an app can still answer “She has no address yet.” Its own listener for clicks must ask `event.defaultPrevented`. A listener on the document in the capture phase runs before the menu, and must ask for the attribute.
+**30 December 2026:** the table said that the menu stopped its item's command, and that the toolbar stopped one pointed elsewhere, with the click already cancelled; the author [chose otherwise](../../../decisions.md#the-next-key-fifteen-rulings).
 
-**After.** In both modules the walk and the landing ask only about `disabled` and `hidden`. In the menu one line refuses:
+So an app can still answer “She has no address yet.” Where the click is cancelled, its listener for clicks asks `event.defaultPrevented`. Where the command goes out, the app asks `event.source` for the attribute. A listener on the document in the capture phase runs before the element, and asks for the attribute too.
+
+**After.** In both modules the walk and the landing ask only about `disabled` and `hidden`. In the menu these lines refuse:
 
 ```ts
-if (item.getAttribute('aria-disabled') === 'true') return event.preventDefault();
+if (item.getAttribute('aria-disabled') === 'true') {
+  const sends = item.commandForElement && item.getAttribute('command')?.startsWith('--');
+  if (!sends || (item.form && item.type !== 'button')) event.preventDefault();
+  return;
+}
 ```
 
-The toolbar needs its own refusal too. Once the arrows reach it, Enter on an unavailable button that names a dialog, a popover or a menu would open the thing, and so would Down on a menu button. So the toolbar cancels, in the capture phase, the click on any unavailable button that does not point at the toolbar itself, and the menu's opening key ignores an unavailable button.
+The toolbar needs its own refusal too. Once the arrows reach it, Enter on an unavailable button that names a dialog, a popover or a menu would open the thing, and so would Down on a menu button. So the toolbar cancels, in the capture phase, the click on any unavailable button that sends no command starting with `--`, or that would send a form, and the tabs do the same. A menu's opening button that is unavailable opens nothing.
 
 The reason is a `small` after the item's words. It takes the second grey, 5.05 in light and 5.34 in dark, from a new token, `ins.menu.item.reason.color`. The words stay faint. See the last case of [the sketch](../sketches/menu.html).
 

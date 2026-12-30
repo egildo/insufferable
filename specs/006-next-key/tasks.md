@@ -1,6 +1,6 @@
 # The order of work
 
-What phase 3 builds, now that [the decisions](./decisions.md) are ruled. Waves 0 to 5 are built. The plans behind each task are in [the elements](./elements/README.md), and the couplings in [what each stylesheet depends on](./elements/dependencies.md).
+What phase 3 builds, now that [the decisions](./decisions.md) are ruled. Waves 0 to 6 are built, and wave 7 is next. The plans behind each task are in [the elements](./elements/README.md), and the couplings in [what each stylesheet depends on](./elements/dependencies.md).
 
 See [the review before Phase 3](./reviews/5-before-phase-3.md) for additional cases in 3.4, 4.7, 5.1 and 7.1, and the removal recipe. They are repaired, with two more of the same kind in 3.1: each of those tasks ends with a patch of the second round, held by `node specs/006-next-key/probes/before-phase-3.mjs`. The [rulings](../../decisions.md#the-next-key-fifteen-rulings) are already in the archive.
 

@@ -122,7 +122,7 @@ The commands need the kit's stylesheet and its [menu](../../../src/components/me
   // Put the app's own work where this one only says what it would do.
   document.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-does]')
-    if (!button) return
+    if (!button || event.defaultPrevented) return // the menu has refused what is aria-disabled
     const order = button.closest('[data-order]')?.dataset.order
     if (button.dataset.does === 'Delete') {
       asked = order
@@ -149,18 +149,12 @@ The commands need the kit's stylesheet and its [menu](../../../src/components/me
     if (event.target.matches('insufferable-menu')) event.target.removeAttribute('style') // where the pointer put it last time
     if (event.target.matches('dialog')) event.source?.focus() // WebKit does not focus a pressed button, and would have nowhere to return to
   }, true)
-  // Until the menu refuses what is aria-disabled.
-  addEventListener('click', (event) => {
-    if (event.target.closest('insufferable-menu > button')?.ariaDisabled !== 'true') return
-    event.preventDefault()
-    event.stopPropagation()
-  }, true)
 </script>
 ```
 
 **Delete asks** because here nobody keeps the order, and the question says so. If the server can hold it, ask nothing: delete at once, and offer it back, as in [Take it away, and let me have it back](./let-me-have-it-back.md). When the row goes, its button goes too: see [Put me back where I was](./put-me-back.md).
 
-**An item that is not available** has two honest forms. If the person would look for it, write `aria-disabled="true"` and the reason beside its words. If not, leave it out. Keep the reason to two or three words. The kit's items wrap only when the window is narrower than the item. The kit draws the reason as faintly as the item, about 2.6 to 1 in light, which is too little for words somebody needs. `disabled` serves as well in a menu, now that a press on such an item leaves the focus and the arrows where they were.
+**An item that is not available** has two honest forms. If the person would look for it, write `aria-disabled="true"` and the reason beside its words. If not, leave it out. Keep the reason to two or three words. The kit's items wrap only when the window is narrower than the item. The item's words are faint, and the reason in its `<small>` takes the second grey, 5.05 to 1 in light and 5.34 in dark. The arrows reach the item. The menu stays open. Here an item has no command, only a click listener, so its click is heard already cancelled: the listener asks `event.defaultPrevented` first, and may say why. A command of the app's, one that starts with `--`, would still go out, for the app to refuse. A `disabled` item is passed over by the arrows, so it suits only an item with nothing to tell whoever is at the keyboard.
 
 **One menu for all the rows** is shorter to write, and takes the name of the button that opened it. But Chromium's tree reports every row's button as expanded ([observed](../probes/recipe-what-else-button-in-a-row.mjs)). A menu in each row needs no memory: the record is the row the item stands in. For 200 rows of four items it costs 1,800 elements instead of 805, and a few milliseconds.
 
@@ -187,7 +181,7 @@ A `popover` of ordinary buttons, with no menu role, is also the lesser answer fo
 
 Observed in three engines. Playwright's WebKit reaches links and buttons with Option and Tab. If the last link is the last stop on the page, Tab leaves the popover open, until Escape or a click.
 
-One line of this is not yet true for the keyboard. The kit's arrows still pass over an `aria-disabled` item, so today only a pointer reaches it. The Authoring Practices make such items [focusable, not activated](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/#keyboardinteraction), since a person who listens [finds things by moving the focus](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#focusabilityofdisabledcontrols) (read; guidance, not a requirement).
+The kit's arrows reach an `aria-disabled` item and pass over a `disabled` one. The Authoring Practices make unavailable items [focusable, not activated](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/#keyboardinteraction), since a person who listens [finds things by moving the focus](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#focusabilityofdisabledcontrols) (read; guidance, not a requirement).
 
 In a table with the `grid` attribute, Down belongs to the table. It moves to the next row and opens nothing, and in a vertical toolbar it moves to the next button. Enter opens.
 
@@ -320,6 +314,6 @@ The recipe holds when rows are added, removed or sorted, stand in several tables
 
 Hide commands in a menu, one for each row, behind a button that names the row. Leave links and passages as ordinary content. Add the pointer, a key or a search only as a second road.
 
-The writer pays with a menu and an `id` in every row. The app pays with a few lines that belong in the kit, which refuse what is `aria-disabled`. The reader pays one more press for every hidden command, which is why two commands stay in sight.
+The writer pays with a menu and an `id` in every row. The app pays with one question in its click listener, `event.defaultPrevented`, so that what the menu refused does nothing. The reader pays one more press for every hidden command, which is why two commands stay in sight.
 
 Two things would change my mind. If browsers reported only the button that opened the menu as expanded, one shared menu would do. If people who listen were slowed by unavailable items in a long menu, I would pass over them again.

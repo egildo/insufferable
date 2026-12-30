@@ -8,9 +8,11 @@
  * `toggle-popover`. Without script the popover still opens and closes, and Tab
  * walks its buttons.
  *
- * Attributes in: `hidden`, `disabled` or `aria-disabled="true"` on an item takes it out
- * of the walk. Whether the menu is open is the platform's (`:popover-open`): an
- * app hears `toggle`, and cancels `beforetoggle` to refuse an opening.
+ * Attributes in: `hidden` or `disabled` on an item takes it out of the walk;
+ * `aria-disabled="true"` leaves it there, the menu stays open, and only a custom
+ * command goes out, for the app to refuse. On the opening button it refuses the
+ * opening. Whether the menu is open is the platform's (`:popover-open`): an app
+ * hears `toggle`, and cancels `beforetoggle` to refuse an opening.
  *
  * Commands out: none of its own. Each item sends what its author gives it;
  * once one is chosen, the element closes the menu, and the item then acts, so that a
@@ -32,9 +34,8 @@ function set(element: Element, name: string, value: string) {
   if (element.getAttribute(name) !== value) element.setAttribute(name, value);
 }
 
-/** A hidden item is not drawn and cannot take focus, so the walk passes over it as over a disabled one. */
-const isEnabled = (item: HTMLButtonElement) =>
-  !item.hidden && !item.disabled && item.getAttribute('aria-disabled') !== 'true';
+/** A hidden item is not drawn and cannot take focus, so the walk passes over it as over a disabled one. One with `aria-disabled` is reached. */
+const isReachable = (item: HTMLButtonElement) => !item.hidden && !item.disabled;
 
 export class InsMenu extends HTMLElement {
   #observer = new MutationObserver(() => this.#sync());
@@ -143,6 +144,8 @@ export class InsMenu extends HTMLElement {
     const { newState, source } = event as ToggleEvent & { source?: Element | null };
     if (newState !== 'open') { this.#held = this.contains(this.#root.activeElement); return; }
     if (event.defaultPrevented) return;
+    // An unavailable button opens nothing, whether by a key or by a press.
+    if (source?.matches('button[aria-disabled="true"]')) return event.preventDefault();
     this.#source = source ?? null;
     const at = this.#focused;
     if (source instanceof HTMLElement && (!at || (!at.isContentEditable && this.#isAround(at, source)))) source.focus({ preventScroll: true });
@@ -156,8 +159,8 @@ export class InsMenu extends HTMLElement {
     // The opening button may have come or been renamed since the last item did: name the menu again before it shows.
     this.#sync();
     const items = this.#items;
-    const enabled = items.map(isEnabled);
-    const at = this.#land === 'last' ? enabled.lastIndexOf(true) : enabled.indexOf(true);
+    const reachable = items.map(isReachable);
+    const at = this.#land === 'last' ? reachable.lastIndexOf(true) : reachable.indexOf(true);
     this.#land = 'first';
     items[at]?.focus();
   };
@@ -169,7 +172,7 @@ export class InsMenu extends HTMLElement {
     // Closing hands focus back to the opening button, and Tab then moves on from it.
     if (event.key === 'Tab') return this.hidePopover();
     if (notOurs(event)) return;
-    const next = nextIndex(event.key, current, items.map(isEnabled), false, true);
+    const next = nextIndex(event.key, current, items.map(isReachable), false, true);
     if (next < 0) return;
     event.preventDefault();
     items[next].focus();
@@ -188,7 +191,14 @@ export class InsMenu extends HTMLElement {
 
   #onClick = (event: MouseEvent) => {
     const item = (event.target as Element).closest('button');
-    if (!item || item.parentElement !== this || !isEnabled(item)) return;
+    if (!item || item.parentElement !== this) return;
+    // An unavailable item leaves the menu open. Its custom command goes out, for the app to refuse and say why. A dialog
+    // or a form would obey, so anything else is stopped here, and an app's listener hears the click, already cancelled.
+    if (item.getAttribute('aria-disabled') === 'true') {
+      const sends = item.commandForElement && item.getAttribute('command')?.startsWith('--');
+      if (!sends || (item.form && item.type !== 'button')) event.preventDefault();
+      return;
+    }
     // Closed first, the focus is back on the opening button when the item acts, and a dialog it opens will return there.
     if (this.#open) this.hidePopover();
   };

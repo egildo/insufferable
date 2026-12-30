@@ -8,7 +8,7 @@
   <button type="button" commandfor="editor" command="--cut">Cut</button>
   <button type="button" commandfor="editor" command="--copy">Copy</button>
   <hr>
-  <button type="button" disabled>Paste</button>
+  <button type="button" commandfor="editor" command="--paste" aria-disabled="true">Paste <small>(nothing copied)</small></button>
 </insufferable-menu>
 ```
 
@@ -25,7 +25,7 @@ Its page is [`dev/menu.html`](../../dev/menu.html), which links back here.
 - **On its opening button,** the one that opened it, or, before that, the first in its tree whose `commandfor` names the menu: an `id`, the menu's id and `-opener`, with a number if that is taken, when it has none.
 - **On each item,** a button that is its direct child: `role="menuitem"` and `tabindex="-1"`, which takes the items out of the page's tab order.
 - **Its open state,** through the platform: `showPopover()`, with the opening button as its source, when Down or Up opens it; `hidePopover()` when Tab leaves it, when an item is chosen, and when focus lands outside it.
-- **Focus,** on what opened it, just before it opens, when the focus is nowhere or around it, since WebKit does not focus a pressed button and would have nowhere to go back to (focus in a field, or anywhere else, stays the place to go back to); then on its first enabled item, or its last when Up opened it.
+- **Focus,** on what opened it, just before it opens, when the focus is nowhere or around it, since WebKit does not focus a pressed button and would have nowhere to go back to (focus in a field, or anywhere else, stays the place to go back to); then on its first item that can be reached, or its last when Up opened it.
 
 It writes the roles and the label at once, again whenever the app adds or removes an item, and again each time the menu opens, so an opening button added or renamed later names the menu before it shows. It watches its child list and nothing else: not an item's attributes, since it reads `hidden`, `disabled` and `aria-disabled` afresh at each key and each opening, so an item hidden, disabled or enabled later is passed over or reached at once; and not the page, since the opening button is looked for at each opening.
 
@@ -33,8 +33,8 @@ It writes the roles and the label at once, again whenever the app adds or remove
 
 - **No class.** It has one look; an `hr` inside is the platform's separator, and an icon may sit before an item's words.
 - **A shortcut,** a `kbd` last in an item, and **the mark of a submenu,** the last icon of an item with `aria-haspopup`, which go to the end of the item. The element reads and writes nothing for them; the stylesheet places them.
-- **On each item:** `hidden`, `disabled` or `aria-disabled="true"`, which take it out of the walk, out of the landing on opening, and out of the closing on a click. They are read when a key is pressed or the menu opens, not watched.
-- **Its opening button,** by its `commandfor`, and the keys pressed on it.
+- **On each item:** `hidden` or `disabled`, which take it out of the walk, out of the landing on opening, and out of the closing on a click; `aria-disabled="true"`, which leaves it in the walk and refuses the press. They are read when a key is pressed or the menu opens, not watched.
+- **Its opening button,** by its `commandfor`, the keys pressed on it, and its `aria-disabled="true"`, which refuses the opening.
 - **Whether it is open,** the platform's `:popover-open`, and the platform's `toggle` on itself.
 - **What opened it,** the `source` of the platform's `beforetoggle`. An app that opens the menu itself hands it on: `showPopover({ source })`.
 - **Where focus goes** when it leaves the menu, from `focusout`.
@@ -49,7 +49,14 @@ No command of its own. The opening button sends the platform's `toggle-popover`;
 
 Open is the platform's. The popover opens and closes on the platform's commands, closes on Escape or a click outside, and hands focus back to its button; the platform exposes the button as expanded. Inside another popover the platform hands the focus back to nothing, so there the element does it, unless the app moved the focus as the menu closed. Once an enabled item is chosen, the element closes the menu, and then the item acts. By then the focus is back on the button, so a dialog the item opens returns there when it closes. An app's own listener for the item's click finds the menu closed. An app that empties the menu as it closes, or draws it again, does it in `toggle`: in `beforetoggle` the item would be gone before it acts.
 
-A press on a disabled item, on a separator or between the items does nothing, and leaves the focus where it was.
+A press on an item with `disabled`, on a separator or between the items does nothing, and leaves the focus where it was.
+
+An item with `aria-disabled="true"` leaves the menu open, and keeps the focus. The app can still answer the press, and say why:
+
+- **An item with a command of the app's,** one that starts with `--`, still sends it. The app reads `event.source` and refuses it. The click is not cancelled, so a listener for clicks asks for the attribute.
+- **Any other item** has its click cancelled, so a dialog does not open and a form is not sent. A listener for clicks asks `event.defaultPrevented`. One on the document in the capture phase runs before the menu, and asks for the attribute.
+
+**Which one to write.** If the person would look for the command, `aria-disabled="true"`, with the reason in a `<small>` after its words. If not, leave the item out.
 
 Drawn, the menu is a column of items on the raised surface, `color.raised`, in `color.text.1`, with an edge of `color.line` at `border.1` (1 px), corners of `radius.1` (8 px), a padding of `space.1` (5 px), and the raised shadow, `shadow.raised`, which is clear in dark. It is placed by anchor positioning, `space.1` (5 px) under its button, at its start, and flips above when there is no room below; a popover takes the button that opened it as its anchor. It is as wide as its longest item, never wider nor taller than the window less `space.1` (5 px) at each edge, and scrolls when it holds more. In a window as low as that it covers its button, until it closes. Without anchor positioning it opens in the window's top corner.
 
@@ -59,14 +66,14 @@ An item is a plain button across the menu, in the label style, `typography.label
 
 - **Open** is `:popover-open`, the platform's, reached only by the opening button's command or the keys on it.
 - **An item under the pointer** (`:hover`) takes the sunk ground, `color.sunk`; **held down** (`:active`), the deep fill, `color.fillDeep`. Not the fill a control takes on the page, `color.fill`: in dark it is the raised surface itself, so the item would not change.
-- **A disabled item,** by `disabled` or `aria-disabled="true"`, is in the disabled text, `color.text.disabled`, with no ground under the pointer, so that it does not offer itself.
+- **A disabled item,** by `disabled` or `aria-disabled="true"`, is in the disabled text, `color.text.disabled`, with no ground under the pointer, so that it does not offer itself. The reason in its `<small>` is in the second grey, `color.text.2`.
 
 ## Keyboard
 
 After the WAI-ARIA menu button pattern:
 
-- **On the opening button,** while the menu is closed: Down opens it on its first enabled item, Up on its last. Enter, Space and a click are the button's own and open it on its first.
-- **In the menu:** Down and Up move to the next and the previous item, and wrap; Home and End go to the first and the last enabled item; a disabled item is passed over.
+- **On the opening button,** while the menu is closed: Down opens it on its first item, Up on its last. Enter, Space and a click are the button's own and open it on its first. A button with `aria-disabled="true"` opens nothing, by any of them.
+- **In the menu:** Down and Up move to the next and the previous item, and wrap; Home and End go to the first and the last; an item with `disabled` or `hidden` is passed over, and one with `aria-disabled="true"` is reached.
 - **Enter and Space** are the item's own: they choose it, which sends its command, and the menu closes.
 - **Tab** closes the menu, which hands focus back to its button, and moves on from there.
 - **Escape** is the platform's: it closes the menu and hands focus back.
@@ -76,7 +83,7 @@ Finding an item by its first letter is not built.
 
 ## Focus
 
-The items are out of the page's tab order; focus enters the menu as it opens, on its first or its last enabled item. From the keyboard (`:focus-visible`) an item draws the ring inside itself, since a ring outside would be cut off by the menu's edge or cover the next item: an outline of `ring.width` (2 px) in `ring.color`, the accent, at `ring.inset` (-2 px). The outline is always there and clear at rest. Focus that lands outside the menu, and not on its button, closes it.
+The items are out of the page's tab order; focus enters the menu as it opens, on its first or its last item that can be reached. From the keyboard (`:focus-visible`) an item draws the ring inside itself, since a ring outside would be cut off by the menu's edge or cover the next item: an outline of `ring.width` (2 px) in `ring.color`, the accent, at `ring.inset` (-2 px). The outline is always there and clear at rest. Focus that lands outside the menu, and not on its button, closes it.
 
 ## Right to left
 
@@ -91,6 +98,7 @@ The pairs it forms, in light and in dark, as measured on the hex values of the b
 | `text.1` on `raised`, an item at rest | 4.5 | 17.22 | 11.81 | gated |
 | `text.1` on `sunk`, under the pointer | 4.5 | 14.88 | 16.54 | gated |
 | `text.1` on `fillDeep`, held down | 4.5 | 13.17 | 8.85 | gated |
+| `text.2` on `raised`, the reason beside an unavailable item | 4.5 | 5.05 | 5.34 | gated |
 | `accent` on `raised`, the focus ring | 3 | 5.24 | 4.61 | gated |
 | `accent` on `sunk`, the focus ring under the pointer | 3 | 4.53 | 6.46 | gated |
 | `accent` on `fillDeep`, the focus ring held down | 3 | 4.01 | 3.46 | gated |

@@ -162,7 +162,7 @@
   // The app: one pane per side. Opening a dock's button closes the dock's other open one.
   document.addEventListener('command', (event) => {
     if (event.command !== '--expand' || !event.target.matches('insufferable-toolbar.dock')) return;
-    if (event.source.getAttribute('aria-expanded') === 'true') return;
+    if (event.source.matches('[aria-expanded="true"], [aria-disabled="true"]')) return;
     for (const other of event.target.querySelectorAll('button[aria-expanded="true"]')) {
       other.setAttribute('aria-expanded', 'false');
     }

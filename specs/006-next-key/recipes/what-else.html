@@ -55,7 +55,7 @@
         <insufferable-menu id="m-ada" popover>
           <button type="button" data-does="Duplicate">Duplicate</button>
           <button type="button" data-does="Mark as paid">Mark as paid <kbd>P</kbd></button>
-          <!-- For comparison only: a press on it drops the focus. The recipe leaves such an item out. -->
+          <!-- For comparison only: the arrows pass over it. The recipe leaves such an item out. -->
           <button type="button" disabled>Split the order</button>
           <button type="button" data-does="Send a reminder" aria-disabled="true">Send a reminder <small>(no address)</small></button>
           <hr>
@@ -130,13 +130,14 @@
 </dialog>
 </main>
 
-<script>
+<!-- A module runs after menu.js, so an item is never heard before the menu can refuse it. -->
+<script type="module">
 const say = (text) => { document.getElementById('said').textContent = text }
 let asked
 
 document.addEventListener('click', (event) => {
   const button = event.target.closest('button[data-does]')
-  if (!button) return
+  if (!button || event.defaultPrevented) return // the menu has refused what is aria-disabled
   const who = button.closest('[data-order]')?.dataset.order
   if (button.dataset.does === 'Delete') {
     asked = who
@@ -207,12 +208,6 @@ addEventListener('beforetoggle', (event) => {
   if (event.newState !== 'open') return
   if (event.target.matches('insufferable-menu')) event.target.removeAttribute('style') // where the pointer put it last time
   if (event.target.matches('dialog')) event.source?.focus() // WebKit does not focus a pressed button, and would have nowhere to return to
-}, true)
-// Until the menu refuses what is aria-disabled.
-addEventListener('click', (event) => {
-  if (event.target.closest('insufferable-menu > button')?.ariaDisabled !== 'true') return
-  event.preventDefault()
-  event.stopPropagation()
 }, true)
 
 // The popover of links closes when the person has gone elsewhere: to a heading of this page, or on by Tab.

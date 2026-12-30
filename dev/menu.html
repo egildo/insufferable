@@ -31,7 +31,7 @@
     <dt>The separator</dt>
     <dd>An <code>hr</code> between groups of items, the divider's line across the menu, with less room.</dd>
     <dt>A disabled item</dt>
-    <dd>In the disabled text, with no ground under the pointer, passed over by the arrows.</dd>
+    <dd>In the disabled text, with no ground under the pointer. With <code>disabled</code> the arrows pass over it; with <code>aria-disabled="true"</code> they reach it, it refuses, and a <code>small</code> says why.</dd>
     <dt>The focus ring</dt>
     <dd>Drawn inside the item, in the accent: open the menu and move with Up and Down to see it.</dd>
   </dl>
@@ -108,7 +108,7 @@
         </td>
         <td>
           <button type="button" commandfor="states-aria" command="toggle-popover">Open</button>
-          <insufferable-menu id="states-aria" popover><button type="button">Cut</button><button type="button" aria-disabled="true">Copy</button></insufferable-menu>
+          <insufferable-menu id="states-aria" popover><button type="button">Cut</button><button type="button" aria-disabled="true">Copy <small>(nothing selected)</small></button></insufferable-menu>
         </td>
       </tr>
     </tbody>

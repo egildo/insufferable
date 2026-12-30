@@ -24,7 +24,7 @@ test('Home and End go to the enabled ends', () => {
   assert.equal(nextIndex('End', 0, [true, true, false]), 1);
 });
 
-test('a tab that cannot be chosen is passed over', () => {
+test('a tab the walk does not stop at is passed over', () => {
   assert.equal(nextIndex('ArrowRight', 0, [true, false, true]), 2);
 });
 

@@ -6,12 +6,12 @@
  * its title, as the WAI-ARIA Authoring Practices' sortable table has
  * (https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/). Each button sends
  * `--sort` to the element, unless it names another command, or another target with its own
- * `commandfor`. Unless the app cancels the command, the element sets `aria-sort` on
- * that header, `ascending` and then `descending` at each press, `none` on the others, and puts
- * the rows of each `<tbody>` in that order. A cell is read as the `value` of a `<data>` or the
- * `datetime` of a `<time>` it holds, else as its text; numbers sort as numbers, and text in the
- * page's language, digits by value and any case. An app that holds its rows elsewhere cancels the
- * command, sorts, and writes `aria-sort` itself.
+ * `commandfor`. Unless the app cancels the command, or the button is `aria-disabled`, the element
+ * sets `aria-sort` on that header, `ascending` and then `descending` at each press, `none` on the
+ * others, and puts the rows of each `<tbody>` in that order. A cell is read as the `value` of a
+ * `<data>` or the `datetime` of a `<time>` it holds, else as its text; numbers sort as numbers, and
+ * text in the page's language, digits by value and any case. An app that holds its rows elsewhere
+ * cancels the command, sorts, and writes `aria-sort` itself.
  *
  * Selecting. A row is selected by the checkbox in its first cell. The checkbox in the header's first
  * cell checks and unchecks all the enabled ones whose row is not `hidden`, and shows that only some
@@ -153,7 +153,7 @@ export class InsTable extends HTMLElement {
   #onCommand = (event: Event) => {
     const { command, source } = event as CommandEvent;
     if (command !== commands.sort || event.defaultPrevented) return;
-    const header = source instanceof Element ? source.closest<HTMLTableCellElement>('th[aria-sort]') : null;
+    const header = source instanceof Element && source.ariaDisabled !== 'true' ? source.closest<HTMLTableCellElement>('th[aria-sort]') : null;
     if (!header || !this.contains(header)) return;
     const order = header.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
     for (const other of this.#headers) set(other, 'aria-sort', other === header ? order : 'none');

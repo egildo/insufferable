@@ -90,6 +90,13 @@ await probe('table: three diffs', async ({ page, base, blank, engine, see, expec
     expect('in a form: Enter in a field saves', await page.$eval('form', (f) => f.dataset.sent ?? ''), has('sorting') || engine !== 'firefox' ? 'save' : '')
     await press('by')
     expect('  a heading sorts', await page.$$eval('tbody th', (all) => all.map((th) => th.textContent).join('')), has('sorting') ? '12' : '21')
+    // An unavailable heading still sends --sort, and the element's own default refuses it.
+    if (has('sorting')) {
+      await open(which, table(`<tbody>${row(2)}${row(1)}</tbody>`).replace('id="by"', 'id="by" aria-disabled="true"'))
+      await page.evaluate(() => { window.sent = []; addEventListener('command', (e) => sent.push(e.command), true) })
+      await page.focus('#by'); await page.keyboard.press('Enter'); await settle()
+      expect('  an unavailable heading: sent, order, rows', await page.evaluate(() => [sent.join(), document.querySelector('th[aria-sort]').ariaSort, [...document.querySelectorAll('tbody th')].map((th) => th.textContent).join('')]), ['--sort', 'none', '21'])
+    }
 
     await page.setViewportSize({ width: 900, height: 700 }); await blank(worked); await page.focus('#a2'); await script(which); await page.keyboard.press('ArrowDown'); await settle()
     expect('grid, script late, she is on order 2: Down', await focus(), has('grid') ? 'a3' : 'a2')

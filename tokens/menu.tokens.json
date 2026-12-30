@@ -91,6 +91,12 @@
             "$value": "{ins.size.icon}"
           }
         },
+        "reason": {
+          "$description": "Why an item cannot be chosen, a small after its words: the second grey, which can be read, where the item's own words take the disabled text.",
+          "color": {
+            "$value": "{ins.color.text.2}"
+          }
+        },
         "key": {
           "$description": "A shortcut at the end of an item, a kbd: its cap is as tall as the words, so a key never makes its item taller than the others; the cap's own height beyond the line is taken out of its margin, pulled in by this much above and below.",
           "marginBlock": {

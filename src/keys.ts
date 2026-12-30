@@ -5,8 +5,9 @@
  * Tabs follow the WAI-ARIA Authoring Practices
  * (https://www.w3.org/WAI/ARIA/apg/patterns/tabs/): in a horizontal tab list
  * the arrow keys move to the next and previous tab and wrap, Home and End go to
- * the ends, and a tab that cannot be chosen is passed over. In a right-to-left
- * page the arrows follow the reading direction.
+ * the ends, and a tab that the walk does not stop at is passed over; which tabs
+ * those are is the element's to say. In a right-to-left page the arrows follow
+ * the reading direction.
  *
  * A menu is the same walk, vertical
  * (https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/): the arrows are Up and
@@ -29,7 +30,7 @@ export const notOurs = (event: Pick<KeyboardEvent, 'defaultPrevented' | 'isCompo
  *
  * @param key a `KeyboardEvent.key`
  * @param current the index that has focus
- * @param enabled for each tab, whether it can be chosen
+ * @param enabled for each tab, whether the walk stops at it
  * @param rtl whether the tab list reads right to left
  * @param vertical whether the items run down, as a menu's do: then Up and Down move, whatever the direction
  */

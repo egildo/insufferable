@@ -8,7 +8,8 @@
  *
  * Attributes in: `aria-selected` on a tab says which one is in front, and the
  * element shows that tab's panel and hides the others. `disabled`, `hidden` or
- * `aria-disabled="true"` takes a tab out of the choice.
+ * `aria-disabled="true"` takes a tab out of the choice; the arrows pass over
+ * the first two and stop at the third.
  *
  * Commands out: each tab sends `--select` to the element, unless it names
  * another command, or another target with its own `commandfor`. Unless the app
@@ -45,7 +46,9 @@ function aim(button: Element, id: string) {
   aimed.set(button, id);
 }
 
-const isEnabled = (tab: HTMLButtonElement) => !tab.disabled && !tab.hidden && tab.getAttribute('aria-disabled') !== 'true';
+/** Whether the arrows stop at a tab. One with `aria-disabled` is reached, so that it can be read, and refuses to be chosen. */
+const isReachable = (tab: HTMLButtonElement) => !tab.disabled && !tab.hidden;
+const isEnabled = (tab: HTMLButtonElement) => isReachable(tab) && tab.getAttribute('aria-disabled') !== 'true';
 
 export class InsTabs extends HTMLElement {
   #observer = new MutationObserver(() => this.#sync());
@@ -53,6 +56,7 @@ export class InsTabs extends HTMLElement {
   connectedCallback() {
     if (!this.id) this.id = `ins-tabs-${++count}`;
     this.addEventListener('command', this.#onCommand);
+    this.addEventListener('click', this.#onClick, true);
     this.addEventListener('keydown', this.#onKeydown);
     this.addEventListener('focusin', this.#onFocusin);
     // The app replaces tabs, writes `aria-selected` or points a tab at another panel; the panels and the tab stop follow.
@@ -67,6 +71,7 @@ export class InsTabs extends HTMLElement {
 
   disconnectedCallback() {
     this.removeEventListener('command', this.#onCommand);
+    this.removeEventListener('click', this.#onClick, true);
     this.removeEventListener('keydown', this.#onKeydown);
     this.removeEventListener('focusin', this.#onFocusin);
     this.#observer.disconnect();
@@ -99,7 +104,8 @@ export class InsTabs extends HTMLElement {
     const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
     const held = tabs.findIndex((tab, index) => enabled[index] && (tab === active || this.#panelOf(tab)?.contains(active)));
     const selected = marked >= 0 ? marked : held >= 0 ? held : enabled.indexOf(true);
-    const stop = enabled[selected] ? selected : enabled.indexOf(true);
+    const reachable = tabs.map(isReachable);
+    const stop = reachable[selected] ? selected : enabled.includes(true) ? enabled.indexOf(true) : reachable.indexOf(true);
 
     tabs.forEach((tab, index) => {
       set(tab, 'role', 'tab');
@@ -122,6 +128,17 @@ export class InsTabs extends HTMLElement {
       if (panel.hidden !== !front) panel.hidden = !front;
     });
   }
+
+  /**
+   * An unavailable tab that opens a dialog or sends a form would still be obeyed, so its click is cancelled. Only a custom
+   * command goes out: `#onCommand` refuses `--select`, and the app any other.
+   */
+  #onClick = (event: Event) => {
+    const tab = (event.target as Element).closest('button');
+    if (tab?.parentElement !== this || tab.getAttribute('aria-disabled') !== 'true') return;
+    const sends = tab.commandForElement && tab.getAttribute('command')?.startsWith('--');
+    if (!sends || (tab.form && tab.type !== 'button')) event.preventDefault();
+  };
 
   #onCommand = (event: Event) => {
     const { command, source } = event as CommandEvent;
@@ -151,12 +168,13 @@ export class InsTabs extends HTMLElement {
     const tabs = this.#tabs;
     const current = tabs.indexOf(event.target as HTMLButtonElement);
     if (current < 0) return;
-    const next = nextIndex(event.key, current, tabs.map(isEnabled), this.matches(':dir(rtl)'));
+    const next = nextIndex(event.key, current, tabs.map(isReachable), this.matches(':dir(rtl)'));
     if (next < 0) return;
     event.preventDefault();
     tabs[next].focus();
-    // A click sends the tab's command, so the keyboard's choice goes through the app like any other.
-    tabs[next].click();
+    // A click sends the tab's command, so the keyboard's choice goes through the app like any other. A tab that cannot be
+    // chosen is not clicked: an app that owns the state would hear a choice nobody made.
+    if (isEnabled(tabs[next])) tabs[next].click();
   };
 }
 

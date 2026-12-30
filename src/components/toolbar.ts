@@ -13,9 +13,10 @@
  * Attributes in: `aria-pressed` on a toggle button says whether it is pressed;
  * `aria-expanded` on a disclosure button whether what it names is shown, and
  * the element keeps that element's `hidden` in step, or, for a popover, shows
- * and hides it, and hears the platform close it (Escape, a click outside); `disabled`,
- * `hidden` or `aria-disabled="true"` takes a button out of the walk; `aria-orientation=
- * "vertical"` on the element turns the walk to Up and Down.
+ * and hides it, and hears the platform close it (Escape, a click outside);
+ * `disabled` or `hidden` takes a button out of the walk; `aria-disabled="true"`
+ * leaves it there, and refuses the press; `aria-orientation="vertical"` on the
+ * element turns the walk to Up and Down.
  *
  * Commands out: each toggle button sends `--press` to the element, each
  * disclosure button `--expand`, unless it names another command, or another
@@ -54,18 +55,19 @@ function aim(button: Element, id: string) {
   aimed.set(button, id);
 }
 
-/** Whether a button can hold the tab stop. One with `aria-disabled` can: it keeps the focus it has. */
+/** Whether the arrows and the tab stop reach a button. One with `aria-disabled` is reached, so that it can be read, and refuses. */
 const isReachable = (button: HTMLButtonElement) => !button.disabled && !button.hidden;
 const isEnabled = (button: HTMLButtonElement) => isReachable(button) && button.getAttribute('aria-disabled') !== 'true';
 
 export class InsToolbar extends HTMLElement {
   #observer = new MutationObserver(() => this.#sync());
-  /** The button that holds the tab stop: the last one focused, or the first enabled, or the first that can be reached. */
+  /** The button that holds the tab stop: the last one focused, or the first that can be reached. */
   #stop: HTMLButtonElement | null = null;
 
   connectedCallback() {
     if (!this.id) this.id = `ins-toolbar-${++count}`;
     this.addEventListener('command', this.#onCommand);
+    this.addEventListener('click', this.#onClick, true);
     this.addEventListener('keydown', this.#onKeydown);
     this.addEventListener('focusin', this.#onFocusin);
     this.#observer.observe(this, {
@@ -82,6 +84,7 @@ export class InsToolbar extends HTMLElement {
 
   disconnectedCallback() {
     this.removeEventListener('command', this.#onCommand);
+    this.removeEventListener('click', this.#onClick, true);
     this.removeEventListener('keydown', this.#onKeydown);
     this.removeEventListener('focusin', this.#onFocusin);
     this.#observer.disconnect();
@@ -96,7 +99,7 @@ export class InsToolbar extends HTMLElement {
     set(this, 'role', 'toolbar');
     const buttons = this.#buttons;
     if (!this.#stop || !buttons.includes(this.#stop) || !isReachable(this.#stop)) {
-      this.#stop = buttons.find(isEnabled) ?? buttons.find(isReachable) ?? null;
+      this.#stop = buttons.find(isReachable) ?? null;
     }
     for (const button of buttons) {
       const kind = this.#kindOf(button);
@@ -159,6 +162,17 @@ export class InsToolbar extends HTMLElement {
     return id ? (this.getRootNode() as Document | ShadowRoot).getElementById(id) : null;
   }
 
+  /**
+   * An unavailable button that opens a dialog or sends a form would still be obeyed, so its click is cancelled. Only a custom
+   * command goes out: `#onCommand` refuses `--press` and `--expand`, and the app any other.
+   */
+  #onClick = (event: Event) => {
+    const button = (event.target as Element).closest('button');
+    if (button?.parentElement !== this || button.getAttribute('aria-disabled') !== 'true') return;
+    const sends = button.commandForElement && button.getAttribute('command')?.startsWith('--');
+    if (!sends || (button.form && button.type !== 'button')) event.preventDefault();
+  };
+
   #onCommand = (event: Event) => {
     const { command, source } = event as CommandEvent;
     if (event.defaultPrevented) return;
@@ -175,7 +189,7 @@ export class InsToolbar extends HTMLElement {
     const current = buttons.indexOf(event.target as HTMLButtonElement);
     if (current < 0) return;
     const vertical = this.getAttribute('aria-orientation') === 'vertical';
-    const next = nextIndex(event.key, current, buttons.map(isEnabled), this.matches(':dir(rtl)'), vertical);
+    const next = nextIndex(event.key, current, buttons.map(isReachable), this.matches(':dir(rtl)'), vertical);
     if (next < 0) return;
     event.preventDefault();
     buttons[next].focus();

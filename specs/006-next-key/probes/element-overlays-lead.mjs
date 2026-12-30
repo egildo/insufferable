@@ -297,7 +297,7 @@ if (want('tooltip')) await probe('tooltip, forced colours', async (t) => {
   await cases(t)('an edge', { html: `<p style="padding:3rem">${hinted()}</p>`, names: ['tooltip'], was: '0px', is: '1px', run: async () => { await page.hover('#b'); await wait(page, 700); return page.evaluate(() => getComputedStyle(document.getElementById('t')).borderBlockStartWidth) } })
 }, { engines: ['chromium', 'firefox'], forcedColors: 'active' })
 
-// ---- the item and the button that are not available: waits on the author ----
+// ---- the item and the button that are not available ----
 if (want('reach')) await probe('reach', async (t) => {
   const { page } = t
   const it = cases(t, reached)
@@ -314,4 +314,15 @@ if (want('reach')) await probe('reach', async (t) => {
     await wait(page); const got = await page.evaluate(() => [d.open, m.matches(':popover-open'), heard]); return got[0] ? got : [...got, await focused(page)]
   } })
   await it('the reason is not in the item\'s faint colour', { html: items, names: ['menu'], was: true, is: false, run: async () => { await page.focus('#o'); await press(page, 'ArrowDown'); return page.evaluate(() => getComputedStyle(document.querySelector('#no small')).color === getComputedStyle(no).color) } })
+  if (!built) return // what follows came after the patches
+  const log = `<script>window.heard = []; document.addEventListener('command', (e) => heard.push(e.command), true); document.addEventListener('submit', (e) => { e.preventDefault(); heard.push('submit') }, true)</script>`
+  for (const [what, button, sent] of [
+    ['a button that closes the toolbar itself', 'type="button" commandfor="bar" command="hide-popover"', []],
+    ['a toggle written to send the form', 'type="submit" aria-pressed="false"', []],
+    ["the app's command to another target", 'type="button" commandfor="a" command="--x"', ['--x']],
+    ["control: the app's own command to the toolbar", 'type="button" commandfor="bar" command="--undo"', ['--undo']],
+  ]) await it(`unavailable, ${what}: sent, toolbar still open`, { html: `<form><insufferable-toolbar id="bar" popover aria-label="x"><button type="button" id="a">A</button><button id="b" ${off} ${button}>B</button></insufferable-toolbar></form>${log}`, names: ['toolbar'], is: [sent, true], run: async () => { await page.evaluate(() => bar.showPopover()); await page.focus('#a'); await press(page, 'ArrowRight', 'Enter'); return page.evaluate(() => [heard, bar.matches(':popover-open')]) } })
+  for (const [host, open, close] of [['toolbar', '<insufferable-toolbar id="host">', '</insufferable-toolbar>'], ['menu', '<insufferable-menu id="host" popover="manual">', '</insufferable-menu>']]) for (const [what, command, sent] of [["the app's command", '--x', ['--x']], ['a dialog', 'show-modal', []]])
+    await it(`unavailable, in a ${host}, ${what} to another target: sent, dialog open`, { html: `${open}<button type="button" id="b" ${off} commandfor="d" command="${command}">B</button>${close}<dialog id="d"></dialog>${log}`, names: [host], is: [sent, false], run: async () => { await page.evaluate(() => { if (host.popover) host.showPopover() }); await wait(page); await page.focus('#b'); await press(page, 'Enter'); return page.evaluate(() => [heard, d.open]) } })
+  for (const how of ['Enter', 'Space', 'ArrowDown', 'ArrowUp', 'click']) await it(`a menu's own button, unavailable, by ${how}: open, page scrolled`, { html: `${opener().replace('id=', `${off} id=`)}<insufferable-menu id="m" popover><button type="button">Cut</button></insufferable-menu><div style="block-size: 3000px"></div>`, names: ['menu'], is: [false, 0], run: async () => { await page.focus('#o'); if (how === 'click') await page.click('#o', { force: true }); else await press(page, how); await wait(page); return page.evaluate(() => [m.matches(':popover-open'), scrollY]) } })
 })

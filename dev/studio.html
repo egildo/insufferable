@@ -261,7 +261,7 @@
   // The app, listening at the shadow root, since a command does not leave it: one pane per side, the scheme, and the conflict's two answers.
   root.addEventListener('command', (event) => {
     if (event.command === '--expand' && event.target.matches('insufferable-toolbar.dock')) {
-      if (event.source.getAttribute('aria-expanded') === 'true') return;
+      if (event.source.matches('[aria-expanded="true"], [aria-disabled="true"]')) return;
       for (const other of event.target.querySelectorAll('button[aria-expanded="true"]')) other.setAttribute('aria-expanded', 'false');
     }
     if (event.command === '--close') {

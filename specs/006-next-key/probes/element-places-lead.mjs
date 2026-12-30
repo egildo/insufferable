@@ -1,13 +1,13 @@
 // The plans of elements/places.md, each as one failing case, its repair and a control.
 //   node probes/element-places-lead.mjs            tries the proposal: the rules of the sketches, and a patched copy of tabs.js
 //   BUILT=1 node probes/element-places-lead.mjs    tries the kit as built: it FAILS until the plans are built, and is the worker's exit
-//   REACH=1 (with either)                          adds a plan that waits for the author: the arrows reach an aria-disabled tab
-//   PAPER=1 (with BUILT)                           adds the other: a closed fold opens on paper. The proposal always tries it
+//   REACH=1                                        with the proposal, adds the arrows reaching an aria-disabled tab, which BUILT=1 always tries
+//   PAPER=1 (with BUILT)                           adds a closed fold that opens on paper. The proposal always tries it
 import { readFileSync } from 'node:fs'
 import { probe } from './browser.mjs'
 import { contrast } from '../../../src/color.ts'
 
-const built = Boolean(process.env.BUILT), reach = Boolean(process.env.REACH), paper = !built || Boolean(process.env.PAPER)
+const built = Boolean(process.env.BUILT), reach = built || Boolean(process.env.REACH), paper = !built || Boolean(process.env.PAPER)
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const proposed = (name) => built ? '' : /<style id="proposed">[\s\S]*?<\/style>/.exec(read(`../sketches/${name}.html`))[0]
 const page_ = (name, html) => `${proposed(name)}<div class="after">${html}</div>`
@@ -157,6 +157,20 @@ await probe('tabs', async ({ page, blank, engine, expect, see }) => {
     await page.keyboard.press('ArrowRight'); expect('and the arrows go on', (await state()).selected, 'C')
     await open(three({ B: 'disabled' })); await focus('A'); await page.keyboard.press('ArrowRight'); expect('control: disabled is passed over', (await state()).focus, 'C')
     await open(three({ A: 'aria-disabled="true" aria-selected="true"' })); expect('the stop stays on a selected tab that is unavailable', await page.evaluate(() => [...document.querySelectorAll('[role=tab]')].map((t) => t.tabIndex)), [0, -1, -1])
+  }
+  if (built) {
+    const off = 'aria-disabled="true"', did = () => page.evaluate(() => [d.open, submits, sent.splice(0).join()])
+    for (const [what, b, answer] of [
+      ['one that opens a dialog', 'type="button" commandfor="d" command="show-modal"', [false, 0, '']],
+      ['one that sends the form', 'type="submit"', [false, 0, '']],
+      ["one with the app's command to another target", 'type="button" commandfor="p-A" command="--x"', [false, 0, 'B']],
+      ["control: the app's command to the strip goes out", 'type="button" command="--x"', [false, 0, 'B']],
+    ]) { await open(`<form>${three({ B: `${off} ${b}` })}</form><dialog id="d"></dialog>`); await focus('A'); await page.keyboard.press('ArrowRight'); await page.keyboard.press('Enter'); await page.waitForTimeout(50); expect(`unavailable, ${what}: dialog, form, command`, await did(), answer) }
+    await open(`<insufferable-tabs id="s" popover="manual" aria-label="s">${tab('A')}${tab('B', `${off} commandfor="s" command="hide-popover"`)}</insufferable-tabs>${panels('A', 'B')}`); await page.evaluate(() => s.showPopover()); await focus('B'); await page.keyboard.press('Enter')
+    expect('unavailable, one that closes the strip itself: still open', await page.evaluate(() => s.matches(':popover-open')), true)
+    await open(three({ B: off, C: 'aria-selected="true"' })); await focus('C'); await page.keyboard.press('ArrowLeft'); const stops = [(await state()).focus]
+    for (let i = 0; i < 2; i++) { await page.keyboard.press(engine === 'webkit' ? 'Alt+Tab' : 'Tab'); stops.push((await state()).focus) }
+    expect('Tab from an unavailable tab: the selected one, then its panel', stops, ['B', 'C', 'C pan'])
   }
   see('engine', engine)
 }, { viewport: { width: 700, height: 700 } })

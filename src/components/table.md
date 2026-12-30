@@ -101,7 +101,7 @@ With `grid`, also:
 
 ## Sends
 
-`--sort`, from a column's sort button, to the element, on a click, Enter or Space. The command is the platform's, sent by the button's `commandfor` and `command`, so an app hears it with one `command` listener at its root and cancels it to own the order. The element sends nothing when a box is checked: the checkboxes' own `change` is the platform's, and the app reads which are checked. Moving in a grid sends nothing either: moving is not choosing.
+`--sort`, from a column's sort button, to the element, on a click, Enter or Space. The command is the platform's, sent by the button's `commandfor` and `command`, so an app hears it with one `command` listener at its root and cancels it to own the order. A button with `aria-disabled="true"` still sends it, and the default refuses. The element sends nothing when a box is checked: the checkboxes' own `change` is the platform's, and the app reads which are checked. Moving in a grid sends nothing either: moving is not choosing.
 
 ## Default
 

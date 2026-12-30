@@ -79,6 +79,11 @@ insufferable-menu > button[aria-haspopup] > insufferable-icon:last-child:dir(rtl
   scale: -1 1;
 }
 
+/* The reason beside an item that is not available is there to be read, and the item's words may stay faint. */
+insufferable-menu > button:is(:disabled, [aria-disabled='true']) > small {
+  @apply --ins-menu-item-reason;
+}
+
 insufferable-menu > hr {
   margin-inline: 0;
   @apply --ins-menu-separator;
