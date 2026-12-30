@@ -31,9 +31,8 @@
  */
 
 import { commands } from '../commands.ts';
+import { freeId } from '../elements.ts';
 import { nextIndex, notOurs } from '../keys.ts';
-
-let count = 0;
 
 /** Sets an attribute only when it differs, so the observer does not hear the element's own writes twice. */
 function set(element: Element, name: string, value: string) {
@@ -65,7 +64,7 @@ export class InsToolbar extends HTMLElement {
   #stop: HTMLButtonElement | null = null;
 
   connectedCallback() {
-    if (!this.id) this.id = `ins-toolbar-${++count}`;
+    if (!this.id) this.id = freeId(this, 'ins-toolbar');
     this.addEventListener('command', this.#onCommand);
     this.addEventListener('click', this.#onClick, true);
     this.addEventListener('keydown', this.#onKeydown);

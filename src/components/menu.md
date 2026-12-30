@@ -22,7 +22,7 @@ Its page is [`dev/menu.html`](../../dev/menu.html), which links back here.
 ## Writes
 
 - **On itself:** `role="menu"`; an `id`, `ins-menu-` and a number, when it has none; and `aria-labelledby`, naming its opening button, so the menu takes the button's name. Where several buttons open one menu, it is named by the one that did. Opened from something that does not name it in `commandfor`, a row at the pointer, it keeps the name the app gave, if no button names it.
-- **On its opening button,** the one that opened it, or, before that, the first in its tree whose `commandfor` names the menu: an `id`, the menu's id and `-opener`, with a number if that is taken, when it has none.
+- **On its opening button,** the one that opened it, or, before that, the first in its tree whose `commandfor` names the menu: an `id`, the menu's id, `-opener-` and a number, when it has none.
 - **On each item,** a button that is its direct child: `role="menuitem"` and `tabindex="-1"`, which takes the items out of the page's tab order.
 - **Its open state,** through the platform: `showPopover()`, with the opening button as its source, when Down or Up opens it; `hidePopover()` when Tab leaves it, when an item is chosen, and when focus lands outside it.
 - **Focus,** on what opened it, just before it opens, when the focus is nowhere or around it, since WebKit does not focus a pressed button and would have nowhere to go back to (focus in a field, or anywhere else, stays the place to go back to); then on its first item that can be reached, or its last when Up opened it.
@@ -99,9 +99,9 @@ The pairs it forms, in light and in dark, as measured on the hex values of the b
 | `text.1` on `sunk`, under the pointer | 4.5 | 14.88 | 16.54 | gated |
 | `text.1` on `fillDeep`, held down | 4.5 | 13.17 | 8.85 | gated |
 | `text.2` on `raised`, the reason beside an unavailable item | 4.5 | 5.05 | 5.34 | gated |
-| `accent` on `raised`, the focus ring | 3 | 5.24 | 4.61 | gated |
-| `accent` on `sunk`, the focus ring under the pointer | 3 | 4.53 | 6.46 | gated |
-| `accent` on `fillDeep`, the focus ring held down | 3 | 4.01 | 3.46 | gated |
+| `accent` on `raised`, the focus ring | 3 | 7.83 | 6.64 | gated, at 4.5 |
+| `accent` on `sunk`, the focus ring under the pointer | 3 | 6.77 | 9.30 | gated |
+| `accent` on `fillDeep`, the focus ring held down | 3 | 5.99 | 4.98 | gated |
 
 Under the pointer the sunk ground is 1.16:1 against the menu in light and 1.40:1 in dark; held down, the deep fill is 1.31:1 and 1.33:1 against the menu, and 1.13:1 and 1.87:1 against the sunk ground, darker in light and lighter in dark. Grounds that faint are why a focused item draws the ring and not a ground. The menu's edge, `line` on `surface`, is 1.28:1 in light and 1.68:1 in dark and owes nothing: the raised surface and the shadow set it apart. The separator, `line` on `raised`, is 1.31:1 in light and 1.33:1 in dark and owes nothing either, since the items say what they are without it; neither pair is gated. It is the divider's hairline, faint by design, and parts the groups by its room as much as by its line. The disabled text owes nothing: WCAG exempts an inactive control.
 

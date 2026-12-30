@@ -148,7 +148,7 @@ insufferable/
 │   ├── commands.ts                  the command vocabulary
 │   ├── keys.ts                      the keyboard rules, as pure functions
 │   ├── icons.ts                     the shipped icons, by Tabler's names
-│   ├── elements.ts                  the elements, by name, and the rename under an app's prefix
+│   ├── elements.ts                  the elements, by name, the rename under an app's prefix, and a free id
 │   ├── dates.ts                     the calendar's arithmetic, as pure functions
 │   ├── color.ts                     OKLCH to hex, contrast, and the pairs of roles the theme owes a ratio
 │   ├── base.css                     the page's text, in the house fonts

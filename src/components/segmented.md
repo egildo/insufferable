@@ -65,8 +65,8 @@ The pairs it forms, in light and in dark, measured with `contrast` from `src/col
 | `text.1` on `fillDeep`, held down | 4.5 | 13.17 | 8.85 | gated |
 | `lineStrong` on `surface`, the group's edge | 3 | 3.49 | 4.84 | gated |
 | `onAccent` on `accent`, checked | 4.5 | 7.89 | 8.37 | gated |
-| `onAccent` on `accentStrong`, checked under the pointer | 4.5 | 10.71 | 10.80 | not gated |
-| `onAccent` on `accentDeep`, checked and held down | 4.5 | 13.67 | 13.41 | not gated |
+| `onAccent` on `accentStrong`, checked under the pointer | 4.5 | 10.71 | 10.80 | gated |
+| `onAccent` on `accentDeep`, checked and held down | 4.5 | 13.67 | 13.41 | gated |
 | `accent` on `surface`, the focus ring | 3 | 7.70 | 8.37 | gated, at 4.5 |
 
 The disabled text owes nothing: WCAG exempts an inactive control.

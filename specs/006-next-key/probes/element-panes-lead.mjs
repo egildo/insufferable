@@ -158,6 +158,15 @@ await group('splitter', async ({ page, blank, see, expect, engine }) => {
   }
   const before = await value(); await page.keyboard.press('ArrowLeft')
   expect('control: Left alone moves it by 5', before - await value(), 5)
+  // An app may watch `hidden` in the shell and give the splitters their values back in reply, as Tabularius does. Told of a write that changes nothing, it would never rest.
+  const told = await page.evaluate(async () => {
+    const bars = [...document.querySelectorAll('insufferable-splitter')], rest = () => new Promise((done) => setTimeout(done, 100))
+    let times = 0; const watch = new MutationObserver(() => { if (++times > 99) return watch.disconnect(); for (const bar of bars) bar.value = bar.value })
+    watch.observe(document.querySelector('insufferable-shell'), { subtree: true, attributeFilter: ['hidden'] })
+    left.hidden = true; await rest(); const shut = [times, bars[0].hidden]
+    times = 0; left.hidden = false; await rest(); watch.disconnect(); return [shut, [times, bars[0].hidden]]
+  })
+  expect('an app that watches `hidden` and writes the values back is told once', told, [[1, true], [1, false]])
   if (engine === 'chromium') {
     await page.emulateMedia({ forcedColors: 'active' }); await page.evaluate(() => document.activeElement.blur()); await page.mouse.move(1000, 300)
     const shot = async () => { const b = await page.locator(bar).boundingBox(); return (await page.screenshot({ clip: b })).toString('base64') }

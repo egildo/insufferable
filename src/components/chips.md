@@ -61,7 +61,7 @@ The chips in a row that wraps, `space.1` (5 px) apart, with no bullets and no ma
 ## States
 
 - **Under the pointer** (`:hover`), the remove button shows the deep fill, `color.fillDeep`, under its icon, and the icon takes the primary text, `color.text.1`.
-- **Held down** (`:active`), the circle keeps the deep fill, `color.fillDeep`, the ground a neutral control takes when pressed, so it looks as it does under the pointer. It does not take the strong line's grey, `color.lineStrong`: that is an edge, and on it the focus ring of a button pressed from the keyboard fell to 1.47:1 in light and 1.20:1 in dark.
+- **Held down** (`:active`), the circle keeps the deep fill, `color.fillDeep`, the ground a neutral control takes when pressed, so it looks as it does under the pointer. It does not take the strong line's grey, `color.lineStrong`: that is an edge, and on it the focus ring of a button pressed from the keyboard would fall to 2.20:1 in light and 1.73:1 in dark.
 
 ## Keyboard
 

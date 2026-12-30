@@ -22,9 +22,8 @@
  */
 
 import { commands } from '../commands.ts';
+import { freeId } from '../elements.ts';
 import { nextIndex, notOurs } from '../keys.ts';
-
-let count = 0;
 
 /** Sets an attribute only when it differs, so the observer does not hear the element's own writes twice. */
 function set(element: Element, name: string, value: string) {
@@ -54,7 +53,7 @@ export class InsTabs extends HTMLElement {
   #observer = new MutationObserver(() => this.#sync());
 
   connectedCallback() {
-    if (!this.id) this.id = `ins-tabs-${++count}`;
+    if (!this.id) this.id = freeId(this, 'ins-tabs');
     this.addEventListener('command', this.#onCommand);
     this.addEventListener('click', this.#onClick, true);
     this.addEventListener('keydown', this.#onKeydown);
@@ -86,13 +85,6 @@ export class InsTabs extends HTMLElement {
     return id ? (this.getRootNode() as Document | ShadowRoot).getElementById(id) : null;
   }
 
-  /** A name for a tab that has none: its place, or the next number that nothing in the tree has taken. */
-  #freeId(from: number) {
-    const root = this.getRootNode() as Document | ShadowRoot;
-    while (root.getElementById(`${this.id}-tab-${from}`)) from++;
-    return `${this.id}-tab-${from}`;
-  }
-
   /** Writes roles, wiring, the tab stop and the panels from `aria-selected`. */
   #sync() {
     set(this, 'role', 'tablist');
@@ -118,7 +110,7 @@ export class InsTabs extends HTMLElement {
 
       const panel = this.#panelOf(tab);
       if (!panel) return;
-      if (!tab.id) tab.id = this.#freeId(index);
+      if (!tab.id) tab.id = freeId(tab, `${this.id}-tab`);
       set(panel, 'role', 'tabpanel');
       // Two tabs may name one panel: it shows for either, and is named by the one in front.
       const front = selected >= 0 && panel === this.#panelOf(tabs[selected]);

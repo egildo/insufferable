@@ -25,9 +25,8 @@
  * Light DOM: the opening button finds the menu by id in the same tree.
  */
 
+import { freeId } from '../elements.ts';
 import { nextIndex, notOurs } from '../keys.ts';
-
-let count = 0;
 
 /** Sets an attribute only when it differs, so the observer does not hear the element's own writes twice. */
 function set(element: Element, name: string, value: string) {
@@ -49,7 +48,7 @@ export class InsMenu extends HTMLElement {
   #held = false;
 
   connectedCallback() {
-    if (!this.id) this.id = `ins-menu-${++count}`;
+    if (!this.id) this.id = freeId(this, 'ins-menu');
     this.#root = this.getRootNode() as Document | ShadowRoot;
     this.addEventListener('beforetoggle', this.#onBeforetoggle);
     this.addEventListener('toggle', this.#onToggle);
@@ -122,12 +121,7 @@ export class InsMenu extends HTMLElement {
     set(this, 'role', 'menu');
     const opener = this.#opener;
     if (opener) {
-      if (!opener.id) {
-        const id = `${this.id}-opener`;
-        let free = id;
-        for (let n = 2; this.#root.getElementById(free); n++) free = `${id}-${n}`;
-        opener.id = free;
-      }
+      if (!opener.id) opener.id = freeId(opener, `${this.id}-opener`);
       set(this, 'aria-labelledby', opener.id);
     }
     for (const item of this.#items) {

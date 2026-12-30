@@ -43,9 +43,8 @@
  * Light DOM, as every element.
  */
 
+import { freeId } from '../elements.ts';
 import { comboboxAction, matches, notOurs } from '../keys.ts';
-
-let count = 0;
 
 /** Sets an attribute only when it differs, so the observer does not hear the element's own writes twice. */
 function set(element: Element, name: string, value: string) {
@@ -61,7 +60,6 @@ interface Choice {
 }
 
 export class InsCombobox extends HTMLElement {
-  #id = `ins-combobox-${++count}`;
   #observer = new MutationObserver((records) => {
     // The element's own list and status are not news.
     if (records.every((record) => record.target === this.#list || this.#list.contains(record.target) || record.target === this.#status)) return;
@@ -83,7 +81,7 @@ export class InsCombobox extends HTMLElement {
   #writing = false;
 
   connectedCallback() {
-    this.#list.id = `${this.#id}-list`;
+    if (!this.#list.id) this.#list.id = freeId(this, 'ins-combobox-list');
     set(this.#list, 'role', 'listbox');
     this.#list.setAttribute('popover', 'manual');
     set(this.#status, 'role', 'status');
@@ -188,10 +186,10 @@ export class InsCombobox extends HTMLElement {
     this.#shown = this.#unfiltered ? texts.map((_, index) => index) : matches(input.value, texts);
     this.#active = -1;
     this.#list.replaceChildren(
-      ...this.#shown.map((index, position) => {
+      ...this.#shown.map((index) => {
         const choice = this.#choices[index];
         const item = document.createElement('li');
-        item.id = `${this.#id}-option-${position}`;
+        item.id = freeId(this, 'ins-combobox-option');
         item.setAttribute('role', 'option');
         item.textContent = choice.text;
         if (choice.disabled) item.setAttribute('aria-disabled', 'true');

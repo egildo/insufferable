@@ -24,9 +24,8 @@
  */
 
 import { commands } from '../commands.ts';
+import { freeId } from '../elements.ts';
 import { notOurs, treeAction, typeAhead } from '../keys.ts';
-
-let count = 0;
 
 /** Sets an attribute only when it differs, so the observer does not hear the element's own writes twice. */
 function set(element: Element, name: string, value: string) {
@@ -42,7 +41,7 @@ export class InsTree extends HTMLElement {
   #typedAt = 0;
 
   connectedCallback() {
-    if (!this.id) this.id = `ins-tree-${++count}`;
+    if (!this.id) this.id = freeId(this, 'ins-tree');
     this.addEventListener('keydown', this.#onKeydown);
     this.addEventListener('click', this.#onClick);
     this.addEventListener('focusin', this.#onFocusin);
@@ -71,13 +70,6 @@ export class InsTree extends HTMLElement {
     return this.#nodes.filter((node) => !node.closest('li[hidden]') && !node.parentElement?.closest('li[aria-expanded="false"]'));
   }
 
-  /** A name for a row that nothing else has, from its place on: a number alone is taken again by the next row put there. */
-  #freeId(from: number) {
-    const root = this.getRootNode() as Document | ShadowRoot;
-    while (root.getElementById(`${this.id}-row-${from}`)) from++;
-    return `${this.id}-row-${from}`;
-  }
-
   /** Writes roles, wiring and the tab stop from `aria-expanded` and `aria-selected`. */
   #sync() {
     set(this, 'role', 'tree');
@@ -90,7 +82,7 @@ export class InsTree extends HTMLElement {
       if (!node.hasAttribute('aria-selected')) node.setAttribute('aria-selected', 'false');
       const row = rowOf(node);
       if (row) {
-        if (!row.id) row.id = this.#freeId(index);
+        if (!row.id) row.id = freeId(row, `${this.id}-row`);
         set(node, 'aria-labelledby', row.id);
       }
       const group = groupOf(node);

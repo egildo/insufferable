@@ -68,7 +68,7 @@ The pairs it forms, in light and in dark, measured with `contrast` from `src/col
 | `text.1` on `accentTint`, chosen, the list without focus | 4.5 | 16.35 | 14.20 | gated |
 | `accent` on `accentTint`, the bar on a chosen option | 3 | 7.44 | 7.99 | gated, at 4.5 |
 | `onAccent` on `accent`, chosen, the list with focus | 4.5 | 7.89 | 8.37 | gated |
-| `onAccent` on `accentStrong`, chosen under the pointer | 4.5 | 10.71 | 10.80 | not gated |
+| `onAccent` on `accentStrong`, chosen under the pointer | 4.5 | 10.71 | 10.80 | gated |
 | `accent` on `surface`, the ring on an option | 3 | 7.70 | 8.37 | gated, at 4.5 |
 | `onAccent` on `accent`, the ring on a chosen option | 3 | 7.89 | 8.37 | gated, at 4.5 |
 

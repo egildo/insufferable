@@ -47,6 +47,8 @@ Why never a state class: a class that says `.selected` beside an attribute that 
 
 **`data-*` is the app's.** The kit reads no data attribute and writes none, so an app may hang anything there: an id, a kind of its own, a hook for its own script.
 
+**An `id` you count on is yours to write.** Where an element needs an `id` and finds none it makes one up, for itself, a tab, a tree's row or the button that opens a menu, and those can change from one load to the next. So write one on what you look up, and on an element in a piece of the page that you save and put back. Write it in the markup: one written after the element's script has run can leave its buttons pointing at the old name. What an element draws itself, as a calendar's heading or a combobox's options, keeps no `id` of yours: find it inside the element.
+
 **What the element writes, and what the app writes.** Every custom element in the kit writes the attributes that are consequences: `role`, `commandfor`, the roving `tabindex`, `aria-labelledby`, `hidden` on the panel that is not selected. A `commandfor` the app wrote stands: a button the app points elsewhere keeps its target. The app writes the attributes that are choices: which tab is selected, which node is open, which button is pressed. The element watches those with a `MutationObserver` and follows. The line between the two is the line between what the platform could derive and what only the app knows.
 
 ## 4. Hearing the elements
@@ -165,8 +167,8 @@ Sooner or later an app needs an element the kit has not got. Write it the same w
 // quince-listbox.ts: a single-select listbox whose options hold more than text.
 // Delete it when the customizable select can hold an avatar in an option.
 import { nextIndex, notOurs } from './keys.js'; // beside your stylesheet, or 'insufferable/keys.js'
+import { freeId } from './elements.js';
 
-let count = 0;
 const set = (element: Element, name: string, value: string) => {
   if (element.getAttribute(name) !== value) element.setAttribute(name, value);
 };
@@ -176,7 +178,7 @@ export class QuinceListbox extends HTMLElement {
   #observer = new MutationObserver(() => this.#sync());
 
   connectedCallback() {
-    if (!this.id) this.id = `quince-listbox-${++count}`;
+    if (!this.id) this.id = freeId(this, 'quince-listbox');
     this.addEventListener('command', this.#onCommand);
     this.addEventListener('click', this.#onClick);
     this.addEventListener('keydown', this.#onKeydown);
@@ -354,7 +356,7 @@ Written plainly, so that the next person does not have to rediscover the reasons
 - **A store, a signal, a context.** The attributes are the state. An element that kept a copy would have two.
 - **Words.** Section 8.
 - **A fallback kept past its day.** The tooltip's is dated by the feature it waits for, and goes when the feature lands everywhere.
-- **A design system's habit as a reference.** Many systems draw a pressed icon button as a wash. The wash is 1.16:1 against the page, under the 3:1 a state's mark wants, so the kit draws it in the accent and says why in the element's section. When a habit and a measurement disagree, the measurement is kept.
+- **A design system's habit as a reference.** Many systems draw a pressed icon button as a wash. The wash is 1.06:1 against the page in light and 1.26:1 in dark, under the 3:1 a state's mark wants, so the kit draws it in the accent and says why in the element's section. When a habit and a measurement disagree, the measurement is kept.
 - **Renaming.** A prefix renames the elements, and only the elements. Custom properties, token paths, commands and classes keep their names, so that two apps built from the kit, and the kit's own FigCraft files, speak one vocabulary.
 
 What is not refused, only not built yet, is listed under "Not built" in each element's document: under a heading of that name in a basic element's, which a test holds, and in a "Not built" list in the others'. What the kit as a whole has not built is in [guide.md](./guide.md#not-yet).

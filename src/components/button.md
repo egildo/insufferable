@@ -89,11 +89,11 @@ The pairs it forms, in light and in dark, as measured on the hex values of the b
 | `onInk` on `inkStrong`, the solid button under the pointer | 4.5 | 10.07 | 11.05 | gated |
 | `ink` on `surface`, the solid button's boundary | 3 | 16.92 | 14.88 | gated |
 | `onAccent` on `accent`, pressed | 4.5 | 7.89 | 8.37 | gated |
-| `onAccent` on `accentStrong`, pressed, under the pointer | 4.5 | 10.71 | 10.80 | not gated |
-| `onAccent` on `accentDeep`, pressed, held down | 4.5 | 13.67 | 13.41 | not gated |
-| `text.1` on `surface`, the busy ring's arc | 3 | 16.92 | 14.88 | gated |
-| `onInk` on `ink`, the solid button's busy arc | 3 | 16.92 | 14.88 | gated |
-| `onAccent` on `accent`, a pressed toggle's busy arc | 3 | 7.89 | 8.37 | gated |
+| `onAccent` on `accentStrong`, pressed, under the pointer | 4.5 | 10.71 | 10.80 | gated |
+| `onAccent` on `accentDeep`, pressed, held down | 4.5 | 13.67 | 13.41 | gated |
+| `text.1` on `surface`, the busy ring's arc | 3 | 16.92 | 14.88 | gated, at 4.5 |
+| `onInk` on `ink`, the solid button's busy arc | 3 | 16.92 | 14.88 | gated, at 4.5 |
+| `onAccent` on `accent`, a pressed toggle's busy arc | 3 | 7.89 | 8.37 | gated, at 4.5 |
 | `accent` on `surface`, the focus ring | 3 | 7.70 | 8.37 | gated, at 4.5 |
 
 The disabled text owes nothing: WCAG exempts an inactive control.

@@ -30,9 +30,8 @@
  */
 
 import { commands } from '../commands.ts';
+import { freeId } from '../elements.ts';
 import { gridMove } from '../keys.ts';
-
-let count = 0;
 
 /** Sets an attribute only when it differs, so the observer does not hear the element's own writes twice. */
 function set(element: Element, name: string, value: string) {
@@ -84,7 +83,7 @@ export class InsTable extends HTMLElement {
   #recount = () => { setTimeout(() => this.#sync()); };
 
   connectedCallback() {
-    if (!this.id) this.id = `ins-table-${++count}`;
+    if (!this.id) this.id = freeId(this, 'ins-table');
     this.#root = this.getRootNode();
     // A Reset, and Chromium's Back, change the boxes and send no `change`.
     this.#root.addEventListener('reset', this.#recount);

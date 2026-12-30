@@ -33,8 +33,8 @@
 
 import { commands } from '../commands.ts';
 import { addMonths, clamp, isDate, isMonth, lastDay, monthGrid, monthOf, moveDay, weekOrder, addDays } from '../dates.ts';
+import { freeId } from '../elements.ts';
 
-let count = 0;
 let warned = false;
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -66,9 +66,11 @@ export class InsCalendar extends HTMLElement {
 
   /** The date that has the tab stop: the one the person last reached. */
   #focus = '';
+  /** The heading's name, which the grid is named by: a free one, kept from month to month. */
+  #title = '';
 
   connectedCallback() {
-    if (!this.id) this.id = `ins-calendar-${++count}`;
+    if (!this.id) this.id = freeId(this, 'ins-calendar');
     this.addEventListener('command', this.#onCommand);
     this.addEventListener('keydown', this.#onKeydown);
     this.addEventListener('focusin', this.#onFocusin);
@@ -76,6 +78,8 @@ export class InsCalendar extends HTMLElement {
   }
 
   disconnectedCallback() {
+    // The next tree may have the name already.
+    this.#title = '';
     this.removeEventListener('command', this.#onCommand);
     this.removeEventListener('keydown', this.#onKeydown);
     this.removeEventListener('focusin', this.#onFocusin);
@@ -148,7 +152,8 @@ export class InsCalendar extends HTMLElement {
 
     const heading = document.createElement('header');
     const name = document.createElement('h2');
-    name.id = `${this.id}-title`;
+    this.#title ||= freeId(this, 'ins-calendar-title');
+    name.id = this.#title;
     name.setAttribute('aria-live', 'polite');
     name.textContent = title.format(at(`${month}-01`));
     heading.append(

@@ -65,7 +65,7 @@ await probe('place or view: the address', async ({ page: first, base, engine, se
       address: location.search + location.hash,
       selected,
       shown: [...document.querySelectorAll('section')].filter((s) => s.checkVisibility()).map((s) => s.id).join('+'),
-      focus: !a || a === document.body ? 'body' : `${a.localName} ${(a.id || a.textContent).slice(0, 20)}${a.getAttribute('tabindex') === '-1' ? ' (tabindex -1)' : ''}`,
+      focus: !a || a === document.body ? 'body' : `${a.localName} ${(a.getAttribute('role') === 'tab' ? a.textContent : a.id || a.textContent).slice(0, 20)}${a.getAttribute('tabindex') === '-1' ? ' (tabindex -1)' : ''}`,
       title: document.title,
     }
   })
@@ -96,7 +96,7 @@ await probe('place or view: the address', async ({ page: first, base, engine, se
     see(`${form} one Back`, back)
     if (form === '2') {
       expect('2: Back, selected and panel and address agree', [back.selected, back.shown, back.address], ['Ledger', 'ledger', '#panel=ledger'])
-      expect('2: Back, keyboard stays on the tab just left', back.focus, 'button ins-tabs-1-tab-2 (tabindex -1)')
+      expect('2: Back, keyboard stays on the tab just left', back.focus, 'button History (tabindex -1)')
       await page.keyboard.press(tab); see('2 then Tab', (await state(page)).focus)
       await page.getByRole('tab', { name: 'History' }).focus(); await page.keyboard.press('Shift+' + tab); see('2 or Shift+Tab', (await state(page)).focus)
       await page.getByRole('tab', { name: 'History' }).focus(); await page.keyboard.press('ArrowLeft'); await settle(page); see('2 or Left', await state(page))

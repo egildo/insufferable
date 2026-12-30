@@ -111,7 +111,8 @@ export class InsSplitter extends HTMLElement {
     const label = pane.getAttribute('aria-labelledby');
     if (label && !this.hasAttribute('aria-label')) set(this, 'aria-labelledby', label);
     // A pane that is hidden, or a popover over the others, has nothing beside it to size.
-    this.hidden = pane.hidden || pane.hasAttribute('popover');
+    // Written only when it differs: an app that watches `hidden` may set a value in reply, and would wake itself for ever.
+    this.toggleAttribute('hidden', pane.hasAttribute('hidden') || pane.hasAttribute('popover'));
     if (pane.hasAttribute('popover')) {
       // Over the others, the pane takes its own width; the value waits for it to come back to the row.
       pane.style.removeProperty('inline-size');
