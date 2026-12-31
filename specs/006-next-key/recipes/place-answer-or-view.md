@@ -120,7 +120,7 @@ The kit writes the roles, names each panel after its tab and hides the panel tha
 ```html
 <script type="module">
   const tabs = document.getElementById('order')
-  const usable = (tab) => !tab.disabled && tab.ariaDisabled !== 'true'
+  const usable = (tab) => !tab.hidden && !tab.disabled && tab.ariaDisabled !== 'true'
   const address = (tab) => `#order=${encodeURIComponent(tab.value)}`
   const follow = () => {
     const named = [...tabs.children].find((tab) => usable(tab) && location.hash === address(tab))
@@ -261,11 +261,8 @@ The engines were Playwright's Chromium 153, Firefox 155 and WebKit 26.6, alike u
 
 Another panel, or a longer name, leaves this recipe intact. Putting a passage behind a tab that somebody else must be sent to breaks it.
 
-**A fault in the kit.** Under emulated forced colours, the selected tab, the current page number and the checked segment looked like their neighbours in Chromium and Firefox. All three are marked now. The link survives, because it loses its underline. WebKit kept the kit's colours, so it says nothing. This belongs to the elements.
-
 **Unknown.**
 
-- **Back from a tab** in installed browsers. Put the keyboard on one of the kit's tabs and press Alt+Left or Cmd+Left.
 - **Safari on Back**, after a link. Open a long page, Tab to a link near its end, press Enter, go Back, press Tab. The next link should have the focus. The same journey in Firefox needs a hand as well: the probe saw the focus return and could not press Tab.
 - **What a screen reader says** of `aria-current` and of the disabled link. The [published results](https://a11ysupport.io/tech/aria/aria-current_attribute) for the first are from 2018 to 2021.
 - **The swap in installed browsers.** [MDN's data](https://github.com/mdn/browser-compat-data/blob/main/api/NavigateEvent.json) gives Safari 27.3 for the part that holds the address back (read).

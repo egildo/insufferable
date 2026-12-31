@@ -10,8 +10,10 @@ A short hint beside the control that explains it: `<insufferable-tooltip popover
 - **Never where a person learns something they need.** The control keeps its own name; a tooltip adds to it, and a touch screen may never show it. So it says more than the name: a hint of the same words is heard twice. “Nothing to undo” is a reason, and a reason goes where everyone reads it.
 - **Not on a `disabled` button.** Neither the keyboard nor Chromium's pointer finds the hint there. With `aria-disabled="true"` both do.
 - **On buttons and links.** The platform's `interestfor` is theirs alone; a field has its own hint: see [Field](./field.md).
-- **Where the platform has `interestfor`** (in Chrome since 142), it shows and hides the tooltip, with the delays of the control's `interest-delay`, and the element only writes the roles.
-- **Where it has not,** the element is the fallback: it shows the tooltip, with the same delays, when the pointer rests on the control or the keyboard reaches it, and hides it when either leaves or on Escape. The pointer may go on to the hint and rest there. A touch is ignored. A press on the control closes the hint, as a press elsewhere closes any, and one before the delay ends stops it from showing. As a hint it closes nothing else, and one Escape closes it and leaves the dialog or the menu under it. This is the only fallback code the kit carries; it stands there until the platform has the feature in every browser, and is then deleted.
+- **Where the platform has `interestfor`** (in Chrome since 142), it shows and hides the tooltip, with the delays of the control's `interest-delay`, and the element only writes the roles. There one Escape closes the hint and, with it, the dialog or the menu under it.
+- **Where it has not,** the element is the fallback: it shows the tooltip, with the same delays, when the pointer rests on the control or the keyboard reaches it, and hides it when either leaves or on Escape. A touch is ignored. A press on the control closes the hint, as a press elsewhere closes any, and one before the delay ends stops it from showing. As a hint it closes nothing else, and one Escape closes it and leaves the dialog or the menu under it. This is the only fallback code the kit carries; it stands there until the platform has the feature in every browser, and is then deleted.
+- **It lets the pointer through,** in every browser. The pointer may go on to the hint and rest there; where the hint lies over another control, as over the next button of a column or the next item of a menu, it goes as the pointer comes to that control. A control is a link, a button, a field or a line that can be edited, a label, a disclosure's summary, an option, a tree's row or a splitter; one that names the same hint is another, and the row that holds the hint's own button is not. A panel or a heading that takes the focus is no control.
+- **One hint may serve several controls.** It stands by the one that raised it, and moves as the pointer or the keyboard goes on to another. A control that is removed, as a chip's button is with its chip, takes the hint with it; one that is drawn again is another, and its hint comes back after the delay.
 - **Light DOM,** as every element: the control finds the tooltip by id in the same tree.
 
 Its page is [`dev/tooltip.html`](../../dev/tooltip.html), which links back here.
@@ -19,7 +21,7 @@ Its page is [`dev/tooltip.html`](../../dev/tooltip.html), which links back here.
 ## Writes
 
 - **`role="tooltip"`** on itself, unless it has a role already.
-- **`aria-describedby`** on each control that names it, adding its id to any already there, so a screen reader hears the hint as the control's description.
+- **`aria-describedby`** on each control that names it, adding its id to any already there, so a screen reader hears the hint as the control's description. A control drawn later is given it as the hint first shows; one that writes it itself is heard from the first.
 - **`popover="hint"`** when it has no `popover`, a bare one or `popover="auto"`, since either of those would close an open menu as it shows. A browser that does not know the hint kind reads it as a manual popover.
 
 ## Reads

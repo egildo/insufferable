@@ -65,12 +65,18 @@ fieldset.properties {
     }
   }
 
-  & > div.property > :is(input, select):not([type=checkbox]) {
+  & > div.property > :is(input, select, textarea, meter, progress, insufferable-combobox):not([type=checkbox]) {
     min-inline-size: 0;
   }
 
+  /* The combobox is a block: its field is told to fill it, as a field alone in the row fills its column. */
+  & > div.property > insufferable-combobox > input {
+    box-sizing: border-box;
+    inline-size: 100%;
+  }
+
   /* A value with no unit takes the unit's column too, so that its words are not cut short. The value follows the name, so a unit keeps its own column. */
-  & > div.property > label + :is(input, select, output):not([type=checkbox]):is(:last-child, :has(+ :is(button, p, [role=note], [role=alert]))) {
+  & > div.property > label + :is(input, select, textarea, output, meter, progress, insufferable-combobox):not([type=checkbox]):is(:last-child, :has(+ :is(button, p, [role=note], [role=alert]))) {
     grid-column: 3 / -2;
   }
 

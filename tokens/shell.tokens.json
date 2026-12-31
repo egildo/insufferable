@@ -211,6 +211,24 @@
             "backgroundColor": {
               "$value": "{ins.color.accentTint}"
             }
+          },
+          "disabled": {
+            "$description": "The button of an open pane that cannot be pressed keeps the tint, since the pane is still out, and loses its contrast.",
+            "color": {
+              "$value": "{ins.color.text.disabled}"
+            },
+            "backgroundColor": {
+              "$value": "{ins.color.accentTint}"
+            }
+          }
+        },
+        "disabled": {
+          "$description": "A dock button that does nothing, disabled or aria-disabled, keeps its place and loses its contrast, and the pointer gives it no ground: it can be found, and is seen to refuse.",
+          "color": {
+            "$value": "{ins.color.text.disabled}"
+          },
+          "backgroundColor": {
+            "$value": "{ins.color.clear}"
           }
         }
       }

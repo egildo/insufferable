@@ -1,10 +1,12 @@
 // Closed folds on paper: a print rule (A), a script on beforeprint (B), neither (control), and one fold kept closed on purpose.
 // The Chromium PDF of A is left in the OS temp folder as fold-paper-a*.pdf, to be looked at.
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { probe } from './browser.mjs'
 
+const quiz = readFileSync(new URL('../recipes/all-or-one-part.md', import.meta.url), 'utf8').match(/```css\n([\s\S]*?)```/)[1]
 const long = Array.from({ length: 70 }, (_, i) => `<p>Long step ${i + 1}. Stir from the bottom of the pan.</p>`).join('') + '<p>Lastword.</p>'
 const words = ['Closedword', 'Openword', 'Outerword', 'Innerword', 'Firstword', 'Secondword', 'Lastword']
 const folds = `<details id="closed"><summary>A closed fold</summary><p>Closedword.</p></details>
@@ -46,7 +48,9 @@ const pdf = async (page, name) => {
   return words.filter((w) => !text.includes(w))
 }
 
-await probe('fold on paper', async ({ page, blank, see, expect, engine }) => {
+await probe('fold on paper', async ({ page, blank: own, see, expect, engine }) => {
+  // The rules and the script are tried on the platform alone: the kit's stylesheet has the print rule, and would hide what each one does.
+  const blank = (html) => own(html, { css: false })
   await blank(folds)
   see('supports ::details-content', await page.evaluate(() => CSS.supports('selector(details::details-content)')))
 
@@ -103,12 +107,21 @@ await probe('fold on paper', async ({ page, blank, see, expect, engine }) => {
     }
   }
 
-  console.log(' -- the bottom edge of a closed fold printed by A')
-  await blank(A['A, both declarations'] + '<details><summary>Bare text</summary>Barewords.</details><p>between</p><details><summary>A paragraph</summary><p>Words.</p></details>')
+  console.log(' -- the bottom edge of a closed fold printed with the kit\'s stylesheet')
+  await own('<details><summary>Bare text</summary>Barewords.</details><p>between</p><details><summary>A paragraph</summary><p>Words.</p></details>')
   await page.emulateMedia({ media: 'print' }); await page.waitForTimeout(200)
   const gap = await page.$$eval('details', (all) => all.map((d) => { const r = document.createRange(); r.selectNodeContents(d.lastChild.nodeType === 3 ? d.lastChild : d.lastChild.firstChild); return Math.round(d.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom) }))
   see('from the last line to the box edge, px [bare text, paragraph]', gap)
-  expect('bare text ends a few pixels from the edge', gap[0] <= 6, true)
-  expect('a paragraph keeps its own margin', gap[1] > 8, true)
+  expect('the kit keeps room under bare text and under a paragraph', gap.map((px) => px > 8), [true, true])
+  await page.emulateMedia({ media: 'screen' })
+
+  console.log(' -- with the kit\'s stylesheet: no rule of the page\'s own, and the recipe\'s exception for a quiz')
+  await own(folds)
+  await page.emulateMedia({ media: 'print' }); await page.waitForTimeout(200)
+  expect('the kit alone: nothing missing', await missing(page), [])
+  await page.emulateMedia({ media: 'screen' })
+  await own(`<style>${quiz}</style><details><summary>Other</summary><p>Closedword.</p></details><details class="answers"><summary>Answers</summary><p>Answerword.</p></details><details class="answers" open><summary>Answers opened</summary><p>Openedword.</p></details>`)
+  await page.emulateMedia({ media: 'print' }); await page.waitForTimeout(200)
+  expect('the exception: other, closed answers, opened answers', await page.$$eval('details p', (all) => all.map((p) => p.checkVisibility())), [true, false, true])
   await page.emulateMedia({ media: 'screen' })
 })

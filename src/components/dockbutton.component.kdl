@@ -1,5 +1,5 @@
 // DockButton: one button of a dock, insufferable-toolbar class=dock, a disclosure button naming its pane. Source:
-// ins.dock.button in tokens/shell.tokens.json. Its axes come from its parts: disclosure (open) and pointer.
+// ins.dock.button in tokens/shell.tokens.json. Its axes come from its parts: disclosure (open), pointer and availability.
 // The icon over its word, square; open, the accent's tint. The news dot is a Status instance, new, at the icon's
 // corner, shown by a property.
 // Not drawn: the focus ring, which is the button's.

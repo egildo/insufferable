@@ -77,7 +77,7 @@ After the WAI-ARIA menu button pattern:
 - **Enter and Space** are the item's own: they choose it, which sends its command, and the menu closes.
 - **Tab** closes the menu, which hands focus back to its button, and moves on from there.
 - **Escape** is the platform's: it closes the menu and hands focus back.
-- **A key with Alt, Control or Command,** other than Tab, is the browser's, and one that somebody has already cancelled is theirs: both are left alone. So Down on a button in a grid moves to the next row, and Enter opens its menu.
+- **A key with Alt, Control or Command,** other than Tab, is the browser's, and one that somebody has already cancelled is theirs: both are left alone. So Down on a button alone in its cell of a grid moves to the next row, and Enter opens its menu; in a cell with a second control the button keeps its keys, and Down opens the menu.
 
 Finding an item by its first letter is not built.
 

@@ -48,29 +48,17 @@ The kit's [combobox](../../../src/components/combobox.md) goes round the same fi
   <small id="free">A name we have never stocked is welcome.</small>
   <button>Add the batch</button>
 </form>
-<script>
-  // Until the element leaves these keys alone: those of an input method, and Escape once the list is closed.
-  document.addEventListener('keydown', (event) => {
-    if (!event.target.closest('insufferable-combobox')) return
-    const composing = event.isComposing || event.keyCode === 229
-    const shut = event.key === 'Escape' && event.target.getAttribute('aria-expanded') === 'false'
-    if (composing || shut) event.stopPropagation()
-  }, true)
-</script>
 ```
 
 The hint takes the place of the element's `empty` line, the words drawn in the list when nothing matches. That line lies over whatever comes next. If it is the button, she writes her own word, clicks, and sends nothing ([observed](../probes/recipe-one-you-never-stocked-printed.mjs)). A hint covers nothing.
 
-The listener repairs two faults of the element. Write it once, for the whole page.
-
-- **Escape.** As shipped, a second Escape empties the field, and in a dialog the word is gone while the plain field beside it keeps its own. With the listener, Escape closes the list, then the dialog, and the word is still there when the dialog reopens. Not so with `type="search"`: Chromium and Firefox empty such a field themselves ([observed](../notes/recipes/one-you-never-stocked-broken.md)). The Authoring Practices call the clearing [optional](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/#keyboardinteraction) (read). While the list is closed, the listener hides this Escape from the app's own listeners too, unless they stand on `window` and capture.
-- **Composition.** Someone writing Japanese presses Enter to accept the characters, and the element takes the key for a choice. The standard says such a key has [`isComposing`](https://w3c.github.io/uievents/#events-composition-key-events) true (read). Safari does not always say so. WebKit corrected it in April 2026 and [withdrew the correction in June](https://bugs.webkit.org/show_bug.cgi?id=317127). In October one person [saw](https://bugs.webkit.org/show_bug.cgi?id=324380#c2) the old code 229 on that key, with `isComposing` false, and a guard on `keydown` alone was not enough on that page (read). Hence both tests. They keep the element off the key, and do not stop the browser from sending the form with it.
+Escape closes the list and nothing more, so in a dialog the next Escape closes the dialog, and the word is still there when it reopens. Not so with `type="search"`: Chromium and Firefox empty such a field themselves ([observed](../probes/recipe-one-you-never-stocked-printed.mjs)). The keys of an input method are left alone too, so the Enter that accepts Japanese characters is not taken for a choice. The browser may still send the form with it.
 
 ## When the list comes late
 
-Here the suggestions come from a server at every letter. She need not wait for them: Enter sends her own word at any moment. Two things go wrong. An answer to “c” lands on top of the answer to “ch”. And an answer that lands after she has pressed Down makes the element forget the option, so Enter sends “ch” ([observed](../probes/recipe-one-you-never-stocked-late-active.mjs)).
+Here the suggestions come from a server at every letter. She need not wait for them: Enter sends her own word at any moment. Two things can go wrong. An answer to “c” can land on top of the answer to “ch”. And a list left from the last letter lies over what follows while she waits, so her click on the button can take a suggestion ([observed](../probes/recipe-one-you-never-stocked-printed.mjs)).
 
-**Empty the list at each letter, and accept only the answer to the last question.** The page also needs the kit's two files and the listener above.
+**Empty the list at each letter, and accept only the answer to the last question.** The page also needs the kit's two files.
 
 ```html
 <form method="post" action="/batches">
@@ -108,19 +96,19 @@ Here the suggestions come from a server at every letter. She need not wait for t
   })
   const stop = () => { turn++; said.textContent = '' } // she has finished: a late answer opens nothing
   field.form.addEventListener('submit', stop)
-  addEventListener('keydown', (event) => { if (event.key === 'Escape' && event.target === field) stop() }, true)
+  field.addEventListener('keydown', (event) => { if (event.key === 'Escape') stop() })
 </script>
 ```
 
-**Enter and Escape end the waiting.** Without the last three lines the list opens after she has sent her word or pressed Escape, and her next click, meant for the button, takes a suggestion instead ([observed](../probes/recipe-one-you-never-stocked-printed.mjs)). The Escape is heard on `window`, because the listener above hides it from the field.
+**Enter and Escape end the waiting.** Without the last three lines the list opens after she has sent her word or pressed Escape, and her next click, meant for the button, takes a suggestion instead ([observed](../probes/recipe-one-you-never-stocked-printed.mjs)).
 
-The words have a line of their own, for the hint's reason: in `empty` they would lie over the button. The line keeps its height when blank, so that the button does not move under the pointer. Do not write “Still looking” as a disabled option either. Firefox leaves it out, and the other two count it as a result ([observed](../probes/recipe-one-you-never-stocked-late-waiting.mjs)).
+The words have a line of their own, for the hint's reason: in `empty` they would lie over the button. The line keeps its height when blank, so that the button does not move under the pointer. A disabled option will not do either: it is drawn in the same list, over the same button ([observed](../probes/recipe-one-you-never-stocked-printed.mjs)).
 
-The price is a list that blinks at every letter. While open it lies over what follows, as every such list does, and a click there takes a suggestion. A search that answers twice, from a cache and then the server, brings the fault back.
+The price is a list that blinks at every letter. While open it lies over what follows, as every such list does, and a click there takes a suggestion. A search that answers twice, from a cache and then the server, should send that `input` only while the list is shut. Otherwise the second answer draws the open list afresh, and lets go of an option she has reached.
 
 ## Several words
 
-Begin with a `textarea`, one word to a line. Enter makes a line, everything typed is sent, and there is no script to fail. Chips add suggestions and a button to remove each word. If those matter, let a script hide the `textarea` and draw its lines as chips, on a page with the kit's two files and the listener.
+Begin with a `textarea`, one word to a line. Enter makes a line, everything typed is sent, and there is no script to fail. Chips add suggestions and a button to remove each word. If those matter, let a script hide the `textarea` and draw its lines as chips, on a page with the kit's two files.
 
 ```html
 <form id="batch" method="post" action="/batches">
@@ -186,7 +174,6 @@ Begin with a `textarea`, one word to a line. Enter makes a line, everything type
 
     function take() {
       const word = field.value.trim()
-      field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) // or the open list stays, over the button
       field.value = '' // now, or leaving the field tells the same choice again
       if (!word) return
       const there = words().includes(word)
@@ -205,11 +192,10 @@ Begin with a `textarea`, one word to a line. Enter makes a line, everything type
 - **The `textarea` is still the answer.** Each chip is one of its lines, and only the `textarea` is sent. So the words outlive a script that comes late, a page the server sends back, and Back. Swap it for chips that hold the words themselves, and all three lose them ([observed](../probes/recipe-one-you-never-stocked-printed.mjs)).
 - **The field where she types has no `name`.** A word still in it joins the others when the form is sent. With a name, Back returns nothing in WebKit ([observed](../probes/recipe-one-you-never-stocked-printed.mjs)). The server splits the one `variety` by line and drops the blanks, with chips or without.
 - **Leaving makes no chip.** The [manual](../../../manual.md) says so too. With a chip made at each `change`, a click on the submit button, with a half-typed word in the field, makes the chip, which pushes the button away from the pointer, and sends nothing ([observed](../probes/recipe-one-you-never-stocked-specimen.mjs)).
-- **Taking a word closes the list.** The element leaves it open after Enter on a word of her own. It would lie over the button, and the click meant to send would add a suggestion ([observed](../probes/recipe-one-you-never-stocked-printed.mjs)).
 - **No `required` on the `textarea`.** The browser would judge it while the word is still in the field, send nothing, and say nothing, since the `textarea` is hidden ([observed](../probes/recipe-one-you-never-stocked-printed.mjs)). The server refuses an empty batch.
 - **Enter never sends from this field**, even when it is empty. A person entering ten words will press it once too often, and in WebKit the browser's own list sometimes swallows one. Sending costs a Tab.
 
-The element sends the same `change` for a choice as the browser does for leaving. `isTrusted` tells them apart, being false for an event made by a script. It was not meant for this, and tabularius already depends on it.
+The element sends the same `change` for a choice as the browser does for leaving. `isTrusted` tells them apart: a choice has it false. The [combobox's page](../../../src/components/combobox.md) says so, and tabularius depends on it.
 
 ## Near misses
 
@@ -272,13 +258,13 @@ Drop the stylesheet or reorder the options, and the recipe holds. Give the `div`
 | --- | --- | --- |
 | Type “Medlar”, Tab | Nothing sent, the word kept | |
 | Type “Medlar”, click the button | Sent | With an `empty` line and no hint, nothing sent |
-| In a dialog, type “ch”, Escape twice | The dialog closes, “ch” is kept | Without the listener, the field is empty and the dialog still open |
-| With “Momo” in the list, compose “mo”, Down, Enter, accept “もも” (Chromium only; the others with a made-up key) | “もも” | Without the listener, “Momoもも” |
+| In a dialog, type “ch”, Escape twice | The dialog closes, “ch” is kept | |
+| With “Momo” in the list, compose “mo”, Down, Enter, accept “もも” (Chromium only; the others with a made-up key) | “もも” | |
 | Type “ch”, Down; the answer to “c” lands; Enter | Champion, nothing sent | Without the count of turns, “ch” is sent |
 | Late: type “Medlar”, wait, click the button | Sent | With the words in `empty`, nothing sent |
 | Late: type “ch”, Escape or Enter before the answer, then click the button | No list. “ch” is sent | Without the last three lines, a suggestion in the field, nothing sent |
 | Chips: “Medlar”, Enter three times | One chip, nothing sent | |
-| Chips: “c”, Enter, click the button | “c” is sent | Without the Escape, “Mela cotogna” is added and nothing sent |
+| Chips: “c”, Enter, click the button | “c” is sent | |
 | Chips: two words in the `textarea`, then the script; or Back after sending | Two chips, both sent | With the `textarea` replaced, both lost |
 | Chips: “Quin”, click the button | “Quin” is sent with the rest | With every `change` taken, a chip and nothing sent |
 | Strict: “Quince”, Save | Refused, “Quince” kept | |
@@ -289,14 +275,6 @@ Drop the stylesheet or reorder the options, and the recipe holds. Give the `div`
 
 Take the word as it is typed, and let the server ask about near duplicates. Use the bare `datalist` for a short list, and the kit's combobox when accents, the count or a list from a server matter. Use a `textarea` for several words until someone asks for chips. Use a `select` for “one of ours”, and links for a journey.
 
-The person pays for a free field with an occasional misspelling. The writer of the page pays, for now, with a few lines that belong in the element. The kit owes five repairs:
+The person pays for a free field with an occasional misspelling. The writer of the page pays with the lines printed here.
 
-- Leave alone the keys of a composition.
-- Let Escape close the list and nothing more (ruled on 27 December).
-- Let Enter on a word of her own close the list.
-- When the *app* rewrites the list, keep the option a key has reached. If it is gone, let the next Enter close the list and do nothing else. When the *person* types on, let the option go, as today: the word is hers again. A [patched copy](../probes/recipe-one-you-never-stocked-repair.mjs) did this in the three engines.
-- Forget the old options when the list closes. Today, if the app shortens a closed list, the next key raises an error.
-
-With these the listener goes, and so does the need to empty the list at each letter.
-
-Four things would change my mind. A tool where people clear such a field all day with Escape would argue for keeping that key. A second tool that must tell a choice from a leaving would argue for an event of its own, in place of `isTrusted`. People who press Enter on the empty chips field and wait for the batch to go would argue for letting it. And if a browser lets a suggestion be a link, the combobox could be the first road to a file.
+Four things would change my mind. A tool where people clear such a field all day with Escape would argue for giving that key back. A second tool that must tell a choice from a leaving would argue for an event of its own, in place of `isTrusted`. People who press Enter on the empty chips field and wait for the batch to go would argue for letting it. And if a browser lets a suggestion be a link, the combobox could be the first road to a file.

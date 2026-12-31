@@ -133,7 +133,7 @@ Knight's version is the most characteristic of the whole work. In [the old tutor
 It is also not a dialog. As it stands without script, the page behind stays reachable by keyboard and by screen reader, Escape does nothing, and closing does not bring focus back to where it was. For a section worth linking to, such as a contact form, that may be acceptable. For a question that must be answered, it is not.
 
 ```html
-<button commandfor="remove" command="show-modal">Delete…</button>
+<button type="button" commandfor="remove" command="show-modal">Delete…</button>
 
 <dialog id="remove" aria-labelledby="remove-title">
   <form method="dialog">

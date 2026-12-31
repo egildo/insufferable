@@ -87,9 +87,14 @@ await probe('4: the markup of the recipe', async ({ page, blank, engine, see, ex
   const names = () => page.$$eval('table tr > :first-child', (all) => all.slice(1).map((e) => e.textContent).join())
   await page.click('thead button'); const up = await names(); await page.click('thead button')
   expect('order: inside a form, up and down', [up, await names()], ['Vranja,Champion,Total', 'Champion,Vranja,Total'])
-  await blank(sorting.replace('type="button"', '')); await load(page)
-  await page.evaluate(() => addEventListener('submit', (e) => e.preventDefault()))
-  await page.click('thead button'); expect('order, control: without type nothing is sorted', await page.$eval('th[aria-sort]', (h) => h.ariaSort), 'none')
+  // Without its type, the title sends the form until the script writes it.
+  const untyped = sorting.replace('type="button"', '')
+  for (const [how, html, sent] of [['no script, no type: the title sends the form', untyped, 1], ['no script, control: with the type it sends nothing', sorting, 0]]) {
+    await blank(html); await catching(); await page.click('thead button'); await page.waitForTimeout(100)
+    expect(`order, ${how}`, await page.evaluate(() => got.length), sent)
+  }
+  await blank(untyped); await load(page); await catching(); await page.click('thead button')
+  expect('order, with the script, no type: sorted, nothing sent', [await page.$eval('th[aria-sort]', (h) => h.ariaSort), await page.evaluate(() => got.length)], ['ascending', 0])
 
   await blank(work + '<button id="after">after</button>'); await page.waitForFunction(() => customElements.get('insufferable-table')); await page.waitForTimeout(100)
   await catching()

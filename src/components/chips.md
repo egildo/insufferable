@@ -15,6 +15,7 @@ A list of removable values: `<ul class="chips">`, each item its text and a butto
 - **A value that may be long** stands in one `<code>` or `<span>`, all of it, and breaks inside its chip wherever it must: `<li><span><code>font-family:</code> <code>Georgia, serif</code></span> …`. Side by side in the chip, two parts keep their words whole, and one with nowhere to break runs out and takes the button with it. So does bare text: a path or an address goes in a `<code>` or a `<span>`.
 - **The box round the list may grow to the longest word instead.** In the page, in a pane, and as the child of a card, an empty state or a dialog, it does not. A flex row, a grid of the page's own, a wrapper inside one of those three, a `<fieldset>` and a table cell do, and there the page sets the limit: `min-inline-size: 0` on the list in the grid, on the wrapper and on the fieldset, a `min-inline-size` of its own on the list in the row, `table-layout: fixed` and a width on the table.
 - **A chip that does not fit wraps within the list,** between chips, and a list in a card or a pane wraps above the card's lower rule, since the card pads it (`ins.card`).
+- **A button that cannot remove just now** has `aria-disabled="true"`, or `disabled`, and is drawn faint, with no ground under the pointer. `aria-disabled` keeps it in the tab order and stops nothing: the app that hears the command refuses it.
 - **No default and no script.** A list that removed its own items would hold state the app owns, and nothing in it needs a keyboard of its own: the buttons are in the tab order.
 
 Its page is [`dev/chips.html`](../../dev/chips.html), which links back here.
@@ -27,7 +28,7 @@ None.
 
 - **`ul` with the class `chips`,** its `li` items, and the `button` at the end of each: its `commandfor`, `command`, `value` and `aria-label`, which are the platform's.
 - **No variant.** A value is plain words or code, in one look.
-- **The platform's own states,** on the remove button: `:hover`, `:active` and `:focus-visible`.
+- **The platform's own states,** on the remove button: `:hover`, `:active`, `:focus-visible` and `:disabled`; and its `aria-disabled="true"`.
 - **The tokens:** the group `ins.chips`, in `tokens/chips.tokens.json`, with its parts `ins.chips.chip` and `ins.chips.chip.remove`, and nothing outside it.
 
 ## Sends
@@ -62,6 +63,7 @@ The chips in a row that wraps, `space.1` (5 px) apart, with no bullets and no ma
 
 - **Under the pointer** (`:hover`), the remove button shows the deep fill, `color.fillDeep`, under its icon, and the icon takes the primary text, `color.text.1`.
 - **Held down** (`:active`), the circle keeps the deep fill, `color.fillDeep`, the ground a neutral control takes when pressed, so it looks as it does under the pointer. It does not take the strong line's grey, `color.lineStrong`: that is an edge, and on it the focus ring of a button pressed from the keyboard would fall to 2.20:1 in light and 1.73:1 in dark.
+- **Unavailable** (`disabled` or `aria-disabled="true"`), the icon takes the disabled text, `color.text.disabled`, and the circle stays clear under the pointer and held down.
 
 ## Keyboard
 
@@ -87,7 +89,7 @@ The pairs it forms, in light and in dark, measured on the hex values of the buil
 | `accent` on `fill`, the focus ring | 3 | 7.25 | 6.64 | gated, at 4.5 |
 | `accent` on `fillDeep`, the focus ring under the pointer and held down | 3 | 5.99 | 4.98 | gated |
 
-The chip's edge, `line` on `fill`, owes nothing: the fill, and the button's icon, say where the chip is.
+The chip's edge, `line` on `fill`, owes nothing: the fill, and the button's icon, say where the chip is. The icon of an unavailable button, `text.disabled` on `fill`, owes nothing either: WCAG exempts what cannot be used.
 
 ## Without script
 

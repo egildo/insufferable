@@ -122,6 +122,11 @@ insufferable-toolbar.dock {
     @apply --ins-dock-button;
   }
 
+  /* The dock's colour, above, outweighs the button's own rule for one that waits. */
+  & > button[aria-busy='true'] {
+    @apply --ins-button-busy;
+  }
+
   & > button > small.status {
     position: absolute;
     inset-block-start: 25%;

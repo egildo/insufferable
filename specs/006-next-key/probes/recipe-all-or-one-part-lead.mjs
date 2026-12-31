@@ -18,7 +18,7 @@ for (const css of [false, true]) await probe(`the page of folds, ${css ? 'with' 
   for (const [name, html] of [['one word', page1], ['a long title', page1.replace('<summary>Spain', `<summary>${long}`)]]) for (const margin of [true, false]) {
     await make((margin ? html : html.replace(/details :target.*\n/, '')) + tail)
     await page.click('a'); await wait(page)
-    expect(`${name}, margin ${margin}: Spain opens, title in view`, [(await state()).open, await title()], [[false, false, true], margin])
+    expect(`${name}, margin ${margin}: Spain opens, title in view`, [(await state()).open, await title()], [[false, false, true], margin || css]) // the kit's stylesheet keeps the room itself
   }
   await make(page1.replace('<div id="spain">', '<div>').replace('<details>\n    <summary>Spain', '<details id="spain">\n    <summary>Spain') + tail)
   await page.click('a'); await wait(page); expect('control, the id on the details: opens nothing', (await state()).open, [false, false, false])
@@ -32,7 +32,7 @@ for (const css of [false, true]) await probe(`the page of folds, ${css ? 'with' 
   await make(page1); await page.locator('summary').nth(0).click(); await page.reload(); await wait(page); expect('reload with no fragment, Portugal opened by hand: closed', (await state()).open, [false, false, false])
 
   const printed = () => page.$$eval('details p', (all) => all.map((p) => p.checkVisibility()))
-  for (const [name, html, want] of [['the rule', page1, [true, true, true]], ['control, no rule', page1.replace(/@media print.*\n/, ''), [false, false, false]],
+  for (const [name, html, want] of [['the rule', page1, [true, true, true]], ['control, no rule', page1.replace(/@media print.*\n/, ''), [css, css, css]],
     ['a quiz', page1.replace('</style>', `${quiz}</style>`).replace('<details>', '<details class="answers">'), [false, true, true]]]) {
     await make(html); await page.emulateMedia({ media: 'print' }); expect(`print media, ${name}`, await printed(), want); await page.emulateMedia({ media: 'screen' })
   }

@@ -1,3 +1,4 @@
+// About the kit before phase 3. It holds in a checkout of ebcb8c5, built.
 // Three things the first run raised: where Escape leaves the focus under B and what would repair it; which
 // events a half-typed word sets off; and the order of a press in the main pane under D.
 import { probe } from './browser.mjs'

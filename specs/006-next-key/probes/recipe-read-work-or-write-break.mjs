@@ -21,10 +21,9 @@ await probe('A: the script arrives while she is in the table', async ({ page, bl
     if (late) await load(page)
     await keys(page, 'ArrowDown')
     const after = await active(page)
-    if (late) expect('limit, late: Down does nothing', after, 'Print order 41')
-    else expect('control, script first: Down goes to the next row', after, 'Print order 42')
+    expect(`${late ? 'late' : 'script first'}: Down goes to the next row`, after, 'Print order 42')
     see('scrollY', await page.evaluate(() => scrollY))
-    if (late) { await keys(page, tab); see('late: then Tab lands on', await active(page)) }
+    if (late) { await keys(page, tab); expect('late: the table is one Tab stop', await active(page), 'after') }
   }
 })
 

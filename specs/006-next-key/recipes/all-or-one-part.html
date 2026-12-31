@@ -7,6 +7,8 @@
 <script type="module" src="../../../dist/components/tabs.js"></script>
 <style>
   main { max-inline-size: 40rem; margin-inline: auto; padding: 1rem; }
+  /* At 320 px the table of four columns needs the page's side padding. */
+  @media (max-width: 22rem) { main { padding-inline: 0; } }
 </style>
 
 <main>

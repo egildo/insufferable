@@ -1,3 +1,4 @@
+// About the kit before phase 3. It holds in a checkout of ebcb8c5, built.
 // Three follow-ups on recipes/what-else.html: keys after a press on a disabled item, WebKit's Option+Tab, and what an
 // open popover of links lies over once the focus has left it. Run: node specs/006-next-key/probes/recipe-what-else-after.mjs
 import { readFileSync } from 'node:fs'

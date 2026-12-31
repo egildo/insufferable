@@ -1,4 +1,4 @@
-// What two strangers broke in the recipe, and what mends it. Each repair stands beside the case without it.
+// What two strangers broke in the recipe, and what holds now. Each repair the recipe still asks for stands beside the case without it.
 // The markup and the lines of script are the recipe's own, so the file fails if the recipe loses them.
 import { readFileSync } from 'node:fs'
 import { probe } from './browser.mjs'
@@ -6,53 +6,35 @@ import { probe } from './browser.mjs'
 const recipe = readFileSync(new URL('../recipes/read-work-or-write.md', import.meta.url), 'utf8')
 const blocks = (kind) => [...recipe.matchAll(new RegExp('```' + kind + '\\n([\\s\\S]*?)```', 'g'))].map((m) => m[1].replaceAll('/node_modules/insufferable/dist', '/dist'))
 const [read, heading, work, write, first] = blocks('html')
-const [css] = blocks('css'), [late] = blocks('js')
+const [css] = blocks('css')
 const ready = async (page) => { await page.waitForFunction(() => customElements.get('insufferable-table')); await page.waitForTimeout(100) }
 const keys = async (page, ...all) => { for (const key of all) { await page.keyboard.press(key); await page.waitForTimeout(60) } }
 const active = (page) => page.evaluate(() => { const e = document.activeElement; return e === document.body ? 'body' : e.ariaLabel || e.id || e.name || e.textContent.trim().slice(0, 30) })
 const catching = (page) => page.evaluate(() => { window.got = []; addEventListener('submit', (e) => { e.preventDefault(); got.push(String(new URLSearchParams(new FormData(e.target, e.submitter)))) }) })
 const got = (page) => page.evaluate(() => window.got)
 
-// The kit as proposed: with no cell of its own yet, the grid takes the one that has the focus.
-const marks = 'const row = grid.findIndex((cells) => cells.includes(this.#cell));\n        if (row >= 0)'
-const mended = (source) => {
-  if (source.split(marks).length !== 2) throw new Error('table.js has changed: the patch has no place')
-  return source.replace(marks, `if (!this.#cell) {
-            const active = this.getRootNode().activeElement;
-            this.#cell = grid.flat().find((cell) => cell.contains(active)) ?? null;
-            this.#held = this.#cell !== null;
-        }
-        ${marks}`)
-}
-
 await probe('1: the script comes two seconds late, over the network', async ({ page, blank, base, engine, expect }) => {
   const tab = engine === 'webkit' ? 'Alt+Tab' : 'Tab'
   await blank(work) // so that the page exists to be opened again below
-  for (const [how, patch, line, down] of [['the kit as it is', false, '', 'Print order 41'], ['with the line of the recipe', false, `<script type="module">${late}</script>`, 'Print order 42'], ['the kit mended', true, '', 'Print order 42']]) {
-    await page.route('**/components/table.js', async (route) => {
-      await new Promise((done) => setTimeout(done, 2000))
-      const body = readFileSync(new URL('../../../dist/components/table.js', import.meta.url), 'utf8')
-      await route.fulfill({ contentType: 'text/javascript', body: patch ? mended(body) : body })
-    })
-    await page.goto('about:blank')
-    await page.route('**/late.html', (route) => route.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><title>late</title>${work}<button id="after">after</button>${line}` }))
-    await page.goto(`${base}/late.html`, { waitUntil: 'commit' })
-    await page.locator('[aria-label="Print order 41"]').focus()
-    expect(`${how}: she is there before the script`, await page.evaluate(() => [!customElements.get('insufferable-table'), document.activeElement.value]), [true, '41'])
-    await ready(page); await keys(page, 'ArrowDown')
-    expect(`${how}: Down`, await active(page), down)
-    if (down.endsWith('41')) {
-      await keys(page, tab); expect(`${how}: the next Tab leaves the table`, await active(page), 'after')
-      await keys(page, engine === 'webkit' ? 'Alt+Shift+Tab' : 'Shift+Tab', 'ArrowDown'); expect(`${how}: gone out and come back, Down moves`, await active(page), 'Print order 41')
-    }
-    await page.unroute('**/components/table.js'); await page.unroute('**/late.html')
-  }
+  await page.route('**/components/table.js', async (route) => {
+    await new Promise((done) => setTimeout(done, 2000))
+    await route.fulfill({ contentType: 'text/javascript', body: readFileSync(new URL('../../../dist/components/table.js', import.meta.url), 'utf8') })
+  })
+  await page.goto('about:blank')
+  await page.route('**/late.html', (route) => route.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><title>late</title>${work}<button id="after">after</button>` }))
+  await page.goto(`${base}/late.html`, { waitUntil: 'commit' })
+  await page.locator('[aria-label="Print order 41"]').focus()
+  expect('she is there before the script', await page.evaluate(() => [!customElements.get('insufferable-table'), document.activeElement.value]), [true, '41'])
+  await ready(page); await keys(page, 'ArrowDown')
+  expect('Down', await active(page), 'Print order 42')
+  await keys(page, tab); expect('the next Tab leaves the table', await active(page), 'after')
 })
 
-await probe('2: the mended kit, grid written later, and a focus that is elsewhere', async ({ page, blank, expect }) => {
-  await page.route('**/components/table.js', (route) => route.fulfill({ contentType: 'text/javascript', body: mended(readFileSync(new URL('../../../dist/components/table.js', import.meta.url), 'utf8')) }))
+await probe('2: grid written later, and a focus that is elsewhere', async ({ page, blank, expect }) => {
   await blank(work.replace(' grid>', '>')); await ready(page)
-  await page.focus('[aria-label="Print order 41"]'); await page.evaluate(() => document.querySelector('insufferable-table').setAttribute('grid', '')); await page.waitForTimeout(100)
+  await page.focus('[aria-label="Print order 41"]'); await keys(page, 'ArrowDown')
+  expect('control, no grid: Down moves nothing', await active(page), 'Print order 41')
+  await page.evaluate(() => document.querySelector('insufferable-table').setAttribute('grid', '')); await page.waitForTimeout(100)
   await keys(page, 'ArrowDown'); expect('grid added under her: Down', await active(page), 'Print order 42')
   await blank(work); await page.focus('[name=do]'); await ready(page)
   expect('focus outside: left alone', await page.evaluate(() => document.activeElement.name), 'do')
@@ -114,9 +96,9 @@ await probe('6: every row header held; a sort cancelled; a name over two rows', 
 
 await probe('7: the first column of a grid hidden by a media query', async ({ page, blank, engine, expect }) => {
   const tab = engine === 'webkit' ? 'Alt+Tab' : 'Tab'
-  for (const [how, from, to, lands] of [['the window narrows with the page open', 900, 390, false], ['control, it stays wide', 900, 900, true], ['narrow from the start: the grid chooses a cell that shows', 390, 390, true]]) {
+  for (const [how, from, to, lands, pane] of [['the window narrows with the page open', 900, 390, true, ''], ['control, a pane of a set width, which the element does not see change', 900, 390, false, 'insufferable-table { inline-size: 300px }'], ['narrow from the start: the grid chooses a cell that shows', 390, 390, true, '']]) {
     await page.setViewportSize({ width: from, height: 700 })
-    await blank(`<style>@media (width < 600px) { tr > :nth-child(1) { display: none } }</style>${work}<button id="after">after</button>`); await ready(page)
+    await blank(`<style>@media (width < 600px) { tr > :nth-child(1) { display: none } } ${pane}</style>${work}<button id="after">after</button>`); await ready(page)
     await page.setViewportSize({ width: to, height: 700 }); await page.waitForTimeout(100)
     await page.focus('[name=do]'); await keys(page, tab)
     expect(`${how}: Tab lands in the table, after it`, await page.evaluate(() => [document.activeElement.closest('table') !== null, document.activeElement.id === 'after']), [lands, !lands])

@@ -75,6 +75,16 @@ export class InsCombobox extends HTMLElement {
   /** The choices shown now, as indexes into `#choices`. */
   #shown: number[] = [];
   #active = -1;
+  /** What the list was last drawn from. */
+  #drawn = '';
+  /**
+   * The list takes its height as it is placed, after it opens, and another as the page scrolls or the window changes: the
+   * option reached stays in view. WebKit puts the list back to its start a frame after placing it, hence the second time.
+   */
+  #sized = new ResizeObserver(() => {
+    this.#reveal();
+    requestAnimationFrame(() => this.#reveal());
+  });
   /** True when the app has taken away the option a key had reached: the next Enter does nothing but close. */
   #gone = false;
   /** True while the element itself writes the field's value, so that its own `input` is not heard as typing. */
@@ -86,6 +96,7 @@ export class InsCombobox extends HTMLElement {
     this.#list.setAttribute('popover', 'manual');
     set(this.#status, 'role', 'status');
     this.append(this.#list, this.#status);
+    this.#sized.observe(this.#list);
     this.addEventListener('input', this.#onInput);
     this.addEventListener('keydown', this.#onKeydown);
     this.addEventListener('focusout', this.#onFocusout);
@@ -109,13 +120,15 @@ export class InsCombobox extends HTMLElement {
     if (this.#input && this.#listId) this.#input.setAttribute('list', this.#listId);
     this.#list.remove();
     this.#status.remove();
+    this.#sized.disconnect();
   }
 
   #datalistObserver = new MutationObserver(() => this.#follow());
 
   /**
    * Reads the datalist again, whether its options changed or another came in its place. While the list is open it is
-   * drawn again, and the option a key had reached stays reached if it is still there to choose.
+   * drawn again, and the option a key had reached stays reached if it is still there to choose. Written back as they
+   * were, they draw nothing: a list drawn again has new names, and an app that replies to those would never rest.
    */
   #follow() {
     const was = this.#choices[this.#shown[this.#active]];
@@ -125,6 +138,7 @@ export class InsCombobox extends HTMLElement {
       this.#shown = [];
       return;
     }
+    if (this.#from() === this.#drawn) return;
     this.#render();
     if (!was) return;
     this.#active = this.#shown.findIndex((index) => {
@@ -167,6 +181,9 @@ export class InsCombobox extends HTMLElement {
     set(input, 'aria-controls', this.#list.id);
     set(input, 'aria-expanded', String(this.#isOpen));
     set(input, 'autocomplete', 'off');
+    // A field put in the old one's place while the list is open is told the option a key has reached.
+    const active = this.#isOpen && this.#list.querySelector('[aria-selected=true]');
+    if (active) set(input, 'aria-activedescendant', active.id);
   }
 
   /** The datalist's options as choices. Not from its `options`, which in Firefox leaves out the disabled ones. */
@@ -178,10 +195,16 @@ export class InsCombobox extends HTMLElement {
     }));
   }
 
+  /** All that the list and its count are drawn from, as one text to compare. */
+  #from() {
+    return JSON.stringify([this.#choices, this.#input?.value, ...['filter', 'empty', 'results'].map((name) => this.getAttribute(name))]);
+  }
+
   /** Works out what to show for what the field holds, and draws it. */
   #render() {
     const input = this.#input;
     if (!input) return;
+    this.#drawn = this.#from();
     const texts = this.#choices.map((choice) => `${choice.text} ${choice.value}`);
     this.#shown = this.#unfiltered ? texts.map((_, index) => index) : matches(input.value, texts);
     this.#active = -1;
@@ -212,6 +235,14 @@ export class InsCombobox extends HTMLElement {
   #announce(total: number) {
     const phrase = this.getAttribute('results');
     this.#status.textContent = phrase && total ? phrase.replace('{n}', String(total)) : '';
+  }
+
+  /** Scrolls the list, and only the list, to the option reached: the page may be scrolled away from it. */
+  #reveal() {
+    const active = this.#list.querySelector<HTMLElement>('[aria-selected=true]');
+    if (!active) return;
+    const end = active.offsetTop + active.offsetHeight - this.#list.clientHeight;
+    this.#list.scrollTop = Math.min(active.offsetTop, Math.max(this.#list.scrollTop, end));
   }
 
   /** Writes which option is active, in the field and in the list. */

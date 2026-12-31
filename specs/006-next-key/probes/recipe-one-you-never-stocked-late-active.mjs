@@ -1,3 +1,4 @@
+// About the kit before phase 3. It holds in a checkout of ebcb8c5, built.
 // The list is rewritten while an option is active: what does the next Enter commit to? As shipped (A), an app that holds its
 // rewrite (B), an app that skips an unchanged one (C), and two patched copies that keep the active option by value (D, E).
 import { readFileSync } from 'node:fs'

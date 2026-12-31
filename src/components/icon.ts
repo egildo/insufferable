@@ -15,6 +15,11 @@ import { icons } from '../icons.ts';
 
 const LABELS = ['aria-label', 'aria-labelledby'];
 
+/** Sets an attribute only when it differs: an app that watches these may write `name` in reply, and would wake itself for ever. */
+function set(element: Element, name: string, value: string) {
+  if (element.getAttribute(name) !== value) element.setAttribute(name, value);
+}
+
 export class InsIcon extends HTMLElement {
   static observedAttributes = ['name', ...LABELS];
 
@@ -34,11 +39,11 @@ export class InsIcon extends HTMLElement {
 
   #sync() {
     if (LABELS.some((label) => this.hasAttribute(label))) {
-      this.setAttribute('role', 'img');
+      set(this, 'role', 'img');
       this.removeAttribute('aria-hidden');
     } else {
       this.removeAttribute('role');
-      this.setAttribute('aria-hidden', 'true');
+      set(this, 'aria-hidden', 'true');
     }
   }
 }

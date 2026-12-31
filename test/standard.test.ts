@@ -1,7 +1,8 @@
 /**
  * The standard of a basic element, held as `specs/003-basic-components/contracts/standard.md` writes it: a page and a
- * document for each, written to one shape. The six guardrails of the contract are one test each, and each failure is
- * one line that names the element and its file, so the list a run prints is the work left.
+ * document for each, written to one shape. The six guardrails of the contract are one test each, a seventh holds what
+ * a reader copies, and each failure is one line that names the element and its file, so the list a run prints is the
+ * work left.
  *
  * As in `test/rules.test.ts`, each guardrail is a function from what it reads, pages, documents, stylesheets, tokens,
  * to its failures, so that its test first runs it on something made to break it, in memory, and only then on the
@@ -54,6 +55,7 @@ const RULE = {
   figure: 'a figure follows its token and agrees with it',
   variant: 'a variant is a row of the state table',
   sections: 'a page has the seven written sections, in order',
+  copied: 'what is copied works: a name points at something, a button with a command has a type, a link that is off has no href',
 };
 
 /** Guardrail 1. */
@@ -325,6 +327,27 @@ const sections = ({ name, page }: Element) => {
   ];
 };
 
+/** Attributes that name other elements by id. */
+const POINTERS = ['aria-controls', 'aria-describedby', 'aria-labelledby', 'commandfor', 'for', 'interestfor', 'list', 'popovertarget'];
+
+/**
+ * Guardrail 7. A page, or the samples of a document, which show a part of a page and so may name what they leave out.
+ * In a form, HTML gives a button with a command and no type nothing to do. The frame names each section's heading.
+ */
+const copied = ({ file, text }: Text) => {
+  const page = file.endsWith('.html');
+  const samples = page ? text : text.replace(/^(?:(?! *```html$).*\n)|^( *```html\n[\s\S]*?^ *```)$/gm, (line, sample) => sample ?? blank(line));
+  const shown = samples.replace(/<!--[\s\S]*?-->/g, blank).replace(/(<(script|style)\b[^>]*>)([\s\S]*?)(?=<\/\2>)/gi, (_, open, __, body) => open + blank(body));
+  const tags = [...shown.matchAll(/<([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^'">])*)>/g)].map((m) => ({ tag: m[1].toLowerCase(), has: attributes(m[2]), at: where(file, shown, m.index) }));
+  const ids = new Set(tags.flatMap(({ tag, has }) => [has.get('id'), tag === 'section' && `${has.get('id')}-heading`]));
+  const name = file.split('/').at(-1)!.split('.')[0];
+  return tags.flatMap(({ tag, has, at }) => [
+    ...(tag === 'button' && (has.has('command') || has.has('commandfor')) && !has.has('type') ? ['a button with a command and no type'] : []),
+    ...(tag === 'a' && has.get('aria-disabled') === 'true' && has.has('href') ? ['a link that is off, with an href'] : []),
+    ...(page ? POINTERS : []).flatMap((pointer) => (has.get(pointer) ?? '').split(/\s+/).filter((id) => id && !ids.has(id)).map((id) => `nothing is called ${id}`)),
+  ].map((why) => failure(name, at, RULE.copied, why)));
+};
+
 /** Asserts no failure, printing every one: the list is the work left. */
 const none = (failures: string[]) => assert.ok(!failures.length, `${failures.length} failures:\n${failures.join('\n')}`);
 
@@ -454,4 +477,19 @@ test('6. every basic element has a page with the seven written sections, in orde
   assert.deepEqual(sections(probe({ page: { file, text: text.replace('<div id="pear">A pear.</div>', '<div id="pear"><section id="inner">A pear.</section></div>') } })), []);
   assert.deepEqual(sections(probe({ page: { file, text: text.replace('<section id="anatomy">', "<section id='anatomy'>") } })), []);
   none(elements.flatMap(sections));
+});
+
+test('7. what is copied from a page or a document works', () => {
+  const page = 'dev/probe.html';
+  const text = ['<button commandfor="box" command="--remove">x</button>', '<ul id="box"></ul>', '<a aria-disabled="true" href="?p=1">Previous</a>', '<input list="gone" aria-describedby="box missing">', '<!-- <button command="close"> -->', '<script>a = `<button command="close">`;</script>'].join('\n');
+  const failures = copied({ file: page, text });
+  for (const [line, why] of [[1, 'no type'], [3, 'an href'], [4, 'called gone'], [4, 'called missing']]) assert.ok(failures.some((found) => found.startsWith(`probe in ${page}:${line}:`) && found.includes(String(why))), `not caught: ${why}\n${failures.join('\n')}`);
+  assert.equal(failures.length, 4, failures.join('\n'));
+  const document = 'src/components/probe.md';
+  const sample = 'A `<button command="close">` in a sentence.\n\n  ```html\n  <button command="close" commandfor="elsewhere">x</button>\n  ```\n\n```ts\nconst a = `<button command="close">`;\n```\n';
+  assert.deepEqual(copied({ file: document, text: sample }).map((line) => line.split(': ')[0]), [`probe in ${document}:4`]);
+  assert.deepEqual(copied({ file: page, text: '<section id="states"></section><p aria-labelledby="states-heading"><button type="button" commandfor="states" command="--x">x</button></p><a href="/">y</a>' }), []);
+  const everyPage = names('dev', '.html').map((name) => read(`dev/${name}.html`)!);
+  const everyDocument = names('src/components', '.md').map((name) => read(`src/components/${name}.md`)!);
+  none([...everyPage, read('examples/app/index.html')!, ...everyDocument, read('README.md')!, read('guide.md')!, read('manual.md')!].flatMap(copied));
 });

@@ -1,6 +1,6 @@
 // "From the document to the structure, without the mouse" on dev/shell.html: the Styles pane's name, a skip link, the way back,
 // what a fragment does to an address an app reads, and whether a visible link pushes the shell's foot out of the window.
-// The page is changed in the browser only. Controls: the page as shipped has no name; a plain fragment link loses the route.
+// The page is changed in the browser only. Controls: the pane with no name leaves both unnamed; a plain fragment link loses the route.
 // CASE=names,skip,back,hash,fit runs some of them. tabularius' own `parseRoute` is read from the sibling repository, not copied.
 import { readFileSync } from 'node:fs'
 import { probe as run } from './browser.mjs'
@@ -24,11 +24,11 @@ const count = async (page, engine, until, shift) => { const path = []; for (let 
 await probe('names', async ({ page, base, see, expect }) => {
   const names = async () => ({ pane: (await page.locator('#styles').ariaSnapshot()).split('\n')[0], splitter: (await page.locator('insufferable-splitter[aria-controls=styles]').ariaSnapshot()).split('\n')[0] })
   const head = '<aside class="pane" id="styles" aria-labelledby="styles-title">'
+  const change = (to) => (h) => { if (!h.includes(head)) throw new Error('dev/shell.html no longer holds ' + head); return h.replace(head, to) }
   for (const [how, rewrite, paneNamed, splitterNamed] of [
-    ['as shipped (control)', null, false, false],
-    ['aria-label="Styles" on the pane', (h) => h.replace(head, '<aside class="pane" id="styles" aria-label="Styles">'), true, false],
-    ['the id on the tabs strip', (h) => h.replace('<insufferable-tabs class="pill"', '<insufferable-tabs id="styles-title" class="pill"'), true, true],
-    ['a visible heading', (h) => h.replace(head, `${head}<h2 id="styles-title" style="margin:0">Styles</h2>`), true, true],
+    ['as the page is, aria-labelledby on the tabs strip', null, true, true],
+    ['aria-label="Styles" on the pane', change('<aside class="pane" id="styles" aria-label="Styles">'), true, false],
+    ['no name on the pane (control)', change('<aside class="pane" id="styles">'), false, false],
   ]) {
     await open(page, base, rewrite)
     const got = await names(); see(how, got)
@@ -49,11 +49,12 @@ const inDoc = () => !!document.activeElement.closest('main') && document.activeE
 await probe('skip', async ({ page, base, engine, see, expect }) => {
   for (const [how, o] of [['no link (control)', {}], ['link', { link: true }], ['link, tabindex=-1', { link: true, tabindex: true }], ['link, a link first in main', { link: true, first: true }], ['link, a link first, tabindex=-1', { link: true, first: true, tabindex: true }]]) {
     await open(page, base); await dress(page, o); await settle(page)
-    if (!o.link) { const c = await count(page, engine, inDoc); see(how, c); continue }
+    if (!o.link) { const c = await count(page, engine, inDoc); see(how, c); expect(`${how}: presses to the document`, c.presses, engine === 'firefox' ? 7 : 6); continue } // Firefox also stops on the pane that scrolls
     await tab(page, engine); await page.keyboard.press('Enter'); await settle(page)
+    expect(`${how}: the first press reached the link`, await page.evaluate(() => location.hash), '#doc')
     const landed = await page.evaluate(() => ({ focus: document.activeElement.tagName + '#' + document.activeElement.id, ring: getComputedStyle(document.querySelector('main')).outlineStyle + ' ' + getComputedStyle(document.querySelector('main')).outlineWidth, hash: location.hash, pageY: scrollY }))
     await tab(page, engine); const next = await where(page)
-    see(how, { ...landed, nextTab: next, pressesToDocument: 3 })
+    see(how, { ...landed, nextTab: next })
     expect(`${how}: next Tab is the document's first control`, next, o.first ? 'doc: first' : 'doc: Dark theme')
   }
   // A document already scrolled: does the link bring the pane back to its top?

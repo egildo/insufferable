@@ -1,3 +1,4 @@
+// About the kit before phase 3. It holds in a checkout of ebcb8c5, built.
 // As shipped, Down on a menu button in a grid moves and opens: where is the focus once the menu is closed?
 import { probe } from './browser.mjs'
 

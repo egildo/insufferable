@@ -1,6 +1,6 @@
 # The elements
 
-The 42 element names of [the count](./count.md), each with what its plan proposes. The questions were [ruled on 27 December](../decisions.md), as recommended. Nothing is built.
+The 42 element names of [the count](./count.md), each with what its plan proposes. The questions were [ruled on 27 December](../decisions.md), as recommended, and everything ruled was built from 28 to 31 December, in [the order of work](../tasks.md); it is not released yet. The plans stand as they were written: *today* in them is the kit at `cda1976`. What was changed on the way is in the handover of each wave, in `../notes/`; [the last](../notes/wave-8-handover.md) says what is left.
 
 *Change* alters code or a sheet. *Document* is a change to words and example pages only. *Keep* leaves the element as it is, and corrects its document where it misled. *Waits* names a part that needs a ruling.
 
@@ -77,20 +77,27 @@ Each is written here once. Where a section of the [shared plan](./shared.md) hol
 
 ## Gaps and their owners
 
-A gap is something a person asks for, or a fault found, that no element plan closes.
+A gap is something a person asks for, or a fault found, that no element plan closes. Phase 3 closed most of them; four are left.
+
+### Left
 
 | Gap | Owner | What closes it |
 | --- | --- | --- |
-| Copy, clear, one more, show the password, all or none, tomorrow, skip link, the menu on a phone | the manual | [Samples](./shared.md#small-jobs-with-no-element); in `shared-manual.patch` |
 | A cited line, unread links, a range, grouped rows, a very long list, what changed | nobody yet | [Deferred](./shared.md#what-stays-unbuilt), each with what would reopen it |
-| Heading level in `card.md` and `dialog.md`; the letter test in the manual | integrator | [Small ones](../decisions.md#three-small-ones-from-the-essay-and-the-map) |
 | The field in a property row is described by the whole notice, the names of its buttons included | panes | [Pointer and script change together](./panes.md#properties) |
-| The second grey on a selected row falls to 4.26 to 1 under a yellow brand, in dark, and the contrast gate does not hold that pair | [the theme](../../../docs/next/3-theme.md) | [The generator must be able to move the grey or the tint](./marks.md#tag) |
-| The demo and the example app use tabs for Recipes, Pantry and Notes, which are places | integrator | Links, or a word on why they stay tabs |
-| Principle 4 and the calendar | the author, then `specs.md` | [Decision](../decisions.md#should-the-calendar-begin-as-a-date-field) |
 | Bulletless lists may be plain groups in WebKit (read, not heard) | the author, with VoiceOver | One answer for chips, log, avatars and cards |
-| A `showPopover` page error when a narrow pane closes on Escape | toolbar | Planned with the shell's repair |
-| Recipes that the repairs make stale: *Did it take?*, *All of these*, *Whose value?*, *What else?*, *I may type one you have never stocked*, *Read it, work down it* (a column hidden in a grid) and *Tell me what happened* (toasts on paper, following the end) | integrator, after building | Named in the family reports and plans |
-| The manual: a calendar in a popover, where [the recipe](../recipes/the-day.md) puts it beside the field; `{n} results`, now `Results: {n}`; `change`, which a combobox also sends when a typed word is left; “checked in Chrome” | integrator, after building | Four sentences, in no patch |
-| Practical-pig and BelType: a bar without a name, a repeated spinner label, typed space stopped before the tree, a list output inside a label. Practical-pig alone: a hint on a disabled Undo that nobody can reach, and “Not moved” said when the outcome is unknown. Tabularius: an empty `aria-current`, which means *not current* | the apps | Their own repairs |
-| A result *records* or *waiting* measured in a [shared scratch copy](../notes/elements/a-shared-copy.md) | whoever builds them | See the case fail and pass on a fresh copy |
+| Practical-pig, BelType and tabularius, each in issues opened on Codeberg on 30 December: a bar without a name, a repeated spinner label, typed space stopped before the tree, a list output inside a label. Practical-pig alone: a hint on a disabled Undo that nobody can reach, and “Not moved” said when the outcome is unknown. Tabularius: an empty `aria-current`, which means *not current* | the apps | Their own repairs |
+
+### Closed
+
+| Gap | Closed by |
+| --- | --- |
+| Copy, clear, one more, show the password, all or none, tomorrow, skip link, the menu on a phone | [Samples](./shared.md#small-jobs-with-no-element) in the manual |
+| Heading level in `card.md` and `dialog.md`; the letter test in the manual | A sentence in each |
+| The second grey on a selected row under a yellow brand, in dark | The build measures the pair, and [the theme](../theme.md) goes one step darker |
+| The demo and the example app use tabs for Recipes, Pantry and Notes, which look like places | They stay tabs, three views on one page; a comment in both says so |
+| Principle 4 and the calendar | [Ruled](../decisions.md#should-the-calendar-begin-as-a-date-field), and named in `specs.md` |
+| A `showPopover` page error when a narrow pane closes on Escape | The shell's repair |
+| Recipes that the repairs made stale | All nineteen were read against the finished kit in [wave 8](../notes/wave-8-handover.md) |
+| The manual on the calendar beside a field, the words for a count, a combobox's `change`, and the browsers tried | Four sentences, and one in the `README.md` |
+| A result measured in a [shared scratch copy](../notes/elements/a-shared-copy.md) | Each was seen to fail and to pass on a fresh copy as it was built |

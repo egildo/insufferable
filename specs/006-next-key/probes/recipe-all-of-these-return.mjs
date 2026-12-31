@@ -122,7 +122,7 @@ await probe('return', async ({ page, engine, see, expect }) => {
     const s = await state()
     see(`${flags || 'as shipped'} 300 ms on`, `${say(s)} truth=${await page.evaluate(() => truth())}`)
     if (flags) expect('repaired reset: header, disabled', [s.header, s.disabled], ['clear', ''])
-    else expect('as shipped after Reset: header, truth, disabled', [s.header, await page.evaluate(() => truth()), s.disabled], ['mixed', 'clear', '34'])
+    else expect('as shipped after Reset: header, truth, disabled', [s.header, await page.evaluate(() => truth()), s.disabled], ['clear', 'clear', '34']) // the element counts again; the boxes the filter disabled are the page's
   }
 
   console.log(' -- header against the real boxes: header/truth at once, after 300 ms, after the next tick')
@@ -155,5 +155,7 @@ await probe('return', async ({ page, engine, see, expect }) => {
   expect('plain script after a row is added', got['row added, all ticked · plain'], 'ticked/mixed')
   expect('kit after a row is added', got['row added, all ticked · kit'], 'mixed/mixed')
   expect('kit after checked is set by script', got['checked set by script · kit'], 'clear/mixed')
-  expect('kit after Reset of ticked markup', got['Reset, ticked in markup · kit'].split('/')[1], 'ticked')
+  expect('kit after Reset of ticked markup', got['Reset, ticked in markup · kit'], 'ticked/ticked')
+  expect('kit after Reset of unticked markup', got['Reset, unticked in markup · kit'], 'clear/clear')
+  expect('kit after a link and Back', got['link and Back · kit'], 'mixed/mixed')
 })

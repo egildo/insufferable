@@ -95,7 +95,7 @@
 
   <section id="dialog">
     <h3><a href="dialog.html">Dialog</a></h3>
-    <p><button commandfor="discard" command="show-modal">Delete the notebook</button></p>
+    <p><button type="button" commandfor="discard" command="show-modal">Delete the notebook</button></p>
     <dialog id="discard" aria-labelledby="discard-title">
       <header><h2 id="discard-title">Delete the Quince notebook?</h2></header>
       <p>All fourteen pages go, for everyone who reads it. No copy is kept.</p>
@@ -110,11 +110,11 @@
 
   <section id="popover">
     <h3><a href="popover.html">Popover</a></h3>
-    <p><button commandfor="share" command="toggle-popover">Share</button></p>
+    <p><button type="button" commandfor="share" command="toggle-popover">Share</button></p>
     <div id="share" popover aria-labelledby="share-title">
       <h3 id="share-title">Share the recipe</h3>
       <label>Send to <input type="email" name="to" placeholder="name@example.com"></label>
-      <p class="row"><button class="plain" commandfor="share" command="hide-popover">Cancel</button> <button class="solid">Send</button></p>
+      <p class="row"><button type="button" class="plain" commandfor="share" command="hide-popover">Cancel</button> <button class="solid">Send</button></p>
     </div>
   </section>
 
@@ -222,7 +222,7 @@
 
   <section id="menu">
     <h3><a href="menu.html">Menu</a></h3>
-    <p><button commandfor="file" command="toggle-popover">File <insufferable-icon name="chevron-down"></insufferable-icon></button></p>
+    <p><button type="button" commandfor="file" command="toggle-popover">File <insufferable-icon name="chevron-down"></insufferable-icon></button></p>
     <insufferable-menu id="file" popover>
       <button>New</button>
       <button>Open</button>
@@ -365,11 +365,11 @@
 
   <section id="drawer">
     <h3><a href="drawer.html">Drawer</a></h3>
-    <p><button commandfor="filters" command="show-modal">Filters</button></p>
+    <p><button type="button" commandfor="filters" command="show-modal">Filters</button></p>
     <dialog id="filters" class="drawer" aria-labelledby="filters-title">
       <h3 id="filters-title">Filters</h3>
       <label><input type="checkbox" name="cooked"> Cooked only</label>
-      <button class="solid" commandfor="filters" command="close">Show 12 recipes</button>
+      <button type="button" class="solid" commandfor="filters" command="close">Show 12 recipes</button>
     </dialog>
   </section>
 

@@ -1,18 +1,6 @@
 // Put me back where I was: the specimen, tried with real keys and a real pointer in three engines.
 // The variants in the address (?return= &place= &redraw= &undo=) are the controls: nothing written must come out otherwise.
-import { readFileSync } from 'node:fs'
 import { probe } from './browser.mjs'
-
-const built = new URL('../../../dist/components/', import.meta.url)
-const alter = async (page, file, pairs) => {
-  let code = readFileSync(new URL(file, built), 'utf8')
-  for (const [from, to] of pairs) {
-    if (!code.includes(from)) throw new Error(`${file} no longer holds ${from}`)
-    code = code.replace(from, to)
-  }
-  await page.route(`**/dist/components/${file}`, (route) => route.fulfill({ contentType: 'text/javascript', body: code }))
-}
-const menuFirst = [["this.addEventListener('click', this.#onClick)", "this.addEventListener('click', this.#onClick, true)"], ['setTimeout(() => this.#open && this.hidePopover())', 'this.#open && this.hidePopover()']]
 
 const tools = ({ page, base, engine }) => {
   const wait = (ms = 120) => page.waitForTimeout(ms)
@@ -70,15 +58,11 @@ await probe('1. after a dialog', async (t) => {
   expect('row button, nothing written', await run('return=none&place=none'), want(platform('delete'), lost))
   expect('row button, (a) on close', await run('return=close'), want(opener('delete'), next('delete')))
   expect('row button, (b) before opening', await run('return=before'), want(opener('delete'), next('delete')))
-  expect('menu as shipped, nothing written', await run('return=none&place=none', true), want(lost, lost))
-  expect('menu as shipped, (a) on close', await run('return=close', true), want(opener('more'), next('more')))
-  expect('menu as shipped, focus(source) only', await run('return=asis', true), want(lost, next('more')))
-  expect('menu, listener hides it, then focus(source)', await run('return=bare', true), want(platform('more'), next('more')))
+  expect('the kit\'s menu, nothing written', await run('return=none&place=none', true), want(opener('more'), lost))
+  expect('the kit\'s menu, (a) on close', await run('return=close', true), want(opener('more'), next('more')))
+  expect('the kit\'s menu, focus(source) only', await run('return=asis', true), want(opener('more'), next('more')))
+  expect('menu, listener hides it, then focus(source)', await run('return=bare', true), want(opener('more'), next('more')))
   expect('menu, listener hides it, then focuses its opener', await run('return=before', true), want(opener('more'), next('more')))
-  await alter(page, 'menu.js', menuFirst)
-  expect('menu closing first, nothing written but the next place', await run('return=none', true), want(platform('more'), next('more')))
-  expect('menu closing first, (b) focus(source) only', await run('return=asis', true), want(platform('more'), next('more')))
-  await page.unroute('**/dist/components/menu.js')
 })
 
 await probe('1b. opened by script, no command', async (t) => {
@@ -145,21 +129,17 @@ await probe('3. a chip removed', async (t) => {
 await probe('4. Undo runs out', async (t) => {
   const { page, see, expect, blank } = t
   const { go, at, tab, press, leave, ask, wait } = tools(t)
-  for (const stays of [false, true]) {
-    if (stays) await alter(page, 'toolbar.js', [['!isEnabled(this.#stop)', "(!isEnabled(this.#stop) && !this.#stop.matches(':focus'))"]])
-    for (const by of ['aria', 'disabled']) {
-      await go(by === 'disabled' ? 'undo=disabled' : '')
-      for (const id of ['quince', 'medlar']) { await ask(id, 'key'); await leave('Delete', 'key') }
-      await press('#undo', 'key'); await page.keyboard.press('Enter'); await wait(200)
-      const after = await at()
-      const stop = await page.evaluate(() => document.querySelector('insufferable-toolbar [tabindex="0"]')?.id)
-      await page.keyboard.press('Enter'); await wait()
-      const rows = await page.evaluate(() => rows.rows.length)
-      const next = await tab()
-      see(`${stays ? 'altered' : 'shipped'} toolbar, ${by}: focus, stop, rows after one more Enter, Tab`, [after, stop, rows, next])
-      expect('  the focus stays on Undo only with aria-disabled', after === 'undo', by === 'aria')
-    }
-    await page.unroute('**/dist/components/toolbar.js')
+  for (const by of ['aria', 'disabled']) {
+    await go(by === 'disabled' ? 'undo=disabled' : '')
+    for (const id of ['quince', 'medlar']) { await ask(id, 'key'); await leave('Delete', 'key') }
+    await press('#undo', 'key'); await page.keyboard.press('Enter'); await wait(200)
+    const after = await at()
+    const stop = await page.evaluate(() => document.querySelector('insufferable-toolbar [tabindex="0"]')?.id)
+    await page.keyboard.press('Enter'); await wait()
+    const rows = await page.evaluate(() => rows.rows.length)
+    const next = await tab()
+    see(`toolbar, ${by}: focus, stop, rows after one more Enter, Tab`, [after, stop, rows, next])
+    expect('  the focus stays on Undo only with aria-disabled', after === 'undo', by === 'aria')
   }
   for (const by of ['aria-disabled', 'disabled']) {
     await blank(`<button type="button" id="u" onclick="if(this.getAttribute('aria-disabled')!=='true')this.setAttribute('${by}','true')">Undo</button> <button type="button" id="r">Redo</button>`)
@@ -221,7 +201,7 @@ await probe('6. layers', async (t) => {
     expect(`${by}: second dialog, one Escape`, await esc(), ['one', lost ? 'one' : 'b'])
     await press('#c', by)
     expect(`${by}: menu in the dialog, one Escape`, (await esc())[0], 'one')
-    expect('  and the focus', await at(), lost ? 'one' : 'c')
+    expect('  and the focus', await at(), 'c')
     expect(`${by}: the last Escape`, await esc(), ['', lost ? 'body' : 'a'])
   }
 })

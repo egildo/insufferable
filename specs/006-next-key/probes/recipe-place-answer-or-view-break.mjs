@@ -1,6 +1,5 @@
 // Tries to break recipes/place-answer-or-view.md, with its own markup taken out of the file.
-// The breaks were found in the first version of the lines that remember, kept here as `first`. Each runs on that version and on the recipe's own.
-// If the kit learns to leave modified keys alone, the first `swallowed` line FAILS, and the recipe's last lines can go.
+// Most breaks were found in the first version of the lines that remember, kept here as `first`. Each of those runs on that version and on the recipe's own.
 import { readFileSync } from 'node:fs'
 import { probe } from './browser.mjs'
 
@@ -38,27 +37,19 @@ await probe('breaks', async ({ page, base, engine, see, expect }) => {
   const heard = () => page.evaluate(() => { addEventListener('keydown', (e) => { window.last = e }, true) })
   const cancelled = () => page.evaluate(() => window.last.defaultPrevented)
   // Playwright's WebKit has a shortcut of its own, and goes back on Meta+ArrowLeft. The others only show whether the key was cancelled.
-  for (const [name, lines, kept] of versions) for (const keys of ['Alt+ArrowLeft', 'Meta+ArrowLeft']) {
-    await open(kit(strip, '', lines)); await heard()
+  // The tabs leave a chord to the browser: the key is not cancelled and the tab stays. In the kit before phase 3 it was taken for a plain arrow.
+  for (const keys of ['Alt+ArrowLeft', 'Meta+ArrowLeft']) {
+    await open(kit()); await heard()
     await page.focus('[aria-selected=true]'); await page.keyboard.press('ArrowRight'); await wait(page)
-    expect(`${name}, plain Right still chooses`, [await cancelled(), await front()], [true, 'date'])
+    expect('plain Right still chooses', [await cancelled(), await front()], [true, 'date'])
     const goes = engine === 'webkit' && keys.startsWith('Meta')
     await page.keyboard.press(keys); await wait(page); if (goes) await page.waitForTimeout(500)
-    if (goes) expect(`${name}, ${keys} on a tab: goes back`, page.url() === 'about:blank', kept)
-    if (!goes || !kept) expect(`${name}, ${keys} on a tab: swallowed, and another tab chosen`, [await cancelled(), (await front()) !== 'date'], [!kept, !kept])
+    if (goes) expect(`${keys} on a tab: goes back`, page.url() === 'about:blank', true)
+    else expect(`${keys} on a tab: cancelled, tab in front`, [await cancelled(), await front()], [false, 'date'])
   }
   await open(kit()); await heard()
   await page.focus('nav a'); await page.keyboard.press('Alt+ArrowLeft')
   expect('control, Alt+ArrowLeft on a link: left to the browser', await cancelled(), false)
-  // The same walk serves the toolbar and the menu.
-  await open(`<!doctype html><title>x</title><script type="module" src="/dist/components/toolbar.js"></script><script type="module" src="/dist/components/menu.js"></script>
-    <insufferable-toolbar aria-label="Tools"><button type="button">One</button><button type="button">Two</button></insufferable-toolbar>
-    <button type="button" id="opener" commandfor="m" command="toggle-popover">More</button><insufferable-menu id="m" popover><button type="button">Three</button><button type="button">Four</button></insufferable-menu>`, '/pantry', false)
-  await heard(); await wait(page)
-  await page.focus('insufferable-toolbar button'); await page.keyboard.press('Alt+ArrowLeft')
-  expect('toolbar, Alt+ArrowLeft: swallowed, and moved', [await cancelled(), await page.evaluate(() => document.activeElement.textContent)], [true, 'Two'])
-  await page.focus('#opener'); await page.keyboard.press('Enter'); await wait(page); await page.keyboard.press('Alt+ArrowDown')
-  expect('menu, Alt+ArrowDown: swallowed, and moved', [await cancelled(), await page.evaluate(() => document.activeElement.textContent)], [true, 'Four'])
 
   // A tab named in the author's own language, or in two words.
   for (const [name, lines, repaired] of versions) for (const [value, restored] of [['date', true], ['età', repaired], ['by date', repaired], ["l'età (100%)", repaired]]) {
@@ -80,6 +71,12 @@ await probe('breaks', async ({ page, base, engine, see, expect }) => {
     expect(`${name}, address of a disabled tab: in front`, [await front(), await page.isVisible('#by-date')], refused ? ['variety', false] : ['date', true])
     await open(kit(off, '', lines)); await page.click('[value=date]', { force: true }); await wait(page)
     expect(`${name}, the disabled tab pressed: in front, address`, [await front(), await page.evaluate(() => location.hash)], refused ? ['variety', ''] : ['date', '#order=date'])
+  }
+  // And one that names a tab since hidden.
+  const gone = strip.replace('value="date"', 'value="date" hidden')
+  for (const [name, lines, refused] of versions) {
+    await open(kit(gone, '', lines), '/pantry#order=date')
+    expect(`${name}, address of a hidden tab: in front`, [await front(), await page.isVisible('#by-date')], refused ? ['variety', false] : ['date', true])
   }
   await open(kit(off).replace(memory, '')); await page.click('[value=date]', { force: true }); await wait(page)
   expect('control, the same press without the lines: refused', await front(), 'variety')

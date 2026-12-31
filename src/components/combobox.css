@@ -59,12 +59,21 @@ insufferable-combobox > ul[role=listbox] {
     position-try-fallbacks: flip-block;
     min-inline-size: anchor-size(inline);
     margin-inline: 0;
+    /* No taller than the roomier side of the field, so that a key never reaches an option outside the window. `100%` is the
+       room on the side it opens on, and what that and the field leave of the window is the other's: a list that fits under
+       the field stays there, and one that does not goes where there is more room. */
+    max-block-size: min(t(insufferable.ins.combobox.maxBlockSize), max(100%, 100dvh - 100% - anchor-size(block)) - 2 * t(insufferable.ins.combobox.marginBlock));
   }
 }
 
-/* The count is for assistive technology: present, and not drawn. */
+/* The count is for assistive technology: present, and not drawn. It is fixed in a corner, so that far down a scrolling
+   box it lengthens neither the page nor the paper; the element itself is not positioned, or it would be painted over a
+   sticky header. */
 insufferable-combobox > [role=status] {
-  position: absolute;
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  margin: 0;
   inline-size: 1px;
   block-size: 1px;
   overflow: hidden;

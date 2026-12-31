@@ -78,6 +78,15 @@
               "$value": "{ins.color.fillDeep}"
             }
           },
+          "disabled": {
+            "$description": "A remove button that does nothing, disabled or aria-disabled, loses its contrast, and the pointer gives it no ground.",
+            "color": {
+              "$value": "{ins.color.text.disabled}"
+            },
+            "backgroundColor": {
+              "$value": "{ins.color.clear}"
+            }
+          },
           "focus": {
             "$description": "From the keyboard the remove button is ringed inside its edge.",
             "outlineColor": {

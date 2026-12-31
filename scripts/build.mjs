@@ -197,7 +197,7 @@ function writeScripts(out, prefix, names) {
 
 /**
  * Writes the stylesheet and, beside it, the fonts it names as `./fonts/…`, and `fonts.css`, which holds the faces
- * alone: a face declared in a shadow root loads nothing, so an app that lives in one links `fonts.css` in its
+ * alone: no browser draws with a face declared in a shadow root, so an app that lives in one links `fonts.css` in its
  * document and adopts the stylesheet in its root. The system's own build, with no resolver,
  * writes these into `dist/`, where `tsc` has put the scripts. An app's build writes the scripts and their types as
  * well, whatever its resolver chooses, so that every app has the one layout of files and imports from itself.

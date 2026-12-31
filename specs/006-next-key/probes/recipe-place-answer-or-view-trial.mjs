@@ -32,7 +32,9 @@ await probe('place, answer, view', async ({ page, base, engine, see, expect }) =
     const opened = []; const on = (p) => opened.push(p); page.context().on('page', on)
     await page.click(selector, { modifiers: ['Meta'] }); await page.waitForTimeout(700)
     page.context().off('page', on)
-    expect(`modified click on the ${name}: new tabs`, opened.length, want)
+    // Playwright's Firefox opens no tab for a modified click, on a bare page without the kit too, so there its count says nothing.
+    if (engine === 'firefox') see(`modified click on the ${name}: new tabs`, opened.length)
+    else expect(`modified click on the ${name}: new tabs`, opened.length, want)
     if (name !== 'link') see(`modified click on the ${name}: state`, [await selected(), await checked()])
     for (const p of opened) await p.close()
   }

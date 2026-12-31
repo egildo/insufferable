@@ -45,9 +45,11 @@ await probe('late script', async ({ page, base, blank, engine, see, expect }) =>
     return { before, after, kept: after.visible.includes(n) && Math.abs(after.top - before.top) < 2 }
   }
 
-  expect('control: as shipped keeps the passage', (await late('control', {}, 3)).kept, false)
+  // In front, with the focus, in all three. WebKit has no scroll anchoring, so there the passage moves up or down in the window.
+  const held = await late('focus', {}, 3)
+  expect('as shipped, focus in the third: in front, focused, in the same place', [held.after.visible, held.after.focus, held.kept], [[3], 'b3', engine !== 'webkit'])
+  expect('control: as shipped, eyes on the third and no focus, loses it', (await late('control', {}, 3, false)).kept, false)
   expect('third tab marked in the markup, reader in the first', (await late('marked three', { mark: 'aria-selected="true"' }, 1)).kept, false)
-  expect('mark lines, focus in the third', (await late('lines, focus', { script: app }, 3)).kept, true)
   expect('mark lines, no focus, eyes on the third', (await late('lines, eyes', { script: app }, 3, false)).kept, true)
   expect('mark lines, eyes on the second', (await late('lines, second', { script: app }, 2, false)).kept, true)
 

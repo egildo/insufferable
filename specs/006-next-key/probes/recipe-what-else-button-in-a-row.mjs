@@ -1,5 +1,4 @@
 // One button in each row, more behind it: a menu for each row, or one menu for the table.
-import { readFileSync } from 'node:fs'
 import { probe } from './browser.mjs'
 
 const rows = [['champion', 'Champion'], ['vranja', 'Vranja'], ['leskovac', 'Leskovac']]
@@ -68,7 +67,7 @@ await probe('a button in a row', async ({ page, blank, engine, see, expect, ax }
       expect(`${how}: open`, await openMenus(page), [menu])
       const seen = await state(page, engine, menu, 'b-vranja')
       see(`${how}: menu`, seen)
-      expect(`${how}: named after the row it was opened from`, seen.snapshot.includes('More for Vranja'), kind === 'own')
+      expect(`${how}: named after the row it was opened from`, seen.snapshot.includes('More for Vranja'), true)
       if (seen.expanded) expect(`${how}: buttons reported as expanded`, seen.expanded.length, kind === 'own' ? 1 : 3)
       see(`${how}: focus`, await focused(page))
       await choose('Copy', menu)
@@ -133,7 +132,8 @@ await probe('a button in a row', async ({ page, blank, engine, see, expect, ax }
   await page.waitForTimeout(100)
   await page.evaluate(() => list.insertAdjacentHTML('afterbegin', '<button commandfor="m" command="toggle-popover" aria-label="More for Ranka">More</button>'))
   await page.getByRole('button', { name: 'More for Vranja' }).click(); await wait(page)
-  expect('two buttons now carry the same id', await page.$$eval('#list button', (all) => all.map((b) => b.id)), ['m-opener', 'm-opener', ''])
+  const given = (await page.$$eval('#list button', (all) => all.map((b) => b.id))).filter(Boolean)
+  expect('each id the element gave is on one button only', [given.length > 0, new Set(given).size === given.length], [true, true])
 
   console.log('\n  == shared, renamed by the app after the element')
   await load('shared')
@@ -165,39 +165,25 @@ await probe('a button in a row', async ({ page, blank, engine, see, expect, ax }
     if (tree) see(`${what}: chromium tree, button and menu`, tree.filter((n) => n.role === 'menu' || (n.role === 'button' && n.expanded !== undefined)).map((n) => `${n.role} "${n.name}"`))
   }
 
-  for (const patched of [false, true]) {
-    console.log(`\n  == grid and vertical toolbar, menu.js ${patched ? 'patched' : 'as shipped'}`)
-    if (patched) {
-      const url = new URL('../../../dist/components/menu.js', import.meta.url)
-      const code = readFileSync(url, 'utf8')
-      const from = /(#onOpenerKeydown = \(event\) => \{)/
-      if (!from.test(code)) throw new Error('menu.js no longer holds #onOpenerKeydown')
-      await page.route('**/dist/components/menu.js', (route) => route.fulfill({ contentType: 'text/javascript', body: code.replace(from, '$1\n        if (event.defaultPrevented) return;') }))
+  console.log('\n  == grid and vertical toolbar')
+  for (const kind of ['own', 'shared']) {
+    for (const key of ['ArrowDown', 'ArrowUp']) {
+      await load(kind, { grid: true }); await page.focus('#b-vranja'); await page.keyboard.press(key); await wait(page)
+      expect(`${kind} grid ${key}: only moves`, [await focused(page), await openMenus(page)], [`b-${key === 'ArrowDown' ? 'leskovac' : 'champion'}`, []])
     }
-    for (const kind of ['own', 'shared']) {
-      for (const key of ['ArrowDown', 'ArrowUp']) {
-        await load(kind, { grid: true }); await page.focus('#b-vranja'); await page.keyboard.press(key); await wait(page)
-        const got = [await focused(page), await openMenus(page)]
-        const next = key === 'ArrowDown' ? 'leskovac' : 'champion'
-        if (patched) expect(`${kind} grid ${key}: only moves`, got, [`b-${next}`, []]); else see(`${kind} grid ${key}: focus, open`, got)
-        if (!patched && got[1].length) { const m = got[1][0]; see('  menu', await state(page, engine, m, 'b-vranja')); await page.locator(`#${m}`).getByRole('menuitem', { name: 'Copy' }).click(); await wait(page); see('  record acted on', await page.evaluate(() => window.acted)) }
-      }
-      for (const key of ['Enter', 'Space']) {
-        await load(kind, { grid: true }); await page.focus('#b-vranja'); await page.keyboard.press(key); await wait(page)
-        expect(`${kind} grid ${key} opens`, await openMenus(page), [menuId(kind, 'vranja')])
-        await page.keyboard.press('ArrowDown'); see(`  ${key}, then Down inside the menu`, await focused(page))
-        await page.keyboard.press('Escape'); await wait(page); see('  then Escape', await focused(page))
-      }
+    for (const key of ['Enter', 'Space']) {
+      await load(kind, { grid: true }); await page.focus('#b-vranja'); await page.keyboard.press(key); await wait(page)
+      expect(`${kind} grid ${key} opens`, await openMenus(page), [menuId(kind, 'vranja')])
+      await page.keyboard.press('ArrowDown'); see(`  ${key}, then Down inside the menu`, await focused(page))
+      await page.keyboard.press('Escape'); await wait(page); see('  then Escape', await focused(page))
     }
-    await load('own'); await openBy('ArrowDown', 'vranja')
-    expect('outside grid and toolbar, Down still opens', [await openMenus(page), await focused(page)], [['m-vranja'], 'item Reserve in m-vranja'])
-    await blank(`<insufferable-toolbar aria-label="Page" aria-orientation="vertical"><button id="print">Print</button><button id="more" commandfor="ways" command="toggle-popover">More</button><button id="last">Last</button></insufferable-toolbar><insufferable-menu id="ways" popover><button>PDF</button></insufferable-menu><script type="module" src="/dist/components/menu.js"></script><script type="module" src="/dist/components/toolbar.js"></script>`)
-    await page.waitForTimeout(100); await page.focus('#more'); await page.keyboard.press('ArrowDown'); await wait(page)
-    const got = [await focused(page), await openMenus(page)]
-    if (patched) expect('vertical toolbar Down only moves', got, ['last', []]); else { expect('as shipped, vertical toolbar Down opens', got[1], ['ways']); await page.keyboard.press('Escape'); await wait(page) }
-    for (const key of ['Enter', 'Space']) { await page.focus('#more'); await page.keyboard.press(key); await wait(page); expect(`vertical toolbar ${key} opens`, await openMenus(page), ['ways']); await page.keyboard.press('Escape'); await wait(page) }
   }
-  await page.unroute('**/dist/components/menu.js')
+  await load('own'); await openBy('ArrowDown', 'vranja')
+  expect('outside grid and toolbar, Down still opens', [await openMenus(page), await focused(page)], [['m-vranja'], 'item Reserve in m-vranja'])
+  await blank(`<insufferable-toolbar aria-label="Page" aria-orientation="vertical"><button id="print">Print</button><button id="more" commandfor="ways" command="toggle-popover">More</button><button id="last">Last</button></insufferable-toolbar><insufferable-menu id="ways" popover><button>PDF</button></insufferable-menu><script type="module" src="/dist/components/menu.js"></script><script type="module" src="/dist/components/toolbar.js"></script>`)
+  await page.waitForTimeout(100); await page.focus('#more'); await page.keyboard.press('ArrowDown'); await wait(page)
+  expect('vertical toolbar Down only moves', [await focused(page), await openMenus(page)], ['last', []])
+  for (const key of ['Enter', 'Space']) { await page.focus('#more'); await page.keyboard.press(key); await wait(page); expect(`vertical toolbar ${key} opens`, await openMenus(page), ['ways']); await page.keyboard.press('Escape'); await wait(page) }
 
   console.log('\n  == no menu.js')
   for (const kind of ['own', 'shared']) {

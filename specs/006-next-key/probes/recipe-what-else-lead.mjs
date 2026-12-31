@@ -78,8 +78,8 @@ await probe('the menu at the pointer', async ({ page, base, see, expect, ax }) =
   expect('control: opened during the press, not under the pointer', (await now(page)).open, '')
 }, { viewport: { width: 1000, height: 1200 } })
 
-const focusLine = 'event.source?.focus()', closeLine = 'else item?.parentElement.hidePopover()'
-await probe('Delete, then Escape in the dialog', async ({ page, base, see, expect }) => {
+const dialogLine = "if (event.target.matches('dialog')) event.source?.focus()"
+await probe('Delete, then Escape in the dialog', async ({ page, base, expect, engine }) => {
   const run = async (body, how) => {
     await load(page, base, body)
     if (how === 'pointer') { await page.click('[commandfor="m-bruno"]'); await wait(page); await page.click('#m-bruno [data-does="Delete"]') }
@@ -91,8 +91,11 @@ await probe('Delete, then Escape in the dialog', async ({ page, base, see, expec
     return (await now(page)).focus
   }
   for (const how of ['keys', 'pointer', 'at the pointer']) expect(`as the recipe gives it, by ${how}`, await run(undefined, how), button)
-  expect('control: without closing first, by keys', await run(without(closeLine), 'keys'), 'body')
-  see('without focusing the source, by pointer', await run(without(focusLine), 'pointer'))
+  // The line for a dialog's source is for a button outside a menu: the search's.
+  for (const [name, body, want] of [['as the recipe gives it', undefined, 'Find a command'], ['control: without the line', without(dialogLine), engine === 'webkit' ? 'body' : 'Find a command']]) {
+    await load(page, base, body); await page.click('[commandfor="find"]'); await wait(page); await page.click('#find button.plain'); await wait(page)
+    expect(`${name}: Find a command, then Close`, (await now(page)).focus, want)
+  }
 })
 
 await probe('the unavailable item refuses', async ({ page, base, see, expect }) => {
@@ -273,10 +276,8 @@ await probe('the copied markup, changed', async ({ page, blank, see, expect, eng
   expect('the end: before the app script, Delete asks', (await now(page)).open, 'ask')
   await page.setViewportSize({ width: 390, height: 700 })
   const long = change('(no address)', '(no email address or phone number on file, ask at pickup)')
-  for (const [how, css] of [['as shipped', ''], ['items wrap', '<style>insufferable-menu > button { white-space: normal }</style>'], ['items wrap, width held', '<style>insufferable-menu { max-inline-size: calc(100vw - 1rem) } insufferable-menu > button { white-space: normal }</style>']]) {
-    await load(long + css); await page.click('[commandfor="m-ada"]'); await wait(page)
-    const r = await page.evaluate(() => { const m = document.getElementById('m-ada').getBoundingClientRect(), s = document.querySelector('#m-ada small').getBoundingClientRect(); return [Math.round(m.left), Math.round(m.right), Math.round(s.right)] })
-    see(`long reason, ${how}: menu left, right, reason right`, r)
-    if (!css) expect('the end: a long reason runs out of the window', r[2] > 390, true)
-  }
+  await load(long); await page.click('[commandfor="m-ada"]'); await wait(page)
+  const r = await page.evaluate(() => { const m = document.getElementById('m-ada').getBoundingClientRect(), s = document.querySelector('#m-ada small').getBoundingClientRect(); return [Math.round(m.left), Math.round(m.right), Math.round(s.right)] })
+  see('long reason: menu left, right, reason right', r)
+  expect('a long reason wraps, inside the window', [r[0] >= 0, r[1] <= 390, r[2] <= 390], [true, true, true])
 }, { viewport: { width: 1000, height: 1200 } })

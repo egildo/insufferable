@@ -1,3 +1,4 @@
+// About the kit before phase 3. It holds in a checkout of ebcb8c5, built.
 // What happens to the person typing in a side pane when the shell runs out of room. A is as shipped.
 // CASES=1,4 runs some of them; VARIANTS=A,B some candidates.
 import { probe } from './browser.mjs'

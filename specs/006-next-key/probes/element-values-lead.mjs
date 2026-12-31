@@ -65,7 +65,7 @@ const tools = async ({ page }) => {
 if (wanted('combobox')) {
   const page_ = (attrs = 'filter="none" results="{n}"', field = '') => `<form id="f"><div id="p"><insufferable-combobox ${attrs}><label>Fruit <input id="i" list="v" name="i" ${field}></label><datalist id="v"><option value="Champion"><option value="Chinese quince"></datalist></insufferable-combobox></div><button>Send</button></form>
     <script>window.sent = []; f.addEventListener('submit', (e) => { e.preventDefault(); sent.push(i.value) }); addEventListener('keydown', (e) => { window.last = e.defaultPrevented })</script>${script('combobox')}`
-  await probe('combobox', async ({ page, blank, expect }) => {
+  await probe('combobox', async ({ page, blank, see, expect }) => {
     const { each, press, use } = await tools({ page })
     const start = async (...args) => { await blank(page_(...args)); await page.waitForFunction(() => customElements.get('insufferable-combobox')); await page.focus('#i') }
     const rewrite = async (html) => { await page.evaluate((html) => { v.innerHTML = html }, html); await page.waitForTimeout(40) }
@@ -114,6 +114,26 @@ if (wanted('combobox')) {
       expect('emptied by a script that says input, the list open: [open, options]', await seen(), [true, every])
       await start(); await page.keyboard.type('ch'); await page.evaluate(() => { i.readOnly = true }); await press('Escape')
       expect('made readonly while open, Escape: [open, value]', [(await list())[0], await page.inputValue('#i')], [false, 'ch'])
+      // Wave 8: choices written back as they were are no news. The app stops itself, so the page never hangs.
+      await start(); await page.keyboard.type('ch')
+      await page.evaluate(() => {
+        window.times = 0
+        window.watch = new MutationObserver(() => { if (++times > 99) return watch.disconnect(); window.first ??= i.getAttribute('aria-activedescendant'); v.innerHTML = v.innerHTML })
+        watch.observe(i, { attributeFilter: ['aria-activedescendant'] })
+      })
+      await press('ArrowDown'); await page.waitForTimeout(100)
+      const kept = () => page.evaluate(() => { const li = document.getElementById(i.getAttribute('aria-activedescendant')); return [times, li?.getAttribute('aria-selected') ?? null, li?.textContent ?? null, i.getAttribute('aria-activedescendant') === first] })
+      expect('an app that watches `aria-activedescendant` and writes the options back is told once: [wakes, selected, reached, the same id]', await kept(), [1, 'true', 'Champion', true])
+      await page.evaluate(() => { watch.disconnect(); i.closest('insufferable-combobox').setAttribute('results', '{n} of 80'); v.innerHTML = v.innerHTML }); await page.waitForTimeout(50)
+      expect('the same options and a new phrase for their count: [status, reached]', await page.evaluate(() => [i.closest('insufferable-combobox').querySelector('[role=status]').textContent, document.getElementById(i.getAttribute('aria-activedescendant'))?.textContent ?? null]), [`${(await shown()).length} of 80`, 'Champion'])
+      await rewrite('<option value="Cherry"><option value="Champion">')
+      expect('then other options: [options, reached]', [await shown(), await page.$eval('#i', (i) => document.getElementById(i.getAttribute('aria-activedescendant'))?.textContent ?? null)], [['Cherry', 'Champion'], 'Champion'])
+      // Wave 8: a new field in the old one's place while the list is open. Chromium shuts the list as the focused field goes.
+      await start(); await page.keyboard.type('ch'); await press('ArrowDown')
+      await page.evaluate(() => { const next = i.cloneNode(); next.removeAttribute('aria-activedescendant'); next.setAttribute('list', 'v'); next.value = i.value; i.replaceWith(next); next.focus(); v.innerHTML = v.innerHTML }); await page.waitForTimeout(100)
+      const told = await page.evaluate(() => { const list = document.querySelector('[role=listbox]'); return [list.matches(':popover-open'), list.querySelector('[aria-selected=true]')?.id ?? null, i.getAttribute('aria-activedescendant')] })
+      expect('a new field while the list is open is told the option reached, if the list stays open', told[0] ? told[1] !== null && told[1] === told[2] : told[2] === null, true)
+      see('  [open, reached, told]', told)
     }
     const line = '<option value="" label="The first 1 of 9" disabled><option value="Champion">'
     const firefox = page.context().browser().browserType().name() === 'firefox'
@@ -205,12 +225,21 @@ if (wanted('calendar')) {
   const calendar = (css = '', attrs = 'value="2026-11-12"') => `<style>body{padding:20px}${css}</style><input id="before"><insufferable-calendar id="c" previous="Previous" next="Next" ${attrs}></insufferable-calendar><input id="after">${script('icon', 'calendar')}`
   const open = async (page, blank, ...args) => { await blank(calendar(...args)); await page.waitForSelector('td > button') }
   await probe('calendar, the keys', async ({ page, blank, expect }) => {
-    const { each, press } = await tools({ page })
+    const { each, press, use } = await tools({ page })
     await page.clock.setFixedTime(new Date('2026-12-27T12:00:00'))
     const at = () => page.evaluate(() => { const a = document.activeElement; return [c.getAttribute('month'), c.getAttribute('value'), a.getAttribute('aria-label') === 'Next' ? 'Next' : a.value ?? a.localName] })
     for (const key of ['Enter', 'Space']) await each(expect, `${key} twice on Next: month, value, focus`, async () => { await open(page, blank); await page.focus('header > button:last-child'); await press(key, key); return at() }, ['2026-12', '2026-12-27', '2026-12-27'], ['2027-01', '2026-11-12', 'Next'])
     await each(expect, 'out with Tab and back', async () => { await open(page, blank); await page.focus('td > button[value="2026-11-12"]'); await press('ArrowDown', 'Tab', 'Shift+Tab'); return (await at())[2] }, '2026-11-12', '2026-11-19')
     await each(expect, 'as before: Page Down, Shift+Page Up, the end of a month', async () => { await open(page, blank, '', 'value="2026-11-30"'); await page.focus('td > button[value="2026-11-30"]'); const got = []; for (const key of ['ArrowRight', 'PageDown', 'Shift+PageUp', 'Enter']) { await press(key); got.push((await at())[2]) } return [...got, (await at())[1]] }, ['2026-12-01', '2027-01-01', '2026-01-01', '2026-01-01', '2026-01-01'], ['2026-12-01', '2027-01-01', '2026-01-01', '2026-01-01', '2026-01-01'])
+    // Wave 8: a month that would be drawn the same is not drawn, with --built alone. The app stops itself, so the page never hangs.
+    if (!built) return
+    use(true); await open(page, blank); await page.focus('td > button[value="2026-11-12"]')
+    await page.evaluate(() => {
+      window.times = 0
+      new MutationObserver((_, watch) => { if (++times > 99) return watch.disconnect(); c.setAttribute('value', c.getAttribute('value')) }).observe(c, { subtree: true, childList: true, attributeFilter: ['tabindex'] })
+    })
+    await press('ArrowRight'); await page.waitForTimeout(100)
+    expect('an app that watches the calendar and writes `value` back is told once: [wakes, days with the tab stop, the focused day]', await page.evaluate(() => [times, [...c.querySelectorAll('td > button[tabindex="0"]')].map((b) => b.value), document.activeElement.value]), [1, ['2026-11-13'], '2026-11-13'])
   })
   for (const forcedColors of ['active', 'none']) await probe(`calendar, the marks, forced colours ${forcedColors}`, async ({ page, blank, see, expect }) => {
     const { pixels, use } = await tools({ page })

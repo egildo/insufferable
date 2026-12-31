@@ -1,3 +1,4 @@
+// About the kit before phase 3. It holds in a checkout of ebcb8c5, built.
 // The repairs the map proposes, tried on altered copies of the built modules. Nothing in dist/ changes.
 // Each is run as shipped first: that is the case which must come out the other way.
 import { readFileSync } from 'node:fs'

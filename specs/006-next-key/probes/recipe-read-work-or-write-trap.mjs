@@ -1,3 +1,4 @@
+// About the kit before phase 3. It holds in a checkout of ebcb8c5, built.
 // Enter in a field, with a sort button (no type) earlier in the same form. What does Firefox do that the others do not?
 // Cases: the kit's button after table.js; the same with plain HTML and no script; the two repairs.
 import { probe } from './browser.mjs'

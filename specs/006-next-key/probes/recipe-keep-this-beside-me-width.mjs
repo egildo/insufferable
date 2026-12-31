@@ -13,6 +13,8 @@ const open = async (page, base) => {
   await page.waitForFunction(() => customElements.get('insufferable-splitter') && customElements.get('insufferable-shell'))
   await settle(page)
   await page.evaluate(() => {
+    // The page has buttons of its own by now. They are taken out, so that only the glue under test is there.
+    for (const row of document.querySelectorAll('p.width')) row.remove()
     window.heard = []
     for (const t of ['input', 'change']) document.addEventListener(t, (e) => { if (e.target.matches('insufferable-splitter')) heard.push(t) })
     window.split = (id) => document.querySelector(`insufferable-splitter[aria-controls=${id}]`)
@@ -39,7 +41,7 @@ await probe('buttons', async ({ page, base, see, expect }) => {
   const at = await rect(page, 'insufferable-splitter[aria-controls=structure]')
   await page.mouse.click(at.x + at.w / 2, at.y + 300); await page.touchscreen.tap(at.x + at.w / 2, at.y + 300); await settle(page)
   expect('click and tap on the splitter change nothing (control)', await state(page, 'structure'), start)
-  expect('  yet each sends a change', await page.evaluate(() => heard.splice(0)), ['change', 'change'])
+  expect('  and send nothing', await page.evaluate(() => heard.splice(0)), [])
   await page.evaluate(() => { buttons('structure'); say = false })
   await page.click('#Wider-structure')
   expect('setting .value alone: heard by a listener (control)', await page.evaluate(() => heard), [])

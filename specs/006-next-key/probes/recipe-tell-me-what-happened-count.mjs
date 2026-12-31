@@ -1,5 +1,5 @@
 // Counts the places in the two tools that put a message in the corner. Reads only. node <this file>
-// Fails by itself when a count moves, or when a line the note rests on is gone.
+// Fails by itself when a count moves, or when a line the note rests on is gone. Practical-pig has moved on since the recipe counted it, so it now stops at the counts.
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 const read = (p) => readFileSync(`/Volumes/dev/Codeberg/${p}`, "utf8");

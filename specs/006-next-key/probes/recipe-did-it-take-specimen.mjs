@@ -155,7 +155,8 @@ await probe('4: toolbar inside the form', async ({ page, base, expect }) => {
   const state = async () => [await page.getAttribute('#bold', 'aria-pressed'), await text(page, 'received')]
   for (const [how, swaps, before, after] of [
     ['type=button', [], ['false', '0'], ['true', '0']],
-    ['control: no type', [['type="button" class="plain" id="bold"', 'class="plain" id="bold"']], ['false', '1'], ['false', '1']],
+    // A toggle with no type sends the form until the module arrives; from then on the toolbar has written one.
+    ['no type', [['type="button" class="plain" id="bold"', 'class="plain" id="bold"']], ['false', '1'], ['true', '1']],
   ]) {
     await open(page, base, MODULE, ...swaps)
     await page.click('#bold'); await page.waitForTimeout(150)
@@ -264,7 +265,7 @@ await probe('9: opened from the disk, and a span in a busy button', async ({ pag
   expect('from disk: Save works', (await text(page, 'outcome')).startsWith('Saved'), true)
   await blank('<button id="bare" aria-busy="true">Save</button> <button id="span" aria-busy="true"><span>Send</span></button>')
   expect('busy button, bare words, found by name', await page.getByRole('button', { name: 'Save' }).count(), 1)
-  expect('busy button, words in a span, found by name (kit)', await page.getByRole('button', { name: 'Send' }).count(), 0)
+  expect('busy button, words in a span, found by name (kit)', await page.getByRole('button', { name: 'Send' }).count(), 1)
   see('the two in the tree', await page.locator('body').ariaSnapshot())
 })
 

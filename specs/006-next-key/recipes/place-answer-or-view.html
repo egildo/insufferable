@@ -9,7 +9,7 @@
 <style>
   body { max-inline-size: 40rem; margin-inline: auto; padding-inline: 1rem }
   nav[aria-label=Notebook] { display: flex; gap: 1.3rem }
-  :is(nav[aria-label=Notebook], [aria-label$=steps]) [aria-current] { color: var(--ins-color-text-1); font-weight: var(--ins-font-weight-medium); text-decoration: none }
+  [aria-label$=steps] li[aria-current] { font-weight: var(--ins-font-weight-medium) }
   @media (width >= 40em) {
     [popovertarget=site-menu] { display: none }
     #site-menu:not(:popover-open) { all: unset; display: block }
@@ -140,7 +140,7 @@
 </main>
 <script type="module">
   const tabs = document.getElementById('order')
-  const usable = (tab) => !tab.disabled && tab.ariaDisabled !== 'true'
+  const usable = (tab) => !tab.hidden && !tab.disabled && tab.ariaDisabled !== 'true'
   const address = (tab) => `#order=${encodeURIComponent(tab.value)}`
   const follow = () => {
     const named = [...tabs.children].find((tab) => usable(tab) && location.hash === address(tab))

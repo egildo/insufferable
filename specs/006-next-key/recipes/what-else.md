@@ -281,7 +281,7 @@ Where the row itself takes the focus, as in practical-pig's tree, the source is 
 </script>
 ```
 
-The focus returns to **Find a command**. A field sends `change` also when the person only leaves it. Listening to that alone, a command typed in full ran at **Close** (observed). `onCommit` comes from [I may type one you have never stocked](./one-you-never-stocked.md), which says what each key means in such a field. Its [listener for Escape and composition](./one-you-never-stocked.md#the-document) belongs on this page as well (reasoned).
+The focus returns to **Find a command**. A field sends `change` also when the person only leaves it. Listening to that alone, a command typed in full ran at **Close** (observed). `onCommit` comes from [I may type one you have never stocked](./one-you-never-stocked.md), which says what each key means in such a field.
 
 ## The consequences
 
@@ -291,7 +291,7 @@ The recipe holds when rows are added, removed or sorted, stand in several tables
 
 ## The proof
 
-[The specimen](./what-else.html) holds all of this on one page, with a `disabled` item in Ada's menu for comparison. [The lead's probe](../probes/recipe-what-else-lead.mjs) runs it, then the markup copied from this file, then that markup changed: inside a form, in two tables, with a link, a field and a note in the row. [The trial](../probes/recipe-what-else-trial.mjs) and [its follow-up](../probes/recipe-what-else-after.mjs) show the kit as shipped. All ran in Playwright's Chromium 153, Firefox 155 and WebKit 26.6.
+[The specimen](./what-else.html) holds all of this on one page, with a `disabled` item in Ada's menu for comparison. [The lead's probe](../probes/recipe-what-else-lead.mjs) runs it, then the markup copied from this file, then that markup changed: inside a form, in two tables, with a link, a field and a note in the row. [The trial](../probes/recipe-what-else-trial.mjs) and [its follow-up](../probes/recipe-what-else-after.mjs) are about the kit before phase 3. All ran in Playwright's Chromium 153, Firefox 155 and WebKit 26.6.
 
 | Do this | Expect | With the line taken out |
 | --- | --- | --- |

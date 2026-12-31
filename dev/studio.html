@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · studio</title>
-<!-- The document links the faces alone: a face declared in a shadow root's sheet loads nothing. The kit's sheet and the frame's are adopted by the shadow root below. -->
+<!-- The document links the faces alone: no browser draws with a face declared in a shadow root's sheet. The kit's sheet and the frame's are adopted by the shadow root below. -->
 <link rel="stylesheet" href="../dist/fonts.css">
 <!-- The component scripts are imported by the module at the end, after the sheets are adopted: a splitter reads its pane's width once, when it connects, and before the sheets that width is nothing. -->
 
@@ -80,7 +80,7 @@
       <h1 id="doc-title">Bolletta della luce</h1>
       <code>demos/bolletta/index.html</code>
       <small>1 / 2 · <small class="status ok">Synced</small> v12</small>
-      <button class="plain" aria-label="Dark theme" aria-pressed="false" commandfor="desk" command="--scheme"><insufferable-icon name="moon"></insufferable-icon></button>
+      <button type="button" class="plain" aria-label="Dark theme" aria-pressed="false" commandfor="desk" command="--scheme"><insufferable-icon name="moon"></insufferable-icon></button>
     </header>
     <p><small>Stands for the pages, the main pane of <code>&lt;studio-viewport&gt;</code>.</small></p>
     <!-- The document is the author's, not the chrome's: a page of it is a box in the light scheme, whatever the studio's. -->
@@ -238,8 +238,13 @@
 </div>
 
 <script type="module">
-  import kit from '../dist/insufferable.css' with { type: 'css' };
-  import frame from './page.css' with { type: 'css' };
+  // Not an import with { type: 'css' }, which Safari does not have.
+  const [kit, frame] = await Promise.all(['../dist/insufferable.css', './page.css'].map(async (path) => {
+    const at = new URL(path, document.baseURI).href;
+    const sheet = new CSSStyleSheet({ baseURL: at }); // where the addresses of its fonts start from
+    sheet.replaceSync(await (await fetch(at)).text());
+    return sheet;
+  }));
 
   const host = document.getElementById('studio');
   const root = host.shadowRoot;
@@ -277,6 +282,7 @@
     if (event.target.id === 'amount' && (event.command === '--accept' || event.command === '--dismiss')) {
       if (event.command === '--accept') event.target.value = root.querySelector('#amount-conflict data').textContent;
       event.target.removeAttribute('aria-describedby');
+      event.target.focus(); // before the button that was pressed goes with the notice
       root.getElementById('amount-conflict').remove();
     }
   }, { capture: true });

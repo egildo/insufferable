@@ -54,7 +54,7 @@ await probe('5b: the share of a long name at 390 px', async ({ page, blank, expe
   for (const [how, extra, dir] of [['wraps', '', 'ltr'], ['nowrap', 'tbody th { white-space: nowrap }', 'ltr'], ['wraps, rtl', '', 'rtl']]) {
     await blank(weeks({ extra, dir }))
     await load(page)
-    expect(how, await page.evaluate(() => { const box = document.querySelector('insufferable-table'), th = document.querySelector('tbody th'); return `${Math.round(100 * th.getBoundingClientRect().width / box.clientWidth)}%` }), how === 'nowrap' ? '74%' : '24%')
+    expect(how, await page.evaluate(() => { const box = document.querySelector('insufferable-table'), th = document.querySelector('tbody th'); return `${Math.round(100 * th.getBoundingClientRect().width / box.clientWidth)}%` }), how === 'nowrap' ? '88%' : '28%')
   }
 }, { viewport: { width: 390, height: 700 } })
 

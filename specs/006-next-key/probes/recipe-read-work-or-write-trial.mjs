@@ -146,8 +146,8 @@ await probe('trial, script on', async ({ page, base, engine, see, expect, ax, bl
   await blank(form(sortable, ''))
   await loadTable(page)
   see('sort buttons, after table.js, attributes', await page.$eval('thead button', (b) => [b.type, b.getAttribute('command'), b.hasAttribute('commandfor')]))
-  // Firefox still takes the wired button for the form's default, and then does nothing with it: see recipe-read-work-or-write-trap.mjs.
-  expect('sort buttons without type, after table.js', await enter(), engine === 'firefox' ? { clicked: ['Variety'], submitter: [] } : { clicked: ['Save weights'], submitter: ['Save weights'] })
+  // The kit writes the missing type, so no engine takes the sort button for the form's default.
+  expect('sort buttons without type, after table.js', await enter(), { clicked: ['Save weights'], submitter: ['Save weights'] })
 })
 
 await probe('trial, script off', async ({ page, base, engine, see, expect }) => {

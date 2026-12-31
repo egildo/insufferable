@@ -16,16 +16,6 @@
 
 <p>To open this page, run <code>python3 -m http.server</code> at the root of the repository and visit <code>/specs/006-next-key/recipes/one-you-never-stocked.html</code>. Modules do not load from a file address.</p>
 
-<script>
-  // Until the element leaves these keys alone: those of an input method, and Escape once the list is closed.
-  document.addEventListener('keydown', (event) => {
-    if (!event.target.closest('insufferable-combobox')) return;
-    const composing = event.isComposing || event.keyCode === 229;
-    const shut = event.key === 'Escape' && event.target.getAttribute('aria-expanded') === 'false';
-    if (composing || shut) event.stopPropagation();
-  }, true);
-</script>
-
 <h1>I may type one you have never stocked</h1>
 <p>Under each form is what the page heard and what would be sent. The page holds the form back only to show it.</p>
 
@@ -91,7 +81,7 @@
   })
   const stop = () => { turn++; said.textContent = '' } // she has finished: a late answer opens nothing
   field.form.addEventListener('submit', stop)
-  addEventListener('keydown', (event) => { if (event.key === 'Escape' && event.target === field) stop() }, true)
+  field.addEventListener('keydown', (event) => { if (event.key === 'Escape') stop() })
 </script>
 
 <h2>In a dialog</h2>
@@ -186,7 +176,6 @@
 
     function take() {
       const word = field.value.trim()
-      field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) // or the open list stays, over the button
       field.value = '' // now, or leaving the field tells the same choice again
       if (!word) return
       const there = words().includes(word)

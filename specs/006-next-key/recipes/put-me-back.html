@@ -140,7 +140,7 @@
   history_()
   undo.addEventListener('click', () => {
     const step = past.pop()
-    if (!step) return // aria-disabled stops nothing: the handler does
+    if (!step) return // aria-disabled stops no handler: this line does
     rows.insertBefore(step.row, rows.rows[step.index] ?? null)
     future.push(step)
     history_()

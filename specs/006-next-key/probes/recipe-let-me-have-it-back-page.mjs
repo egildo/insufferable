@@ -155,12 +155,14 @@ if (cases.includes('noscript')) await probe('let me have it back, scripts off', 
   await new Promise((done) => server.listen(0, '127.0.0.1', done))
   const home = `http://127.0.0.1:${server.address().port}/`
   const focus = () => page.evaluate(() => document.activeElement === document.body ? 'body' : document.activeElement.id || document.activeElement.localName)
+  // The wait begins before the form is sent: the page being left is loaded already, and would answer for the next.
+  const sent = (act) => Promise.all([page.waitForNavigation(), act()])
   for (focusLine of ['', 'autofocus']) {
-    taken = false; await page.goto(home); await page.focus('li button'); await press('Enter'); await page.waitForLoadState()
+    taken = false; await page.goto(home); await page.focus('li button'); await sent(() => press('Enter'))
     see(`server, ${focusLine || 'no autofocus'}: taken, focus`, [taken, await focus(), await page.textContent('li button')])
   }
   await page.click('#o'); see('server: dialog focus', await page.evaluate(() => document.activeElement.textContent)); await press('Enter')
   expect('server: Cancel posts nothing', deleted, false)
-  await page.click('#o'); await page.click('#bin button:not([formmethod])'); await page.waitForLoadState(); expect('server: Delete posts', [deleted, await page.textContent('p')], [true, 'deleted'])
+  await page.click('#o'); await sent(() => page.click('#bin button:not([formmethod])')); expect('server: Delete posts', [deleted, await page.textContent('p')], [true, 'deleted'])
   server.closeAllConnections(); server.close()
 }, { javaScriptEnabled: false })

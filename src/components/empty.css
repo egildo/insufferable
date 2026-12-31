@@ -68,3 +68,9 @@
     }
   }
 }
+
+/* A popover is as wide as what it holds, and an empty state, which measures its own width, has none to give: the popover
+   takes its greatest, unless the empty state is `hidden`. A combobox's line of no match has the class too, and is not one. */
+:is(div, section)[popover]:has(:is(section, div).empty:not([hidden], [hidden] *)) {
+  inline-size: t(insufferable.ins.popover.maxInlineSize);
+}

@@ -95,9 +95,20 @@ await probe('the tooltip, script or none, key or tap', async ({ page, blank, bas
     expect(`script ${javaScriptEnabled}, by key: shown`, await shown(p), javaScriptEnabled || engine === 'chromium')
     await p.goto(`${base}/blank.html`); if (javaScriptEnabled) await p.waitForFunction(() => customElements.get('insufferable-tooltip'))
     await p.tap('#t'); await p.waitForTimeout(1200)
-    expect(`script ${javaScriptEnabled}, by tap: shown`, await shown(p), javaScriptEnabled && engine === 'firefox')
+    expect(`script ${javaScriptEnabled}, by tap: shown`, await shown(p), false)
     await context.close()
   }
+})
+
+// The kit's tooltip in a dialog, reached by the keyboard: what one Escape closes.
+await probe("the kit's tooltip in a dialog", async ({ page, blank, engine, expect }) => {
+  await blank(`<dialog id="d" aria-label="Edit"><button>First</button><button id="b" interestfor="t">Icon</button><insufferable-tooltip id="t" popover="hint">Words</insufferable-tooltip></dialog><script type="module" src="/dist/components/tooltip.js"></script>`)
+  await page.waitForFunction(() => customElements.get('insufferable-tooltip'))
+  await page.evaluate(() => d.showModal()); await page.keyboard.press('Shift'); await page.focus('#b'); await page.waitForTimeout(1200)
+  const read = () => page.evaluate(() => [d.open, t.matches(':popover-open')])
+  expect('[dialog, hint] open', await read(), [true, true])
+  await page.keyboard.press('Escape'); await page.waitForTimeout(400)
+  expect('after one Escape: Chromium closes both, the others the hint alone', await read(), [engine !== 'chromium', false])
 })
 
 // Where the popover opens, with the field and then the button at three heights of the window. Judged only where the button is wholly in view, since she has just pressed it.

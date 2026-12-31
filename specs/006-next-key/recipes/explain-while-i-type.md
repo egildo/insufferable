@@ -52,9 +52,9 @@ The price of hiding words is hers. Coming back with Shift+Tab selects what she h
 
 ## The tooltip
 
-It explains nothing she needs. It repeats the name of a button that shows only an icon, so first try writing the name on the button. Without script it appeared only in Chromium, and an emulated tap showed it only in Firefox, with the kit's script (observed).
+It explains nothing she needs. It belongs to a button that shows only an icon, and the kit asks it to say more than the button's name. First try writing the name on the button. Without script it appeared only in Chromium, and an emulated tap showed it in no engine, with the kit's script or without (observed).
 
-One Escape should close one layer. Inside a dialog, a popover of kind `auto` or `hint` did so. A `manual` one let the dialog close first. The [kit's tooltip](../../../src/components/tooltip.md) writes `hint`, so in Firefox and WebKit one Escape closes the hint alone. In Chromium the browser's own `interestfor` closes both, and no word of ours cures that ([observed](../probes/map-repairs.mjs)).
+One Escape should close one layer. Inside a dialog, a popover of kind `auto` or `hint` did so. A `manual` one let the dialog close first. The [kit's tooltip](../../../src/components/tooltip.md) writes `hint`, so in Firefox and WebKit one Escape closes the hint alone. In Chromium the browser's own `interestfor` closes both, and no word of ours cures that ([observed](../probes/recipe-explain-while-i-type-trial.mjs)).
 
 ## The proof
 

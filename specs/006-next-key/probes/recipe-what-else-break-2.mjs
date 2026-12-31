@@ -33,7 +33,7 @@ await probe('breaking what-else, again', async ({ page, blank, see, expect, engi
   for (const [name, reason] of [['as written', '(no address)'], ['longer', '(no email address or phone number on file, ask at pickup)']]) {
     await load(change('(no address)', reason)); await page.click('[commandfor="m-ada"]'); await wait()
     const got = await page.evaluate(() => { const m = document.getElementById('m-ada'), r = m.getBoundingClientRect(), s = m.querySelector('small').getBoundingClientRect(); return { menu: [Math.round(r.left), Math.round(r.right)], reasonRight: Math.round(s.right), window: innerWidth, menuScrolls: m.scrollWidth > m.clientWidth } })
-    expect(`${name === 'longer' ? 'limit, ' : ''}${name}: the reason is inside the window`, got.reasonRight <= 390, name !== 'longer')
+    expect(`${name}: the reason is inside the window`, [got.reasonRight <= 390, got.menu[1] <= 390], [true, true]) // a long one wraps
     see(name, got)
   }
   await page.setViewportSize({ width: 1000, height: 1200 })

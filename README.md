@@ -59,7 +59,7 @@ Each element has a document beside its code, `src/components/<element>.md`, and 
 
 ## Status
 
-In use, and before 1.0. The elements are checked in Chrome; Firefox and Safari are not checked yet, and the stylesheet leans on the platform of 2026: Invoker Commands, popover, anchor positioning, `light-dark()` and custom states. The kit carries one fallback, the tooltip's, to be deleted when the platform catches up. The [changelog](CHANGELOG.md) has every release.
+In use, and before 1.0. The elements are tried in the engines of Chrome, Firefox and Safari; an installed Firefox or Safari, a phone and a screen reader have not been tried. The stylesheet leans on the platform of 2026: Invoker Commands, popover, anchor positioning, `light-dark()` and custom states. The kit carries one fallback, the tooltip's, to be deleted when the platform catches up. The [changelog](CHANGELOG.md) has every release.
 
 ## Working on it
 

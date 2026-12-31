@@ -4,6 +4,7 @@
 // (4) The first page of markup in recipes/all-of-these.md, copied out and used; the control is the same without its `disabled` line.
 // (5) The same page as two strangers changed it: a row with no box, a table in a cell, a second body, a list and a button in a row, a box the server disabled.
 // (6) The same page beside the markup of recipes/which-of-these.md, whose script also has a `form`; the control is this script without its braces.
+// (7) The same page with the kit's element, as the recipe's "With the kit" says; the control is the same page without the element's script.
 import { readFileSync } from 'node:fs'
 import { probe } from './browser.mjs'
 
@@ -152,4 +153,40 @@ await probe('two recipes on one page', async ({ page, blank, expect }) => {
   await page.click('#all')
   await page.evaluate(() => { const row = document.querySelector('#orders tbody tr:last-child'), more = row.cloneNode(true); more.querySelector('[name=order]').checked = false; row.after(more); window.filter() })
   expect('a row added, then window.filter()', await page.evaluate(() => [document.querySelector('#all').indeterminate, document.querySelector('[name=count]').value]), [true, '3 chosen'])
+})
+
+// "With the kit": the table wrapped, header(), its calls and the header box's line dropped, the line that disables that box kept.
+let wrapped = swap(recipe, '<table>', '<insufferable-table><table>')
+wrapped = swap(wrapped, '</table>', '</table></insufferable-table>')
+wrapped = swap(wrapped, wrapped.slice(wrapped.indexOf("  // The header's box reports"), wrapped.indexOf('  // The words report')), '')
+wrapped = swap(wrapped, '    header()\n    count()\n  }\n\n  form.addEventListener', '    all.disabled = shown().length === 0\n    count()\n  }\n\n  form.addEventListener')
+wrapped = swap(wrapped, '    if (event.target === all) for (const row of shown()) box(row).checked = all.checked\n    header()\n', '')
+wrapped = swap(wrapped, '<button name="do" value="print">', '<button type="reset">Reset</button> <button name="do" value="print">')
+const element = '<script type="module" src="/dist/components/table.js"></script>'
+for (const [name, script] of [['the element', element], ['control, its script left out', '']]) await probe(`with the kit, ${name}`, async ({ page, base, blank, expect }) => {
+  const read = () => page.evaluate(() => [all.disabled ? 'disabled' : all.indeterminate ? 'mixed' : all.checked ? 'ticked' : 'clear', document.querySelector('output').value, new FormData(orders).getAll('order').join(' '), new FormData(orders).getAll('paid').join(' ')])
+  const open = async (html) => { await blank(html + script); if (script) await page.waitForFunction(() => customElements.get('insufferable-table')) }
+  const settle = () => page.waitForTimeout(200)
+  await open(wrapped)
+  await page.click('[aria-label="Select order 41"]'); await settle()
+  if (!script) return expect('tick 41: nothing marks the header', (await read())[0], 'clear')
+  expect('tick 41', await read(), ['mixed', '1 chosen', '41', '42'])
+  await page.fill('#find', 'vranja'); await settle(); expect('filter 41 away', await read(), ['clear', 'None chosen. 1 more ticked, set aside by the filter', '', '42'])
+  await page.click('#all'); await settle(); expect('press the header', await read(), ['ticked', '2 chosen. 1 more ticked, set aside by the filter', '42 43', '42'])
+  await page.fill('#find', 'medlar'); await settle(); expect('no row', (await read())[0], 'disabled')
+  await page.fill('#find', ''); await settle(); expect('filter lifted', await read(), ['ticked', '3 chosen', '41 42 43', '42'])
+  await page.click('[type=reset]'); await settle(); expect('Reset', (await read()).slice(0, 1), ['clear'])
+  await open(swap(wrapped, 'aria-label="Select order 41"', 'aria-label="Select order 41" checked'))
+  await page.click('[aria-label="Select order 41"]'); await page.click('[type=reset]'); await settle(); expect('Reset of a ticked box', (await read())[0], 'mixed')
+  await open(wrapped)
+  await page.click('[aria-label="Select order 41"]'); await page.goto(`${base}/specs/006-next-key/recipes/all-of-these-change.html`); await page.goBack(); await page.waitForTimeout(500)
+  { const [header, , sent] = await read(); expect('Back: the header tells what is ticked', header, sent ? 'mixed' : 'clear') }
+  await open(wrapped)
+  await page.evaluate(() => { document.querySelector('[name=order]').checked = true }); await settle(); expect('script sets checked, no change sent', (await read())[0], 'clear')
+  await page.evaluate(() => document.querySelector('[name=order]').dispatchEvent(new Event('change', { bubbles: true }))); await settle(); expect('one change from a row box', (await read())[0], 'mixed')
+  await open('<style>.out { display: none }</style>' + swap(wrapped, '<tbody>\n      <tr>', '<tbody>\n      <tr class="out">'))
+  await page.click('#all'); await settle(); expect('a row hidden by a class is still taken', (await read())[2], '41 42 43')
+  await open(swap(wrapped, '    all.disabled = shown().length === 0\n', ''))
+  await page.fill('#find', 'medlar'); await settle(); await page.click('#all'); await settle()
+  expect('without that line, no row: enabled, and a press does nothing', (await read()).slice(0, 3), ['clear', 'None chosen', ''])
 })

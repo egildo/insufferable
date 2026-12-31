@@ -1,3 +1,4 @@
+// About the kit before phase 3. It holds in a checkout of ebcb8c5, built.
 // Waiting, one hit, nothing, refused: three ways of saying "Still looking", then the app code the note prints, read from the note.
 import { readFileSync } from 'node:fs'
 import { probe } from './browser.mjs'

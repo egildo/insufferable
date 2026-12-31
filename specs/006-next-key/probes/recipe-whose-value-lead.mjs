@@ -4,7 +4,7 @@ import { probe } from './browser.mjs'
 
 const text = readFileSync(new URL('../recipes/whose-value.md', import.meta.url), 'utf8')
 const blocks = (kind) => [...text.matchAll(new RegExp('```' + kind + '\\n([^]*?)```', 'g'))].map((m) => m[1])
-const [whole, held, kitRows] = blocks('html'), [rule] = blocks('css')
+const [whole, held, kitRows] = blocks('html')
 const asGet = (html) => html.replace(/action="[^"]*" method="post"/, 'action="/blank.html"')
 const mark = (page, n) => page.getByRole('checkbox', { name: `Declare ${n}` })
 
@@ -125,15 +125,17 @@ await probe('whose value: the documents, no script', async ({ page, blank, see, 
 await probe('whose value: the kit row, and a question on a select', async ({ page, blank, expect }) => {
   const place = () => page.evaluate(() => { const x = (s) => Math.round(document.querySelector(s).getBoundingClientRect().x); return x('#weight-source') === x('#weight') })
   const row = kitRows.replaceAll('/node_modules/insufferable/', '/')
-  await blank(`<style>${rule}</style>${row}`)
-  expect('with the rule the words stand under the value', await place(), true)
+  await blank(row)
+  expect('in their paragraph the words stand under the value', await place(), true)
   const sign = () => page.evaluate(() => getComputedStyle(document.querySelector('insufferable-icon'), '::before').content !== 'none')
   expect('the reset has its sign, with no script', [await sign(), await page.evaluate(() => !customElements.get('insufferable-icon'))], [true, true])
   await blank(row.replace(/<link.*>/, ''), { css: false })
   expect('control: without the stylesheet it has none', await sign(), false)
-  await blank(row)
-  expect('control: without it they do not', await place(), false)
-  await blank(`<style>${rule}</style>${row}${/<script>[^]*?<\/script>/.exec(whole)[0]}`)
+  const bare = row.replace(/<p (id="weight-source")><small>(.*?)<\/small><\/p>/, '<small $1>$2</small>')
+  if (bare === row) throw new Error('the recipe has lost its paragraph')
+  await blank(bare)
+  expect('control: in a bare small they do not', await place(), false)
+  await blank(`${row}${/<script>[^]*?<\/script>/.exec(whole)[0]}`)
   await page.selectOption('#weight', '400')
   expect('the kit row with the same script: 400 ticks', await mark(page, 'font-weight').isChecked(), true)
   // A select stays live while its question is open; a change takes the question away.

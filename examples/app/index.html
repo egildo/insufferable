@@ -21,8 +21,8 @@
 
 <header>
   <h1><quince-icon name="quince-mark"></quince-icon> Quince notebook</h1>
-  <nav class="row" aria-label="Notebook">
-    <button commandfor="file" command="toggle-popover">File <quince-icon name="chevron-down"></quince-icon></button>
+  <div class="row">
+    <button type="button" commandfor="file" command="toggle-popover">File <quince-icon name="chevron-down"></quince-icon></button>
     <quince-menu id="file" popover>
       <button>New recipe</button>
       <button>Open</button>
@@ -31,9 +31,11 @@
     </quince-menu>
     <button class="plain" aria-label="Search"><quince-icon name="search"></quince-icon></button>
     <button class="plain" aria-label="Settings"><quince-icon name="settings"></quince-icon></button>
-  </nav>
+  </div>
 </header>
+<main>
 
+<!-- Three views of one notebook on one page, so they are tabs. A place with an address of its own is a link, as the tabs' document says. -->
 <quince-tabs class="pill" aria-label="Notebook">
   <button aria-controls="recipes">Recipes <data value="1">1</data></button>
   <button aria-controls="pantry">Pantry <data value="2">2</data></button>
@@ -81,7 +83,7 @@
   </quince-toolbar>
   <p>Next time, less sugar and a stick of cinnamon in the water.</p>
   <p class="row">
-    <button commandfor="discard" command="show-modal">Delete the notebook</button>
+    <button type="button" commandfor="discard" command="show-modal">Delete the notebook</button>
     <button class="solid"><quince-icon name="check"></quince-icon> Keep it</button>
   </p>
 
@@ -135,6 +137,7 @@
     <figcaption>The ratio, for any weight of fruit.</figcaption>
   </figure>
 </section>
+</main>
 
 <script type="module">
   // The app: it removes a label the chip list asks it to, and hands the focus on: after the last, to the heading above.

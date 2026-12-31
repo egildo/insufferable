@@ -204,7 +204,7 @@ The element takes the enabled box in the first cell of each row without `hidden`
 
 ## The proof
 
-[Trial](../probes/recipe-all-of-these-trial.mjs), [return, change form and this page's own markup, as written and as strangers changed it](../probes/recipe-all-of-these-lead.mjs), [which boxes](../probes/recipe-all-of-these-membership.mjs), [Back, Reload and Reset](../probes/recipe-all-of-these-return.mjs), [records that disagree](../probes/recipe-all-of-these-disagree.mjs), [a stranger's build](../notes/recipes/all-of-these-built.mjs): Playwright's Chromium 153, Firefox 155 and WebKit 26.6.
+[Trial, about the kit before](../probes/recipe-all-of-these-trial.mjs), [return, change form and this page's own markup, as written, with the kit's element and as strangers changed it](../probes/recipe-all-of-these-lead.mjs), [which boxes, about the kit before](../probes/recipe-all-of-these-membership.mjs), [Back, Reload and Reset](../probes/recipe-all-of-these-return.mjs), [records that disagree](../probes/recipe-all-of-these-disagree.mjs), [a stranger's build](../notes/recipes/all-of-these-built.mjs): Playwright's Chromium 153, Firefox 155 and WebKit 26.6.
 
 - **What should break it:** delete the `disabled` line, and the hidden tick is sent. Delete the `pageshow` line, and in Chromium the count is false after Back.
 - **What should not:** a row added and followed by `filter()`, a row with no box, a small table inside a cell, a second `tbody` (observed); another checkbox column or a sort (reasoned: the script goes by the box's name and not by its place).

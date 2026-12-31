@@ -1,3 +1,4 @@
+// About the kit before phase 3. It holds in a checkout of ebcb8c5, built.
 // The smallest repair of the refreshed list: only a rewrite by the app keeps the active option, by its value and text. Typing
 // lets it go, as today. When the rewrite removes it, the next Enter closes the list and does nothing else. A closed list shows nothing.
 import { readFileSync } from 'node:fs'

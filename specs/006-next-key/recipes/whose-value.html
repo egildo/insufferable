@@ -6,12 +6,8 @@
 <link rel="stylesheet" href="../../../dist/insufferable.css">
 <script type="module" src="../../../dist/components/icon.js"></script>
 <style>
-  /* The source of a value, on a line of its own under the value. */
-  div.property > small { grid-column: 3 / -1; }
   /* The words that stand where the colour input would. */
   div.property > .stands { grid-column: 3 / -2; }
-  /* A row with no mark keeps the name's column. */
-  div.property > label:first-child { grid-column: 2; }
   div.property:has(> [type=checkbox]:checked) > .stands,
   div.property:has(> [type=checkbox]:not(:checked)) > [type=color] { display: none; }
 </style>
@@ -34,7 +30,7 @@
       <label for="weight">font-weight</label>
       <select id="weight" name="font-weight" aria-describedby="weight-source"><option>400</option><option selected>700</option></select>
       <button type="button" class="plain" aria-label="Reset font-weight" disabled><insufferable-icon name="restore"></insufferable-icon></button>
-      <small id="weight-source">unticked: 700 from <code>.name</code></small>
+      <p id="weight-source"><small>unticked: 700 from <code>.name</code></small></p>
     </div>
     <div class="property">
       <input type="checkbox" name="declare" value="font-size" aria-label="Declare font-size" checked>
@@ -42,7 +38,7 @@
       <input id="size" name="font-size" inputmode="decimal" pattern=".*\S.*" required value="11" aria-describedby="size-source">
       <select name="font-size-unit" aria-label="Unit of font-size"><option selected>pt</option><option>px</option><option>rem</option></select>
       <button type="button" class="plain" aria-label="Reset font-size" disabled><insufferable-icon name="restore"></insufferable-icon></button>
-      <small id="size-source">unticked: 9 pt from <code>body</code></small>
+      <p id="size-source"><small>unticked: 9 pt from <code>body</code></small></p>
     </div>
     <div class="property">
       <input type="checkbox" name="declare" value="color" aria-label="Declare color" aria-describedby="color-stands color-source">
@@ -50,14 +46,14 @@
       <span class="stands" id="color-stands">black</span>
       <input type="color" id="color" name="color" value="#000000" aria-describedby="color-source">
       <button type="button" class="plain" aria-label="Reset color" disabled><insufferable-icon name="restore"></insufferable-icon></button>
-      <small id="color-source">unticked: black from <code>body</code></small>
+      <p id="color-source"><small>unticked: black from <code>body</code></small></p>
     </div>
     <div class="property">
       <input type="checkbox" name="declare" value="alt" aria-label="Declare alt">
       <label for="alt">alt</label>
       <input id="alt" name="alt" aria-describedby="alt-source">
       <button type="button" class="plain" aria-label="Reset alt" disabled><insufferable-icon name="restore"></insufferable-icon></button>
-      <small id="alt-source">ticked and empty: decorative; unticked: nobody has said</small>
+      <p id="alt-source"><small>ticked and empty: decorative; unticked: nobody has said</small></p>
     </div>
     <div class="property">
       <label for="amount">amount</label>

@@ -118,6 +118,6 @@ Unknown: whether a screen reader speaks “No Vranja in spring”, also when typ
 
 Use the native controls, and a script only where one answer rewrites another. The app pays for that script. If the pairs are few, avoid it: one `select` with an `optgroup` for each season, and options such as “Vranja, winter”, cannot disagree with itself. Its price is repetition.
 
-With the kit, `class="choices"` on the `fieldset` draws the answers as rows, and `class="segmented"` as one bar. The question does not change.
+With the kit, a `fieldset` can take a class where its labels are its own children. [`class="choices"`](../../../src/components/choices.md) draws radio buttons or checkboxes as rows. [`class="segmented"`](../../../src/components/segmented.md) draws radio buttons as one bar, with no room for a description. The first group here wraps its labels in paragraphs, so it changes its markup first. The question does not change.
 
 Firefox and WebKit keeping the set in `select multiple` would change my mind about long lists of several.

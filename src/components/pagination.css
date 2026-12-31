@@ -35,6 +35,11 @@ ul.pagination {
     @apply --ins-pagination-item;
   }
 
+  /* The page's colour, above, outweighs the button's own rule for one that waits. */
+  & > li > button[aria-busy='true'] {
+    @apply --ins-button-busy;
+  }
+
   /* Forced colours take the ground away, so the current page is underlined there. */
   @media (forced-colors: active) {
     & > li > [aria-current=page] {

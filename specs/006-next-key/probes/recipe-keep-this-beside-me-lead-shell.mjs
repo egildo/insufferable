@@ -1,3 +1,4 @@
+// About the kit before phase 3. It holds in a checkout of ebcb8c5, built.
 // The shell the recipe proposes, against the one shipped: the pane that holds the focus is shown over the page, Escape goes to its button,
 // widening leaves the field alone, and the state set is held. Served altered; dist/ is read, never written. SHIPPED must fail where PROPOSED holds.
 import { readFileSync } from 'node:fs'

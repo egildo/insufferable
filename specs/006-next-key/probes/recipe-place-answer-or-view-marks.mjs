@@ -1,4 +1,4 @@
-// The specimen "Pantry": the marks of place, a kit link rule that draws aria-current (routed, not built), and the folded menu.
+// The specimen "Pantry": the marks of place, in ordinary and in forced colours, and the folded menu.
 import { probe } from './browser.mjs'
 
 const dir = '/specs/006-next-key/recipes/'
@@ -6,7 +6,7 @@ const at = `${dir}place-answer-or-view.html`
 const other = `${dir}place-answer-or-view/recipes.html`
 const SHOTS = process.env.SHOTS
 const viewport = { width: 1000, height: 700 }
-const style = (page, selector) => page.$eval(selector, (e) => { const s = getComputedStyle(e); return { color: s.color, bg: s.backgroundColor, weight: s.fontWeight, line: s.textDecorationLine, outline: `${s.outlineStyle} ${s.outlineColor}` } })
+const style = (page, selector) => page.$eval(selector, (e) => { const s = getComputedStyle(e); return { color: s.color, bg: s.backgroundColor, weight: s.fontWeight, line: s.textDecorationLine, thick: s.textDecorationThickness, under: `${s.borderBottomStyle} ${s.borderBottomColor}`, outline: `${s.outlineStyle} ${s.outlineColor}` } })
 const rect = (page, selector) => page.$eval(selector, (e) => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map((n) => Math.round(n * 10) / 10) })
 
 await probe('previous page, weight, forced colours', async ({ page, base, engine, see, expect, ax }) => {
@@ -25,7 +25,9 @@ await probe('previous page, weight, forced colours', async ({ page, base, engine
       await load(); const opened = []; const on = (p) => opened.push(p); page.context().on('page', on)
       const before = page.url()
       await act(); await page.waitForTimeout(700); page.context().off('page', on)
-      expect(`${name}, ${how}: leads somewhere`, page.url() !== before || opened.length > 0, published)
+      // Playwright's Firefox opens no tab for a modified click, on a bare page without the kit too, so there it says nothing.
+      if (engine === 'firefox' && how === 'modified click') see(`${name}, ${how}: leads somewhere`, page.url() !== before || opened.length > 0)
+      else expect(`${name}, ${how}: leads somewhere`, page.url() !== before || opened.length > 0, published)
       for (const p of opened) await p.close()
     }
     await load()
@@ -61,37 +63,13 @@ await probe('previous page, weight, forced colours', async ({ page, base, engine
     const [a, b] = [await style(page, current), await style(page, plain)]
     const differs = Object.fromEntries(Object.keys(a).filter((k) => a[k] !== b[k]).map((k) => [k, [a[k], b[k]]]))
     see(`forced, ${name}: what differs`, differs)
-    if (name === 'tabs' && engine !== 'webkit') expect('forced, the selected tab looks like the others', differs, {})
-    if (name === 'place') expect('forced, the current link still has no underline', a.line !== b.line, true)
+    // Playwright's WebKit keeps the kit's colours under forced colours, so a mark it shows says nothing of forced colours there.
+    if (name === 'place') expect('forced, the current link is underlined more thickly', a.thick !== b.thick, true)
+    if (name === 'tabs' && engine !== 'webkit') expect('forced, the selected tab has a line under it and the others none to see', a.under !== b.under, true)
+    if (name === 'pagination' && engine !== 'webkit') expect('forced, the current page number alone is underlined', [a.line, b.line], ['underline', 'none'])
+    if (name === 'segmented' && engine !== 'webkit') expect('forced, the radio buttons of a segmented control are drawn', await page.$$eval('input[name=part]', (all) => all.map((i) => i.checkVisibility({ opacityProperty: true }) && i.getBoundingClientRect().width > 1)), [true, true])
   }
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/forced-${engine}.png`, fullPage: true })
-}, { viewport })
-
-await probe('a kit link rule for aria-current', async ({ page, base, engine, see, expect }) => {
-  const css = await (await page.request.get(`${base}/dist/insufferable.css`)).text()
-  const link = /\n  a:any-link \{[\s\S]*?\n  \}\n/
-  if (!link.test(css)) throw new Error('the link block has changed')
-  const body = '{ color: var(--ins-color-text-1); font-weight: var(--ins-font-weight-medium); text-decoration-line: none }'
-  const rules = { kit: '', 'a:any-link[aria-current=page]': `  a:any-link[aria-current=page] ${body}\n`, 'a:any-link:where([aria-current=page])': `  a:any-link:where([aria-current=page]) ${body}\n` }
-  const got = {}
-  for (const [name, rule] of Object.entries(rules)) {
-    await page.unroute('**/dist/insufferable.css')
-    await page.route('**/dist/insufferable.css', (r) => r.fulfill({ contentType: 'text/css', body: css.replace(link, (m) => m + rule) }))
-    got[name] = {}
-    for (const [host, selector] of [['breadcrumb', '.breadcrumb [aria-current]'], ['pagination', '.pagination [aria-current]']]) {
-      await page.goto(base + at); await page.waitForFunction(() => document.querySelector('[role=tab]'))
-      await page.mouse.move(900, 5); const rest = await style(page, selector)
-      await page.hover(selector); const hover = await style(page, selector)
-      await page.mouse.move(900, 5); await page.keyboard.press('Shift'); await page.focus(selector); const ring = await style(page, selector)
-      got[name][host] = { rest, hover, ring }
-      if (SHOTS && engine === 'chromium' && host === 'pagination') await page.locator('ul.pagination').screenshot({ path: `${SHOTS}/rule-${Object.keys(got).length}.png` })
-    }
-    for (const host of ['breadcrumb', 'pagination']) {
-      if (name === 'kit') see(`kit, ${host}`, got.kit[host])
-      else expect(`${name}: ${host} unchanged`, JSON.stringify(got[name][host]) === JSON.stringify(got.kit[host]), !(host === 'pagination' && !name.includes(':where')))
-      if (name !== 'kit') see(`${name}, ${host}, current colour`, got[name][host].rest.color)
-    }
-  }
 }, { viewport })
 
 await probe('the folded menu', async ({ page, base, engine, see, expect }) => {

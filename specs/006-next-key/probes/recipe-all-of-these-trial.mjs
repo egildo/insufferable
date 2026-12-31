@@ -1,3 +1,4 @@
+// About the kit before phase 3. It holds in a checkout of ebcb8c5, built.
 // The specimen recipes/all-of-these.html, with real clicks and keys. After each step: the header's box,
 // the rows ticked in sight and out of sight, the count's words and the form's two names.
 // Controls: the kit's module as shipped must come out differently from the page's script (block 9).

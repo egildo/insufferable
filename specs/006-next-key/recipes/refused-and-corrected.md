@@ -182,7 +182,7 @@ The third argument is what the server judged, read before the wait. If she has t
 
 The questions may come in any order. The hint may stand above its field, inside the label or under several fields. A script may insert the refused form later. These break it:
 
-- **Radio buttons outside a `fieldset`, or two groups in one.** The question, or the second of the two groups, is refused with no mark and no lasting words. Only the bubble remains.
+- **Radio buttons outside a `fieldset`, or two groups in one.** The question, or the second of the two groups, gets no `aria-invalid` and no lasting words. Only the bubble and the kit's red rings remain.
 - **A field changed by a script**: filled, emptied or disabled. The browser [sends no `input`](./README.md#what-a-script-changes-in-silence) for that, so the old reason stays. Dispatch one after the change, as [Which of these?](./which-of-these.md#the-document) does when a season empties the variety.
 - **Two fields with one name**, as in repeated rows. Editing one drops the server's reason beside the other. Name the rows apart, `tree[0]` and `tree[1]`.
 - **`checkValidity()` called only to know**, to enable a button or save a draft. It writes every reason, though nobody was refused. Ask `form.matches(':valid')` instead.

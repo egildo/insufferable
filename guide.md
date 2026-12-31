@@ -1,6 +1,6 @@
 # insufferable — Guide
 
-How to use insufferable in an app, and how to make it look like the app's own. The reasons it is built this way are in [specs.md](./specs.md); this is the practice. Each element is told by its document, `src/components/<element>.md`, beside its code, and shown by its page, `dev/<element>.html`: every stylesheet has a page of its name, which a test holds. Serve the folder and open `dev/index.html`.
+How to use insufferable in an app, and how to make it look like the app's own. The reasons it is built this way are in [specs.md](./specs.md); this is the practice. Each element is told by its document, `src/components/<element>.md`, beside its code, and shown by its page, `dev/<element>.html`: every stylesheet has a page of its name, which a test holds. Serve the folder and open `dev/index.html`. The pages, `specs.md` and the example are in [the repository](https://codeberg.org/egildo/insufferable) and not in the package.
 
 Install it from npm, Node 24 or later:
 
@@ -25,16 +25,22 @@ Some are markup alone, with no script. `<small class="tag">String</small>` is a 
 
 The page follows the system's colour scheme, light or dark, with no script. To choose the scheme in your app, set `color-scheme` on the page or on any container: `html { color-scheme: dark; }`, or `light`, or `light dark` for the system's. Every role follows it, a subtree included, so `<aside style="color-scheme: dark">` is a dark panel on a light page. A switch is your state: it sets that one property, however you keep the choice.
 
-**An app in a shadow root.** An app that hosts someone else's document may live whole in one shadow root, to keep its chrome and the document apart, and the kit goes with it. Adopt the stylesheet in the root, once, and link `fonts.css` in the document, since a face declared in a shadow root loads nothing:
+**An app in a shadow root.** An app that hosts someone else's document may live whole in one shadow root, to keep its chrome and the document apart, and the kit goes with it. Adopt the stylesheet in the root, once, and link `fonts.css` in the document, since no browser draws with a face that is declared in a shadow root:
 
 ```html
 <link rel="stylesheet" href="node_modules/insufferable/dist/fonts.css">
 ```
 
+In a module, for its `await`:
+
 ```js
-import sheet from './node_modules/insufferable/dist/insufferable.css' with { type: 'css' };
+const at = new URL('./node_modules/insufferable/dist/insufferable.css', document.baseURI).href;
+const sheet = new CSSStyleSheet({ baseURL: at }); // where the addresses of its fonts start from
+sheet.replaceSync(await (await fetch(at)).text());
 root.adoptedStyleSheets = [sheet];
 ```
+
+The shorter way, `import sheet from '…/insufferable.css' with { type: 'css' }`, is the platform's own, and Safari does not have it yet.
 
 Your own rules go in a stylesheet adopted after ours, on `:host` where a page would say `:root` or `html`. Commands are heard at the shadow root, and not at the document. What you slot into the root inherits from the host and from every ancestor of its slot, until you cut it there. [`dev/shadow.html`](./dev/shadow.html) is the kit whole in one shadow root, and shows the cut.
 
@@ -75,9 +81,9 @@ The config is `insufferable.config.json`, beside your page. [`examples/app`](./e
 
 Every key may be left out, and a config of `{}` builds our own look in your folder. Every path is read from the config's folder. `npx insufferable build` takes the config in the current folder; name another as its argument.
 
-- **`prefix`** names your elements: `quince-tabs` for `insufferable-tabs`, in the stylesheet and in the scripts. It is lower case letters and digits, starting with a letter. Custom properties, tokens, commands and classes keep their names.
+- **`prefix`** names your elements: `quince-tabs` for `insufferable-tabs`, in the stylesheet and in the scripts. It is lower case letters and digits, starting with a letter. Custom properties, tokens, commands and classes keep their names. If you change it later, rename the elements in your pages, your own CSS and your scripts too: the build does not read them, and says nothing.
 - **`theme`** is your palette, fonts and colour roles, generated on every build into `theme/` beside the config. The brand is a hue, and optionally a colour pinned to the `600` step. The neutral is the hue and chroma of the grey: a trace of chroma, near 0.005, is the difference between a dead grey and a paper. The fonts are family names, each followed by the system's fallbacks; you load the faces, and the build only writes the names.
-- **`tokens`** lists token files of yours, which win over ours. They can change the ladder, the radii and the type. Override our tokens by their own paths, and put a token of your own in a group of your own: `acme.card.padding` becomes a custom property, and a new path under `ins` stops the build.
+- **`tokens`** lists token files of yours, which win over ours. They can change the ladder, the radii and the type, but not a colour role: a role is written once for each scheme, in `light` and in `dark`, and one in a file listed here changes nothing, without a word from the build. Override our tokens by their own paths, and put a token of your own in a group of your own: `acme.card.padding` becomes a custom property, and a new path under `ins` stops the build.
 - **`light`** and **`dark`** list partial files for one scheme. Each names only the roles it changes, and wins over ours and over the generated theme's in that scheme.
 - **`icons`** names the icons you ship, below.
 - **`out`** is where the build writes, when not beside the config. `theme/` stays beside the config.

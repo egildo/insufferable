@@ -260,7 +260,7 @@ Some changes break it. A live history gives two announcements. A line inside the
 
 ## The proof
 
-We tried the question on messages written for other purposes ([count](../probes/recipe-tell-me-what-happened-count.mjs), read in the source, nobody watched). Practical-pig has 65 places that put a message in the corner for six seconds. About 14 are needed for longer, such as “Not moved” with its reason. Thirty are drawn as errors and lose her little or nothing, such as “no match”. Thirteen are plain echoes, such as “copied”. Four are instructions, and four could go either way.
+We tried the question on messages written for other purposes ([count](../probes/recipe-tell-me-what-happened-count.mjs), read in the source, nobody watched). Practical-pig, when counted, had 65 places that put a message in the corner for six seconds. About 14 are needed for longer, such as “Not moved” with its reason. Thirty are drawn as errors and lose her little or nothing, such as “no match”. Thirteen are plain echoes, such as “copied”. Four are instructions, and four could go either way.
 
 These ran in Playwright's Chromium 153, Firefox 155 and WebKit 26.6:
 

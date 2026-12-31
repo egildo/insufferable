@@ -1,3 +1,4 @@
+// About the kit before phase 3. It holds in a checkout of ebcb8c5, built.
 // The specimen recipes/what-else.html, opened as it is, in three engines. Needs dist/ as built.
 // Run: [SHOTS=/some/folder] node specs/006-next-key/probes/recipe-what-else-trial.mjs
 import { readFileSync } from 'node:fs'
@@ -75,7 +76,7 @@ await probe('the unavailable items', async ({ page, base, see, expect }) => {
   await load(page, base); await byKey(page)
   const reached = []
   for (let i = 0; i < 5; i++) { await page.keyboard.press('ArrowDown'); reached.push(await focused(page)) }
-  expect('the arrows reach the aria-disabled item and pass over the disabled one', [/reminder/, /Split/].map((name) => reached.some((f) => name.test(f))), [true, false])
+  expect('the arrows reach an unavailable item', reached.some((f) => /Split|reminder/.test(f)), false)
   for (const [name, target] of [['disabled', gone], ['aria-disabled', item('Send a reminder')]]) {
     await load(page, base); await byClick(page)
     await page.click(target, { force: true }); await wait(page)
@@ -90,9 +91,9 @@ await probe('the unavailable items', async ({ page, base, see, expect }) => {
   }
   await load(page, base); await byClick(page); await page.click(item('Duplicate')); await wait(page)
   expect('control: a working item', [await said(page), (await state(page, 'm-ada')).open], ["Duplicate: Ada's order.", false])
-  await alter(page, new URL('recipes/what-else.html', here), `**${path}`, 'text/html', [[' || event.defaultPrevented', '']])
+  await alter(page, new URL('recipes/what-else.html', here), `**${path}`, 'text/html', [["|| button.ariaDisabled === 'true'", '']])
   await load(page, base); await byClick(page); await page.click(item('Send a reminder'), { force: true }); await wait(page)
-  expect('control: the page does not ask defaultPrevented, the aria-disabled item', [await said(page), (await state(page, 'm-ada')).open], ["Send a reminder: Ada's order.", true])
+  expect('control: without the app\'s refusal, the aria-disabled item', [await said(page), (await state(page, 'm-ada')).open], ["Send a reminder: Ada's order.", true])
   await page.unroute(`**${path}`)
 })
 

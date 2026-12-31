@@ -23,22 +23,21 @@ await probe('look before choosing: the kit tree and tabs', async ({ page, blank,
   await page.waitForTimeout(600)
   await page.keyboard.type('j')
   expect('letter j does not reach Jars in a closed branch', await at(), 'Storing')
+  await page.waitForTimeout(600) // a space within half a second of a letter is part of the name
   await page.keyboard.press('Space'); await settle()
-  const space = await state()
-  expect('Space chooses nothing', space.slice(0, 2), ['Fruit', []])
-  expect('Space scrolls the page', space[2] > 0, true)
-  await page.evaluate(() => scrollTo(0, 0))
+  expect('Space chooses, as Enter does, and does not scroll: selection, commands, scroll', await state(), ['Storing', ['--select'], 0])
+  await page.keyboard.press('ArrowUp')
 
   await page.evaluate(() => { window.refuse = true })
   await page.keyboard.press('Enter'); await settle()
-  expect('refused: selection, commands, scroll', await state(), ['Fruit', ['--select'], 0])
-  expect('focus stays on the refused row', await at(), 'Storing')
+  expect('refused: selection, commands, scroll', await state(), ['Storing', ['--select'], 0])
+  expect('focus stays on the refused row', await at(), 'Syrup')
 
   // drawn again: new nodes, the app keeps only what it was told, which is the selection
   await page.evaluate(() => { const t = document.querySelector('insufferable-tree'); t.innerHTML = t.innerHTML.replaceAll(/ tabindex="-?\d"/g, '') })
   await settle()
   see('after redraw, focus on', await page.evaluate(() => document.activeElement.tagName))
-  expect('after redraw, the tab stop is the selection', await page.evaluate(() => document.querySelector('[role=treeitem][tabindex="0"] > span').textContent), 'Fruit')
+  expect('after redraw, the tab stop is the selection', await page.evaluate(() => document.querySelector('[role=treeitem][tabindex="0"] > span').textContent), 'Storing')
 
   // the near miss: tabs whose panels are here
   await page.evaluate(() => { window.refuse = false; window.heard.length = 0; scrollTo(0, 0) })

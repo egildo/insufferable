@@ -75,11 +75,11 @@ await probe('list or grid', async ({ page: first, base, engine, see, expect }) =
     see(`${kind} script off, Grid pressed`, page.url().replace(base, ''))
     await page.context().close()
   }
-  // Script on, the markup exactly as tabs.md writes it, inside a form; then with type="button", which must come out the other way.
-  for (const [type, want] of [['', 'List'], ['type="button"', 'Grid']]) {
+  // Script on, the markup with and without its type, inside a form: the element writes the type, so a tab chooses either way.
+  for (const type of ['', 'type="button"']) {
     const page = await open('tabs', { type })
     await grid(page, 'tabs').click(); await page.waitForTimeout(200)
-    expect(`tabs ${type || 'without type'} in a form, script on: selected after pressing Grid`, await view(page), want)
+    expect(`tabs ${type || 'without type'} in a form, script on: selected, and where it is, after pressing Grid`, [await view(page), page.url().replace(base, '')], ['Grid', '/g/tabs'])
     await page.context().close()
   }
   for (const [type, want] of [['', '/g/sent?'], ['type="button"', '/g/tabs']]) {

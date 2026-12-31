@@ -1,6 +1,6 @@
 // Return, send on, or leave alone: who names the next place when the thing holding the focus goes away.
 //   1 a dialog's four endings. 2 a late answer and three guards. 3 a late refusal. 4 a message that leaves.
-//   5 when the engine says the focus is on the body. The controls: platform alone, and dev/toast.html as it stands.
+//   5 when the engine says the focus is on the body. The controls: platform alone. dev/toast.html is asked only whether its toast holds a button.
 import { probe } from './browser.mjs'
 
 const who = () => { const e = document.activeElement; return !e || e === document.body ? 'body' : e.id || e.getAttribute('aria-label') || e.textContent.trim() || e.tagName }
@@ -119,15 +119,10 @@ await probe('put me back', async ({ page, base, engine, see, expect, blank }) =>
     see(`3 refusal, ${rule}, person ${person}`, { focus: await focus(), typed: await page.inputValue('#search') })
   }
 
-  // 4. A message that leaves. Control first: dev/toast.html as it stands.
+  // 4. A message that leaves. The kit's own page first: its toast has nothing to press, so nothing there can lose the focus.
   await page.goto(`${base}/dev/toast.html`)
-  await page.waitForFunction(() => typeof saved.onclick === 'function')
-  await enterOn('#saved')
-  await page.focus('.toast [aria-label=Dismiss]'); await press('Enter'); await wait(100)
-  expect('4 control: toast.html, Dismiss by key loses the focus', await focus(), 'body')
-  await enterOn('#saved')
-  await page.hover('.toast'); await page.focus('.toast button'); await page.mouse.move(1, 700); await wait(3400)
-  see('4 control: toast.html, pointer leaves while focus is on Undo', { toasts: await page.locator('.toast').count(), focus: await focus() })
+  await page.click('#saved'); await page.waitForSelector('.toast')
+  expect('4 toast.html: a toast is up, with nothing to press', [await page.locator('.toast').count(), await page.locator('.toasts button').count()], [1, 0])
 
   const message = (rule, causeGoes) => `<h2 id="heading" tabindex="-1">Pantry</h2><ul id="list">${rows(3)}</ul><button id="save" type="button">Save</button><div id="region" role="status"></div><script>
     const cause = ${causeGoes} ? del1 : save;

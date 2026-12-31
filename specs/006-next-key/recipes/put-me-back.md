@@ -197,18 +197,7 @@ A click on a button in Safari does not focus it, [by design](https://developer.m
 
 ## From a menu
 
-The kit's menu closes before its item acts, and focuses its button if the browser has not. So a dialog that the item opens returns there by itself, unless the menu is in a popover and the dialog outside it: the dialog closes that popover, and the button with it. Where the app's menu does otherwise, these lines serve every dialog that a button opens with `command`, from a menu or not, and also when all the rows share one menu:
-
-```js
-const openers = new WeakMap()
-addEventListener('beforetoggle', ({ newState, source, target }) => {
-  // An item of a menu is stood for by the button that opened the menu.
-  if (newState === 'open' && source) openers.set(target, openers.get(source.closest('[popover]')) ?? source)
-}, true)
-addEventListener('close', ({ target }) => openers.get(target)?.focus(), true)
-```
-
-Neither event bubbles, so both are heard in the capture phase. The second runs before the dialog's own, so an app that then removes the row still finds the person standing in it. If an item removes its row with no question, hand `take` the menu's button as `from`. These lines remember a button, so they end where a list is drawn again under the open dialog: wait with the redraw until it closes (reasoned).
+The kit's menu closes before its item acts, and focuses its button if the browser has not. So a dialog that the item opens returns there by itself. An item that removes its row with no question finds the person on the menu's button, so `take` needs nothing more. Give that button a `name`, as any other button of the row. One case is left: a menu in a popover, with the dialog outside it. The dialog closes that popover, and the button with it.
 
 ## A list drawn again
 
@@ -232,14 +221,14 @@ Use it also when somebody else has removed a row: `take` is for the person's own
 
 ## In a line each
 
-- **Undo** keeps the focus, and what it puts back takes none. With nothing left to undo: `aria-disabled="true"`, and a handler that returns early. The attribute stops nothing by itself.
+- **Undo** keeps the focus, and what it puts back takes none. With nothing left to undo: `aria-disabled="true"`, and a handler that returns early. The attribute alone stops no handler.
 - **A message with a button in it** asks before it leaves, as `take` does, and does not leave on a timer while the focus is inside. [Tell me what happened](./tell-me-what-happened.md) says when it should have a button at all.
 - **Layers**: one Escape closes one, and the focus goes back into the layer below. That is the platform's. Layers opened by script without a fresh act of the person [may close together](https://html.spec.whatwg.org/multipage/interaction.html#close-requests-and-close-watchers) (read).
 - **Panes** belong to [Keep this beside me](./keep-this-beside-me.md), and links and Back to [A place, an answer or a view](./place-answer-or-view.md).
 
 ## The proof
 
-[The specimen](./put-me-back.html) adds the menu, Undo and the redraw, with each remedy switched off from the address. The probes: [this page's own markup, `tabindex` and the kit's repairs](../probes/recipe-put-me-back-lead.mjs), [the specimen](../probes/recipe-put-me-back-trial.mjs), [the places compared](../probes/recipe-put-me-back-next-place.mjs), [late answers and messages](../probes/recipe-put-me-back-return-or-send.mjs), [a stranger's attempts to break this page](../probes/recipe-put-me-back-break.mjs). All ran in Playwright's Chromium 153, Firefox 155 and WebKit 26.6.
+[The specimen](./put-me-back.html) adds the menu, Undo and the redraw, with each remedy switched off from the address. The probes: [this page's own markup, `tabindex`, and the kit's menu, toolbar and grid](../probes/recipe-put-me-back-lead.mjs), [the specimen](../probes/recipe-put-me-back-trial.mjs), [the places compared](../probes/recipe-put-me-back-next-place.mjs), [late answers and messages](../probes/recipe-put-me-back-return-or-send.mjs), [a stranger's attempts to break this page](../probes/recipe-put-me-back-break.mjs). All ran in Playwright's Chromium 153, Firefox 155 and WebKit 26.6.
 
 - **What should break it:** two items with one value. The second “ripe” is pressed and the first goes (observed).
 - **What should not:** another column; another button in the row, whether it sends or not; a box or a field there, once Delete has a form of its own; rows in no form; a page that is already a form; a next row that is hidden by a filter or whose button is `disabled`; a group's heading row; a second `tbody` (observed).
@@ -252,4 +241,4 @@ Use it also when somebody else has removed a row: `take` is for the person's own
 
 Ask whether they are inside, take the thing away, and put them on the same control of the next one. The app pays: some fifty lines, once, for all its lists. The person pays when they press Enter once too often on a list that asks nothing, and must take one back.
 
-I would land on the next row's name instead if people were seen to press twice without meaning to, or if a removal had neither a question nor a way back. I would prefer the row before if the session with screen readers showed that people lose their place going forward. And if Safari as installed behaves like the WebKit we ran, the repaired menu and `tabindex="0"` replace every line above that returns someone after a dialog.
+I would land on the next row's name instead if people were seen to press twice without meaning to, or if a removal had neither a question nor a way back. I would prefer the row before if the session with screen readers showed that people lose their place going forward. And if Safari as installed behaves like the WebKit we ran, the kit's menu and `tabindex="0"` replace every line above that returns someone after a dialog.

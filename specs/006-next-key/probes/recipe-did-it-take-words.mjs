@@ -1,3 +1,4 @@
+// About the kit before phase 3. It holds in a checkout of ebcb8c5, built.
 // Which waiting, empty and failed states does a page say, and which only a sentence says?
 // Chromium's own tree through CDP; Firefox and WebKit give ariaSnapshot, which is Playwright reading the DOM, not the engine.
 // Run: node recipe-did-it-take-words.mjs      Pictures: SHOTS=/some/folder node recipe-did-it-take-words.mjs

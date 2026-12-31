@@ -1,9 +1,10 @@
 // The plans of elements/actions.md, built and looked at: the three patches in notes/elements/ (link, button, icon) are
 // applied to a copy of the base commit in the system's temporary folder, built there, and its stylesheet is served in
 // place of dist/insufferable.css. The shipped files are only read. `unavailable` adds button-unavailable.patch.
-//   node element-actions-lead.mjs [link|button|unavailable|squeeze|icon|pages ...]
+// `replies` is the exception: it takes no patched copy, and runs on the repository's own dist/, after building.
+//   node element-actions-lead.mjs [link|button|unavailable|squeeze|icon|pages|replies ...]
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -13,19 +14,22 @@ const root = fileURLToPath(new URL('../../..', import.meta.url)), notes = new UR
 const only = process.argv.slice(2), want = (name) => !only.length || only.includes(name)
 
 const copy = mkdtempSync(join(tmpdir(), 'ins-actions-'))
+process.on('exit', () => rmSync(copy, { recursive: true, force: true }))
 execFileSync('sh', ['-c', `git -C "${root}" archive cda1976 | tar -x -C "${copy}"`])
 symlinkSync(join(root, 'node_modules'), join(copy, 'node_modules'))
+execFileSync('node_modules/.bin/tsc', { cwd: copy })
+execFileSync('node', ['scripts/build.mjs'], { cwd: copy })
+const SHIPPED = readFileSync(join(copy, 'dist/insufferable.css'), 'utf8')
+for (const folder of ['dev', 'dist']) cpSync(join(copy, folder), join(copy, 'shipped', folder), { recursive: true })
 for (const name of ['link', 'button']) execFileSync('patch', ['-p1', '-s', '-i', fileURLToPath(new URL(`${name}.patch`, notes))], { cwd: copy })
 // The icon's as it was for that commit: today's is made for a later kit.
 execFileSync('patch', ['-p1', '-s'], { cwd: copy, input: execFileSync('git', ['-C', root, 'show', 'b8c6e38:specs/006-next-key/notes/elements/icon.patch']) })
 execFileSync('node_modules/.bin/tsc', { cwd: copy })
 execFileSync('node', ['scripts/build.mjs'], { cwd: copy })
-const SHIPPED = readFileSync(join(root, 'dist/insufferable.css'), 'utf8')
 const BUILT = readFileSync(join(copy, 'dist/insufferable.css'), 'utf8')
 execFileSync('patch', ['-p1', '-s', '-i', fileURLToPath(new URL('button-unavailable.patch', notes))], { cwd: copy })
 execFileSync('node', ['scripts/build.mjs'], { cwd: copy })
 const GREY = readFileSync(join(copy, 'dist/insufferable.css'), 'utf8')
-rmSync(copy, { recursive: true })
 
 const serve = async (page, css) => {
   await page.unroute('**/dist/insufferable.css')
@@ -197,6 +201,30 @@ if (want('icon')) await probe('icon: the name before its script', async ({ page,
   expect('and not a pixel differs', built.shot === shipped.shot, true)
 })
 
+// On the repository's own dist/: nothing is served in its place. The app stops itself, so the page never hangs.
+if (want('replies')) await probe('icon: an app that replies to what it writes', async ({ page, blank, expect }) => {
+  // Watches one attribute, writes `name` back as it is, and counts its wakes as the label goes and comes.
+  const told = async (attribute, label, steps) => {
+    await blank(`<insufferable-icon name="mail" ${label}></insufferable-icon><script type="module" src="/dist/components/icon.js"></script>`)
+    await page.evaluate(() => customElements.whenDefined('insufferable-icon'))
+    return page.evaluate(async ([attribute, steps]) => {
+      const icon = document.querySelector('insufferable-icon'), got = []
+      let times = 0
+      const watch = new MutationObserver(() => { if (++times > 99) return watch.disconnect(); icon.setAttribute('name', icon.getAttribute('name')) })
+      watch.observe(icon, { attributeFilter: [attribute] })
+      for (const value of steps) {
+        times = 0
+        if (value === null) icon.removeAttribute('aria-label'); else icon.setAttribute('aria-label', value)
+        await new Promise((done) => setTimeout(done, 100))
+        got.push([times, icon.getAttribute(attribute)])
+      }
+      watch.disconnect(); return got
+    }, [attribute, steps])
+  }
+  expect('watching `aria-hidden`, a label given and taken: [wakes, the attribute] each time', await told('aria-hidden', '', ['Mail', null]), [[1, null], [1, 'true']])
+  expect('watching `role`, the label taken and given: [wakes, the attribute] each time', await told('role', 'aria-label="Mail"', [null, 'Mail']), [[1, null], [1, 'img']])
+})
+
 const PAGES = ['avatar', 'breadcrumb', 'button', 'calendar', 'callout', 'card', 'chips', 'choice', 'choices', 'combobox', 'count', 'demo', 'dialog', 'disclosure', 'divider', 'drawer', 'empty', 'field', 'icon', 'kbd', 'link', 'listbox', 'log', 'menu', 'meter', 'pagination', 'popover', 'progress', 'properties', 'segmented', 'shell', 'skeleton', 'slider', 'status', 'table', 'tabs', 'tag', 'toast', 'toolbar', 'tooltip', 'tree', 'type', 'density', 'index']
 const boxes = async (page, base, name, css) => {
   await serve(page, css); await page.goto(`${base}/dev/${name}.html`, { waitUntil: 'load' })
@@ -214,6 +242,8 @@ const boxes = async (page, base, name, css) => {
 const differ = (a, b) => Object.keys(a).filter((key) => a[key] !== b[key])
 
 if (want('pages')) for (const width of [1280, 390]) await probe(`every element on the pages of dev/ at ${width}, shipped against built`, async ({ page, base, see, expect }) => {
+  // The pages and the scripts are of that commit too, before the patches: later pages have samples of what they add.
+  await page.route(/\/(dev|dist)\//, (route) => { const at = join(copy, 'shipped', new URL(route.request().url()).pathname); return existsSync(at) ? route.fulfill({ path: at }) : route.continue() })
   const moved = {}
   let count = 0
   for (const name of PAGES) {

@@ -219,9 +219,9 @@ The notice offers one whole value or the other. For two paragraphs, show both in
 
 ## In the kit
 
-[The specimen](./let-me-have-it-back.html) is the same page on the kit's stylesheet, with the browser's storage in place of the server, so its list is redrawn in place. The question is `<dialog class="small" role="alertdialog">`. The notice is a callout, the last child of its [property row](../../../src/components/properties.md): it starts as `role="alert" class="warn"`, becomes a plain `role="note"` after the exchange, and has `tabindex="-1"`. Nothing new is needed. A [toast](../../../src/components/toast.md) may say “Taken off”, but may not hold the only way back: see [Tell me what happened](./tell-me-what-happened.md).
+[The specimen](./let-me-have-it-back.html) is the same page on the kit's stylesheet, with the browser's storage in place of the server, so its list is redrawn in place. The question is `<dialog class="small" role="alertdialog">`. The notice is a callout, the last child of its [property row](../../../src/components/properties.md): it starts as `role="alert" class="warn"`, becomes a plain `role="note"` after the exchange, and has `tabindex="-1"`. Nothing new is needed. A [toast](../../../src/components/toast.md) may say “Taken off”. It has nothing to press, so the way back stays with the line: see [Tell me what happened](./tell-me-what-happened.md).
 
-Two of the kit's pages teach otherwise today. **Take theirs** drops her words, and leaves the focus in the field in `dev/properties.html` and on the body in `dev/studio.html`.
+Two of the kit's pages teach otherwise today. **Take theirs** drops her words, and leaves the focus in the field, in `dev/properties.html` and in `dev/studio.html`.
 
 ## The proof
 

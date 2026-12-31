@@ -1,6 +1,7 @@
 // The page printed in recipes/keep-this-beside-me.md, copied out of it, and the specimen beside it: the same steps on both, in a window
 // wide, narrow and small, by key and by pointer. Then the drawer, the link that skips, the script blocked. Last, what two strangers changed or
 // guessed: bars that stay, another button in a row, a batch listed twice, a row hidden by CSS, a long name, and the shell built from the print alone.
+// Last of all the printed shell is narrowed while somebody types. CASE=narrow runs that part alone.
 import { readFileSync } from 'node:fs'
 import { probe } from './browser.mjs'
 
@@ -18,7 +19,7 @@ const press = async (page, how, selector) => {
   await page.waitForTimeout(150)
 }
 
-await probe('the page', async ({ page, base, see, expect, ax, engine }) => {
+if (process.env.CASE !== 'narrow') await probe('the page', async ({ page, base, see, expect, ax, engine }) => {
   // What the recipe prints of the pane and the drawer is what the two specimens hold.
   const lines = (text) => text.split('\n').map((l) => l.trim()).filter((l) => l && !/^<\/?(style|script)/.test(l))
   expect('every printed line of the shell is in the shell specimen', lines(wholeShell).filter((l) => !here('keep-this-beside-me-shell.html').includes(l)), [])
@@ -170,5 +171,33 @@ await probe('the page', async ({ page, base, see, expect, ax, engine }) => {
       await press(page, 'key', '#save button'); await page.waitForTimeout(400)
       expect(`shell ${label} ${width}: then to the second`, await name(), 'shelf')
     }
+  }
+})
+
+// The shell again, from the print: type in the pane, narrow the window, Escape, Enter, widen. Then Close, refused by the app.
+await probe('the shell, narrowed while typing', async ({ page, base, see, expect }) => {
+  const kit = '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>x</title><link rel="stylesheet" href="/dist/insufferable.css">' + ['toolbar', 'splitter', 'shell'].map((n) => `<script type="module" src="/dist/components/${n}.js"></script>`).join('')
+  await page.route(`**${printedAt}`, (route) => route.fulfill({ contentType: 'text/html', body: kit + wholeShell }))
+  const open = async (width) => { await page.setViewportSize({ width, height: 700 }); await page.goto(base + printedAt); await page.waitForFunction(() => customElements.get('insufferable-shell') && customElements.get('insufferable-toolbar')); await page.waitForTimeout(300) }
+  const size = async (width) => { await page.setViewportSize({ width, height: 700 }); await page.waitForTimeout(300) }
+  const now = () => page.evaluate(() => [document.activeElement.getAttribute('name') || document.activeElement.getAttribute('aria-controls') || document.activeElement.dataset.closes || document.activeElement.localName, document.getElementById('batch').checkVisibility(), document.querySelector('.dock button').getAttribute('aria-expanded'), document.querySelector('textarea').value])
+  await open(1200); await page.focus('textarea'); await page.keyboard.type('two bruised'); await size(900); await page.keyboard.type('!')
+  expect('narrowed while typing: focus, pane shown, button, note', await now(), ['note', true, 'true', 'two bruised!'])
+  await page.keyboard.press('Escape'); await page.waitForTimeout(300)
+  expect('Escape', await now(), ['batch', false, 'false', 'two bruised!'])
+  await page.keyboard.press('Enter'); await page.waitForTimeout(300)
+  expect('Enter', (await now()).slice(1), [true, 'true', 'two bruised!'])
+  await page.focus('textarea'); await size(1200)
+  expect('wide again, in the field', await now(), ['note', true, 'true', 'two bruised!'])
+  await open(900); await press(page, 'key', '.dock button'); await page.focus('textarea'); await page.keyboard.type('half')
+  await page.evaluate(() => { window.changes = 0; document.querySelector('textarea').addEventListener('change', () => window.changes++) })
+  await size(1200)
+  see('opened by its button, typed in, widened: change events on the half-written word', await page.evaluate(() => window.changes))
+  expect('  and the field keeps the focus', (await now())[0], 'note')
+  for (const width of [1200, 900]) {
+    await open(width); if (width === 900) await press(page, 'key', '.dock button')
+    await page.evaluate(() => document.addEventListener('command', (event) => { if (event.command === '--expand') event.preventDefault() }, true))
+    await press(page, 'key', '[data-closes]'); await page.waitForTimeout(300)
+    expect(`${width}: Close inside, refused: focus, pane, button`, (await now()).slice(0, 3), ['batch', true, 'true'])
   }
 })

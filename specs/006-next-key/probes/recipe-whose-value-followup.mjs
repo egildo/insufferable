@@ -1,3 +1,4 @@
+// About the kit before phase 3. It holds in a checkout of ebcb8c5, built.
 // Follow-up to recipe-whose-value-held.mjs: an empty mark on a read row, pointer selection in a disabled field, keyboard scroll of a read-only textarea, a checked box held by a hidden copy.
 import { probe } from './browser.mjs'
 

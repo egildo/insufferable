@@ -42,7 +42,7 @@ Set the role from each result at the point of writing it. Repeat in both orders.
 
 ## Why I would keep theming first
 
-The [study handoff](../README.md#how-to-start-phase-3) suggests the repairs could begin because they add few tokens. The [original order](../../../docs/next/3-theme.md) still makes sense. One reason is a use of **existing** tokens.
+The [study handoff](../README.md#how-phase-3-was-built) suggests the repairs could begin because they add few tokens. The [original order](../../../docs/next/3-theme.md) still makes sense. One reason is a use of **existing** tokens.
 
 I repeated [the tag finding](../elements/marks.md#tag) on the joined build with the yellow from [the theme test](../../../test/theme.test.ts), prefix `quince`, brand hue 95 locked to `#ffe066`, neutral hue 80 and chroma 0.005. The CLI succeeded. In dark, on the selected row of [the tree example](../../../src/components/tree.md) with focus outside it, the tag and code computed to `#a3a19e` on `#463c10` in all three engines. [The kit's calculation](../../../src/color.ts) gives **4.26:1**. The text needs 4.5:1.
 

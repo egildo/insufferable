@@ -176,7 +176,7 @@ insufferable-table :is(tbody, tfoot) th { position: sticky; inset-inline-start: 
 insufferable-table thead th:first-child { inset-inline-start: 0; z-index: 1 }
 ```
 
-This is for a table that is read. In a grid some cells land under the held column. The caption still scrolls away. Let the names wrap: at 390 px a long one took 24% of the width, and 74% on one line (observed).
+This is for a table that is read. In a grid some cells land under the held column. The caption still scrolls away. Let the names wrap: at 390 px a long one took 28% of the width, and 88% on one line (observed).
 
 To hide a column, a media query on `:nth-child()` is enough when the total has a cell for every column. Hide what she can find elsewhere, at the width where the table stops fitting. A grid moves its Tab stop out of a hidden column only when it notices: [the table's document](../../../src/components/table.md#keyboard) says when.
 

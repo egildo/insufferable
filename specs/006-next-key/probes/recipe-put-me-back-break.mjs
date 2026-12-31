@@ -6,7 +6,6 @@ import { probe } from './browser.mjs'
 
 const md = readFileSync(new URL('../recipes/put-me-back.md', import.meta.url), 'utf8')
 const doc = md.match(/```html\n([\s\S]*?)```/)[1]
-const openersJs = md.match(/```js\n(const openers[\s\S]*?)```/)[1]
 
 await probe('put me back: breaks', async ({ page, expect, see, blank }) => {
   let status = 200, wait = 400, posts = []
@@ -90,16 +89,4 @@ await probe('put me back: breaks', async ({ page, expect, see, blank }) => {
   await load((html) => `<div dir="rtl">${html.replaceAll('Medlar', 'Medlar "late frost" \\ second boiling, the one from the north wall')}</div>`)
   await page.locator('#medlar button').focus(); await page.keyboard.press('Enter'); await confirm(); await settle()
   expect('long quoted name, rtl: lands on Sloe', await at(), 'Delete Sloe')
-
-  // 8. One menu shared by all rows, with the recipe's `openers` lines
-  const shared = (buttons) => `<ul>${buttons}</ul><div id="m" popover><button commandfor="d" command="show-modal">Delete</button></div>
-    <dialog id="d"><form method="dialog"><button>Cancel</button></form></dialog><script>${openersJs}</script>`
-  const row = (name) => `<li><button commandfor="m" command="toggle-popover" aria-label="Actions for ${name}">…</button></li>`
-  for (const [label, names] of [['shared menu', ['Quince', 'Medlar', 'Sloe']], ['control: one row, own menu', ['Sloe']]]) {
-    await blank(shared(names.map(row).join('')), { css: false })
-    await enterOn('Actions for Sloe')
-    await page.locator('#m button').focus(); await page.keyboard.press('Enter')
-    await page.keyboard.press('Escape'); await page.waitForTimeout(100)
-    expect(`${label}: returns to Sloe's button`, await at(), 'Actions for Sloe')
-  }
 })

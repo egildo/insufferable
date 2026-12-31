@@ -126,10 +126,11 @@ await probe('whose value: round trip, keyboard', async ({ page, base, engine, se
 })
 
 await probe('whose value: where the words go', async ({ page, base, see }) => {
+  // The page's paragraph, turned back into a bare small: it lands after the reset, the last child.
   const variants = {
-    'last child, no CSS': () => { document.styleSheets[document.styleSheets.length - 1].deleteRule(0) },
-    'where the unit stands': () => { document.styleSheets[document.styleSheets.length - 1].deleteRule(0); for (const s of document.querySelectorAll('.property > small')) s.parentElement.querySelector('button').before(s) },
-    'title': () => { for (const s of document.querySelectorAll('.property > small')) { s.parentElement.title = s.textContent; s.remove() } },
+    'last child': () => { for (const p of document.querySelectorAll('.property > p')) { const s = p.firstElementChild; s.id = p.id; p.replaceWith(s) } },
+    'where the unit stands': () => { for (const p of document.querySelectorAll('.property > p')) { const s = p.firstElementChild; s.id = p.id; p.parentElement.querySelector('button').before(s); p.remove() } },
+    'title': () => { for (const p of document.querySelectorAll('.property > p')) { p.parentElement.title = p.textContent; p.remove() } },
     'own line (the page)': () => {},
   }
   const cases = [[280], [320], [480], [320, 'rtl'], [280, 'long'], [320, 'long']]
@@ -176,12 +177,10 @@ await probe('whose value: the description', async ({ page, base, engine, see, ex
   const take = () => page.locator('#amount-conflict button', { hasText: 'Take theirs' }).click()
   const invokers = await page.evaluate(() => 'commandForElement' in HTMLButtonElement.prototype)
   see('command invokers', invokers)
-  await page.evaluate(() => { document.querySelector('#amount').insertAdjacentHTML('afterend', '<small id="amount-source">from the bill</small>'); document.querySelector('#amount').setAttribute('aria-describedby', 'amount-source amount-conflict') })
+  const described_ = () => page.getAttribute('#amount', 'aria-describedby')
+  expect('the kit page describes the amount with two ids', await described_(), 'amount-source amount-conflict')
   await take()
-  expect('kit script with two ids: notice still there, value unchanged', [await page.locator('#amount-conflict').count(), await page.inputValue('#amount')], [1, '130,72 €'])
-  await page.evaluate(() => document.querySelector('#amount').setAttribute('aria-describedby', 'amount-conflict'))
-  await take()
-  expect('control: with one id the same press works', await page.locator('#amount-conflict').count(), 0)
+  expect('kit script with two ids: notice gone, value taken, the source left', [await page.locator('#amount-conflict').count(), await page.inputValue('#amount'), await described_()], [0, '131,04 €', 'amount-source'])
 })
 
 await probe('whose value: no script', async ({ page, base, see, expect }) => {

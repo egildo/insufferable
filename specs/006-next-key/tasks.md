@@ -1,6 +1,6 @@
 # The order of work
 
-What phase 3 builds, now that [the decisions](./decisions.md) are ruled. Waves 0 to 7 are built, and wave 8, the close, is next. The plans behind each task are in [the elements](./elements/README.md), and the couplings in [what each stylesheet depends on](./elements/dependencies.md).
+What phase 3 built, once [the decisions](./decisions.md) were ruled. All its waves are built, 0 to 8, from 28 to 31 December 2026. The plans behind each task are in [the elements](./elements/README.md), and the couplings in [what each stylesheet depends on](./elements/dependencies.md).
 
 See [the review before Phase 3](./reviews/5-before-phase-3.md) for additional cases in 3.4, 4.7, 5.1 and 7.1, and the removal recipe. They are repaired, with two more of the same kind in 3.1: each of those tasks ends with a patch of the second round, held by `node specs/006-next-key/probes/before-phase-3.mjs`. The [rulings](../../decisions.md#the-next-key-fifteen-rulings) are already in the archive.
 
@@ -678,6 +678,8 @@ git apply specs/006-next-key/elements/theme-words.patch
 Without 0.4, take only the three figures of `menu.md`.
 
 ## Wave 8: what is copied, and the close
+
+> **Built 31 December 2026.** [The handover](./notes/wave-8-handover.md) says what was found on the way. Do not apply this patch again: the kit has it. The FigCraft library was not synced: that waits for the author.
 
 The integrator, last of all. Then, by hand: `CHANGELOG.md`, one line for each change (each plan gives its words); `pnpm figcraft`, once; the sentences that no patch has, the manual's four among them, and the stale recipes ([the gaps](./elements/README.md#gaps-and-their-owners)); and a fresh reader over the whole diff, who starts from the tasks and the running kit.
 

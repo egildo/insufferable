@@ -133,7 +133,7 @@ Every group of [the map](../map.md), and the rows that go somewhere else.
 
 | The question | Recipe | Rows that differ |
 | --- | --- | --- |
-| [Does it survive a narrow screen and a sheet of paper?](../map/reading.md#does-it-survive-a-narrow-screen-and-a-sheet-of-paper) | None. Two rules belong in the base stylesheet, and the rest is the page's choice | A closed fold on paper is in [Show me all of it](./all-or-one-part.md) |
+| [Does it survive a narrow screen and a sheet of paper?](../map/reading.md#does-it-survive-a-narrow-screen-and-a-sheet-of-paper) | None. The kit's stylesheet has two rules for it, and the rest is the page's choice | A closed fold on paper is in [Show me all of it](./all-or-one-part.md) |
 | [Does anyone need more than one of these?](../map/reading.md#does-anyone-need-more-than-one-of-these) | [Show me all of it](./all-or-one-part.md) | “Show me the next picture”: none, a carousel is deferred |
 | [Should someone else see this from the address?](../map/reading.md#should-someone-else-see-this-from-the-address) | [A place, an answer or a view](./place-answer-or-view.md) | “How many are left?”: the count in [All of these](./all-of-these.md) |
 | [How do I get back?](../map/reading.md#how-do-i-get-back) | None. A link there and a link back are the whole answer | The keyboard after Back is in [A place](./place-answer-or-view.md#back-and-the-keyboard); the skip link in [Keep this beside me](./keep-this-beside-me.md#from-pane-to-pane) |

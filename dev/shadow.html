@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>insufferable · in a shadow root</title>
-<!-- The document links the faces alone: a face declared in a shadow root's sheet loads nothing. -->
+<!-- The document links the faces alone: no browser draws with a face declared in a shadow root's sheet. -->
 <link rel="stylesheet" href="../dist/fonts.css" id="fonts">
 <style>
   /* The hosted document's own look, which the kit must not touch and the app must not inherit into. */
@@ -19,7 +19,7 @@
 </style>
 
 <h1>insufferable, in one shadow root</h1>
-<p>The proof that an app may live whole in a shadow root of its own, with the kit beside it. The host below holds every element of <a href="index.html">the index</a> in one shadow root, which adopts the stylesheet as a CSS module; this document links only <code>fonts.css</code>. The same index, loaded as a document off screen, is the reference each element is compared with. <a href="?fallback">With the tooltip's fallback</a>; <a href="?no-fonts">without <code>fonts.css</code></a>, to see what it is for.</p>
+<p>The proof that an app may live whole in a shadow root of its own, with the kit beside it. The host below holds every element of <a href="index.html">the index</a> in one shadow root, which fetches the stylesheet and adopts it; this document links only <code>fonts.css</code>. The same index, loaded as a document off screen, is the reference each element is compared with. <a href="?fallback">With the tooltip's fallback</a>; <a href="?no-fonts">without <code>fonts.css</code></a>, to see what it is for.</p>
 <p><button id="outside">A button of the document</button></p>
 <p id="summary">Checking…</p>
 <ol id="results"></ol>
@@ -28,7 +28,10 @@
 <iframe id="reference" src="index.html" title="The index, as a document"></iframe>
 
 <script type="module">
-  import sheet from '../dist/insufferable.css' with { type: 'css' };
+  // Not an import with { type: 'css' }, which Safari does not have.
+  const at = new URL('../dist/insufferable.css', document.baseURI).href;
+  const sheet = new CSSStyleSheet({ baseURL: at }); // where the addresses of its fonts start from
+  sheet.replaceSync(await (await fetch(at)).text());
 
   const params = new URLSearchParams(location.search);
   if (params.has('no-fonts')) document.getElementById('fonts').remove();
@@ -154,15 +157,18 @@
     return `h1 in ${heading}; the surface is ${light} in light and ${dark} in dark`;
   });
 
-  await check(params.has('no-fonts') ? 'Without fonts.css, the faces the root declares load nothing' : 'The icon font is declared in the document and drawn in the root', async () => {
+  await check(params.has('no-fonts') ? 'Without fonts.css, the faces the root declares draw nothing' : 'The icon font is declared in the document and drawn in the root', async () => {
     const faces = [...document.fonts].filter((face) => face.family.replaceAll('"', '') === 'insufferable-icons');
     const glyph = getComputedStyle(kit.querySelector('insufferable-icon'), '::before').content;
     expect(glyph && glyph !== 'none', 'no icon rule matched in the root');
     if (params.has('no-fonts')) {
-      expect(document.fonts.size === 0, `${document.fonts.size} faces are known to the document`);
-      return 'the root\'s sheet holds 13 @font-face rules and the document knows no face: this is what fonts.css is for';
+      const safari = /AppleWebKit/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
+      expect((document.fonts.size === 0) !== safari, `${document.fonts.size} faces are known to the document`);
+      // Safari loads them and counts them, and still draws an empty box for an icon.
+      return safari ? 'Safari counts them, and draws none: look at the icons' : 'the document knows no face: this is what fonts.css is for';
     }
-    expect(faces.length === 1, `${faces.length} faces named insufferable-icons`);
+    // Two in Safari, which counts the root's own as well.
+    expect(faces.length > 0, 'no face is named insufferable-icons');
     await faces[0].load();
     expect(faces[0].status === 'loaded', `the face is ${faces[0].status}`);
     return `the face is loaded, and the first icon's character is ${glyph}`;

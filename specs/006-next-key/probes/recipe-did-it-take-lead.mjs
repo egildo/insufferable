@@ -272,16 +272,23 @@ await probe('5: unavailable, and the kit', async ({ page, blank, engine, see, ex
   await page.evaluate(() => document.querySelector('#send').setAttribute('aria-disabled', 'false')); await page.keyboard.press('Enter')
   expect('control: available, sent', await page.evaluate(() => window.gone ?? false), true)
 
-  const two = '<button aria-busy="true"><span>Send</span></button> <button aria-busy="true">Save</button>'
-  const named = async () => [await page.getByRole('button', { name: 'Send' }).count(), await page.getByRole('button', { name: 'Save' }).count()]
-  await blank(two); expect('the kit: words in a span, bare words, found by name', await named(), [0, 1])
-  const repair = '<style>button[aria-busy="true"] > * { visibility: visible; opacity: 0 }</style>'
-  await blank(repair + two); expect('children hidden by opacity instead', await named(), [1, 1])
-  const child = '<span style="background: red">Save</span>' // a ground, since the words themselves are already drawn clear
-  const looks = async (content, css = '') => { await blank(`${css}<p style="padding:8px"><button aria-busy="true">${content}</button></p>`); return (await page.locator('p').screenshot()).toString('base64') }
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  expect('and the picture is the same', await looks(child, repair) === await looks(child), true)
-  expect('control: with no rule it is not', await looks(child, '<style>button[aria-busy="true"] > * { visibility: visible !important }</style>') === await looks(child), false)
-  await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' })
-  await blank(two); see('forced colours: the ring as shipped', await page.$eval('button', (b) => { const c = getComputedStyle(b, '::after'); return [c.borderTopColor, c.borderRightColor, c.borderTopWidth, c.borderTopStyle] }))
+  // A busy button keeps its name however its words are written. In forced colours only words in a span stay unseen.
+  await blank('<button type="button" aria-busy="true"><span>Send</span></button> <button type="button" aria-busy="true">Save</button>')
+  expect('the kit: words in a span, bare words, found by name', [await page.getByRole('button', { name: 'Send' }).count(), await page.getByRole('button', { name: 'Save' }).count()], [1, 1])
+  // Two words in a button of one width: the pictures differ only if the words are drawn.
+  const picture = async (words, focus) => {
+    await blank(`<p style="padding:8px">${words}</p>`)
+    if (focus) await page.focus('button')
+    return (await page.locator('p').screenshot()).toString('base64')
+  }
+  const button = (words, busy = ' aria-busy="true"') => `<button type="button"${busy} style="inline-size:10em">${words}</button>`
+  const drawn = async (write, focus) => await picture(write('MMMM'), focus) !== await picture(write('IIII'), focus)
+  for (const forced of ['none', 'active']) {
+    await page.emulateMedia({ forcedColors: forced, reducedMotion: 'reduce' })
+    for (const focus of [false, true]) {
+      const bare = forced === 'active' && (focus || engine === 'chromium')
+      expect(`forced colours ${forced}, focus ${focus}: busy words drawn, bare and in a span`, [await drawn((w) => button(w), focus), await drawn((w) => button(`<span>${w}</span>`), focus)], [bare, false])
+    }
+  }
+  expect('control: the words of a button that is not busy are drawn', await drawn((w) => button(w, ''), false), true)
 })

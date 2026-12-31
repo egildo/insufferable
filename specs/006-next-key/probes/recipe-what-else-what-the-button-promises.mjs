@@ -63,7 +63,8 @@ await probe('four links, three ways', async (t) => {
     see(`${name}: keys`, { landed: w.landed, from: w.from, down: w.down, tabbed: w.tabbed, openAfterTab: w.openAfterTab })
     expect(`${name}: Down moves focus`, w.down !== w.from, name === 'menuButtons')
     expect(`${name}: still open after Tab`, w.openAfterTab, name !== 'menuButtons')
-    expect(`${name}: modified click opens a tab`, (await modified(t, html)).newTab, name !== 'menuButtons')
+    // Playwright's Firefox reports no new page for a modified click, on the plain list too: nothing is learnt there.
+    if (t.engine !== 'firefox') expect(`${name}: modified click opens a tab`, (await modified(t, html)).newTab, name !== 'menuButtons')
     const h = await heading(t, html)
     expect(`${name}: went to the heading`, h.hash, '#here')
     expect(`${name}: still open over the heading`, h.stillOpen, name !== 'menuButtons')

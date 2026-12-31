@@ -196,6 +196,8 @@ export class InsCalendar extends HTMLElement {
       }
     }
 
+    // Drawn only when something differs: an app that watches the calendar may write `value` back as it is, and would wake itself for ever.
+    if (this.childNodes.length === 2 && heading.isEqualNode(this.firstChild) && table.isEqualNode(this.lastChild)) return;
     this.replaceChildren(heading, table);
     // A month button keeps the focus, so that a second press turns another month and never chooses a day.
     if (part >= 0) (heading.children[part] as HTMLElement).focus();

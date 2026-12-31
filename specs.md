@@ -127,7 +127,7 @@ An element's document is a file beside its code, `src/components/<element>.md`, 
 
 The eleven after the name are second-level headings. A heading with nothing under it says "None.", so that an absence is written and not forgotten. A figure with a unit follows the token it comes from, the value in brackets, as `size.control` (34 px): the token is the source, and the figure only saves the reader a lookup. The document links its page, and the page links back.
 
-Six tests hold the standard, in `test/standard.test.ts`, each failure naming the element and the file: every stylesheet has a page of its name and every basic element a document; every basic element's document has the twelve headings in order; no page on the frame holds a colour written by hand, and no basic element's page holds a style element; every figure in a document follows a token and agrees with it; every class variant of a basic element is a row of its page's state table; every basic element's page has the seven written sections in order. The list of the basic elements is one array in that test, the only list kept by hand.
+Seven tests hold the standard, in `test/standard.test.ts`, each failure naming the element and the file: every stylesheet has a page of its name and every basic element a document; every basic element's document has the twelve headings in order; no page on the frame holds a colour written by hand, and no basic element's page holds a style element; every figure in a document follows a token and agrees with it; every class variant of a basic element is a row of its page's state table; every basic element's page has the seven written sections in order; and what a reader copies works, in every page, in the example and in the samples of the documents: a button with a command has a `type`, a link that is off has no `href`, and in a page each of the eight attributes that name another element names one that is there. The list of the basic elements is one array in that test, the only list kept by hand.
 
 ## What it holds
 
@@ -141,7 +141,7 @@ insufferable/
 │   ├── type.tokens.json             the font primitives and the text styles
 │   ├── theme.light.tokens.json      the colour roles, light: the theme's default context
 │   ├── theme.dark.tokens.json       the colour roles, dark
-│   └── page, link, divider, table, callout, tabs, disclosure, icon, button, field, listbox, choice, segmented, dialog, menu, toolbar, count, tag, chips, choices, properties, status, log, tree, shell, progress, spinner, meter, slider, breadcrumb, pagination, card, tooltip, toast, combobox, popover, avatar, skeleton, empty, drawer, calendar .tokens.json   one per element
+│   └── page, link, divider, table, callout, tabs, disclosure, icon, button, field, listbox, choice, segmented, dialog, menu, toolbar, count, tag, chips, choices, properties, kbd, status, log, tree, shell, progress, spinner, meter, slider, breadcrumb, pagination, card, tooltip, toast, combobox, popover, avatar, skeleton, empty, drawer, calendar .tokens.json   one per element
 ├── src/
 │   ├── index.css                    the layers, the mixins and the imports
 │   ├── tokens.css                   the token layer
@@ -240,6 +240,7 @@ The colours are in two tiers. **The palette**, `palette` in `tokens/palette.toke
 | `ins.color.sunk` | `gray.50` | the desk | A ground below the surface it sits in: a track, a well. Text keeps 4.5:1 on it; the quieter text does not, and is not used there |
 | `ins.color.pasteboard` | `gray.100` | the desk | The desk around paper, as the layout tools call it: what shows beside a page being made |
 | `ins.color.okTint` | `green.25` | `green.900` | A ground tinted with the ok: a callout that tells of a thing done |
+| `ins.color.warnTint` | `amber.25` | `amber.900` | A ground tinted with the warning: a callout to heed before going on |
 | `ins.color.ok` · `warn` | `green.500` · `amber.500` | `green.300` · `amber.300` | A status in order, a status that needs a look: 4.5:1 on the page |
 | `ins.color.raised` | `#fffefd` | `gray.900` | What sits above the page: a menu, a dialog |
 | `ins.color.shadow` | black at 9% | clear | A raised surface's shadow: in dark the lighter ground sets it apart |

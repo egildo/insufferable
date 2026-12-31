@@ -1,3 +1,4 @@
+// About the kit before phase 3. It holds in a checkout of ebcb8c5, built.
 // Which boxes does the header's box speak for? Three rules, each an altered copy of the built table module.
 // shipped: every enabled box in a body. selector: first cell of a row without `hidden`. shows: first cell, row test as `#grid` has it.
 // Each line reads: the boxes the press ticked, what the header said, the rows tinted, the rows with a bar.
