@@ -91,11 +91,20 @@ export class InsMenu extends HTMLElement {
     return [...this.querySelectorAll<HTMLButtonElement>(':scope > button')];
   }
 
+  /** What a button that opens the menu writes: the menu's id. */
+  get #naming() {
+    return `[commandfor="${CSS.escape(this.id)}"]`;
+  }
+
+  /** The buttons that name the menu. An item may name it too, when the app hears its commands there, and opens nothing. */
+  get #openers() {
+    return [...this.#root.querySelectorAll(this.#naming)].filter((button) => !this.contains(button));
+  }
+
   /** The button that names the menu: the one that opened it, or else the first. */
   get #opener() {
-    const naming = `[commandfor="${CSS.escape(this.id)}"]`;
-    const source = this.#source?.isConnected && this.#source.matches(naming) ? this.#source : null;
-    return source ?? this.#root.querySelector(naming);
+    const source = this.#source?.isConnected && this.#source.matches(this.#naming) ? this.#source : null;
+    return source ?? this.#openers[0];
   }
 
   /** What has the focus, inside another shadow root too, for which `activeElement` names only the host. */
@@ -116,9 +125,16 @@ export class InsMenu extends HTMLElement {
     return this.matches(':popover-open');
   }
 
-  /** Writes the roles, the label from the opening button, and takes the items out of the page's tab order. */
+  /**
+   * Writes the roles, the label from the opening button, and takes the items out of the page's tab order. Each button that
+   * opens the menu says so, unless its author has written what it opens. Another command may not open it, and on an item of
+   * another menu the attribute draws the mark of a submenu: both are the author's to tell.
+   */
   #sync() {
     set(this, 'role', 'menu');
+    for (const button of this.#openers)
+      if (button.matches(':is([command="toggle-popover" i], [command="show-popover" i]):not([aria-haspopup])') && button.parentElement?.localName !== this.localName)
+        button.setAttribute('aria-haspopup', 'menu');
     const opener = this.#opener;
     if (opener) {
       if (!opener.id) opener.id = freeId(opener, `${this.id}-opener`);

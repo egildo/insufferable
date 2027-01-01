@@ -183,4 +183,4 @@ With no version, the last save wins. Mira's 650 g is written over, and neither o
 
 ## With insufferable
 
-The same markup: the [field](../../src/components/field.md) draws the fields, the [choice](../../src/components/choice.md) the radio buttons.
+The same markup: the [field](../../src/components/field.md) draws the fields, the [choice](../../src/components/choice.md) the radio buttons. An inspector, where the news may come before Save, keeps the field and puts the radio buttons under it: [property rows](../../src/components/properties.md#a-value-changed-elsewhere).

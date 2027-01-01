@@ -1380,3 +1380,15 @@ Figma itself; the TTF installed and typed in FigCraft for an app's font (the sys
 - **They do not ship to npm.** The element pages that do ship link to them on Codeberg.
 - **What would reopen them.** An app that reads the recipes from `node_modules`, or a page that cannot be written without the kit.
 - **What came with them, not ruled on its own.** Every element's page now says at its top when not to use the element, and a test holds it: [the standard](./specs.md#the-standard). People reach those pages by a name they know, which is often the wrong one.
+
+## Where the kit left its own advice, four mends
+
+> **Ruled 1 January 2027,** before Phase 5, from [the list the recipes left](./specs/007-recipes/notes/close-handover.md#where-the-kit-left-its-own-advice). Built the same day, and not released yet. They amend [the conflict notice](#the-conflict-notice-and-the-studio-benchmark).
+
+- **A conflict in a property row is two radio buttons in a note,** in place of two buttons in an alert. An alert is for bad news about the person's own press, and this is somebody else's. And a button threw the other value away: now the two answers stay until the app saves, either can be taken back, and “yours” follows what is typed in the field. The price is that the notice no longer goes with the answer: an app that writes each change at once takes it away when it next draws the rows.
+- **Why an answer does not close it.** The arrow keys choose as they move between radio buttons, so a notice that left at the first answer could not be read through from the keyboard. Leaving when the person moves on was considered: what stands below would shift between the press and the release, and the press would be lost.
+- **`--accept` and `--dismiss` stay,** for a notice whose answers are things to do. No element's page writes them now. An app that never does would reopen whether they belong in the vocabulary.
+- **A value that is only read is a `dl.property`,** a name and its value, as the recipe writes it. An `output` is a result, and stays for one.
+- **A menu's button says `aria-haspopup="menu"`.** The study had left it until somebody heard it in a screen reader; nobody has yet, and the W3C's pattern asks for it. The element writes it, since without script there is no menu to promise. An author's own value stays.
+- **The avatars' list has `role="list"`,** for Safari. The list of chips, which has no bullets either, leaves the role to the app, as [its page says](./src/components/chips.md).
+- **Not checked.** A screen reader on any of the four.

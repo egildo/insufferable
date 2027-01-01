@@ -71,15 +71,15 @@ await group('cases', async ({ page, base, blank, see, expect, engine }) => {
   }
 
   const errors = []; page.on('pageerror', (e) => errors.push(e.message))
-  for (const [button, value] of [['Take theirs', '131,04 €'], ['Keep mine', '130,72 €']]) {
+  for (const [answer, value] of [['Theirs', '131,04 €'], ['Yours', '130,72 €']]) {
     await page.goto(`${base}/dev/properties.html`); await page.waitForTimeout(500); errors.length = 0
     const before = await page.getAttribute('#amount', 'aria-describedby')
-    await page.getByRole('button', { name: button }).first().click(); await page.waitForTimeout(300)
-    expect(`dev page, ${button}: [value, described, focus]`, await page.evaluate(() => { const a = document.getElementById('amount'); return [a.value, a.getAttribute('aria-describedby'), document.activeElement.id] }), [value, 'amount-source', 'amount'])
+    await page.getByRole('radio', { name: new RegExp(`^${answer}`) }).first().check(); await page.waitForTimeout(300)
+    expect(`dev page, ${answer}: [value, described, notice]`, await page.evaluate(() => { const a = document.getElementById('amount'); return [a.value, a.getAttribute('aria-describedby'), !!document.getElementById('amount-conflict')] }), [value, 'amount-source amount-conflict', true])
     see('  described before', before); expect('  no error', errors, [])
   }
   await page.goto(`${base}/dev/properties.html`); await page.waitForTimeout(500)
-  await page.getByRole('button', { name: 'Take theirs' }).nth(1).click(); expect('dev page, a field described by its notice alone', await page.getAttribute('#spacing', 'aria-describedby'), null)
+  await page.getByRole('radio', { name: /^Theirs/ }).nth(1).check(); expect('dev page, a field described by its notice alone', await page.getAttribute('#spacing', 'aria-describedby'), 'spacing-conflict')
 })
 
 await group('pushes', async ({ page, blank, see, expect }) => {

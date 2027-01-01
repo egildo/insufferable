@@ -41,13 +41,12 @@ await probe('toast: the two pages, before and after', async ({ page, base, see, 
     see(`${file}: toasts left after 6.5 s with the pointer on it`, await page.locator('.toast').count())
     see(`${file}: other text on the page that says it was saved`, await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => !e.children.length && !e.closest('.toasts, script, style, pre') && /saved/i.test(e.textContent)).map((e) => e.textContent.trim().slice(0, 90))))
   }
-  // neighbour: --dismiss in a property row, and the callout page
+  // neighbour: a conflict in a property row, and the callout page
   await page.goto(`${base}/dev/properties.html`)
   await page.waitForTimeout(300)
-  const before = await page.locator('[command="--dismiss"]').count()
-  await page.locator('[command="--dismiss"]').first().click()
+  await page.getByRole('radio', { name: /^Yours/ }).first().check()
   await page.waitForTimeout(200)
-  expect('neighbour, properties: Keep mine still puts its notice away', [before > 0, await page.locator('[command="--dismiss"]').count()], [true, before - 1])
+  expect('neighbour, properties: Yours keeps the value and the notice', [await page.inputValue('#amount'), await page.locator('#amount-conflict').count()], ['130,72 €', 1])
   await page.goto(`${base}/dev/callout.html`)
   expect('neighbour, callout page: no toast, and the warning in a callout and a log line', await page.evaluate(() => [document.querySelectorAll('.toast').length, document.querySelectorAll('[data-sample] [role=alert].warn, [data-sample] ol.log .status.warn').length >= 2]), [0, true])
 })

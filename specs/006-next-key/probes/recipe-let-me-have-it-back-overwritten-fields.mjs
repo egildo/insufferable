@@ -1,4 +1,4 @@
-// Words a script wrote over: the focus after Take theirs, variants of execCommand, and three ways for an app's own way back to treat undo.
+// Words a script wrote over: the focus after Theirs, variants of execCommand, and three ways for an app's own way back to treat undo.
 import { probe } from './browser.mjs'
 
 const undo = 'Meta+z', redo = 'Meta+Shift+z'
@@ -7,14 +7,14 @@ await probe('overwritten: fields', async ({ page, base, engine, blank, see, expe
   const k = page.keyboard
   const only = process.env.ONLY?.split(',') ?? ['1', '2', '3']
 
-  // 1. where the focus and the caret are after the notice's buttons
+  // 1. where the focus and the caret are after the notice's answers
   if (only.includes('1')) for (const [name, url] of [['properties', '/dev/properties.html'], ['studio', '/dev/studio.html']]) {
-    for (const command of ['--accept', '--dismiss']) for (const way of ['Enter', 'pointer']) {
+    for (const answer of ['Theirs', 'Yours']) for (const way of ['Space', 'pointer']) {
       await page.goto(base + url)
-      const field = page.locator('#amount'), button = page.locator(`button[commandfor="amount"][command="${command}"]`)
+      const field = page.locator('#amount'), button = page.locator('#amount-conflict').getByRole('radio', { name: new RegExp(`^${answer}`) })
       try { await field.waitFor({ timeout: 8000 }); await page.waitForTimeout(400) } catch { see(`1 ${name}`, 'did not start'); continue }
       await field.click(); await k.press('Meta+a'); await k.type('1405,0')
-      if (way === 'Enter') { await button.focus(); await k.press('Enter') } else await button.click()
+      if (way === 'Space') { await button.focus(); await k.press('Space') } else await button.click()
       await page.waitForTimeout(100)
       const now = await page.evaluate(() => {
         let at = document.activeElement
@@ -22,11 +22,12 @@ await probe('overwritten: fields', async ({ page, base, engine, blank, see, expe
         const f = document.querySelector('#amount') ?? document.getElementById('studio').shadowRoot.getElementById('amount')
         return { focus: at.id || at.localName, value: f.value, selection: `${f.selectionStart}-${f.selectionEnd} of ${f.value.length}`, notice: !!(f.getRootNode().getElementById('amount-conflict')) }
       })
-      see(`1 ${name} ${command} by ${way}`, now)
-      // The studio's script does not start in WebKit: there the two buttons do nothing, and the notice stays.
-      const starts = name === 'properties' || engine !== 'webkit', taken = starts && command === '--accept'
-      expect('  her words are kept, the notice stays', [now.value.startsWith('1405,0'), now.notice], [!taken, !starts])
-      if (starts) expect('  focus', now.focus, name === 'properties' ? 'amount' : 'body')
+      see(`1 ${name} ${answer} by ${way}`, now)
+      // The studio's script does not start in WebKit: there the two answers fill nothing.
+      const starts = name === 'properties' || engine !== 'webkit', taken = starts && answer === 'Theirs'
+      expect('  her words are kept, the notice stays', [now.value.startsWith('1405,0'), now.notice], [!taken, true])
+      // The radio button stays, and the focus with it. WebKit does not focus one on a click: it goes to the body, or to the studio's pane.
+      expect('  focus', now.focus, engine === 'webkit' && way === 'pointer' ? (name === 'studio' ? 'rules' : 'body') : 'input')
     }
   }
 

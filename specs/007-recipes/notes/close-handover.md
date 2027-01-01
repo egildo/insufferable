@@ -37,14 +37,14 @@ Nine Sonnet agents: four writers, two checkers and three strangers, 1.7 million 
 
 The whole round took 36 agents. The 25 after the pilot cost 4.9 million tokens.
 
-## For Egildo to rule
+## Where the kit left its own advice
 
-The documents now show where the kit and its own advice part. None of it is touched.
+The documents showed four places where the kit and its own advice parted. Egildo ruled on 1 January 2027 that all four be mended, and they were, the same day: [what was decided](../../../decisions.md#where-the-kit-left-its-own-advice-four-mends), and [how it went](./four-mends.md). As they stood:
 
 - **The menu's button does not say that it opens a menu.** The W3C's pattern and our recipe give it `aria-haspopup="menu"`.
 - **A conflict in the property rows interrupts,** with `role="alert"` and two buttons. The recipes keep an alert for bad news about the person's own press, and answer a conflict with radio buttons.
 - **A value that is only read, in the property rows, is an `output`,** which is for results and is announced as news.
-- **The stack of avatars has no `role="list"`,** which our other lists without bullets have, for Safari.
+- **The stack of avatars has no `role="list"`,** which the recipes give a list without bullets, for Safari. (This line said that our other lists have it. They do not: the chips' page leaves it to the app.)
 
 ## Not settled
 

@@ -116,7 +116,7 @@ await probe('the opener in Chromium\'s full tree (not a screen reader)', async (
     await page.click('#o')
     const open = await read()
     see(label, { shut, open })
-    expect(`${label}: hasPopup`, open.hasPopup ?? null, extra ? 'menu' : null)
+    expect(`${label}: hasPopup`, open.hasPopup ?? null, 'menu')
     expect(`${label}: expanded shut, open`, [shut.expanded, open.expanded], [false, true])
   }
 }, { engines: ['chromium'] })

@@ -5,7 +5,7 @@
  * the initials, so a person is named once, not spelt letter by letter. Beside the
  * written name both are silent: `alt=""` on the picture, `aria-hidden="true"` on the initials.
  *
- * `<ul class="avatars">` holds avatars side by side, each overlapping the one before and set off
+ * `<ul class="avatars" role="list">` holds avatars side by side, each overlapping the one before and set off
  * from it by a ring in the page's colour. A list on a card or any raised surface sets the ring's
  * colour to that surface, in the app's own sheet.
  */

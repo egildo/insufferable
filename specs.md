@@ -447,7 +447,7 @@ A group of radio buttons or of checkboxes drawn as rows: `<fieldset class="choic
 
 ### Property rows
 
-An inspector: `<fieldset class="properties">` holding a `<legend>` and `div.property` rows. Its document is [`src/components/properties.md`](./src/components/properties.md).
+An inspector: `<fieldset class="properties">` holding a `<legend>`, `div.property` rows, and a `dl.property` for values that are only read. Its document is [`src/components/properties.md`](./src/components/properties.md).
 
 ### Status
 
@@ -543,8 +543,8 @@ A command is named after the ARIA state it sets, as a verb: `aria-selected` give
 | `--press` | a toggle button in a toolbar | `aria-pressed` on the button, turned over |
 | `--expand` | a tree node, a disclosure button in a toolbar | `aria-expanded` on the node, turned over |
 | `--remove` | a chip's button | nothing: it asks the app to remove the value, and has no default |
-| `--dismiss` | a conflict's "Keep mine" | nothing: it asks the app to put the notice away, and has no default |
-| `--accept` | a notice's button, a conflict's "Take theirs" | nothing: it asks the app to take the value the notice offers, and has no default |
+| `--dismiss` | a notice's button | nothing: it asks the app to put the notice away, and has no default |
+| `--accept` | a notice's button | nothing: it asks the app to take what the notice offers, and has no default |
 | `--sort` | a sortable column's button | `aria-sort` on its header, `none` on the others, and the rows in that order |
 | `--show` | a calendar's month buttons | the calendar's `month`, from the button's `value` |
 

@@ -46,7 +46,7 @@ Nothing. What it does for an app is arrive, stay and leave.
   ```
 
 - **It stays beside its subject,** the button that was pressed or the field that changed. If it lands out of view, the app scrolls to it.
-- **It leaves when its reason ends:** the save that succeeds, the choice that is made. The app takes it out, and if the focus was inside, first moves it to what the callout spoke of. No clock does, and it needs no close button.
+- **It leaves when its reason ends:** the save that succeeds, the choice that is made. The app takes it out, and if the focus was inside, first moves it to what the callout spoke of. No clock does, and it needs no close button. [A conflict in a property row](./properties.md#a-value-changed-elsewhere) stays after the choice, until the save, so that the choice can be changed.
 
 ## Default
 

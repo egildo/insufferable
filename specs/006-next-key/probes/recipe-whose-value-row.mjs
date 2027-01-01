@@ -174,13 +174,13 @@ await probe('whose value: the description', async ({ page, base, engine, see, ex
   if (cdp) see('two ids', (await described()).filter((d) => d.includes('font-size') || d.startsWith('textbox')))
   // The kit page's script, given two ids.
   await page.goto(`${base}/dev/properties.html`)
-  const take = () => page.locator('#amount-conflict button', { hasText: 'Take theirs' }).click()
+  const take = () => page.locator('#amount-conflict').getByRole('radio', { name: /^Theirs/ }).check()
   const invokers = await page.evaluate(() => 'commandForElement' in HTMLButtonElement.prototype)
   see('command invokers', invokers)
   const described_ = () => page.getAttribute('#amount', 'aria-describedby')
   expect('the kit page describes the amount with two ids', await described_(), 'amount-source amount-conflict')
   await take()
-  expect('kit script with two ids: notice gone, value taken, the source left', [await page.locator('#amount-conflict').count(), await page.inputValue('#amount'), await described_()], [0, '131,04 €', 'amount-source'])
+  expect('kit script with two ids: notice stays, value taken, both ids left', [await page.locator('#amount-conflict').count(), await page.inputValue('#amount'), await described_()], [1, '131,04 €', 'amount-source amount-conflict'])
 })
 
 await probe('whose value: no script', async ({ page, base, see, expect }) => {

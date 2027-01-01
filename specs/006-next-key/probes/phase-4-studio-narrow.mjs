@@ -22,7 +22,7 @@ await probe('studio 390', async ({ page, base, see, expect }) => {
     const r = page.getByRole('button', { name: `Reset ${n}` })
     see(`reset ${n}`, await r.evaluate((b) => { const p = b.closest('.pane').getBoundingClientRect(), x = b.getBoundingClientRect(); return { right: Math.round(x.right), pane: Math.round(p.right) } }))
   }
-  await page.getByRole('button', { name: 'Take theirs' }).click()
+  await page.getByRole('radio', { name: /^Theirs/ }).check()
   expect('value', await page.locator('#amount').inputValue(), '131,04 €')
   see('focus', await act(page))
   expect('still open', await open(page), ['styles'])

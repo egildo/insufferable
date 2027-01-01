@@ -192,8 +192,8 @@ await group('pages', async ({ page, base, expect, engine }) => {
     expect('dev/studio.html: Close Styles closes, and its dock has the focus', await page.evaluate(() => { const root = document.getElementById('studio').shadowRoot; return [root.getElementById('styles').hidden, root.activeElement?.getAttribute('aria-controls') ?? null] }), [true, 'styles'])
   }
   errors.length = 0
-  await page.goto(`${base}/dev/properties.html`); await settle(page); await page.getByRole('button', { name: 'Take theirs' }).first().click(); await settle(page)
-  expect('dev/properties.html: Take theirs beside other words', await page.evaluate(() => { const a = document.getElementById('amount'); return [a.value, a.getAttribute('aria-describedby'), !!document.getElementById('amount-conflict'), document.activeElement.id] }), ['131,04 €', 'amount-source', false, 'amount'])
+  await page.goto(`${base}/dev/properties.html`); await settle(page); await page.getByRole('radio', { name: /^Theirs/ }).first().check(); await settle(page)
+  expect('dev/properties.html: Theirs beside other words', await page.evaluate(() => { const a = document.getElementById('amount'); return [a.value, a.getAttribute('aria-describedby'), !!document.getElementById('amount-conflict')] }), ['131,04 €', 'amount-source amount-conflict', true])
   expect('dev/properties.html: no error after it', errors, [])
 })
 

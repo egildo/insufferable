@@ -10,8 +10,12 @@
  * real checkbox, with its own name (`aria-label="Declare font-size"`), so
  * the user marks and unmarks it.
  *
- * A notice in a row, a conflict, is a callout across the row's columns: its
- * words, and its buttons at the end.
+ * Values that are only read are `<dl class="property">`, each name a `<dt>` and
+ * each value a `<dd>`, under the names and the values of the other rows.
+ *
+ * A notice in a row is a callout across the row's columns. A conflict's holds a
+ * `<fieldset>`: what happened in its `<legend>`, and two radio buttons, yours and
+ * theirs. Any other holds its words, and its buttons at the end.
  */
 
 fieldset.properties {
@@ -28,15 +32,36 @@ fieldset.properties {
     @apply --ins-properties-legend;
   }
 
-  & > div.property {
+  & > :is(div, dl).property {
     display: grid;
     grid-column: 1 / -1;
     grid-template-columns: subgrid;
     align-items: center;
   }
 
-  & > div.property > label {
+  & > div.property > label,
+  & > dl.property dt {
     @apply --ins-properties-name;
+  }
+
+  /* Values that are only read, in one list where they follow one another, as far apart as the rows. HTML lets a div hold each pair. */
+  & > dl.property {
+    row-gap: inherit;
+    margin: 0;
+
+    & > div {
+      display: contents;
+    }
+
+    & dt {
+      grid-column: 2;
+    }
+
+    & dd {
+      grid-column: 3 / -2;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
   }
 
   /* A row with no mark: its name still stands under the other names, and its value under the other values. */
@@ -103,10 +128,23 @@ fieldset.properties {
       margin: 0;
     }
 
-    & > div {
+    & > :is(div, fieldset) {
       display: flex;
       flex-wrap: wrap;
       @apply --ins-properties-notice;
+    }
+
+    & > fieldset {
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      overflow-wrap: anywhere;
+    }
+
+    & > fieldset > legend {
+      padding: 0;
+      padding-block-end: t(insufferable.ins.properties.notice.rowGap);
     }
   }
 }

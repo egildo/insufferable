@@ -1,5 +1,5 @@
 // What rows `fieldset.properties` can lay out, which single rules would hold the rest, the focus after a reset,
-// Take theirs beside a second description, and the mark in forced colours. An `expect` states what happens now.
+// Theirs beside a second description, and the mark in forced colours. An `expect` states what happens now.
 import { probe } from './browser.mjs'
 
 const mark = (n, on = '') => `<input type="checkbox" aria-label="Declare ${n}" ${on}>`
@@ -186,29 +186,16 @@ await probe('5. a reset that spends itself', async ({ page, blank, see, expect, 
   }
 })
 
-await probe('6. Take theirs beside a source', async ({ page, base, see, expect }) => {
-  const run = async (describe, fix) => {
+await probe('6. Theirs beside a source', async ({ page, base, see, expect }) => {
+  const run = async (describe) => {
     await page.goto(`${base}/dev/properties.html`)
     if (describe) await page.evaluate(() => document.getElementById('amount').setAttribute('aria-describedby', 'amount-source amount-conflict'))
-    if (fix) await page.evaluate(() => document.addEventListener('command', (event) => {
-      const notice = event.source.closest('[role=alert]'), field = event.target
-      if (!notice || event.command !== '--accept') return
-      field.value = notice.querySelector('data').textContent
-      const rest = field.getAttribute('aria-describedby').split(' ').filter((id) => id !== notice.id).join(' ')
-      rest ? field.setAttribute('aria-describedby', rest) : field.removeAttribute('aria-describedby')
-      notice.role = 'note'; notice.tabIndex = -1
-      notice.querySelector('p').textContent = 'Replaced: 130,72 €.'
-      notice.querySelector('[command="--accept"]').textContent = 'Put 130,72 € back'
-      notice.querySelector('[command="--accept"]').removeAttribute('command')
-      notice.focus()
-    }, true))
-    await page.click('#amount-conflict button[command="--accept"]')
+    await page.locator('#amount-conflict').getByRole('radio', { name: /^Theirs/ }).check()
     return page.evaluate(() => ({ value: document.getElementById('amount').value, notice: document.getElementById('amount-conflict')?.role ?? null, described: document.getElementById('amount').getAttribute('aria-describedby'), focus: document.activeElement.id || document.activeElement.localName }))
   }
-  const control = await run(false, false), two = await run(true, false), fixed = await run(true, true)
-  see('one description, as shipped', control); see('two descriptions, as shipped', two); see('two descriptions, own handler beside the dead one', fixed)
-  expect('as shipped, two ids: nothing is taken', two.value, control.value === '131,04 €' ? '130,72 €' : control.value)
-  expect('the correction takes, keeps the source id, and holds the notice', [fixed.value, fixed.described, fixed.focus], ['131,04 €', 'amount-source', 'amount-conflict'])
+  const control = await run(false), two = await run(true)
+  see('one description, as shipped', control); see('two descriptions, as shipped', two)
+  expect('as shipped, two ids: theirs is taken, both ids and the notice stay', [two.value, two.described, two.notice], ['131,04 €', 'amount-source amount-conflict', 'note'])
 })
 
 const sheet = []

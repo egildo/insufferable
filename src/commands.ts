@@ -23,9 +23,9 @@ export const commands = {
   sort: '--sort',
   /** Shows the month the sending button names, by its `value`, `YYYY-MM`, in a calendar: the calendar's `month` attribute. */
   show: '--show',
-  /** Asks the app to take the other value a notice offers, a conflict's: the one changed elsewhere. No default. */
+  /** Asks the app to take what the sending notice offers. No default. */
   accept: '--accept',
-  /** Asks the app to dismiss the sending notice, such as a conflict's: it keeps what it has. No default. */
+  /** Asks the app to dismiss the sending notice: it keeps what it has. No default. */
   dismiss: '--dismiss',
 } as const;
 

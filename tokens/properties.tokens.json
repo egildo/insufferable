@@ -77,7 +77,7 @@
         }
       },
       "notice": {
-        "$description": "A notice in a row, such as a conflict: a callout under the row's controls, its words and its buttons side by side.",
+        "$description": "A notice in a row, such as a conflict: a callout under the row's controls, its words and its answers, which stand side by side where there is room.",
         "columnGap": {
           "$value": "{ins.space.3}"
         },

@@ -19,13 +19,13 @@ await probe('studio 1280', async ({ page, base, see, expect, ax }) => {
   // names and descriptions
   for (const f of ['#amount', '#size', '#weight', '#ink']) see(f, await page.locator(f).evaluate((e) => `${e.labels[0]?.textContent} desc=${e.getAttribute('aria-describedby')}`))
   see('conflict ax', await ax('#values, #rules .properties'))
-  // keep mine
-  await page.getByRole('button', { name: 'Keep mine' }).press('Enter')
+  // yours
+  await page.getByRole('radio', { name: /^Yours/ }).press('Space')
   expect('keep: value', await page.locator('#amount').inputValue(), '130,72 €')
   see('keep: focus', await act(page))
-  expect('keep: described', await page.locator('#amount').getAttribute('aria-describedby'), null)
+  expect('keep: described', await page.locator('#amount').getAttribute('aria-describedby'), 'amount-conflict')
   await page.reload(); await page.waitForSelector('insufferable-splitter[role=separator]')
-  await page.getByRole('button', { name: 'Take theirs' }).press('Enter')
+  await page.getByRole('radio', { name: /^Theirs/ }).press('Space')
   expect('take: value', await page.locator('#amount').inputValue(), '131,04 €')
   // splitter keys
   for (const id of ['structure', 'styles']) {

@@ -1,5 +1,5 @@
 // What a field beside a callout is left with: the description Chromium computes in dev/properties.html,
-// what is left once the notice has gone, and what a short alert beside a field looks like.
+// what is left once it is answered, and what a short alert beside a field looks like.
 import { probe } from './browser.mjs'
 
 const described = async (page, id) => {
@@ -12,25 +12,25 @@ const described = async (page, id) => {
 
 await probe('the field of dev/properties.html', async ({ page, base, see, expect }) => {
   const open = () => page.goto(`${base}/dev/properties.html`)
-  const toP = () => page.evaluate(() => { document.querySelector('#amount-conflict p').id = 'why'; document.getElementById('amount').setAttribute('aria-describedby', 'why') })
+  const toLegend = () => page.evaluate(() => { document.querySelector('#amount-conflict legend').id = 'why'; document.getElementById('amount').setAttribute('aria-describedby', 'why') })
   const left = () => page.evaluate(() => ({ describedby: document.getElementById('amount').getAttribute('aria-describedby'), notice: Boolean(document.getElementById('amount-conflict')) }))
 
   await open()
   const whole = await described(page, 'amount')
   see('pointing at the notice', whole)
-  expect('the description carries the buttons', /Take theirs.*Keep mine/.test(whole), true)
-  await page.locator('#amount-conflict').getByRole('button', { name: 'Keep mine' }).click()
-  see('after Keep mine', await left())
-  expect('nothing is left to describe', await described(page, 'amount'), '')
+  expect('the description says what happened, not the answers', whole, 'unticked: 128,10 € from .total importo was changed elsewhere')
+  await page.locator('#amount-conflict').getByRole('radio', { name: /^Yours/ }).check()
+  see('after Yours', await left())
+  expect('the description stays as it was', await described(page, 'amount'), whole)
 
   await open()
-  await toP()
+  await toLegend()
   const sentence = await described(page, 'amount')
-  see('pointing at the <p>', sentence)
-  expect('the description is the sentence', sentence, 'Changed elsewhere to 131,04 €')
-  await page.locator('#amount-conflict').getByRole('button', { name: 'Keep mine' }).click()
-  see('after Keep mine, with the page\'s script as it is', await left())
-  expect('the script no longer finds the notice', (await left()).notice, true)
+  see('pointing at the <legend>', sentence)
+  expect('the description is the sentence', sentence, 'importo was changed elsewhere')
+  await page.locator('#amount-conflict').getByRole('radio', { name: /^Theirs/ }).check()
+  see('after Theirs, with the page\'s script as it is', await left())
+  expect('the script no longer finds the field, which keeps its value', await page.inputValue('#amount'), '130,72 €')
 }, { engines: ['chromium'] })
 
 await probe('a short alert beside a field', async ({ page, blank, see, expect }) => {
