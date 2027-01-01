@@ -1,6 +1,6 @@
 #!/bin/sh
 # Release this package: sh scripts/release.sh [dir]   (dir only in a repository of several packages, as common's packages/<dir>)
-# Checks that package.json and CHANGELOG.md agree, then tags and pushes. The workflow publishes with the repository's NPM_TOKEN secret.
+# Checks that package.json and CHANGELOG.md agree, then tags and pushes. The workflow publishes, by npm's trusted publishing: see the head of .github/workflows/release.yml before the first release that uses it.
 set -eu
 dir="${1:-}"; base="${dir:+packages/$dir/}"
 cd "$(git rev-parse --show-toplevel)"

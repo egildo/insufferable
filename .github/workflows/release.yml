@@ -1,5 +1,7 @@
-# A tag vX.Y.Z publishes this package to npm with the NPM_TOKEN secret of this repository (a granular token that lists this package, bypass 2FA, 90 days), with provenance. npm ends direct publishing for such tokens in January 2027.
-# The house style: codeberg.org/BelType/decisions, project/a-release-moves-three-remotes-at-once.md.
+# A tag vX.Y.Z publishes this package to npm by trusted publishing, with provenance: npm knows this workflow, and no token is stored.
+# On npmjs.com the package's trusted publisher is GitHub Actions: user egildo, repository insufferable, workflow release.yml, no environment, `npm publish` allowed.
+# npm drops a new publisher that has not published within two days, so make it on the day of a release. After its first release it stays.
+# The rest is the house style: codeberg.org/BelType/decisions, project/a-release-moves-three-remotes-at-once.md.
 # ponytail: the tests are not run here; they run on the machine before the tag is pushed. The install is kept because prepack builds dist with pnpm.
 name: release
 on:
@@ -25,8 +27,7 @@ jobs:
           grep -q "^## $v " CHANGELOG.md || { echo "::error::CHANGELOG.md has no heading for $v"; exit 1; }
       - run: pnpm install --frozen-lockfile
       - name: Publish, unless this version is on npm already (a package's first version is published by hand)
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           at="$(node -p 'require("./package.json").name')@${GITHUB_REF_NAME#v}"
-          if npm view "$at" version >/dev/null 2>&1; then echo "$at is on npm already"; else npm publish --provenance --access public; fi
+          if npm view "$at" version >/dev/null 2>&1; then echo "$at is on npm already"; exit 0; fi
+          npm publish --provenance --access public || { echo "::error::npm did not take $at. If it says 401, 403 or 404, look at the trusted publisher on npmjs.com, then run this job again: the tag stays good."; exit 1; }
