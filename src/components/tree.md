@@ -1,6 +1,10 @@
 # Tree
 
-A hierarchical list whose nodes open and close: `<insufferable-tree>` holding a `<ul>`, each `<li>` its row in a `<span>` and, for a parent node, its children in a `<ul>`. It follows the [APG tree view pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/): vertical, single select, selection apart from focus.
+A hierarchical list whose nodes open and close, for finding and choosing one thing in a deep structure, such as the folders of a tool: `<insufferable-tree>` holding a `<ul>`, each `<li>` its row in a `<span>` and, for a parent node, its children in a `<ul>`. It follows the [W3C's tree view pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/): one choice at a time, and the arrows move without choosing.
+
+**When not.** For places to go, such as the navigation of a site: nested lists of [links](./link.md), folded with a [disclosure](./disclosure.md), are enough, and Tab walks them. One answer that a form sends is radio buttons in nested lists, since the tree sends nothing with a form.
+
+In plain HTML, with what was tried: [tree or nested links](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/tree-or-nested-links.md). To take this element without the rest: [one element alone](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/one-element-alone.md).
 
 ```html
 <insufferable-tree aria-label="Structure">

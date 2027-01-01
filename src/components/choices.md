@@ -1,6 +1,10 @@
 # Choice rows
 
-A group of radio buttons or of checkboxes drawn as rows: `<fieldset class="choices">` holding `<label>`s, each its `<input>`, a title in a `<span>`, what the choice reaches in a `<small>`, and a count. It is the segmented control's pattern, rows instead of segments.
+A group of radio buttons or of checkboxes drawn as rows, for answers that each need a line about what they reach: `<fieldset class="choices">` holding `<label>`s, each its `<input>`, a title in a `<span>`, that line in a `<small>`, and a count. It is the segmented control's pattern, rows instead of segments.
+
+**When not.** Where a word or two says each answer, plain [radio buttons or checkboxes](./choice.md) do, and a few short radio choices side by side make a [segmented control](./segmented.md). For places to go, write a list of [links](./link.md): a row here is an answer, not a way somewhere.
+
+In plain HTML, with what was tried: [radio buttons, select, checkbox or switch](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/radio-select-checkbox-or-switch.md).
 
 ```html
 <fieldset class="choices">

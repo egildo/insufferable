@@ -1,6 +1,10 @@
 # Disclosure
 
-The native `<details>` and its `<summary>`: a line that opens to show what it holds. There is no custom element and no command; the platform opens and closes it.
+The native `<details>` and its `<summary>`: a line that opens to show what it holds, for a part that only some readers want. It is plain HTML: the browser opens and closes it.
+
+**When not.** For what most people read, or compare: show it all, under headings (`<h2>`). Views of a tool, of which nobody wants two at once or a link to one, are [tabs](./tabs.md). A list of commands behind a button is a [menu](./menu.md).
+
+In plain HTML, with what was tried: [tabs, folds or headings](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/tabs-folds-or-headings.md), [filters beside a list](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/filters-beside-a-list.md) and [help beside a field](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/help-beside-a-field.md).
 
 ```html
 <details>

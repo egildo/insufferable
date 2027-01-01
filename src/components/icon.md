@@ -1,6 +1,10 @@
 # Icon
 
-`<insufferable-icon>` naming a [Tabler icon](https://tabler.io/icons), or one of ours, in its `name` attribute: a glyph of the icon font. The stylesheet draws it, so it draws without script; the script only says what it means.
+`<insufferable-icon>` naming a [Tabler icon](https://tabler.io/icons), or one of insufferable's own, in its `name` attribute: a small picture for an action or a thing, drawn as a glyph of the icon font. The stylesheet draws it, so it draws without script; the script only says what it means.
+
+**When not.** Beside a word that says the same, give an icon no `aria-label`: a button with an icon labelled “Search” and the word Search is called “Search Search”. In a button that holds only the icon, put `aria-label` on the [button](./button.md), not on the icon.
+
+In plain HTML, with what was tried: [names and announcements](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/names-and-announcements.md).
 
 ```html
 <insufferable-icon name="x"></insufferable-icon>
@@ -19,7 +23,7 @@ It writes these when it is connected and whenever `name`, `aria-label` or `aria-
 ## Reads
 
 - **`name`,** the icon, checked against the list in `src/icons.ts`: ours, or an app's own, which its build writes in its `icons.js`.
-- **`aria-label` and `aria-labelledby`,** whether it is named. Label the icon or write the word beside it, not both: a button with an icon labelled “Search” and the word Search is called “Search Search”.
+- **`aria-label` and `aria-labelledby`,** whether it is named.
 - **No class.** It has one look.
 - **The tokens:** the group `ins.icon`, in `tokens/icon.tokens.json`: its type, `typography.icon`, and nothing else. Its face is the icon font, `font.family.icon`, named after the prefix as the font is, so the stylesheet names no family.
 

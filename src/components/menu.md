@@ -2,6 +2,10 @@
 
 `<insufferable-menu popover>` holding `<button>`s: a list of actions under the button that opens it, whose `commandfor` names it and whose `command` is the platform's `toggle-popover`. A menu button, as the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) describe it.
 
+**When not.** For places to go, such as a site's navigation: that is a list of [links](./link.md), in sight, or folded into a [popover](./popover.md) or a [disclosure](./disclosure.md). The arrows here walk only buttons. One answer that a form sends is a `<select>` or radio buttons. Two commands fit in a row as two buttons.
+
+In plain HTML, with what was tried: [menu or links](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/menu-or-links.md). To take this element without the rest: [one element alone](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/one-element-alone.md).
+
 ```html
 <button type="button" commandfor="edit" command="toggle-popover">Edit <insufferable-icon name="chevron-down"></insufferable-icon></button>
 <insufferable-menu id="edit" popover>
@@ -12,7 +16,6 @@
 </insufferable-menu>
 ```
 
-- **For things to do, not places to go.** A list of links is a list, in a popover or a `details`: the arrows walk only buttons.
 - **The items are its direct children,** and buttons only. One inside a `div` is not seen, and a press on anything else, a text field too, is cancelled.
 - **One menu for each row,** beside its button, with an `id` made from the record's key. An item then knows its record by the row it stands in.
 - **`type="button"` on every item,** unless it is meant to send a form. The menu does not write it, since an item may send one, by `form` or by standing in it. Inside a form, an item with a command and no type does nothing.

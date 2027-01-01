@@ -1,6 +1,8 @@
 # Progress
 
-The native `<progress>`, `<progress class="spinner">` and `<meter>`, each drawn by the stylesheet, none needing script.
+The native `<progress>`, `<progress class="spinner">` and `<meter>`, which show how far a piece of work has got, that something is being waited for, and how much of a range is used. The stylesheet draws each, and none needs script.
+
+**When not.** For how full something is, such as a disk, write a [meter](./meter.md): a progress bar is for work that ends. For a value that the person sets, use a [slider](./slider.md).
 
 ```html
 <label>Upload, 40% <progress value="40" max="100"></progress></label>

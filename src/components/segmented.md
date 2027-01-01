@@ -1,6 +1,10 @@
 # Segmented control
 
-A native radio group drawn as joined segments: `<fieldset class="segmented">` holding `<label>`s, each holding its `<input type="radio">`. No custom element and no command.
+A native radio group drawn as joined segments, for taking one of a few short choices that are all in sight: `<fieldset class="segmented">` holding `<label>`s, each holding its `<input type="radio">`. It is plain HTML, with no element or script of ours.
+
+**When not.** To swap one passage of the page for another: that is [tabs](./tabs.md), though one list drawn another way, as below, belongs here. To go to an address, write a [link](./link.md). Where each choice needs a line of explanation, use [choice rows](./choices.md).
+
+In plain HTML, with what was tried: [link, tab or radio button](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/link-tab-or-radio.md) and [radio buttons, select, checkbox or switch](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/radio-select-checkbox-or-switch.md).
 
 ```html
 <fieldset class="segmented">

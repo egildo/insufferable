@@ -1,6 +1,10 @@
 # Count
 
-A number after a name: `<data value="26">26</data>` inside a `button`, a tab, a `summary`, a `label`, a `legend`, a heading in a `header`, as a pane's, or a tree row's name. `data` is the platform's element for a value a machine can read.
+A number after a name, such as how many messages wait: `<data value="26">26</data>` inside a `button`, a tab, a `summary`, a `label`, a `legend`, a heading in a `header`, as a pane's, or a tree row's name. `data` is the platform's element for a value a machine can read.
+
+**When not.** For news that somebody waits for: nothing announces a count that changes, so write a sentence in a `role="status"`, a part of the page whose changes are read out. A number in running text stays plain text.
+
+In plain HTML, with what was tried: [names and announcements](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/names-and-announcements.md).
 
 ```html
 <button type="button">Messages <data value="3">3</data></button>
@@ -24,7 +28,7 @@ None. The app writes the number, its `value` and its figures together.
 
 ## Sends
 
-None. Nothing announces a count that changes. It serves a person who comes to look; news that someone waits for is a sentence in a `role="status"`.
+None. Nothing announces a count that changes. It serves a person who comes to look.
 
 ## Default
 

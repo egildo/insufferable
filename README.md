@@ -7,11 +7,13 @@
 <details><summary>What is a quince?</summary>A hard, fragrant fruit, eaten cooked.</details>
 ```
 
-With the stylesheet linked, that is a finished button and a finished disclosure. Each is styled by its element name and follows the system's colour scheme, light or dark, with no script.
+With the stylesheet linked, that is a finished button and a finished disclosure. Each is native HTML, styled by its element name, and follows the system's colour scheme, light or dark, with no script. `class="solid"` marks the main button.
 
 Where a standard or a native feature exists, insufferable uses that and nothing else: the tokens are W3C design tokens, the states are the ARIA attributes that mean them, and the elements are native markup, with a custom element only where script is needed. It ships elements, never a store. An app keeps its state however it wants, and no app needs a framework to use it.
 
 It is written for Egildo's own tools, and published so that another tool can start from it: install it, give it a hue and a prefix, name its icons and build.
+
+**Or take the thinking and leave the kit.** The [recipes](docs/recipes/README.md) answer one question each in plain HTML: is this a link, a tab or a radio button? What if Save is pressed twice? The row is gone, so where is the focus? Their samples work as printed, with nothing of ours, and you may copy them without asking.
 
 ## Install
 
@@ -49,17 +51,19 @@ Three steps up, each enough on its own.
 
 ## Documentation
 
+- **A question about HTML:** [the recipes](docs/recipes/README.md), one to a page, with what was tried and what was not.
+- **One element:** [the list](docs/README.md#the-elements), each with its own page: what it is, when not to use it, its markup.
 - **How-to guide:** [guide.md](guide.md), how an app uses it, themes it and builds its own stylesheet, with the config key by key.
 - **Method:** [manual.md](manual.md), how to do UI this way, for an app and its own elements.
 - **Reference:** [specs.md](specs.md), the principles, the element contract and the tokens.
 - **Archive:** [decisions.md](decisions.md), dated rulings, what was considered and rejected and what was checked.
 - **Everything, by what you came for:** [docs](docs/README.md), with the essays.
 
-Each element has a document beside its code, `src/components/<element>.md`, and a page that shows it, `dev/<element>.html`; the spinner is on the progress page and the splitter on the shell page. From a clone, serve the folder and open `dev/index.html`.
+To see the elements, clone the repository, run `pnpm install` and `pnpm build`, serve the folder and open `dev/index.html`.
 
 ## Status
 
-In use, and before 1.0. The elements are tried in the engines of Chrome, Firefox and Safari; an installed Firefox or Safari, a phone and a screen reader have not been tried. The stylesheet leans on the platform of 2026: Invoker Commands, popover, anchor positioning, `light-dark()` and custom states. The kit carries one fallback, the tooltip's, to be deleted when the platform catches up. The [changelog](CHANGELOG.md) has every release.
+In use, and before 1.0. The elements are tried in the engines of Chrome, Firefox and Safari; an installed Firefox or Safari, a phone and a screen reader have not been tried. For the recipes, there is [a list of what nobody has tried](docs/recipes/how-it-was-tried.md#what-nobody-has-tried). The stylesheet leans on the platform of 2026: Invoker Commands, popover, anchor positioning, `light-dark()` and custom states. The kit carries one fallback, the tooltip's, to be deleted when the platform catches up. The [changelog](CHANGELOG.md) has every release.
 
 ## Working on it
 

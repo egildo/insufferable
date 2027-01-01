@@ -112,7 +112,7 @@ Without its script a page still shows its sections; it loses the header, the hea
 
 An element's document is a file beside its code, `src/components/<element>.md`, named as its stylesheet; where a heading of this specification names the element otherwise, the document keeps the heading's words. It is the element's one text: this specification keeps a line and a link under each heading of [Elements](#elements). Its headings, in this order, each present:
 
-1. the element's name, as its first heading, then **what it is** and its **markup**, the smallest that works;
+1. the element's name, as its first heading, then **what it is**, **when not** to use it and its **markup**, the smallest that works;
 2. **Writes**: the attributes and properties the element sets;
 3. **Reads**: the attributes, classes and tokens it reads;
 4. **Sends**: its events and commands;
@@ -125,9 +125,11 @@ An element's document is a file beside its code, `src/components/<element>.md`, 
 11. **Without script**;
 12. **Not built**.
 
+Every element's document opens in one way, a basic element's or not, so that whoever arrives with the wrong element leaves with the right one: the name; one paragraph that says what it is; one that begins `**When not.**`, sixty words at most, and names what to write instead; the line that leads to its recipes, if it has any, by their address on Codeberg, since the package ships this document and not them; and then the first sample.
+
 The eleven after the name are second-level headings. A heading with nothing under it says "None.", so that an absence is written and not forgotten. A figure with a unit follows the token it comes from, the value in brackets, as `size.control` (34 px): the token is the source, and the figure only saves the reader a lookup. The document links its page, and the page links back.
 
-Seven tests hold the standard, in `test/standard.test.ts`, each failure naming the element and the file: every stylesheet has a page of its name and every basic element a document; every basic element's document has the twelve headings in order; no page on the frame holds a colour written by hand, and no basic element's page holds a style element; every figure in a document follows a token and agrees with it; every class variant of a basic element is a row of its page's state table; every basic element's page has the seven written sections in order; and what a reader copies works, in every page, in the example and in the samples of the documents: a button with a command has a `type`, a link that is off has no `href`, and in a page each of the eight attributes that name another element names one that is there. The list of the basic elements is one array in that test, the only list kept by hand.
+Nine tests hold the standard, in `test/standard.test.ts`, each failure naming the element and the file: every stylesheet has a page of its name and every basic element a document; every basic element's document has the twelve headings in order; no page on the frame holds a colour written by hand, and no basic element's page holds a style element; every figure in a document follows a token and agrees with it; every class variant of a basic element is a row of its page's state table; every basic element's page has the seven written sections in order; and what a reader copies works, in every page, in the example and in the samples of the documents: a button with a command has a `type`, a link that is off has no `href`, and in a page each of the eight attributes that name another element names one that is there; every token that a document names exists; and every element's document opens as written above. The list of the basic elements is one array in that test, the only list kept by hand.
 
 ## What it holds
 

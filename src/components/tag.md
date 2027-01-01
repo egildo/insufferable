@@ -1,12 +1,12 @@
 # Tag
 
-A kind or a status beside a name: `<small class="tag">`. Small capitals in an outline.
+A word or two beside a name that say what kind of thing it is: `<small class="tag">`. Small capitals in an outline.
+
+**When not.** For something to press, use a [button](./button.md). For a value that the person can take away, use [chips](./chips.md). For how something went, such as synced or failed, use a [status](./status.md), which has a shape as well as a colour.
 
 ```html
 <code>cliente</code> <small class="tag">String</small>
 ```
-
-- **Not a control.** A tag that does something is a button.
 
 Its page is [`dev/tag.html`](../../dev/tag.html), which links back here.
 
@@ -63,4 +63,4 @@ The same.
 
 ## Not built
 
-Tags in colours, a tag that removes itself: a value that goes away is a chip.
+Tags in colours, and a tag that removes itself.

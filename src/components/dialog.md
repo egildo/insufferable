@@ -1,6 +1,10 @@
 # Dialog
 
-The native `<dialog>`, with a header, a body and a footer, for what must be read or answered before going on. There is no custom element and no insufferable command: whether a dialog is open is the platform's.
+The native `<dialog>`, with a header, a body and a footer, for what must be read or answered before going on. It is plain HTML, with no element or script of ours: the browser opens and closes it.
+
+**When not.** For something small that may be left unanswered, such as a definition or a colour: that is a [popover](./popover.md). A panel used together with the page is an `<aside>`, or a [pane of the shell](./shell.md). Where the server can and should keep what was removed, do not ask first: remove it and offer it back.
+
+In plain HTML, with what was tried: [sidebar, drawer or dialog](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/sidebar-drawer-or-dialog.md), [delete, with an undo or with a question](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/delete-or-undo.md) and [where the focus goes after something is removed](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/focus-after-removal.md).
 
 ```html
 <button type="button" commandfor="edit" command="show-modal">Edit the recipe</button>

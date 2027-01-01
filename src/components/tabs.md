@@ -1,6 +1,10 @@
 # Tabs
 
-`<insufferable-tabs>` holding `<button>`s, each naming its panel with `aria-controls`: which panel is in front. A tab list, as the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) describe it. The panels sit anywhere in the page.
+`<insufferable-tabs>` holding `<button>`s, each naming its panel with `aria-controls`: a row of buttons that swaps one passage of the page for another, in the same place. A tab list, as the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) describe it. The panels sit anywhere in the page.
+
+**When not.** For a passage that somebody will link to, search or print: a link into a panel that is not in front changes the address and shows nothing. Write headings or a [disclosure](./disclosure.md). A place with an address of its own is a [link](./link.md). One answer in a form is a radio group, which the [segmented control](./segmented.md) draws.
+
+In plain HTML, with what was tried: [link, tab or radio button](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/link-tab-or-radio.md) and [tabs, folds or headings](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/tabs-folds-or-headings.md). To take this element without the rest: [one element alone](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/one-element-alone.md).
 
 ```html
 <insufferable-tabs aria-label="Fruit">
@@ -10,8 +14,6 @@
 <div id="apple">An apple.</div>
 <div id="pear">A pear.</div>
 ```
-
-A panel is for a view of the page that nobody links to, searches or prints. A link to something in a panel that is not in front changes the address and shows nothing. A passage that needs a link is a heading or a [disclosure](./disclosure.md), and a place with an address of its own is a link.
 
 Its page is [`dev/tabs.html`](../../dev/tabs.html), which links back here.
 

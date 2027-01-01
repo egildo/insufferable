@@ -1,7 +1,7 @@
 /**
  * The standard of a basic element, held as `specs/003-basic-components/contracts/standard.md` writes it: a page and a
  * document for each, written to one shape. The six guardrails of the contract are one test each, a seventh holds what
- * a reader copies, an eighth the token names a document gives, and each failure is one line that names the element and its file, so the list a run prints is the
+ * a reader copies, an eighth the token names a document gives, a ninth how every element's document opens, and each failure is one line that names the element and its file, so the list a run prints is the
  * work left.
  *
  * As in `test/rules.test.ts`, each guardrail is a function from what it reads, pages, documents, stylesheets, tokens,
@@ -57,6 +57,7 @@ const RULE = {
   sections: 'a page has the seven written sections, in order',
   copied: 'what is copied works: a name points at something, a button with a command has a type, a link that is off has no href',
   named: 'a token a document names exists',
+  opens: 'a document opens with what it is, when not, its recipes and the sample',
 };
 
 /** Guardrail 1. */
@@ -362,6 +363,24 @@ const named = ({ file, text }: Text, known: Set<string>): string[] =>
     .filter((path) => !known.has(path) && !NO_TOKENS.includes(path))
     .map((path) => failure(file.split('/').at(-1)!.split('.')[0], where(file, text, code.index), RULE.named, `no token ${path}`)));
 
+const WHEN_NOT = '**When not.** ';
+const RECIPES = 'In plain HTML, with what was tried: ';
+const WHEN_NOT_LONGEST = 60;
+
+/** Guardrail 9: what it is, when not, the recipes if it has any, and only then the first sample. */
+const opens = ({ file, text }: Text): string[] => {
+  const name = file.split('/').at(-1)!.split('.')[0];
+  const [title, what, not, next] = text.split(/\n\n+/);
+  const why = (line: string) => [failure(name, file, RULE.opens, line)];
+  return [
+    ...(!/^# .+$/.test(title) || !/^[^\s*`#>|-]|^`</.test(what ?? '') ? why('the first paragraph says what it is') : []),
+    ...(!not?.startsWith(WHEN_NOT) ? why(`the second paragraph begins ${WHEN_NOT}`)
+      : not.replace(/\]\([^)]*\)/g, ']').split(/\s+/).length > WHEN_NOT_LONGEST + 2 ? why(`${WHEN_NOT}is over ${WHEN_NOT_LONGEST} words`) : []),
+    ...(text.split(WHEN_NOT).length > 2 ? why(`${WHEN_NOT}is there twice`) : []),
+    ...(text.includes('/docs/recipes/') && !next?.startsWith(RECIPES) ? why('the line of its recipes comes third') : []),
+  ];
+};
+
 /** Asserts no failure, printing every one: the list is the work left. */
 const none = (failures: string[]) => assert.ok(!failures.length, `${failures.length} failures:\n${failures.join('\n')}`);
 
@@ -505,7 +524,7 @@ test('7. what is copied from a page or a document works', () => {
   assert.deepEqual(copied({ file: page, text: '<section id="states"></section><p aria-labelledby="states-heading"><button type="button" commandfor="states" command="--x">x</button></p><a href="/">y</a>' }), []);
   const everyPage = names('dev', '.html').map((name) => read(`dev/${name}.html`)!);
   const everyDocument = names('src/components', '.md').map((name) => read(`src/components/${name}.md`)!);
-  none([...everyPage, read('examples/app/index.html')!, ...everyDocument, read('README.md')!, read('guide.md')!, read('manual.md')!].flatMap(copied));
+  none([...everyPage, read('examples/app/index.html')!, ...everyDocument, read('README.md')!, read('guide.md')!, read('manual.md')!, ...names('docs/recipes', '.md').map((name) => read(`docs/recipes/${name}.md`)!)].flatMap(copied));
 });
 
 test('8. every token a document names exists', () => {
@@ -513,4 +532,18 @@ test('8. every token a document names exists', () => {
   const file = 'src/components/probe.md';
   assert.deepEqual(named({ file, text: 'The accent (`ins.combobox.option`).\n\nThe accent (`ins.comboboxOption`), in `@layer ins.last`.' }, known), [failure('probe', `${file}:3`, RULE.named, 'no token ins.comboboxOption')]);
   none([...names('src/components', '.md').map((name) => `src/components/${name}.md`), 'README.md', 'guide.md', 'manual.md', 'specs.md'].flatMap((path) => named(read(path)!, known)));
+});
+
+test('9. every document opens with what it is, when not, its recipes and the sample', () => {
+  const file = 'src/components/probe.md';
+  const good = '# Probe\n\nThe native `<probe>`.\n\n**When not.** For a wait, a [spinner](./spinner.md).\n\nIn plain HTML, with what was tried: [waiting](https://example.org/docs/recipes/waiting.md).\n\n```html\n<probe></probe>\n```\n';
+  assert.deepEqual(opens({ file, text: good }), []);
+  const broken = (from: string | RegExp, to: string) => caught(opens({ file, text: good.replace(from, to) }), 'probe', file, RULE.opens);
+  broken('The native `<probe>`.\n\n', '');
+  broken('The native', '- The native');
+  broken(/\*\*When not.+\n\n/, '');
+  broken('For a wait', 'For a wait '.repeat(20));
+  broken('```html', '**When not.** Again.\n\n```html');
+  broken(/(In plain.+)\n\n(```[\s\S]+```)/, '$2\n\n$1');
+  none(names('src/components', '.md').map((name) => read(`src/components/${name}.md`)!).flatMap(opens));
 });

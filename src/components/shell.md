@@ -1,6 +1,10 @@
 # Shell
 
-An application on a desk: `<insufferable-shell>` holding, in a row, a dock, the side panes, the main pane, the side panes and a dock. Below a width, a side pane opens over the main pane.
+An application on a desk, such as an editor with its structure at the side: `<insufferable-shell>` holding, in a row, a dock, the side panes, the main pane, the side panes and a dock. Below a width, a side pane opens over the main pane.
+
+**When not.** For a page that is read and scrolled, such as an article with a sidebar: an `<aside>` beside `<main>`, or below it on a phone, needs no shell. A panel that is looked at or changed, and then left, is a [drawer](./drawer.md).
+
+In plain HTML, with what was tried: [sidebar, drawer or dialog](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/sidebar-drawer-or-dialog.md) and [filters beside a list](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/filters-beside-a-list.md).
 
 ```html
 <insufferable-shell>

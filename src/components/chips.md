@@ -1,6 +1,10 @@
 # Chips
 
-A list of removable values: `<ul class="chips">`, each item its text and a button that removes it.
+A list of removable values, such as the labels somebody has added: `<ul class="chips">`, each item its text and a button that removes it.
+
+**When not.** For a word beside a name that stays, such as its kind, use a [tag](./tag.md). For choices that are turned on and off, such as the filters of a list, use [checkboxes](./choice.md): a chip only goes away.
+
+In plain HTML, with what was tried: [where the focus goes after something is removed](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/focus-after-removal.md) and [suggestions in a text field](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/suggestions.md).
 
 ```html
 <ul class="chips" id="declarations" aria-label="Declarations">

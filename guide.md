@@ -1,6 +1,6 @@
 # insufferable — Guide
 
-How to use insufferable in an app, and how to make it look like the app's own. The reasons it is built this way are in [specs.md](./specs.md); this is the practice. Each element is told by its document, `src/components/<element>.md`, beside its code, and shown by its page, `dev/<element>.html`: every stylesheet has a page of its name, which a test holds. Serve the folder and open `dev/index.html`. The pages, `specs.md` and the example are in [the repository](https://codeberg.org/egildo/insufferable) and not in the package.
+How to use insufferable in an app, and how to make it look like the app's own. The reasons it is built this way are in [specs.md](./specs.md); this is the practice. Each element is told by its document, `src/components/<element>.md`, beside its code, and shown by its page, `dev/<element>.html`: every stylesheet has a page of its name, which a test holds. In a clone, run `pnpm install` and `pnpm build`, serve the folder and open `dev/index.html`. The pages, `specs.md` and the example are in [the repository](https://codeberg.org/egildo/insufferable) and not in the package.
 
 Install it from npm, Node 24 or later:
 
@@ -19,7 +19,7 @@ Link the stylesheet and import the scripts of the elements the page uses.
 <script type="module" src="node_modules/insufferable/dist/components/tabs.js"></script>
 ```
 
-Most of the system is native markup with a class: `<button class="solid">`, `<div role="note" class="danger">`, `<fieldset class="segmented">`. A custom element, such as `<insufferable-tabs>`, is only there where script is needed, and wraps native markup that works without it. An element takes attributes in and sends commands out, and it never keeps your state: see the element contract in specs.md.
+Most of the system is native markup with a class: `<button class="solid">`, `<div role="note" class="danger">`, `<fieldset class="segmented">`. A custom element, such as `<insufferable-tabs>`, is only there where script is needed, and wraps native markup that works without it. An element takes attributes in and sends commands out, and it never keeps your state: see the element contract in specs.md. Which control to use, and how to do a thing in plain HTML that needs no kit, is in the [recipes](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/README.md), in the repository and not in the package.
 
 Some are markup alone, with no script. `<small class="tag">String</small>` is a kind beside a name. `<small class="status ok"></small> Synced` is a status mark, `ok`, `warn`, `danger`, `off` or `new`, and its word; inside the mark the word is read and not shown. `<data value="3">3</data>` after the name of a button, a tab, a summary, a label, a legend, a heading in a `<header>` or a tree row's name is a count. `<kbd>Esc</kbd>` is a key, and `<kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd>` a chord. `<hr>` is a break. A row of buttons with one tab stop is `<insufferable-toolbar>`, with its script, `components/toolbar.js`: a button in it with `aria-pressed` toggles, and one with `aria-expanded` and `aria-controls` shows and hides what it names.
 
@@ -64,7 +64,9 @@ npx insufferable init
 npx insufferable build
 ```
 
-The config is `insufferable.config.json`, beside your page. [`examples/app`](./examples/app) has this one:
+Serve the folder to look at the page, as with `python3 -m http.server`: opened as a file, Chrome and Safari do not run its scripts.
+
+The config is `insufferable.config.json`, beside your page. [`examples/app`](./examples/app) has this one, which names two files of its own, `shape.tokens.json` and `icons/quince-mark.svg`: copy them with it, or leave out `tokens` and `quince-mark`.
 
 ```json
 {

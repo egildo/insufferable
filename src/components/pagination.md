@@ -1,6 +1,10 @@
 # Pagination
 
-Pages of a list: `<nav aria-label="Pagination">` holding a `<ul class="pagination">`, an item for each page.
+Pages of a long list, so that a person can go to one part of it at a time: `<nav aria-label="Pagination">` holding a `<ul class="pagination">`, an item for each page.
+
+**When not.** For a few views of one record, such as Details and History, that somebody may want to send to another: those are [links](./link.md), with the current one marked. For the pages above this one, use a [breadcrumb](./breadcrumb.md). For the steps of a task, write the app's own [buttons](./button.md), such as Back and Next.
+
+In plain HTML, with what was tried: [link, tab or radio button](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/link-tab-or-radio.md), [filters beside a list](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/filters-beside-a-list.md) and [select all](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/select-all.md).
 
 ```html
 <nav aria-label="Pagination">

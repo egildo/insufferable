@@ -2,6 +2,10 @@
 
 A text field with suggestions under it, for a value the person may also write themselves: `<insufferable-combobox>` holding an `<input>` that names a `<datalist>`. An editable combobox with list autocomplete, as the WAI-ARIA Authoring Practices describe it (https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
 
+**When not.** Where only listed words will do, start with a [`<select>`](./field.md), which the platform draws and keeps: the combobox takes any word. For a list of commands, use a [menu](./menu.md).
+
+In plain HTML, with what was tried: [suggestions in a text field](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/suggestions.md). To take this element without the rest: [one element alone](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/one-element-alone.md).
+
 ```html
 <insufferable-combobox results="Results: {n}">
   <label>Variety <input list="variety" name="variety" aria-describedby="variety-hint"></label>
@@ -10,7 +14,6 @@ A text field with suggestions under it, for a value the person may also write th
 <small id="variety-hint">A name that is not in the list is welcome.</small>
 ```
 
-- **To pick one from a fixed list, use a `<select>`:** the platform draws and keeps it, and the field's customizable look (`appearance: base-select`) already styles it. The combobox is for the other case, a value that is free.
 - **Without script it is the platform's own datalist.** With script, the element reads the options, takes the `list` attribute off the field, and draws its own list: a popover under the field, as wide as the field, on the menu's raised surface (`ins.combobox`), flipping above when there is no room. It puts the attribute back if the element is removed. The roles and `autocomplete="off"` stay on the field, and an app that keeps the field takes them off.
 - **Focus stays in the field.** The option a key has reached is `aria-selected` and the field's `aria-activedescendant`; it takes the accent (`ins.combobox.option`), and the option under the pointer the fill. The element writes `role="combobox"`, `aria-autocomplete="list"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`, and `autocomplete="off"` so the browser's own list does not cover this one, whatever the app had written there: a name or an address the browser could fill in does not belong in a combobox. For the same reason Chromium and Safari do not bring the word back when the person returns to the page by Back, as they do for the field beside it; an app that wants it there puts it back. The list and each option have a made-up `id`, and an option's is new each time the list is drawn. In forced colours, which draw no ground, the active option has a box.
 - **A long option stays in the list.** The list is at most as wide as the room from the field to the window's edge (`max-inline-size`), so a long option never widens the page. An option is one line, cut short with an ellipsis where the list ends; the active one, which a key has reached, wraps, so that it is read whole without script. The list stays in the window under zoom: it opens under the field, above it where it does not fit and there is more room, and is never taller than that room or than its own measure, past which it scrolls; the option a key has reached stays in view when the list's height changes.

@@ -1,6 +1,10 @@
 # Link
 
-The native `<a>` with an `href`, which `:any-link` matches. An `a` with no `href` is no link to the platform, and stays text.
+The native `<a>` with an `href`: words that take the person to another page, or to a place in one. An `a` with no `href` is no link to the platform, and stays text.
+
+**When not.** For something to do, such as Save or Delete: that is a [button](./button.md), however it is drawn. To swap one passage of the page for another, with no address of its own: [tabs](./tabs.md). A choice that a form sends is a [radio button](./choice.md).
+
+In plain HTML, with what was tried: [link, tab or radio button](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/link-tab-or-radio.md) and [changing pages without loading them](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/a-page-changed-by-script.md).
 
 ```html
 <p>A quince is the fruit of <a href="/cydonia">Cydonia oblonga</a>.</p>

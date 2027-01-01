@@ -1,6 +1,10 @@
 # Toolbar
 
-`<insufferable-toolbar>` holding `<button>`s: a row of controls with one tab stop. A toolbar, as the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/) describe it. A button with `aria-pressed` is a toggle button; a button with `aria-expanded` and `aria-controls` is a disclosure button, after the [disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/), which shows and hides the element it names; any other is left as it is.
+`<insufferable-toolbar>` holding `<button>`s: a row of tools for one thing, such as a text being written, with one tab stop, so that Tab reaches the row once and the arrows move along it. A toolbar, as the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/) describe it. A button with `aria-pressed` is a toggle button; a button with `aria-expanded` and `aria-controls` is a disclosure button, after the [disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/), which shows and hides the element it names; any other is left as it is.
+
+**When not.** For one or two buttons, such as Save and Cancel, write plain [buttons](./button.md). To choose how one list is drawn, use a [segmented control](./segmented.md); to swap one passage for another, [tabs](./tabs.md). For places to go, write [links](./link.md).
+
+In plain HTML, with what was tried: [menu or links](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/menu-or-links.md) and [focus and keys](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/focus-and-keys.md).
 
 ```html
 <insufferable-toolbar aria-label="Format">

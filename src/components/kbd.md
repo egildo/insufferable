@@ -2,7 +2,9 @@
 
 The native `<kbd>`, drawn as a keycap: a key the reader presses, named in running text, in a button, a tooltip or a list of shortcuts. A chord is written as HTML writes it, a `kbd` that holds one `kbd` per key with the signs between them; only the keys inside are drawn, and the outer one is text. No class, no attribute and no script are involved.
 
-Here a lone `kbd` is always drawn as a key, so text a reader types, a command or a search, which HTML also writes with `kbd`, is not written with it: it is set as plain words in quotation marks, or in `code` when it is code, and neither reads as a key.
+**When not.** For text a reader types, a command or a search, though HTML writes that with `<kbd>` too: here a lone `<kbd>` is always drawn as a key. Write it in `<code>` when it is code, and otherwise as plain words in quotation marks.
+
+In plain HTML, with what was tried: [focus and keys](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/focus-and-keys.md).
 
 ```html
 <kbd>Esc</kbd>

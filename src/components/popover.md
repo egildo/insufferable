@@ -1,6 +1,10 @@
 # Popover
 
-The native `popover` attribute on a `<div>` or a `<section>`: a panel of any content, under the button that opens it. There is no custom element and no insufferable command.
+The native `popover` attribute on a `<div>` or a `<section>`: a panel of any content, under the button that opens it, for what a person may glance at and leave, such as a form of two fields, a colour or a definition. It is plain HTML, with no element or script of ours.
+
+**When not.** For what must be answered: that is a [dialog](./dialog.md). A list of actions is a [menu](./menu.md). A hint that only adds to a button's name is a [tooltip](./tooltip.md). What a person needs in order to fill in a [field](./field.md) stays in sight beside it.
+
+In plain HTML, with what was tried: [menu or links](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/menu-or-links.md) and [help beside a field](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/help-beside-a-field.md).
 
 ```html
 <button type="button" commandfor="share" command="toggle-popover">Share</button>
@@ -11,7 +15,6 @@ The native `popover` attribute on a `<div>` or a `<section>`: a panel of any con
 </div>
 ```
 
-- **A panel that must be answered is a dialog,** and a list of actions a menu; the popover is for what a person may glance at and leave: a form of two fields, a colour, a definition.
 - **Named** by its heading, `aria-labelledby`, or by `aria-label`, with `role="group"`: a `div` has no role of its own, and ARIA allows no name on one without. An app that opens it as a dialog says `role="dialog"`.
 - **`type="button"`** on its button and on those inside, since in a form a button with a command and no type does nothing, and one with neither sends the form.
 

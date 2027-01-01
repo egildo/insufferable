@@ -1,6 +1,10 @@
 # Callout
 
-A note set apart from the text around it, styled by its role. There is no native element for it: `<aside>` is a landmark, too heavy for a note in the flow.
+A note set apart from the text around it, such as a warning or what went wrong: `<div role="note">`, or `role="alert"` for one that must interrupt. There is no native element for it: `<aside>` is a landmark, too heavy for a note in the flow.
+
+**When not.** For news that loses nothing if it is missed, such as “Saved”, write a line in a `role="status"` beside the button, or a [toast](./toast.md) where the button is out of view. For a question that stops everything until it is answered, use a [dialog](./dialog.md).
+
+In plain HTML, with what was tried: [sent twice](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/sent-twice.md), [where a message goes](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/where-a-message-goes.md) and [refused by the server](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/refused-by-the-server.md).
 
 ```html
 <div role="note"><p>A quince is too hard to eat raw.</p></div>

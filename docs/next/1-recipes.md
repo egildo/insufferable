@@ -1,5 +1,7 @@
 # Phase 1 · Semantic recipes
 
+> This is the plan they were made from. The recipes are in [docs/recipes](../recipes/README.md).
+
 A recipe answers a question an author can ask before knowing the name of an element. It should be possible to use the first half on a page that never installs insufferable. The second half says when the kit earns its place. Keep recipes independent of file assignments. “Return to the interrupted work” will be needed by more than one implementer.
 
 These are initial readings and experiments to perform. Complete the list from [the map](1-map.md). A recipe is ready for [Phase 2](2-elements.md) when another reader can choose between the alternatives and predict the result of the experiment without consulting the implementation.

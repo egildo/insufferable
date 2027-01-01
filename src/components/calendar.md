@@ -1,12 +1,15 @@
 # Calendar
 
-A month of days, one of them chosen: `<insufferable-calendar>`. The date picker grid of the Authoring Practices (https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/), drawn inline.
+A month of days, one of them chosen: `<insufferable-calendar>`, for a month that stays in sight, to look at and to choose from, on its own or [beside a date field](#beside-a-date-field). The date picker grid of the Authoring Practices (https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/), drawn inline.
+
+**When not.** To pick a date in a form, use `<input type="date">`: the platform draws and keeps it, and its own picker shows a month. A month that must stay in sight goes beside that field, not in its place. For a free day among a dozen or so, list them as [radio buttons](./choice.md), each saying whether it is free.
+
+In plain HTML, with what was tried: [picking a day](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/picking-a-day.md).
 
 ```html
 <insufferable-calendar value="2026-11-02" previous="Previous month" next="Next month"></insufferable-calendar>
 ```
 
-- **To pick a date in a form, use `<input type="date">`:** the platform draws and keeps it. The calendar is for a month that is on the page, to look at and to choose from; to find a date by its place in the week, put the month beside the field, as below.
 - **The element draws it.** A heading with the month's name between two buttons, and a table of the weeks under the weekdays, a day to a cell, a button in each. What an app writes inside is seen until the script arrives, and is then replaced: write a sentence there, and keep a field outside.
 - **Attributes in.** `value` is the chosen date, `YYYY-MM-DD`; `month` is the month shown, `YYYY-MM`, the value's when it is not set and today's when there is no value; `min` and `max` bound the days that can be chosen, a day outside them being `aria-disabled`; `firstday` is the first day of the week, 1 Monday to 7 Sunday, the language's when it is not set. The language is the nearest `lang`: the month, the weekdays and the numerals are written in it by `Intl`, and the weeks follow its week info.
 - **The words are the app's.** `previous` and `next` name the two buttons; the element ships none, and warns once in the console when they are missing.

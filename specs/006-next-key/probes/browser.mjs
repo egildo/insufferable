@@ -33,10 +33,10 @@ function playwright() {
   throw new Error('No Playwright with its three browsers. Set PLAYWRIGHT to the folder of a copy.')
 }
 
-// Two browsers at once on the whole machine, however many probes are started. A slot is a folder; one untouched for a minute was left by a crash.
+// Two browsers at once on the whole machine, or SLOTS of them, however many probes are started. A slot is a folder; one untouched for a minute was left by a crash.
 async function slot() {
   for (;;) {
-    for (const n of [1, 2]) {
+    for (let n = 1; n <= (process.env.SLOTS ?? 2); n++) {
       const at = join(tmpdir(), `insufferable-probe-${n}`)
       try {
         mkdirSync(at)

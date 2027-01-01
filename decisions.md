@@ -1368,3 +1368,15 @@ Figma itself; the TTF installed and typed in FigCraft for an app's font (the sys
 - **An app's own colour that breaks a pair stops the build,** which names the scheme, the two roles, the app's file, the ratio and what is owed. The colours are measured as they end up, after the app's files, on a supplied resolver too. The build never changes a colour the app wrote. Until now only the generated theme was measured. The price is that an app that builds today may stop at its next upgrade. What an app writes in its own CSS is still measured by nobody.
 - **A pale brand's tint goes one step darker in dark,** from 900 to 950, when the quieter words on it would fall short, and the build says so. No other brand changes. The alternative was to refuse every brand pinned very pale.
 - **What would reopen them.** An app that must keep a colour below the ratio and cannot set it in its own CSS.
+
+## The recipes, five rulings
+
+> **Ruled 1 January 2027.** All as recommended, from [the plan](./specs/007-recipes/plan.md#five-choices). Written the same day, all 33 files.
+
+- **The recipes live in `docs/recipes/`, written fresh.** The study in `specs/006-next-key/` stays as the archive, since 45 of its checks open the old pages.
+- **They are for somebody who has never installed insufferable.** The kit is named only in the last lines of a page. A part “With the kit” on each would have served our own apps better, and everybody else worse.
+- **Their code samples are under 0BSD,** which asks for no notice. The words, and everything else, stay under MIT.
+- **A website comes later,** as its own piece of work.
+- **They do not ship to npm.** The element pages that do ship link to them on Codeberg.
+- **What would reopen them.** An app that reads the recipes from `node_modules`, or a page that cannot be written without the kit.
+- **What came with them, not ruled on its own.** Every element's page now says at its top when not to use the element, and a test holds it: [the standard](./specs.md#the-standard). People reach those pages by a name they know, which is often the wrong one.

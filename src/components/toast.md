@@ -2,14 +2,18 @@
 
 A short word that something was done, for a press that is out of view or gone: a region, `<div class="toasts" role="status">`, and what it holds, `<div class="toast">`.
 
+**When not.** Where the button is in view, write a line in a `role="status"` beside it, which covers nothing. For a failure, an Undo, or anything to answer or to know for the next step, use a [callout](./callout.md) beside its subject, which stays.
+
+In plain HTML, with what was tried: [where a message goes](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/where-a-message-goes.md) and [delete, with an undo or with a question](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/delete-or-undo.md).
+
 ```html
 <div class="toasts" role="status"></div>
 <!-- the app puts one in, in place of the last: -->
 <div class="toast"><p>Quince paste saved.</p></div>
 ```
 
-- **It may be missed, so nothing may depend on it.** Its words are for what the page shows or keeps elsewhere. Where the button is in view, a line beside it says the same nearer and covers nothing.
-- **Nothing to press, and no failure.** An Undo would leave with its message, and take the focus with it. What must be answered, undone or known for the next step is a [callout](./callout.md) beside its subject, which stays. News about the whole page, "This page is out of date", goes in a line at its head that does not scroll away.
+- **It may be missed, so nothing may depend on it.** Its words are for what the page shows or keeps elsewhere.
+- **Nothing to press, and no failure.** An Undo would leave with its message, and take the focus with it. News about the whole page, "This page is out of date", goes in a line at its head that does not scroll away.
 - **The region sits in the page from the start, empty,** so that what is put into it is announced, politely.
 - **One at a time.** The next message replaces the last. Piled up, the first ones leave the window at the top, where no wheel brings them back.
 - **No element, and no state.** The app puts the toast in and takes it out. The time-out is the app's; the page uses six seconds.

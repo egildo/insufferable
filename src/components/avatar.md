@@ -1,6 +1,8 @@
 # Avatar
 
-A person or a thing, as a picture or as its initials: `<img class="avatar">`, or `<span class="avatar" role="img" aria-label="Paola Esempio">PE</span>`.
+A person or a thing, as a small round picture or as its initials, to stand beside a name or in place of it: `<img class="avatar">`, or `<span class="avatar" role="img" aria-label="Paola Esempio">PE</span>`.
+
+**When not.** For a picture that is looked at for its own sake, such as a photograph of a dish, write an `<img>` without the class: an avatar crops it to a small circle. For a symbol that stands for an action or a kind, use an [icon](./icon.md).
 
 ```html
 <p><span class="avatar" aria-hidden="true">PE</span> Paola Esempio</p>

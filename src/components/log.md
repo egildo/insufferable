@@ -2,6 +2,10 @@
 
 The lines of something that happened, in order: `<ol class="log">`, each line a `<time datetime>`, a status if it has one, and what happened, in the small style.
 
+**When not.** To tell somebody what has just happened: say it once, in a sentence in a `role="status"`, or in a [callout](./callout.md) if they need it for a later step, and let the log keep the history. To compare or sort facts in columns, use a [table](./table.md).
+
+In plain HTML, with what was tried: [where a message goes](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/where-a-message-goes.md).
+
 ```html
 <ol class="log">
   <li><time datetime="10:42">10:42</time> <small class="status ok">Done</small> <span>Printed 2 pages</span></li>
@@ -16,7 +20,7 @@ The lines of something that happened, in order: `<ol class="log">`, each line a 
 
 ## A log that grows
 
-The app adds the lines. The log is not live by itself, and seldom should be: a sentence in a `role="status"` says what is news, once, and the log keeps the rest.
+The app adds the lines. The log is not live by itself, and seldom should be.
 
 In a box that scrolls, the role goes on the box and not on the `ol`, which would stop being a list. `aria-live="off"` keeps it quiet, and `tabindex="0"` lets a keyboard reach it in every browser.
 

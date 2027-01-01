@@ -1,6 +1,10 @@
 # Property rows
 
-An inspector: `<fieldset class="properties">` holding a `<legend>` and `div.property` rows. A row is its mark, its name as a `<label>`, the value's control, a unit's `<select>` if it has one, a reset button, and the words that say where the value comes from. Only the name and the value are needed.
+An inspector, the panel where the settings of one thing are read and changed: `<fieldset class="properties">` holding a `<legend>` and `div.property` rows. A row is its mark, its name as a `<label>`, the value's control, a unit's `<select>` if it has one, a reset button, and the words that say where the value comes from. Only the name and the value are needed.
+
+**When not.** For a form that asks for something new, use plain [fields](./field.md). For a list of values that nobody changes, write a `<dl>`, HTML's list of names and values. Records with the same columns make a [table](./table.md).
+
+In plain HTML, with what was tried: [inherited values](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/inherited-values.md), [read-only or disabled](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/read-only-or-disabled.md) and [changed by somebody else](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/changed-by-somebody-else.md).
 
 ```html
 <fieldset class="properties">

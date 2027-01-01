@@ -2,6 +2,8 @@
 
 The native `<hr>`, a thematic break: what follows it on the page is about something else.
 
+**When not.** For a line or a space that is only for looks, write CSS, such as `margin` or `border`: an `<hr>` says that the subject changes. Where what follows has a name, write a heading.
+
 ```html
 <hr>
 ```

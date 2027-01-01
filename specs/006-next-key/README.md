@@ -1,5 +1,7 @@
 # What the next key means, looked into
 
+> This is the study, kept as it was. The recipes to copy from are in [docs/recipes](../../docs/recipes/README.md).
+
 A study of what people come to do with a tool made from this kit, and of how little HTML would serve them. It asks two things of every element: what may I do next, and what have I committed myself to? All at `cda1976`, version 0.5.5. Three phases are done. The first wrote [the map](./map.md) of 184 things a person says, and nineteen [recipes](./recipes/README.md). The second read [every element](./elements/README.md) against them and wrote the plans. The third built them, from 28 to 31 December, in [a common ground and eight waves](./tasks.md); [the last handover](./notes/wave-8-handover.md) says what was left. Then [whole tasks were tried on the finished kit](./notes/phase-4-evidence.md), and what broke was mended. None of it is released, and the FigCraft library is not synced.
 
 **In ten minutes**, read this page. **In half an hour**, read [the decisions](./decisions.md). **In an afternoon**, open [the recipes](./recipes/README.md) at a sentence you recognise. Start with [All of these, and only these](./recipes/all-of-these.md), [Keep this beside me](./recipes/keep-this-beside-me.md) and [I pressed it. Did it take?](./recipes/did-it-take.md).

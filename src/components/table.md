@@ -1,6 +1,10 @@
 # Table
 
-The native `<table>`, its cells and its caption, drawn by element name. Wrapped in `<insufferable-table>`, a column sorts, and a row is selected by the checkbox in its first cell; without script it is a table whose sort buttons do nothing and whose boxes check.
+The native `<table>`, its cells and its caption, drawn by element name, for facts in rows and columns. Wrapped in `<insufferable-table>`, a column sorts, and a row is selected by the checkbox in its first cell; without script it is a table whose sort buttons do nothing and whose boxes check.
+
+**When not.** To place things side by side on a page, use CSS, such as `display: grid`. Give `<insufferable-table>` the `grid` attribute, for arrow keys, only where each row has several things to press and people go down many rows. A table read or sorted now and then does without: a grid takes over a screen reader's table keys.
+
+In plain HTML, with what was tried: [select all](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/select-all.md), [table or grid](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/table-or-grid.md), [delete, with an undo or with a question](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/delete-or-undo.md) and [where the focus goes after something is removed](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/focus-after-removal.md). To take this element without the rest: [one element alone](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/one-element-alone.md).
 
 ```html
 <table>
@@ -39,7 +43,7 @@ To work down the rows from the keyboard, ticking some and opening others, add `g
 </insufferable-table>
 ```
 
-The table is then a [grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) in the Authoring Practices' sense, without editing. A table that is read, or sorted now and then, does without it: a screen reader has its own keys for reading a table, and a grid takes them over. A grid needs a name: a `<caption>`, or `aria-label` on the `<table>`.
+The table is then a [grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) in the Authoring Practices' sense, without editing. A grid needs a name: a `<caption>`, or `aria-label` on the `<table>`.
 
 To write in its cells, put the fields in a plain table inside a form, without `grid` and without sorting:
 

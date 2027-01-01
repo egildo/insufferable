@@ -1,15 +1,18 @@
 # Tooltip
 
-A short hint beside the control that explains it: `<insufferable-tooltip popover="hint">`, named by `interestfor` on the control.
+A short hint beside the control that it explains, shown while the pointer rests on the control or the keyboard reaches it: `<insufferable-tooltip popover="hint">`, named by `interestfor` on the control.
+
+**When not.** For anything the person needs, such as a limit or why a button is unavailable: a touch screen may never show it, so write it in sight. Only buttons and links can raise one; a [field](./field.md) has its own hint. Words with something to press go in a [popover](./popover.md).
+
+In plain HTML, with what was tried: [help beside a field](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/help-beside-a-field.md).
 
 ```html
 <button type="button" class="plain" aria-label="Search" interestfor="search-hint"><insufferable-icon name="search"></insufferable-icon></button>
 <insufferable-tooltip id="search-hint" popover="hint">Search the notebook</insufferable-tooltip>
 ```
 
-- **Never where a person learns something they need.** The control keeps its own name; a tooltip adds to it, and a touch screen may never show it. So it says more than the name: a hint of the same words is heard twice. “Nothing to undo” is a reason, and a reason goes where everyone reads it.
+- **The control keeps its own name;** a tooltip adds to it. So it says more than the name: a hint of the same words is heard twice.
 - **Not on a `disabled` button.** Neither the keyboard nor Chromium's pointer finds the hint there. With `aria-disabled="true"` both do.
-- **On buttons and links.** The platform's `interestfor` is theirs alone; a field has its own hint: see [Field](./field.md).
 - **Where the platform has `interestfor`** (in Chrome since 142), it shows and hides the tooltip, with the delays of the control's `interest-delay`, and the element only writes the roles. There one Escape closes the hint and, with it, the dialog or the menu under it.
 - **Where it has not,** the element is the fallback: it shows the tooltip, with the same delays, when the pointer rests on the control or the keyboard reaches it, and hides it when either leaves or on Escape. A touch is ignored. A press on the control closes the hint, as a press elsewhere closes any, and one before the delay ends stops it from showing. As a hint it closes nothing else, and one Escape closes it and leaves the dialog or the menu under it. This is the only fallback code the kit carries; it stands there until the platform has the feature in every browser, and is then deleted.
 - **It lets the pointer through,** in every browser. The pointer may go on to the hint and rest there; where the hint lies over another control, as over the next button of a column or the next item of a menu, it goes as the pointer comes to that control. A control is a link, a button, a field or a line that can be edited, a label, a disclosure's summary, an option, a tree's row or a splitter; one that names the same hint is another, and the row that holds the hint's own button is not. A panel or a heading that takes the focus is no control.

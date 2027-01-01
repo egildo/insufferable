@@ -1,6 +1,10 @@
 # Button
 
-The native `<button>`. Its keyboard, focus and form behaviour are the platform's; the stylesheet draws it, and no script is involved.
+The native `<button>`, for doing something on the page or sending a form. Its keyboard, focus and form behaviour are the platform's; the stylesheet draws it, and no script is involved.
+
+**When not.** To go somewhere, another page or a place on this one, write a [link](./link.md), which can be opened in a new tab and copied. For a yes or no, or a choice, that is only sent later, use a [checkbox or a radio button](./choice.md).
+
+In plain HTML, with what was tried: [link, tab or radio button](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/link-tab-or-radio.md), [sent twice](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/sent-twice.md), [delete, with an undo or with a question](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/delete-or-undo.md) and [where a message goes](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/where-a-message-goes.md).
 
 ```html
 <button type="button">Keep it</button>

@@ -1,5 +1,7 @@
 # Which recipe do I need?
 
+> This is the study, kept as it was. The recipes to copy from are in [docs/recipes](../../../docs/recipes/README.md).
+
 Begin with what the person says. Each recipe opens with the one fact that decides, shows a small document that works, and says what breaks it. *Short* means that the native answer is nearly the whole story.
 
 ## Is it here, or must I go there?

@@ -1,6 +1,10 @@
 # Listbox
 
-The native `<select>` drawn as a list: `size` above 1, or `multiple`. No custom element and no command.
+The native `<select>` drawn as a list that stays in view: `size` above 1, or `multiple`. No custom element and no command.
+
+**When not.** For several, use [checkboxes](./choice.md) in a `<fieldset>`, which may scroll if they are many: in a `multiple` list, most browsers let one arrow, letter or plain click replace the whole set. For long answers, use radio buttons or checkboxes, whose words wrap in every browser.
+
+In plain HTML, with what was tried: [radio buttons, select, checkbox or switch](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/radio-select-checkbox-or-switch.md).
 
 ```html
 <label>Fruit
@@ -18,7 +22,7 @@ Its page is [`dev/listbox.html`](../../dev/listbox.html), which links back here.
 
 None. The platform keeps the choice; the stylesheet draws it.
 
-**For several, use checkboxes** in a [`fieldset`](./choice.md), which may scroll if they are many. In a list of several, `multiple`, one plain arrow or one letter replaces the whole set with a single option, and so does a plain click. Only Chromium with this stylesheet keeps the set. A set that took ten presses to make should not hang on one.
+**Only Chromium with this stylesheet keeps the set** of a list of several when a plain arrow, letter or click lands. Elsewhere the one option takes the place of them all. A set that took ten presses to make should not hang on one.
 
 ## Reads
 
@@ -35,7 +39,7 @@ Nothing of its own. **The platform does the rest:** the choice, one or several (
 
 The list is a field: its ground, edge and corners. **Exactly `size` rows show.** The platform makes the list `size` rows of its own height, so an option has no room above or below, `space.0` (0 px), and the list measures its content box where the field measures its border box: its padding and edge then add to the rows instead of hiding one. An option is a row in `color.text.1` on no ground, with `space.2` (8 px) along the line and corners of `radius.1` (8 px).
 
-**A long option stays in its box.** The list is at most as wide as the space it stands in (`max-inline-size`), so in Chromium and Firefox a long option does not widen the page. Two cases remain. In Safari's engine the list grows to its longest option: held narrower, it would cut that option with no way to scroll to its end. And a box that takes its width from the list, such as a table cell or a float, still grows with it in Firefox and Safari's engine. For long options, prefer radio buttons in a `fieldset`, whose words wrap in every browser. An option is one line, cut short where the list ends. In Chromium, one that is chosen or has focus wraps, so that it can be read whole without script, and a key that reaches it shows it. Firefox keeps that one on one line too and cuts it, with no way to scroll to its end. A list that takes `size` rows shows fewer while a wrapped option is in it, and scrolls, as the platform's does. The platform's own list, where the browser has no customizable select, clips each option at its edge and does not wrap; in Safari's engine it does not scroll sideways either.
+**A long option stays in its box.** The list is at most as wide as the space it stands in (`max-inline-size`), so in Chromium and Firefox a long option does not widen the page. Two cases remain. In Safari's engine the list grows to its longest option: held narrower, it would cut that option with no way to scroll to its end. And a box that takes its width from the list, such as a table cell or a float, still grows with it in Firefox and Safari's engine. An option is one line, cut short where the list ends. In Chromium, one that is chosen or has focus wraps, so that it can be read whole without script, and a key that reaches it shows it. Firefox keeps that one on one line too and cuts it, with no way to scroll to its end. A list that takes `size` rows shows fewer while a wrapped option is in it, and scrolls, as the platform's does. The platform's own list, where the browser has no customizable select, clips each option at its edge and does not wrap; in Safari's engine it does not scroll sideways either.
 
 ## States
 

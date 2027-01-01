@@ -1,6 +1,10 @@
 # Status
 
-A status: a mark, and its word. Write the word once. Beside the mark, everyone reads it, and the mark is empty. Inside the mark, assistive technology reads it and the eye does not, for a place with no room for a word.
+A small coloured shape and a word that say how one thing stands, such as synced or failed: `<small class="status ok">`. Write the word once. Beside the mark, everyone reads it, and the mark is empty. Inside the mark, assistive technology reads it and the eye does not, for a place with no room for a word.
+
+**When not.** To tell somebody that something has just happened: despite its name, this mark announces nothing, so write a sentence in a `role="status"`. For what kind a thing is, such as “String”, use a [tag](./tag.md). For how many, a [count](./count.md).
+
+In plain HTML, with what was tried: [where a message goes](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/where-a-message-goes.md).
 
 ```html
 <small class="status ok"></small> Synced
@@ -8,7 +12,6 @@ A status: a mark, and its word. Write the word once. Beside the mark, everyone r
 ```
 
 - **Prefer the word beside.** Without it a reader has to know what a green dot means, and on paper, where a colour may be lost, the word is the answer.
-- **A mark announces nothing.** News that somebody waits for is a sentence in a `role="status"`.
 
 Its page is [`dev/status.html`](../../dev/status.html), which links back here.
 

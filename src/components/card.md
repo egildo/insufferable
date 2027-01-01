@@ -1,6 +1,8 @@
 # Card
 
-A surface that holds its own content: `<section class="card">`, `<article class="card">`, or a `<div>`.
+A surface that sets apart one thing with what belongs to it, such as a recipe's title, words and buttons: `<section class="card">`, `<article class="card">`, or a `<div>`.
+
+**When not.** To make a whole block something to press: a card is not a link or a button, so make its title the link. For a warning or an aside in the text, use a [callout](./callout.md). A card round every section of a page adds boxes and no order: headings give that.
 
 ```html
 <article class="card" aria-labelledby="quince">
@@ -15,7 +17,7 @@ A surface that holds its own content: `<section class="card">`, `<article class=
 - **A heading after a card keeps a gap** (`ins.card.followed`), since the card's own children carry no margin to leave one.
 - **Which element.** One of many of a kind is an `<article>`. A part of the page that you would list in its contents is a `<section>`, named by its heading with `aria-labelledby`. Anything else is a `<div>`. Where it matters how many there are, put each card in the item of a list, `<ul>`, `<li>`, `<article class="card">`: the items are counted, and the cards do not join. The list's bullets, indent and margin, and the space between its items, are the page's own CSS; with the bullets gone it writes `role="list"` too, since WebKit does not count a list without them.
 - **The title is a heading,** of whatever level the page needs.
-- **The title is the link.** A card is not itself a link or a button. When it has something else to press, only its title can be the link, since a button may not stand inside one; and forty buttons called “Share” need forty names, each made of its own word and the title:
+- **The title is the link.** When it has something else to press, only its title can be the link, since a button may not stand inside one; and forty buttons called “Share” need forty names, each made of its own word and the title:
 
 ```html
 <article class="card" aria-labelledby="paste">

@@ -1,14 +1,16 @@
 # Checkbox, radio, switch
 
-The native `<input type="checkbox">` and `<input type="radio">`, drawn by the platform in the accent (`accent-color`), and the switch: a checkbox with `role="switch"`.
+The native `<input type="checkbox">` and `<input type="radio">`, drawn by the platform in the accent (`accent-color`), and the switch, a checkbox with `role="switch"`: for a yes or no, and for one answer or several out of a few.
+
+**When not.** A switch is only for what takes effect at once, outside a form: what waits for a button such as Save is a checkbox. A command that stays down, like Bold, is a [toggle button](./button.md). For one answer that is a word the person already knows, where room is short, use a [`<select>`](./field.md).
+
+In plain HTML, with what was tried: [radio buttons, select, checkbox or switch](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/radio-select-checkbox-or-switch.md), [picking a day](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/picking-a-day.md), [reordering rows](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/reordering-rows.md) and [changed by somebody else](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/changed-by-somebody-else.md).
 
 ```html
 <label><input type="checkbox" name="ripe" checked> Ripe</label>
 <label><input type="radio" name="cook" value="baked"> Baked</label>
 <label><input type="checkbox" role="switch"> Notifications</label>
 ```
-
-Use a switch for what takes effect at once, outside a form. What waits for a button is a checkbox.
 
 Its page is [`dev/choice.html`](../../dev/choice.html), which links back here.
 

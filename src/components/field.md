@@ -1,6 +1,10 @@
 # Field
 
-The native `<input>` that takes text, `<textarea>` and `<select>`, each named by a `<label>`.
+The native `<input>` that takes text, `<textarea>` and `<select>`, each named by a `<label>`: an answer that is typed, or picked from a list.
+
+**When not.** For a measure that may be written 1,5, not `type="number"`, which may send it as 15: write a text field with `inputmode="decimal"` and a `pattern`. For answers that must be read to choose, not a `<select>` but [radio buttons or checkboxes](./choice.md).
+
+In plain HTML, with what was tried: [one answer changes the next](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/one-answer-changes-the-next.md), [decimal numbers](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/decimal-numbers.md), [picking a day](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/picking-a-day.md), [help beside a field](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/help-beside-a-field.md), [read-only or disabled](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/read-only-or-disabled.md), [errors under the field](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/errors-under-the-field.md), [refused by the server](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/refused-by-the-server.md), [what a refused form keeps](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/what-a-refused-form-keeps.md), [sent twice](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/sent-twice.md) and [changed by somebody else](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/changed-by-somebody-else.md).
 
 ```html
 <label>Email <input type="email" name="email" required aria-describedby="email-hint"></label>
@@ -8,7 +12,7 @@ The native `<input>` that takes text, `<textarea>` and `<select>`, each named by
 <label>Season <select name="season"><option>Autumn</option><option>Winter</option></select></label>
 ```
 
-A field without a `name` is not sent. A hint stands after the label, in view, tied by `aria-describedby`; inside the label it would become part of the field's name. A measure, 1,5 or 1.5, is a text field with `inputmode="decimal"` and a `pattern`, since a number field may send 1,5 as 15. It is sent as typed, comma or point, and the app reads both.
+A field without a `name` is not sent. A hint stands after the label, in view, tied by `aria-describedby`; inside the label it would become part of the field's name. A measure in a text field is sent as typed, comma or point, and the app reads both.
 
 Its page is [`dev/field.html`](../../dev/field.html), which links back here.
 

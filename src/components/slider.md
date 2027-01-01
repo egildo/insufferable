@@ -1,13 +1,17 @@
 # Slider
 
-The native `<input type="range">`: a track (`ins.slider.track`) and a round thumb (`ins.slider.thumb`) in the accent. Horizontal only.
+The native `<input type="range">`, for a rough position, where one step more or less does not matter: a track (`ins.slider.track`) and a round thumb (`ins.slider.thumb`) in the accent. Horizontal only.
+
+**When not.** Where the exact figure matters, use a [text field](./field.md). To show a figure that nobody sets, use a [meter](./meter.md), or a [progress bar](./progress.md) for work under way.
+
+In plain HTML, with what was tried: [decimal numbers](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/decimal-numbers.md).
 
 ```html
 <p><label for="volume">Volume</label> <input type="range" id="volume" min="0" max="100" value="40"> <output for="volume">40</output></p>
 ```
 
 - **The platform does the rest:** the value, the arrows, Home and End, Page Up and Down, `step`, `input` and `change`, the form's value.
-- **The figure is the page's.** An `output` after the slider, outside its label, which may hold one control only. The slider takes the whole line, so the figure stands under it; in a flex row it stands beside. The page's script writes it, at the start too. If the exact figure matters, use a text field.
+- **The figure is the page's.** An `output` after the slider, outside its label, which may hold one control only. The slider takes the whole line, so the figure stands under it; in a flex row it stands beside. The page's script writes it, at the start too.
 - **No `list`.** The marks of a `datalist` are not drawn here, and in Chromium and Firefox they still pull the pointer.
 - **The thumb takes the input's colour** (`currentColor`), so the hover (`accentStrong`) and the disabled (`lineStrong`) are the input's own states. The thumb against the page is 7.70:1 in light and 8.37:1 in dark.
 - **The focus ring is round the input,** not the thumb, since a thumb is not an element a stylesheet can ring in every engine.

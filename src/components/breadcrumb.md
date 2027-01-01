@@ -1,6 +1,8 @@
 # Breadcrumb
 
-A trail of where the page sits: `<nav aria-label="Breadcrumb">` holding an `<ol class="breadcrumb">`, as the WAI-ARIA Authoring Practices describe it (https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/).
+A trail of where the page sits, with a link to each page above it: `<nav aria-label="Breadcrumb">` holding an `<ol class="breadcrumb">`, as the WAI-ARIA Authoring Practices describe it (https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/).
+
+**When not.** For the site's menu, or the pages beside this one: that is a `<nav>` of [links](./link.md). For the way the person came: the browser's Back retraces that, while the trail says what this page lies under. The pages of a long list are [pagination](./pagination.md).
 
 ```html
 <nav aria-label="Breadcrumb">

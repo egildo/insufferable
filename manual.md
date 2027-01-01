@@ -1,6 +1,6 @@
 # insufferable — Manual
 
-> **Audience:** whoever builds an app on insufferable, and whoever writes an element of their own in the same manner. Each element is told by its document, `src/components/<element>.md`, beside its code, and shown by its page, `dev/<element>.html`; the principles, the element contract and the tokens are in [specs.md](./specs.md); the config, key by key, is [guide.md](./guide.md); the reasons behind each ruling are in [decisions.md](./decisions.md). The pages, `specs.md` and `decisions.md` are in [the repository](https://codeberg.org/egildo/insufferable) and not in the package. This is the method.
+> **Audience:** whoever builds an app on insufferable, and whoever writes an element of their own in the same manner. Each element is told by its document, `src/components/<element>.md`, beside its code, and shown by its page, `dev/<element>.html`; the principles, the element contract and the tokens are in [specs.md](./specs.md); the config, key by key, is [guide.md](./guide.md); the reasons behind each ruling are in [decisions.md](./decisions.md). The [recipes](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/README.md), in the repository and not in the package, answer how to do a thing in plain HTML that needs no kit, one question to a page. The `dev/` pages, `specs.md` and `decisions.md` are in [the repository](https://codeberg.org/egildo/insufferable) and not in the package. This is the method.
 
 ---
 
@@ -85,28 +85,28 @@ The element, seeing `aria-selected` change, shows the right panel and moves the 
 
 The kit is small on purpose, and some of the restraint is the point. Before reaching for an element, ask whether the platform has one.
 
-**To pick from a fixed list, a `select`.** Drawn as a dropdown it is a field; with `size` or `multiple` it is a listbox, and the stylesheet draws its options as rows. The platform does the choice, the keyboard, the form value and `change`. The kit's combobox is for the other case, **a value the person may also write**, with suggestions under it. The native `datalist` is the markup, so a page without script keeps the browser's own list.
+**To pick from a fixed list, a `select`.** Drawn as a dropdown it is a field; with `size` or `multiple` it is a listbox, and the stylesheet draws its options as rows. The platform does the choice, the keyboard, the form value and `change`. The kit's combobox is for the other case, **a value the person may also write**, with suggestions under it: see [suggestions](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/suggestions.md). The native `datalist` is the markup, so a page without script keeps the browser's own list.
 
-**A date in a form is `input type="date"`.** The calendar is a month on the page, to look at and to choose from. The field brings a picker of its own. Where the month should stay in sight, the calendar stands beside the field: the app hears its `--select` and writes the date into the field, unless the day is `aria-disabled`, and gives the calendar the date the person types, taking its `month` off so that it turns there.
+**A date in a form is [`input type="date"`](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/picking-a-day.md),** unless the person is looking for a free day among a few, which are radios. The calendar is a month on the page, to look at and to choose from. The field brings a picker of its own. Where the month should stay in sight, the calendar stands beside the field: the app hears its `--select` and writes the date into the field, unless the day is `aria-disabled`, and gives the calendar the date the person types, taking its `month` off so that it turns there.
 
-**One choice among a few, visible at once:** radios. As a `fieldset.segmented` they are joined segments, as a `fieldset.choices` they are rows with a title and a description. Both are the platform's radio group, and the stylesheet does the rest; neither has an element or a command. The rows take checkboxes too, for a choice of several.
+**One choice among a few, visible at once:** [radios](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/radio-select-checkbox-or-switch.md). As a `fieldset.segmented` they are joined segments, as a `fieldset.choices` they are rows with a title and a description. Both are the platform's radio group, and the stylesheet does the rest; neither has an element or a command. The rows take checkboxes too, for a choice of several.
 
 **Something that opens over the page.** Five things do, and the choice is the meaning:
 
 | It is | Use | Open state |
 |---|---|---|
-| A list of actions | `insufferable-menu popover` | the platform's, by `toggle-popover` |
+| [A list of actions](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/menu-or-links.md) | `insufferable-menu popover` | the platform's, by `toggle-popover` |
 | Something to glance at and leave: two fields, a colour, a definition | a `div` with `popover` | the platform's |
-| Something that must be answered | `dialog`, by `show-modal`; `role="alertdialog"` for a confirmation | the platform's, by `show-modal` and `close` |
+| Something that must be answered | `dialog`, by `show-modal`; `role="alertdialog"` for [a confirmation](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/delete-or-undo.md) | the platform's, by `show-modal` and `close` |
 | A panel to look at or change, and then leave: filters, settings | `dialog.drawer`, by `show-modal` | the platform's |
-| A panel used together with the page: an inspector beside its list | an `aside`, or a pane of `insufferable-shell` | the app's, and the shell's when it is narrow |
+| [A panel used together with the page](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/sidebar-drawer-or-dialog.md): an inspector beside its list | an `aside`, or a pane of `insufferable-shell` | the app's, and the shell's when it is narrow |
 | A hint that adds to a control's own name | `insufferable-tooltip popover="hint"` | the platform's, by `interestfor` |
 
-A tooltip is never where a person learns something they need: the control keeps its own name, and a touch screen may never show the hint.
+A tooltip is never [where a person learns something they need](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/help-beside-a-field.md): the control keeps its own name, and a touch screen may never show the hint.
 
-**A message.** A `div[role=note]` is a note in the flow, part of the page. A `div[role=alert]` is one that appears after an action and must be announced. A toast is a short word that something was done, for a press that is out of view or gone. It goes into a region that is in the page from the start, `div.toasts[role=status]`, so that it is announced politely. The app puts it in, in place of the last, and takes it out. It holds nothing to press and no failure: those stay, in a callout.
+**[A message](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/where-a-message-goes.md).** A `div[role=note]` is a note in the flow, part of the page. A `div[role=alert]` is one that appears after an action and must interrupt. A toast is a short word that something was done, for a press that is out of view or gone. It goes into a region that is in the page from the start, `div.toasts[role=status]`, so that it is announced politely. The app puts it in, in place of the last, and takes it out. It holds nothing to press and no failure: those stay, in a callout.
 
-**Things that hold things.** A `section.card` is a surface with a hairline. A `section.empty` is a place with nothing in it yet, dashed. A `div.skeleton` stands where content will be, hidden from assistive technology, inside a region that says `aria-busy="true"`, and a sentence outside the region says what is waited for. An `insufferable-shell` is an application: a dock, side panes, a main pane, each pane a landmark, a splitter between two of them, and below a width the side panes open over the main one as popovers.
+**Things that hold things.** A `section.card` is a surface with a hairline. A `section.empty` is [a place with nothing in it yet](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/late-empty-or-failed.md), dashed. A `div.skeleton` stands where content will be, hidden from assistive technology, inside a region that says `aria-busy="true"`, and a sentence outside the region says what is waited for. An `insufferable-shell` is an application: a dock, side panes, a main pane, each pane a landmark, a splitter between two of them, and below a width the side panes open over the main one as popovers.
 
 **Small things beside a name.** None of these has a script or a command. A `small.tag` is a kind beside a name, "String", in small capitals; it is not a control, and a tag that does something is a button. A `small.status` is a mark, `ok`, `warn`, `danger`, `off` or `new`, with a shape as well as a colour. The word goes beside it, and the mark is empty; where there is no room, the word goes inside, where assistive technology reads it and the eye does not. A count is the platform's `data` after a name, in a control or in a pane's heading, `<button>Messages <data value="3">3</data></button>`: it keeps the colour around it, and its figures are tabular, so a count that changes does not move the name. A key is the native `kbd`, drawn as a keycap; a chord is a `kbd` that holds one `kbd` per key, and only the keys inside are drawn.
 
@@ -116,8 +116,8 @@ A tooltip is never where a person learns something they need: the control keeps 
 
 **Composing.** Elements compose because none of them owns anything:
 
-- **A tag input** is `ul.chips` beside an `insufferable-combobox`. A suggestion taken adds a chip: the element sends that `change` itself, so its `isTrusted` is false. So does Enter on a word of one's own: the app hears it at `keydown`, on the document, and cancels it, or the form is sent. A key the element has already cancelled took a suggestion, and one with `isComposing` is still writing the word. Leaving the field adds none, though it sends a `change` too: a chip made then would move Save away from under the click. The chip's `--remove` takes it away. The app owns the list.
-- **An inspector** is `fieldset.properties`, its rows sharing one grid, each row a label and a value, with a mark, a unit, a reset and the words that say where the value comes from where it has them; a conflict is a callout in the row with two buttons that send `--accept` and `--dismiss`.
+- **A tag input** is `ul.chips` beside an `insufferable-combobox`. A suggestion taken adds a chip: the element sends that `change` itself, so its `isTrusted` is false. So does Enter on a word of one's own: the app hears it at `keydown`, on the document, and cancels it, or the form is sent. A key the element has already cancelled took a suggestion, and one with `isComposing` is still writing the word. Leaving the field adds none, though it sends a `change` too: a chip made then would move Save away from under the click. The chip's `--remove` [takes it away](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/focus-after-removal.md). The app owns the list.
+- **An inspector** is `fieldset.properties`, its rows sharing one grid, each row a label and a value, with a mark, a unit, a reset and [the words that say where the value comes from](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/inherited-values.md) where it has them; [a conflict](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/changed-by-somebody-else.md) is a callout in the row with two buttons that send `--accept` and `--dismiss`; the recipe is for one found only on Save, and answers it with radios.
 - **A master–detail** is a shell with a tree in a side pane and the document in the main pane. The tree's `--select` sets what the main pane shows; the dock's `--expand` opens and closes the panes.
 - **A wizard** is a dialog whose body swaps and whose footer's buttons are the steps; the kit does not build it, because a wizard's state is the app's and nothing in it needs a keyboard of its own.
 
@@ -133,15 +133,15 @@ A tooltip is never where a person learns something they need: the control keeps 
   ```
 
 - **Clear.** `field.value = ''`, then `field.dispatchEvent(new Event('input', { bubbles: true }))` so that the app hears of it, then `field.focus()`. Beside a combobox leave out `bubbles`, or the list opens; listen then on the field itself.
-- **One more, one less.** `field.stepUp()` and `field.stepDown()` keep to `min`, `max` and `step`; send `input` after them, as above. Do not disable the button at the limit: the focus would be lost.
+- **One more, one less.** `field.stepUp()` and `field.stepDown()` keep to `min`, `max` and `step`; send `input` after them, as above. Do not disable the button at the limit: [the focus would be lost](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/focus-and-keys.md#disabled-unavailable-or-absent).
 - **Show the password.** `field.type = 'text'`, and `'password'` again, with `aria-pressed` on the button. Turn it back before the form is sent, or the browser may keep the password among the words it suggests.
-- **All, and none.** Set `checked` on every box that is not `disabled` and for which `checkVisibility()` is true, so that a box the filter hides is left alone; then send a bubbling `change` from each. In a table the box in the header of `<insufferable-table>` does it, for the box in each row's first cell. It passes over a row marked `hidden`, though not one hidden by a class, and sends only its own `change`.
+- **[All, and none](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/select-all.md).** Set `checked` on every box that is not `disabled` and for which `checkVisibility()` is true, so that a box the filter hides is left alone; then send a bubbling `change` from each. In a table the box in the header of `<insufferable-table>` does it, for the box in each row's first cell. It passes over a row marked `hidden`, though not one hidden by a class, and sends only its own `change`.
 
 **Tomorrow.** `addDays` in `insufferable/dates.js` counts from a date written `2026-12-31`, and gives any other text back as it came. Write today from `getFullYear()`, `getMonth() + 1` and `getDate()`, the month and the day in two digits, as `String(n).padStart(2, '0')` writes them. `toISOString()` gives the day in UTC, which just after midnight in Rome is still yesterday.
 
 **The way in, and the way round.** A page with much before its content starts with a link, `<a href="#main">Skip to the content</a>`, and has a `<main id="main" tabindex="-1">`. A site's menu is a `nav` with its links in a row that wraps. On a phone it takes two lines, and hides nothing.
 
-**The words are the app's.** No element ships a word. The combobox's "Results: {n}", the calendar's "Previous month", a toast's text, an empty state's heading: the app writes them, in its language, and sets them as attributes or content. An element given no word mostly says nothing: the calendar alone warns once in the console, when its two buttons have no names. So read your names in the browser's accessibility panel. The reason is plain: a kit that ships words ships English, and an app in another language is then half in English forever.
+**The words are the app's.** No element ships a word. The combobox's "Results: {n}", the calendar's "Previous month", a toast's text, an empty state's heading: the app writes them, in its language, and sets them as attributes or content. An element given no word mostly says nothing: the calendar alone warns once in the console, when its two buttons have no names. So read [your names](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/names-and-announcements.md) in the browser's accessibility panel. The reason is plain: a kit that ships words ships English, and an app in another language is then half in English forever.
 
 ## 6. Your own element, in this manner
 
@@ -159,7 +159,7 @@ Sooner or later an app needs an element the kit has not got. Write it the same w
 </quince-listbox>
 ```
 
-**Third, the pattern is the APG's.** The [listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/): `role="listbox"` on the container, `role="option"` and `aria-selected` on each option, one tab stop that roves, Up and Down move, Home and End go to the ends, and in a single-select list selection follows focus. The tree chooses the opposite, selection apart from focus, because the APG warns against following focus where selecting does work; here it does none, so following is right. The decision is the pattern's, not ours, and that is the comfort of it.
+**Third, the pattern is the APG's.** The [listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/): `role="listbox"` on the container, `role="option"` and `aria-selected` on each option, one tab stop that roves, Up and Down move, Home and End go to the ends, and in a single-select list selection follows focus. The tree chooses the opposite, [selection apart from focus](https://codeberg.org/egildo/insufferable/src/branch/main/docs/recipes/tree-or-nested-links.md), because the APG warns against following focus where selecting does work; here it does none, so following is right. The decision is the pattern's, not ours, and that is the comfort of it.
 
 **Fourth, the element.** Attributes in, a command out, a default unless cancelled, and the keyboard as pure functions the kit already ships.
 
@@ -262,11 +262,11 @@ quince-listbox > [role='option'] {
   padding: var(--ins-space-1) var(--ins-space-2);
   font: var(--ins-typography-label); letter-spacing: var(--ins-typography-label-letter-spacing);
 }
-quince-listbox > [role='option']:hover { background: var(--ins-color-fill); }
 quince-listbox > [role='option'][aria-selected='true'] { background: var(--ins-color-accent); color: var(--ins-color-on-accent); }
-quince-listbox > [role='option'][aria-disabled='true'] { color: var(--ins-color-text-disabled); }
-quince-listbox > [role='option']:focus-visible { outline: 2px solid var(--ins-color-accent); outline-offset: -2px; }
+quince-listbox > [role='option']:not([aria-selected='true']):hover { background: var(--ins-color-fill); }
+quince-listbox > [role='option']:focus-visible { outline: var(--ins-ring-width) solid var(--ins-ring-color); outline-offset: var(--ins-ring-inset); }
 quince-listbox > [role='option'][aria-selected='true']:focus-visible { outline-color: var(--ins-color-on-accent); }
+quince-listbox > [role='option'][aria-disabled='true'] { color: var(--ins-color-text-disabled); }
 quince-listbox > [role='option'] > small { margin-inline-start: auto; color: inherit; opacity: 0.8; }
 ```
 
@@ -294,7 +294,7 @@ Everything visible is a token, and the tokens are in four layers under one group
 
 **Roles** are what the elements read. `ins.color.text.1`, `ins.color.surface`, `ins.color.accent` and its companions, `ins.color.line`: each refers to a step of the palette in each scheme, and lives in the theme modifier, one file per scheme. `ins.typography` is the text styles, each referring to steps under `ins.font`. `ins.ring` is the focus ring: its colour, its width and its two offsets, read by every outline.
 
-**Element tokens**, one group per element keyed by CSS property, are aliases of a role or of a scale: none holds a literal, none reads a primitive, and a sub-element is a group nested in its element, as `ins.dialog.header`. `ins.button.solid.hover.backgroundColor` is `{ins.color.accentStrong}`. The stylesheet applies a group as a mixin, so changing the role changes every element that reads it, and no element can be out of step with the theme.
+**Element tokens**, one group per element keyed by CSS property, are aliases of a role or of a scale: none holds a literal, none reads a primitive, and a sub-element is a group nested in its element, as `ins.dialog.header`. `ins.button.solid.hover.backgroundColor` is `{ins.color.inkStrong}`. The stylesheet applies a group as a mixin, so changing the role changes every element that reads it, and no element can be out of step with the theme.
 
 **What to change.** By its token or its custom property:
 
@@ -336,7 +336,7 @@ There is almost none, and that is a position. A state changes at once: a tab sel
 
 ## 10. Checking your work
 
-**Look at it.** Every stylesheet in `src/components` has a page of its name in `dev/`, which a test holds; the spinner and the splitter, which have no stylesheet of their own, are shown on the progress page and the shell page. Serve the folder, open `dev/index.html` or an element's page, switch the system scheme, narrow the window, press Tab and the arrows. An app built from a config looks at its own page the same way; the Theme switch on every page of `dev/`, on `dev/demo.html` among them, and `examples/app` show the two theming routes side by side.
+**Look at it.** Every stylesheet in `src/components` has a page of its name in `dev/`, which a test holds; the spinner and the splitter, which have no stylesheet of their own, are shown on the progress page and the shell page. In a clone, run `pnpm install` and `pnpm build`, serve the folder, open `dev/index.html` or an element's page, switch the system scheme, narrow the window, press Tab and the arrows. An app built from a config looks at its own page the same way; the Theme switch on every page of `dev/`, on `dev/demo.html` among them, and `examples/app` show the two theming routes side by side.
 
 **Read it as a letter.** Turn off the stylesheet and read the page aloud, from top to bottom; then print it. What makes no sense there makes no sense to whoever hears the page instead of seeing it.
 

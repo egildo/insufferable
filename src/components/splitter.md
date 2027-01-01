@@ -1,6 +1,8 @@
 # Splitter
 
-The line between two panes that changes their sizes: `<insufferable-splitter>` between them, `aria-controls` naming the primary pane, the one it sizes. It follows the [APG window splitter pattern](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/), vertical and variable.
+The line between two panes that changes their sizes: `<insufferable-splitter>` between them, `aria-controls` naming the primary pane, the one it sizes. It follows the [W3C's window splitter pattern](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/): an upright line that can stop anywhere between the pane's two widths.
+
+**When not.** For a line that only separates two passages: that is a [divider](./divider.md). For a figure that a person sets and a form sends, use a [slider](./slider.md). Where nobody needs to change the widths, leave it out: the [shell](./shell.md) gives its panes their widths without one.
 
 ```html
 <insufferable-shell>
