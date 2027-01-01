@@ -40,6 +40,11 @@ ul.pagination {
     @apply --ins-button-busy;
   }
 
+  /* Its number is light, so its ground is kept on paper too. */
+  & > li > [aria-current=page] {
+    print-color-adjust: exact;
+  }
+
   /* Forced colours take the ground away, so the current page is underlined there. */
   @media (forced-colors: active) {
     & > li > [aria-current=page] {

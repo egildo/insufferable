@@ -43,6 +43,11 @@ fieldset.segmented {
     @apply --ins-segmented-option;
   }
 
+  /* The chosen one's words are light, so its ground is kept on paper too. */
+  & > label:has(:checked) {
+    print-color-adjust: exact;
+  }
+
   & > label > input {
     position: absolute;
     inset: 0;

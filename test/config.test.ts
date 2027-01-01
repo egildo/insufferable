@@ -200,3 +200,12 @@ test('an app\'s own icons are read beside its config, wherever it writes', async
   await buildApp(withConfig({ icons: ['quince-mark'], out: 'site' }, dir));
   assert.match(readFileSync(join(dir, 'site/insufferable.css'), 'utf8'), /insufferable-icon\[name='quince-mark'\]/);
 });
+
+test('a value that cannot be read, or that points at no token, is refused with the file that writes it', async () => {
+  for (const [$value, why] of [['banana', 'cannot be computed'], ['{ins.radius.9}', 'no token at path']]) {
+    const dir = folder();
+    writeFileSync(join(dir, 'ours.json'), JSON.stringify({ ins: { radius: { 1: { $value } } } }));
+    writeFileSync(join(dir, 'fine.json'), JSON.stringify({ ins: { radius: { 2: { $value: '{ins.radius.1}' } } } }));
+    await assert.rejects(buildApp(withConfig({ tokens: ['ours.json', 'fine.json'] }, dir)), (error: Error) => error.message.includes(why) && error.message.includes(`written in ${join(dir, 'ours.json')}.`) && !error.message.includes('fine.json') || assert.fail(error.message));
+  }
+});

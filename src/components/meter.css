@@ -17,6 +17,8 @@ meter {
   overflow: hidden;
   border: 0;
   background-image: none;
+  /* It is all ground, and without it a sheet of paper shows nothing. */
+  print-color-adjust: exact;
   @apply --ins-meter;
 
   &::-webkit-meter-bar {

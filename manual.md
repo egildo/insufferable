@@ -182,7 +182,7 @@ export class QuinceListbox extends HTMLElement {
     this.addEventListener('command', this.#onCommand);
     this.addEventListener('click', this.#onClick);
     this.addEventListener('keydown', this.#onKeydown);
-    this.#observer.observe(this, { childList: true, attributes: true, attributeFilter: ['aria-selected', 'aria-disabled'] });
+    this.#observer.observe(this, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-selected', 'aria-disabled'] });
     this.#sync();
   }
 

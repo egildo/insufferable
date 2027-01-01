@@ -6,7 +6,7 @@ The native `<progress>`, `<progress class="spinner">` and `<meter>`, each drawn 
 <label>Upload, 40% <progress value="40" max="100"></progress></label>
 ```
 
-- **Progress** is a track (`ins.progress`) and its done part (`ins.progressValue`) in the accent, as wide as its container. Without a `value` it is busy (`:indeterminate`) and a light travels along the track once in `motion.sweep` (1597 ms).
+- **Progress** is a track (`ins.progress`) and its done part (`ins.progress.value`) in the accent, as wide as its container. Without a `value` it is busy (`:indeterminate`) and a light travels along the track once in `motion.sweep` (1597 ms).
 - **Not known is not zero.** Without a `value` nobody knows how much is done; `value="0"` says that nothing is done yet.
 - **It needs a name:** a `label` round it, as above, or `aria-labelledby` pointing at the words. Words that only stand beside it do not name it.
 - **It is a drawing, not news.** The platform does not promise that a change of value is spoken. A step or an end that the person waits for is also a sentence, in a `role="status"` that was on the page before.

@@ -3,9 +3,11 @@
 The line between two panes that changes their sizes: `<insufferable-splitter>` between them, `aria-controls` naming the primary pane, the one it sizes. It follows the [APG window splitter pattern](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/), vertical and variable.
 
 ```html
-<aside class="pane" id="structure" aria-labelledby="structure-title">…</aside>
-<insufferable-splitter aria-controls="structure"></insufferable-splitter>
-<main class="pane">…</main>
+<insufferable-shell>
+  <aside class="pane" id="structure" aria-labelledby="structure-title">…</aside>
+  <insufferable-splitter aria-controls="structure"></insufferable-splitter>
+  <main class="pane">…</main>
+</insufferable-shell>
 ```
 
 - **It writes:** `role="separator"`, `aria-orientation="vertical"`, `aria-valuemin="0"`, `aria-valuemax="100"`, `aria-valuenow`, `tabindex="0"`, and `aria-labelledby` naming its pane's heading, so it takes the pane's name; `hidden` while its pane is hidden or a popover; the pane's `inline-size`, from its value.
@@ -35,7 +37,7 @@ The line between two panes that changes their sizes: `<insufferable-splitter>` b
   ```
 
   They stand at the pane's edge that stays still, and go when the pane lies over the others: `.pane[popover] > .width { display: none; }`.
-- **What must be there first.** The stylesheet, or the splitter reads a width of nothing and keeps it. Its pane, which it finds when it connects and watches from then on: a page that draws the pane again draws the splitter with it. The pane's smallest and largest widths are lengths, not percentages, and its `flex-shrink` stays 0, or the value and the width part.
+- **What must be there first.** The stylesheet, or the splitter reads a width of nothing and keeps it. Its pane, which it finds when it connects and watches from then on: a page that draws the pane again draws the splitter with it. The [shell](./shell.md), which gives the side pane its two widths and the row its gap; anywhere else the app writes them, a `min-inline-size` and a `max-inline-size` on the pane and a gap of `--ins-shell-gap`, and until the pane has two widths to move between, the splitter leaves it as it is and answers no key and no drag. The two widths are lengths, not percentages, and its `flex-shrink` stays 0, or the value and the width part.
 - **The look:** the splitter takes over the desk's gap, its negative margins giving the gap back, so panes sit as far apart with a splitter as without. The whole gap, top to bottom, answers the pointer, whatever the pane's width. Its grip is a short line, centred in the gap by auto margins and not by a shift from the inline start edge, which in right to left sat it off the line by its own width: in the strong line's grey, longer and darker under the pointer, longer and in the accent while held or focused. In forced colours it is a border, since no ground is painted there.
 
 Not built: a horizontal splitter, a fixed one (the APG's two-position kind), F6 between panes.

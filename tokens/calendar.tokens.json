@@ -125,6 +125,12 @@
               "$value": "{ins.color.accentStrong}"
             }
           },
+          "active": {
+            "$description": "The chosen day sinks deeper while it is pressed, as a pressed toggle does, and keeps the accent also under a finger, which presses and never hovers.",
+            "backgroundColor": {
+              "$value": "{ins.color.accentDeep}"
+            }
+          },
           "today": {
             "$description": "The chosen day that is also today keeps its ring and gains a second, inside the fill, in the colour of the text on it, so that both marks read; the fill is not made smaller to leave room, which would shrink it below its neighbours. Its thickness is this.",
             "borderWidth": {

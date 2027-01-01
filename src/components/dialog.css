@@ -36,6 +36,20 @@ dialog {
       margin: 0;
       overflow-wrap: anywhere;
     }
+
+    /* A title and the button that closes: the title keeps a line that holds a word, and where the button would leave it less,
+       the button goes under it, at the end. A header that holds more is the app's to lay out. */
+    &:has(> :is(h1, h2, h3, h4):first-child + button:last-child) {
+      flex-wrap: wrap;
+
+      & > :first-child {
+        flex: 1 1 5em;
+      }
+
+      & > button {
+        margin-inline-start: auto;
+      }
+    }
   }
 
   & > footer,
@@ -51,7 +65,9 @@ dialog {
    * actions must not go with it: they stick to the two edges. A sticky box keeps inside the
    * padding, so each one takes the padding into its own box, pulled out by a negative margin
    * and an equal offset, and covers what scrolls behind it, a field's focus ring at the sides too. The ground is the dialog's own. A
-   * field the keyboard reaches is scrolled clear of the two, by twice the padding, which is the room the title row or the action row takes.
+   * field the keyboard reaches is scrolled clear of the two, focus ring included, by the room a title of two lines takes, or a
+   * row of actions, and a field more, since Firefox leaves where it is a field that is partly out of that room. No style can
+   * ask how tall the two are, so a longer title still covers a field.
    */
   & > header,
   & > footer,
@@ -76,7 +92,7 @@ dialog {
     padding-block-end: t(insufferable.ins.dialog.padding);
   }
 
-  scroll-padding-block: calc(2 * t(insufferable.ins.dialog.padding));
+  scroll-padding-block: calc(4 * t(insufferable.ins.dialog.padding) + t(insufferable.ins.dialog.gap)) calc(3 * t(insufferable.ins.dialog.padding) + t(insufferable.ins.dialog.gap));
 }
 
 dialog.small {
@@ -109,8 +125,9 @@ dialog > form {
 }
 
 /* In a window this low, a phone on its side or a page at 400%, a title of two lines and the actions would leave no room
-   between them: they scroll with the rest. A media query reads no token; 30rem is 480 px. */
-@media (max-height: 30rem) {
+   between them: they scroll with the rest. So they do in one this narrow, a phone whose text is twice as large, where the
+   title takes many lines. A media query reads no token; 30rem is 480 px and 15rem 240, at the browser's own text size. */
+@media (max-height: 30rem), (max-width: 15rem) {
   dialog > header,
   dialog > footer,
   dialog > form > footer {
@@ -119,6 +136,24 @@ dialog > form {
 
   dialog {
     scroll-padding-block: t(insufferable.ins.dialog.padding);
+  }
+}
+
+/* On a phone a title takes more than its two lines, so it scrolls and only the actions stay. */
+@media (max-width: 30rem) {
+  dialog > header {
+    position: static;
+  }
+
+  dialog {
+    scroll-padding-block-start: t(insufferable.ins.dialog.padding);
+  }
+}
+
+/* There the browser's margin, in em, would take a quarter of the window from the words. */
+@media (max-width: 15rem) {
+  dialog {
+    max-inline-size: 100%;
   }
 }
 

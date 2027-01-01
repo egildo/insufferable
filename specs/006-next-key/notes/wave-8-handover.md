@@ -124,7 +124,9 @@ Nothing.
 
 ## For the release
 
-What an app built on 0.5.5 must do or look at, gathered by one agent from the unreleased part of the changelog and not tried again line by line. It could stand at the head of that part, under *On upgrading*. The changelog is the whole; this is the short of it.
+**Superseded.** Phase 4 tried each line below on both kits. Six were wrong or too wide, and two changes were missing. The list to use is [*On upgrading*](../../../CHANGELOG.md#on-upgrading), at the head of the changelog. This one stays as it was written.
+
+What an app built on 0.5.5 must do or look at, gathered by one agent from the unreleased part of the changelog and not tried again line by line.
 
 - **The build may stop:** a colour of the app's that breaks a pair, or is see-through; a token file that names `ins.divider.adjoined`; with `out`, an icon not drawn on `0 0 24 24`.
 - **Code that calls the kit:** `ComboboxState.hasText` and `ComboboxAction.clear` are gone, and Enter with no option reached has a new answer; `treeAction` answers Space; with `filter="none"`, set `empty`.

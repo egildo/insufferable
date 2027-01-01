@@ -47,10 +47,7 @@ export class InsSplitter extends HTMLElement {
     this.#observer.observe(this, { attributes: true, attributeFilter: ['aria-valuenow', 'aria-controls'] });
     const pane = this.#pane;
     if (pane) this.#observer.observe(pane, { attributes: true, attributeFilter: ['hidden', 'popover', 'aria-labelledby'] });
-    // A splitter the app gave no value starts from the pane's own width, its stylesheet's even while it is hidden.
-    if (!this.hasAttribute('aria-valuenow') && pane) {
-      this.value = this.#valueOf(Number.parseFloat(getComputedStyle(pane).inlineSize) || 0);
-    }
+    this.#ready();
     this.#sync();
   }
 
@@ -87,6 +84,19 @@ export class InsSplitter extends HTMLElement {
     return { min, max };
   }
 
+  /**
+   * Whether the pane has two widths to move between. A splitter the app gave no value starts from the pane's own width, its
+   * stylesheet's even while it is hidden, as soon as it has.
+   */
+  #ready() {
+    const pane = this.#pane;
+    if (!pane) return false;
+    const { min, max } = this.#range(pane);
+    if (max <= min) return false;
+    if (!this.hasAttribute('aria-valuenow')) this.value = this.#valueOf(Number.parseFloat(getComputedStyle(pane).inlineSize) || 0);
+    return true;
+  }
+
   #valueOf(width: number) {
     const pane = this.#pane;
     if (!pane) return 0;
@@ -119,7 +129,8 @@ export class InsSplitter extends HTMLElement {
       return;
     }
     const { min, max } = this.#range(pane);
-    pane.style.inlineSize = `${min + (this.value / 100) * (max - min)}px`;
+    // With no two widths to move between, as outside the shell, the pane keeps the one it has, and so it does with no value.
+    if (max > min && this.hasAttribute('aria-valuenow')) pane.style.inlineSize = `${min + (this.value / 100) * (max - min)}px`;
   }
 
   /** Moves the value, says so as an input does, and sizes the pane. */
@@ -131,7 +142,7 @@ export class InsSplitter extends HTMLElement {
   }
 
   #onKeydown = (event: KeyboardEvent) => {
-    if (notOurs(event)) return;
+    if (notOurs(event) || !this.#ready()) return;
     const value = this.value;
     const next = splitterValue(event.key, value, this.#paneOnLeft, this.#restore);
     if (next === null) return;
@@ -142,7 +153,7 @@ export class InsSplitter extends HTMLElement {
 
   #onPointerdown = (event: PointerEvent) => {
     const pane = this.#pane;
-    if (!pane || event.button !== 0) return;
+    if (!pane || event.button !== 0 || !this.#ready()) return;
     this.setPointerCapture(event.pointerId);
     this.#drag = { from: this.value, x: event.clientX, width: pane.getBoundingClientRect().width, onLeft: this.#paneOnLeft };
   };

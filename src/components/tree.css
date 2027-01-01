@@ -48,6 +48,11 @@ insufferable-tree li[role=treeitem] {
     @apply --ins-tree-row;
   }
 
+  /* On paper too the ground is kept: with the focus in the tree its words are light. */
+  &[aria-selected=true] > span {
+    print-color-adjust: exact;
+  }
+
   /* The bar of a selected row, at its start: a border of its own, so that it is kept where a ground is not. */
   &[aria-selected=true] > span::after {
     content: '';
@@ -79,7 +84,8 @@ insufferable-tree li[role=treeitem] {
     rotate: 90deg;
   }
 
-  &:dir(rtl) > span::before {
+  /* Not the open one's, which points down either way: mirrored first and then turned, it would point up. */
+  &:not([aria-expanded=true]):dir(rtl) > span::before {
     scale: -1 1;
   }
 

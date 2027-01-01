@@ -45,7 +45,7 @@ export function contrast(a: string, b: string): number {
 }
 
 /**
- * The pairs of roles the elements actually use, with the ratio each owes: 4.5 for text and for a status mark that
+ * The pairs of roles the build measures, with the ratio each owes: 4.5 for text and for a status mark that
  * is read as text, 3 for the edge of a control and for a mark that carries meaning, a callout's bar or the focus
  * ring (WCAG 1.4.11). Disabled text and the quieter text on the desk, on the sunk ground and on the pasteboard are
  * not here: the first is exempt, and the second is not used there.

@@ -50,7 +50,16 @@ dialog.drawer {
     padding-block-end: t(insufferable.ins.drawer.padding);
   }
 
-  scroll-padding-block: calc(2 * t(insufferable.ins.drawer.padding));
+  scroll-padding-block: calc(4 * t(insufferable.ins.drawer.padding) + t(insufferable.ins.drawer.gap)) calc(3 * t(insufferable.ins.drawer.padding) + t(insufferable.ins.drawer.gap));
+
+  /* Where dialog.css lets the header, or both, scroll with the rest, nothing covers a field from there. */
+  @media (max-width: 30rem) {
+    scroll-padding-block-start: t(insufferable.ins.drawer.padding);
+  }
+
+  @media (max-height: 30rem), (max-width: 15rem) {
+    scroll-padding-block: t(insufferable.ins.drawer.padding);
+  }
 
   &[open] {
     display: grid;

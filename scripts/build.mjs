@@ -9,10 +9,10 @@
  *   node scripts/build.mjs
  */
 
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { basename, dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import postcssMixins from '@csstools/postcss-mixins';
 import { load, Resolver } from '@toghen/lib';
@@ -107,6 +107,17 @@ function iconFont(system, names, dirs, family) {
 }
 
 /**
+ * What the libraries say of a wrong value names its token and not its file, which is the one a person has to open: adds
+ * the app's files that write each token named, and throws the error on.
+ */
+function blame(error, { document, origins }) {
+  const paths = [...error.message.matchAll(new RegExp(`"${document.name}\\.([^"]+)"`, 'g'))].map(([, path]) => path);
+  const files = [...new Set(paths.flatMap((path) => origins.get(path) ?? []))].filter((file) => !realpathSync(file).startsWith(realpathSync(at('tokens')) + sep));
+  if (files.length) error.message += ` The token is written in ${files.join(', ')}.`;
+  throw error;
+}
+
+/**
  * The resolved tokens of a resolver document, the system's own by default, the name the document gives itself, and
  * what its `dev.insufferable` extension chooses: the prefix of the elements, and the icons to ship, by name, which
  * are Tabler's or SVGs in `icons/` beside the resolver. `load` is `@toghen/lib`'s own result, whose `origins` say
@@ -122,7 +133,13 @@ export async function loadSystem(resolver = at('tokens/insufferable.resolver.jso
   if (names !== undefined && !(Array.isArray(names) && names.length && names.every((name) => typeof name === 'string' && validIconName(name)))) {
     throw new Error('"icons" in the resolver\'s dev.insufferable extension is a list of icon names: lower case letters, digits and single hyphens between them.');
   }
-  return { system: new Resolver(document).resolveContextsToDesignSystem(), name: document.name, prefix, icons: names && [...new Set([...names, ...MARKS])], dir: dirname(resolve(resolver)), load: loaded };
+  let system;
+  try {
+    system = new Resolver(document).resolveContextsToDesignSystem();
+  } catch (error) {
+    blame(error, loaded);
+  }
+  return { system, name: document.name, prefix, icons: names && [...new Set([...names, ...MARKS])], dir: dirname(resolve(resolver)), load: loaded };
 }
 
 /**
@@ -153,7 +170,7 @@ function inlineImports(entry) {
  * `home` is the folder that holds the app's `icons/`: the config's, or the resolver's own when none is given.
  */
 export async function buildCss(resolver, home) {
-  const { system, name, prefix, icons: names, dir } = await loadSystem(resolver);
+  const { system, name, prefix, icons: names, dir, load: loaded } = await loadSystem(resolver);
   if (name !== 'insufferable') throw new Error(`The resolver is named "${name}": an app's resolver keeps the name "insufferable", which the stylesheet refers to its tokens by.`);
   const family = iconFamily(system, prefix);
   const icon = iconFont(system, names, names ? [join(home ?? dir, 'icons')] : [], family);
@@ -166,7 +183,7 @@ export async function buildCss(resolver, home) {
     toghenPostcss({ system, onUnresolved: 'throw', references: 'var', typography: 'font', rootSelector: ':root, :host' }),
     postcssMixins(),
     { postcssPlugin: 'strip-comments', Once: (root) => root.walkComments((comment) => comment.remove()) },
-  ]).process(input, { from: at('src/index.css') });
+  ]).process(input, { from: at('src/index.css') }).then((result) => result, (error) => blame(error, loaded));
   // An `@apply` of a mixin that does not exist is left in place without a word: fail on it instead.
   const left = css.match(/@(apply|toghen)\b[^;]*;/);
   if (left) throw new Error(`The stylesheet still holds ${left[0]}`);

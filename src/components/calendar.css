@@ -56,6 +56,8 @@ insufferable-calendar {
     font-variant-numeric: tabular-nums;
     cursor: default;
     position: relative;
+    /* No wider than its cell: with large text on a narrow screen it would lie over the next day and take its press. */
+    max-inline-size: 100%;
     @apply --ins-calendar-day;
 
     /* The rows touch, so the focus ring on a day's edge lies over its neighbours' edges: the day in focus is drawn
@@ -69,6 +71,11 @@ insufferable-calendar {
        colours are forced and the fill is not drawn. The focus ring has no clear stroke at rest, which would box every day there. */
     &:is([aria-current=date], [aria-selected=true] > *) {
       border-style: solid;
+    }
+
+    /* Its number is light, so its ground is kept on paper too. */
+    &:is([aria-selected=true] > *) {
+      print-color-adjust: exact;
     }
 
     /* Today's ring is the border, which a chosen day's fill would cover to its edge. The chosen

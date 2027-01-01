@@ -13,7 +13,7 @@ Pages of a list: `<nav aria-label="Pagination">` holding a `<ul class="paginatio
 </nav>
 ```
 
-- **A link or a button** per page: a link where each page is an address, a button where the app swaps the page itself. Both are drawn alike (`ins.paginationItem`), square at `size.control` (34 px), a wash under the pointer. The numbers are tabular figures of the sans, so every digit has the same width and the row does not move as the current page changes. The row wraps at the page's edge, so a three-digit page keeps its room: checked at 320 px.
+- **A link or a button** per page: a link where each page is an address, a button where the app swaps the page itself. Both are drawn alike (`ins.pagination.item`), square at `size.control` (34 px), a wash under the pointer. The numbers are tabular figures of the sans, so every digit has the same width and the row does not move as the current page changes. The row wraps at the page's edge, so a three-digit page keeps its room: checked at 320 px.
 - **The current page** has `aria-current="page"` and takes the accent, with the text on it 7.9:1 in light and 8.4:1 in dark, and keeps it under the pointer. In forced colours it is underlined. It is the app that says which page is current: the element keeps no state, and which pages to show, ellipsis included, is the app's.
 - **A page out of reach** is `aria-disabled="true"` and goes grey, which stops nothing by itself. A link loses its `href` too, and takes `role="link"` so that it keeps its name: with an `href` it is still followed. A button keeps `aria-disabled` and the app ignores its press: `disabled` on the button just pressed would drop the focus.
 - **The address of a page keeps the rest of the question:** in the results for quince, `?q=quince&p=2`.

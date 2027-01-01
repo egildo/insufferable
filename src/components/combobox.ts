@@ -79,11 +79,13 @@ export class InsCombobox extends HTMLElement {
   #drawn = '';
   /**
    * The list takes its height as it is placed, after it opens, and another as the page scrolls or the window changes: the
-   * option reached stays in view. WebKit puts the list back to its start a frame after placing it, hence the second time.
+   * option reached stays in view. WebKit puts the list back to its start a frame after placing it, hence the second time,
+   * and again when a font lands, though no size changes, hence the third.
    */
   #sized = new ResizeObserver(() => {
     this.#reveal();
     requestAnimationFrame(() => this.#reveal());
+    document.fonts.ready.then(() => this.#reveal());
   });
   /** True when the app has taken away the option a key had reached: the next Enter does nothing but close. */
   #gone = false;

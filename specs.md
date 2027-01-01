@@ -36,7 +36,7 @@ Every element follows it.
 - **Out: commands,** through the [Invoker Commands API](https://developer.mozilla.org/en-US/docs/Web/API/Invoker_Commands_API). A control names its target with `commandfor` and its intent with `command`. An insufferable command starts with `--`, as the platform requires of a custom command.
 - **The default.** The element listens for `command` on itself. If the event is not cancelled, it applies its default: a tabs element sets `aria-selected` on the tab chosen. A page with no state management works.
 - **Controlled.** An app that owns the state cancels the event and writes the attributes itself.
-- **The one exception: a value.** A command carries only its name and its source, so it cannot say how much. The splitter, whose state is a number, speaks as the platform's own range control does: `input` while its value moves, `change` once it settles, the value in `.value`. An app that owns the value writes `aria-valuenow`, and the element follows.
+- **The one exception: a value.** A command carries only its name and its source, so it cannot say how much. The splitter, whose state is a number, and the combobox, whose state is text, speak as the platform's own range and text inputs do: `input` while the value moves, `change` once it settles, the value in `.value`. An app that owns the splitter's value writes `aria-valuenow`, and the element follows.
 
 The `command` event does not bubble, but it passes through the capture phase. One listener at the root of the app's tree, the document or the shadow root the app lives in, hears every command before the element does:
 
@@ -292,7 +292,7 @@ The config holds the app's choices and nothing of the system's: no path inside t
 
 **The generated resolver.** From the config the build composes a plain W3C Resolver document and writes it as `insufferable.resolver.json` beside the stylesheet, its description saying that the build wrote it. The composing is ours because the standard leaves it to us. An overlay may borrow a base's named sets and modifiers, but it cannot add a source inside a borrowed modifier's context, so an app that changes one role in one scheme would have to redeclare the whole theme modifier: the paths into `node_modules`, both contexts, Toghen's `lightDark`. The standard's `$extends` is not yet read by `@toghen/lib`. An extension of Toghen's own would leave the standard, and composing in memory would leave the FigCraft sync and the other Toghen tools nothing to read. A document on disk is read by all of them as it stands. When `$extends` lands the document may shrink, and the config stays as it is.
 
-**The order.** The document's resolution order is the system's base set, a set of the app's called `app`, then the theme modifier. The `app` set lists the generated theme's palette and fonts, the app's token files, and the icon font's name, so the app's values win. A later source in the base set would win as well, but `@toghen/lib` reports each such pair as a collision; a set of its own is Toghen's overlay pattern and reports nothing. A modifier's context has no such split, so each context lists in order the system's theme file, the generated theme's and the app's partial files, named by `light` and `dark`. A partial file names only the roles it changes, so an app need not restate the rest. An app may change anything a role names: the radii, the ladder, the fonts, the palette.
+**The order.** The document's resolution order is the system's base set, a set of the app's called `app`, then the theme modifier. The `app` set lists the generated theme's palette and fonts, the app's token files, and the icon font's name, so the app's values win over the base set. A colour role is not among them: the theme modifier comes after, so a role is changed in `light` or `dark`, and one in a token file changes nothing. A later source in the base set would win as well, but `@toghen/lib` reports each such pair as a collision; a set of its own is Toghen's overlay pattern and reports nothing. A modifier's context has no such split, so each context lists in order the system's theme file, the generated theme's and the app's partial files, named by `light` and `dark`. A partial file names only the roles it changes, so an app need not restate the rest. An app may change anything a role names: the radii, the ladder, the fonts, the palette.
 
 The document keeps the name `insufferable`. The stylesheet refers to every token, and its two directives, by that name, and the build stops with a message when a resolver has another. The component files for FigCraft refer to tokens by the same names, so an app overrides tokens and does not rename them.
 
@@ -318,7 +318,7 @@ The brand is a hue, and optionally a colour pinned to the `600` step, as the sys
 
 The palette is gosfuig's: the system's own families with the neutral changed and a `brand` family in place of the blue. The roles are not a second table. They are the system's own theme files with every reference to the blue pointed at the brand, so a change to the system's roles reaches every generated theme. Four roles are written values tied to the neutral, and are computed from it in OKLCH: the paper, the raised surface and the text on the ink in light, and the desk in dark.
 
-**The gate.** The generator measures every pair of roles the elements use, in both themes: text on surface, raised and fill; the edge of a control, 3:1; the accent on surface, fill and its tint; the text on the accent; the quieter text on that tint; the ink, and the text on it, under the pointer too; danger, ok and warn. The pairs and the ratios they owe are in `src/color.ts`. A brand role that falls short moves along the ramp, darker in light and lighter in dark, a step at a time, and the generator says how far; a theme that cannot hold is refused, with every pair named, nothing is written, and the build stops. A pale brand's tint is too light in dark for the quieter words on it, and goes one step darker. The stock system passes unmoved. The build then measures the same pairs once more on the colours the app ends with, after its own files, or on a resolver of its own, in light and in dark. There it moves nothing, since a colour the app wrote is the app's word: a pair that falls short stops the build before the stylesheet, with the context, both roles, the files that set them, the ratio and what is owed.
+**The gate.** The generator measures the pairs of roles listed in `src/color.ts`, in both themes: text on surface, raised and fill; the edge of a control, 3:1; the accent on surface, fill and its tint; the text on the accent; the quieter text on that tint; the ink, and the text on it, under the pointer too; danger, ok and warn. The list also holds the ratio each owes, and an element's document names the pairs it does not hold. A brand role that falls short moves along the ramp, darker in light and lighter in dark, a step at a time, and the generator says how far; a theme that cannot hold is refused, with every pair named, nothing is written, and the build stops. A pale brand's tint is too light in dark for the quieter words on it, and goes one step darker. The stock system passes unmoved. The build then measures the same pairs once more on the colours the app ends with, after its own files, or on a resolver of its own, in light and in dark. There it moves nothing, since a colour the app wrote is the app's word: a pair that falls short stops the build before the stylesheet, with the context, both roles, the files that set them, the ratio and what is owed.
 
 ### Typography
 
@@ -357,7 +357,7 @@ The base layer sets, by element name:
 
 - **The page** in the body style, the text colour and the surface (`ins.page`), in either colour scheme.
 - **Every heading** with 24px above it and 8px below, in the body style in bold (`ins.heading`); `h1`, `h2` and `h3` then take the display, title and heading styles (`ins.heading.h1` to `h3`).
-- **Small print and a caption** in the small style (`ins.small`), and **code, `samp` and `pre`** in the monospace (`ins.code`); a long line in a `pre` folds, and on paper a `mark` keeps its ground. A key, `kbd`, is not code: it is a keycap, drawn by its own stylesheet, [`src/components/kbd.css`](./src/components/kbd.css), and told in [its document](./src/components/kbd.md).
+- **Small print and a caption** in the small style (`ins.small`), and **code, `samp` and `pre`** in the monospace (`ins.code`); a long line in a `pre` folds, and on paper a `mark` keeps its ground, as does every control whose state only a ground tells: a solid button, a pressed toggle, what is chosen in light words, a switch, a slider, a meter and a progress bar. A key, `kbd`, is not code: it is a keycap, drawn by its own stylesheet, [`src/components/kbd.css`](./src/components/kbd.css), and told in [its document](./src/components/kbd.md).
 
 Everything else inherits, and keeps the browser's own margins: paragraphs, lists, quotes. The base sets no line length; that is the page's. The type page in `dev/` shows the styles, both families across their axes, and an article that uses them all.
 
@@ -429,7 +429,7 @@ The native `<dialog>`, with a header, a body and a footer. Its document is [`src
 
 ### Count
 
-A number after a name: `<data value="26">26</data>` inside a `button`, a tab, a `summary`, a `label`, a `legend` or a heading in a `header`. Its document is [`src/components/count.md`](./src/components/count.md).
+A number after a name: `<data value="26">26</data>` inside a `button`, a tab, a `summary`, a `label`, a `legend`, a heading in a `header` or a tree row's name. Its document is [`src/components/count.md`](./src/components/count.md).
 
 ### Tag
 
@@ -449,7 +449,7 @@ An inspector: `<fieldset class="properties">` holding a `<legend>` and `div.prop
 
 ### Status
 
-A status: `<small class="status ok">Synced</small>`, with `ok`, `warn`, `danger` or `off`. Its document is [`src/components/status.md`](./src/components/status.md).
+A status: `<small class="status ok">Synced</small>`, with `ok`, `warn`, `danger`, `off` or `new`. Its document is [`src/components/status.md`](./src/components/status.md).
 
 ### Kbd
 

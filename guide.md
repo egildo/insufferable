@@ -21,9 +21,9 @@ Link the stylesheet and import the scripts of the elements the page uses.
 
 Most of the system is native markup with a class: `<button class="solid">`, `<div role="note" class="danger">`, `<fieldset class="segmented">`. A custom element, such as `<insufferable-tabs>`, is only there where script is needed, and wraps native markup that works without it. An element takes attributes in and sends commands out, and it never keeps your state: see the element contract in specs.md.
 
-Some are markup alone, with no script. `<small class="tag">String</small>` is a kind beside a name. `<small class="status ok"></small> Synced` is a status mark, `ok`, `warn`, `danger`, `off` or `new`, and its word; inside the mark the word is read and not shown. `<data value="3">3</data>` after the name of a button, a tab, a summary, a label, a legend or a pane's heading is a count. `<kbd>Esc</kbd>` is a key, and `<kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd>` a chord. `<hr>` is a break. A row of buttons with one tab stop is `<insufferable-toolbar>`, with its script, `components/toolbar.js`: a button in it with `aria-pressed` toggles, and one with `aria-expanded` and `aria-controls` shows and hides what it names.
+Some are markup alone, with no script. `<small class="tag">String</small>` is a kind beside a name. `<small class="status ok"></small> Synced` is a status mark, `ok`, `warn`, `danger`, `off` or `new`, and its word; inside the mark the word is read and not shown. `<data value="3">3</data>` after the name of a button, a tab, a summary, a label, a legend, a heading in a `<header>` or a tree row's name is a count. `<kbd>Esc</kbd>` is a key, and `<kbd><kbd>Ctrl</kbd>+<kbd>P</kbd></kbd>` a chord. `<hr>` is a break. A row of buttons with one tab stop is `<insufferable-toolbar>`, with its script, `components/toolbar.js`: a button in it with `aria-pressed` toggles, and one with `aria-expanded` and `aria-controls` shows and hides what it names.
 
-The page follows the system's colour scheme, light or dark, with no script. To choose the scheme in your app, set `color-scheme` on the page or on any container: `html { color-scheme: dark; }`, or `light`, or `light dark` for the system's. Every role follows it, a subtree included, so `<aside style="color-scheme: dark">` is a dark panel on a light page. A switch is your state: it sets that one property, however you keep the choice.
+The page follows the system's colour scheme, light or dark, with no script. To choose the scheme in your app, set `color-scheme` on the page or on any container: `html { color-scheme: dark; }`, or `light`, or `light dark` for the system's. Every role follows it, a subtree included, but a container that only sets the scheme keeps the page's ground and words around it. A dark panel on a light page paints its own: `<aside style="color-scheme: dark; background: var(--ins-color-surface); color: var(--ins-color-text-1)">`. A switch is your state: it sets that one property, however you keep the choice.
 
 **An app in a shadow root.** An app that hosts someone else's document may live whole in one shadow root, to keep its chrome and the document apart, and the kit goes with it. Adopt the stylesheet in the root, once, and link `fonts.css` in the document, since no browser draws with a face that is declared in a shadow root:
 
@@ -117,6 +117,7 @@ icons.js, icons.d.ts          your icons, or ours when you name none
 - **An unknown key:** the key, and the keys it accepts.
 - **A token file that is not there:** its path, as read from the config's folder.
 - **A token under `ins` that the system does not define,** as `ins.radius.3`: the path and the file, and the rule that a path under `ins` must exist in the system and that your own tokens take your own group.
+- **A value that cannot be read, or that points at no token:** the token, and your files that write it.
 - **A prefix or an icon name that cannot be one:** the value and the rule.
 - **An icon that is neither Tabler's nor a file of yours:** its name.
 - **A drawing of yours off the 24px grid:** the icon and its file.
@@ -134,7 +135,7 @@ icons.js, icons.d.ts          your icons, or ours when you name none
 { "resolver": "my.resolver.json" }
 ```
 
-The build then reads your W3C Resolver document as it is, composes nothing and generates no theme. The document keeps the name `insufferable`, since the stylesheet refers to every token by it, and it carries the prefix and the icons in its own extension, `"$extensions": { "dev.insufferable": { "prefix": "quince", "icons": ["search"] } }`. You then keep what the config kept for you: the paths into our package, the theme modifier, and the icon font's name, `ins.font.family.icon` set to `<prefix>-icons`, which the build checks. The checks on token paths and on contrast hold here too. Most apps never need this.
+The build then reads your W3C Resolver document as it is, composes nothing and generates no theme. The document keeps the name `insufferable`, since the stylesheet refers to every token by it, and it carries the prefix and the icons in its own extension, `"$extensions": { "dev.insufferable": { "prefix": "quince", "icons": ["search"] } }`. You then keep what the config kept for you: the paths into our package, the theme modifier, and the icon font's name, `ins.font.family.icon` set to `<prefix>-icons`, which the build checks. The checks on token paths and on contrast hold here too. A theme the config made does not come along as it is, since only the generator may add a step to the palette: copy the files of `theme/` to ones of your own, put the palette under a group of yours, and name its steps by that group, `{quince.brand.600}` for `{palette.brand.600}`. Most apps never need this.
 
 ## What you may change
 
@@ -145,7 +146,7 @@ The build then reads your W3C Resolver document as it is, composes nothing and g
 - **The icons themselves,** by name, Tabler's or your own SVGs.
 - **The prefix of the elements,** and with it the name of the icon font.
 - **Tokens of your own,** in a group of your own.
-- **The density,** by two custom properties on your root or your shadow root's host: `--ins-size-control: var(--ins-quanta-lu-29)` and `--ins-font-size-md: var(--ins-quanta-fi-13)` give controls 29px high and text at 13px. The page's text style is written on `body` and the host, not on the root, so the rem stays the reader's and nothing else shrinks with the text. The default stays 34px and 16px.
+- **The density,** by two custom properties on your root or your shadow root's host: `--ins-size-control: var(--ins-quanta-lu-29)` and `--ins-font-size-md: var(--ins-quanta-fi-13)` give a button 29px of height, a field half a pixel more, and text at 13px. The page's text style is written on `body` and the host, not on the root, so the rem stays the reader's and nothing else shrinks with the text. The default stays 34px and 16px.
 - **The ink,** `ink`, `inkStrong` and `onInk`: the ground of the main action, the solid button, and the text on it. The accent is for what is selected, focused, pressed and linked, so a brand colours the selection, not the main action.
 
 What you should keep: a role with its companions (the accent with its strong, deep and tint, and the text on it), since they are named apart so that each pair can be measured, and the names of tokens, for the FigCraft files.

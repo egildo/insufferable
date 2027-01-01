@@ -4,8 +4,8 @@
  * sits on a raised surface, under the button that opens it: anchor positioning
  * takes that button as its anchor, and flips the menu above when there is no
  * room below, and to the other side of the button when there is none toward the end of the line, and stands
- * across the button when neither side is wide enough. It is as wide as its longest item, and no wider or taller than the window: past that its
- * items wrap, and it scrolls. Without anchor positioning it opens in the window's top corner. A key says its own width, or WebKit counts it short. An `hr` between items is the divider's line, with less room. The
+ * across the button when neither side is wide enough. It is as wide as its longest item, no wider than the window and no taller than the roomier side of its button: past that its
+ * items wrap, and it scrolls. In the lowest windows it lies over that button. Without anchor positioning it opens in the window's top corner. A key says its own width, or WebKit counts it short. An `hr` between items is the divider's line, with less room. The
  * browser centres an `hr` by auto margins along the line, which in the menu's
  * grid shrink it to nothing: they are cleared, so the line runs across.
  */
@@ -31,6 +31,25 @@ insufferable-menu:popover-open {
     position-area: block-end span-inline-end;
     position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, block-end, block-start;
     margin-inline: 0;
+    /* No taller than the roomier side of its button, by the sum combobox.css explains: in a scrolled page Chromium and Safari
+       would let it past the window's edge. But never so low that it shows no more than a line or two. One that a script opens
+       has no button to measure. */
+    max-block-size: max(8rem, min(100dvh, max(100%, 100dvh - 100% - anchor-size(block, 0px))) - 2 * t(insufferable.ins.menu.marginBlock));
+  }
+
+  /* In a window as low as a page at 400%, where neither side may have that room, it lies over its button in the middle of
+     the window. Chromium reads five fallbacks and no more, so this one takes the place of those that turn along the line. */
+  @media (max-height: 20rem) {
+    insufferable-menu {
+      position-try-fallbacks: flip-block, block-end, block-start, --ins-menu-window;
+    }
+  }
+
+  @position-try --ins-menu-window {
+    position-area: none;
+    inset: 0;
+    margin: auto;
+    max-block-size: calc(100dvh - 2 * t(insufferable.ins.menu.marginBlock));
   }
 }
 

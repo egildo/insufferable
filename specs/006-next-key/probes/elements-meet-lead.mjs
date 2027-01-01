@@ -268,6 +268,16 @@ await probe('where two elements meet', async ({ page, base, engine, blank, see, 
     }
     expect('list: in a dialog at 320x256 the last option is in the window, seven times of seven', lost, 0)
     see('  boxes', await boxes())
+    // The fonts land while the list is open, and its size does not change: WebKit put it back to its start.
+    let land; const landed = new Promise((resolve) => { land = resolve })
+    await page.route('**/*.woff2', async (route) => { await landed; await route.continue().catch(() => {}) })
+    const drawn = blank(`${script('combobox')}<div id="late" style="block-size:60px"></div>${combobox(14)}`)
+    await page.waitForFunction(() => document.querySelector('#late ~ insufferable-combobox [role=combobox]'))
+    await page.focus('#v'); await page.keyboard.press('ArrowUp'); await page.waitForTimeout(300)
+    const waiting = await page.evaluate(() => document.fonts.status)
+    land(); await drawn; await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(200)
+    expect('list: the last option is still in the window when a font lands', [waiting, inside(await boxes())], ['loading', true])
+    await page.unroute('**/*.woff2')
     // The page scrolls under an open list: the list gets shorter and the option stays in it. And nothing holds the page.
     await page.setViewportSize({ width: 1000, height: 700 })
     await blank(`${script('combobox')}<div style="block-size:900px"></div>${combobox(14)}<div style="block-size:1900px"></div>`)

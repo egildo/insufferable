@@ -41,7 +41,9 @@ box.addEventListener('scroll', () => {
   last = box.scrollTop;
   box.style.overflowAnchor = atEnd ? 'none' : ''; // whoever has gone up keeps their line
 });
-new ResizeObserver(follow).observe(box); // a box that was closed cannot scroll: it catches up as it opens
+const size = new ResizeObserver(follow);
+size.observe(box); // a box that was closed cannot scroll: it catches up as it opens
+size.observe(box.querySelector('.log')); // and lines grow by themselves, as the web font arrives
 // and after each line the app adds: follow()
 ```
 

@@ -5,7 +5,7 @@
  * It sits on a raised surface under the button that opens it: anchor positioning takes that button
  * as its anchor, and flips the panel above when there is no room below, and to the other side of the button when there is none toward the end of the line, and stands
  * across the button when neither side is wide enough. It takes the width of what it holds, never more than the window's, so that it is not squeezed
- * beside its button; taller than the window, it scrolls. Without anchor positioning it opens in the window's top corner. What it holds is laid out in one column,
+ * beside its button; taller than the roomier side of its button, it scrolls, and in the lowest windows it lies over that button. Without anchor positioning it opens in the window's top corner. What it holds is laid out in one column,
  * its children spaced by its gap and keeping no margin of their own. An `<aside>` is left alone:
  * the shell makes its side panes popovers, and draws them itself.
  */
@@ -36,5 +36,24 @@
     position-area: block-end span-inline-end;
     position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, block-end, block-start;
     margin-inline: 0;
+    /* No taller than the roomier side of its button, by the sum combobox.css explains: in a scrolled page Chromium and Safari
+       would let it past the window's edge. But never so low that it shows no more than a line or two. One that a script opens
+       has no button to measure. */
+    max-block-size: max(8rem, min(100dvh, max(100%, 100dvh - 100% - anchor-size(block, 0px))) - 2 * t(insufferable.ins.popover.marginBlock));
+  }
+
+  /* In a window as low as a page at 400%, where neither side may have that room, it lies over its button in the middle of
+     the window. Chromium reads five fallbacks and no more, so this one takes the place of those that turn along the line. */
+  @media (max-height: 20rem) {
+    :is(div, section)[popover] {
+      position-try-fallbacks: flip-block, block-end, block-start, --ins-popover-window;
+    }
+  }
+
+  @position-try --ins-popover-window {
+    position-area: none;
+    inset: 0;
+    margin: auto;
+    max-block-size: calc(100dvh - 2 * t(insufferable.ins.popover.marginBlock));
   }
 }

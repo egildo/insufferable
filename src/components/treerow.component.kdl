@@ -22,13 +22,20 @@ properties {
 
 guard open { is (input)node open }
 guard end { is (input)node end }
+guard focus
+guard selected
+guard on-accent { all { is (input)selection selected; is (input)holder focused; } }
 
-FRAME TreeRow layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width=(literal)360 counterAxisAlignItems=CENTER strokeWeight="{ins.tree.row.outlineWidth}" strokeAlign=INSIDE {
+FRAME TreeRow layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width=(literal)360 minHeight="{ins.tree.row.minBlockSize}" counterAxisAlignItems=CENTER strokeWeight="{ins.tree.row.outlineWidth}" strokeAlign=INSIDE {
     strokes "{ins.tree.row.outlineColor}"
+    when focus { strokes "{ins.tree.row.focus.outlineColor}"; }
+    when focus on-accent { strokes "{ins.tree.row.selected.focused.focus.outlineColor}"; }
     FRAME Chevron layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVertical=HUG width="{ins.font.size.md}" primaryAxisAlignItems=CENTER {
         fills
         TEXT Glyph characters="\u{ea61}" textStyle="{ins.icon.font}" textAutoResize=WIDTH_AND_HEIGHT {
             fills "{ins.tree.chevron.color}"
+            when selected { fills "{ins.tree.row.color}"; }
+            when on-accent { fills "{ins.tree.row.selected.focused.color}"; }
             when open characters="\u{ea5f}"
             when end visible=#false
         }
@@ -39,9 +46,12 @@ FRAME TreeRow layoutMode=HORIZONTAL layoutSizingHorizontal=FIXED layoutSizingVer
     TEXT Name tokens="{ins.tree.row}" characters=(property)Name textAutoResize=HEIGHT layoutSizingHorizontal=FILL
     TEXT Class characters=(property)Class textStyle="{ins.tree.code.font}" textAutoResize=WIDTH_AND_HEIGHT {
         fills "{ins.tree.code.color}"
+        when selected { fills "{ins.tree.code.selected.color}"; }
+        when on-accent { modes holder=focused; }
     }
     TEXT Count characters=(property)Count textStyle="{ins.typography.small}" textAutoResize=WIDTH_AND_HEIGHT {
         fills "{ins.tree.row.color}"
+        when on-accent { fills "{ins.tree.row.selected.focused.color}"; }
         when open visible=#false
         when end visible=#false
     }

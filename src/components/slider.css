@@ -14,6 +14,8 @@ input[type=range] {
   margin: 0;
   background: none;
   outline-style: solid;
+  /* It is all ground, and without it a sheet of paper shows nothing. */
+  print-color-adjust: exact;
   @apply --ins-slider;
 
   &::-webkit-slider-runnable-track {

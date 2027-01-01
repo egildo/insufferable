@@ -1,7 +1,7 @@
 /**
  * The standard of a basic element, held as `specs/003-basic-components/contracts/standard.md` writes it: a page and a
  * document for each, written to one shape. The six guardrails of the contract are one test each, a seventh holds what
- * a reader copies, and each failure is one line that names the element and its file, so the list a run prints is the
+ * a reader copies, an eighth the token names a document gives, and each failure is one line that names the element and its file, so the list a run prints is the
  * work left.
  *
  * As in `test/rules.test.ts`, each guardrail is a function from what it reads, pages, documents, stylesheets, tokens,
@@ -56,6 +56,7 @@ const RULE = {
   variant: 'a variant is a row of the state table',
   sections: 'a page has the seven written sections, in order',
   copied: 'what is copied works: a name points at something, a button with a command has a type, a link that is off has no href',
+  named: 'a token a document names exists',
 };
 
 /** Guardrail 1. */
@@ -348,6 +349,19 @@ const copied = ({ file, text }: Text) => {
   ].map((why) => failure(name, at, RULE.copied, why)));
 };
 
+/** The path of every token and group under a node. */
+const paths = (node: Node, at: string[] = []): string[] => Object.entries(node).flatMap(([key, value]) =>
+  key.startsWith('$') || typeof value !== 'object' ? [] : [[...at, key].join('.'), ...paths(value, [...at, key])]);
+
+/** The stylesheet's layers, and the guide's example of a token that does not exist, are written as tokens are. */
+const NO_TOKENS = ['ins.tokens', 'ins.base', 'ins.components', 'ins.last', 'ins.radius.3'];
+
+/** Guardrail 8: every token or group a document names between backticks is one of the system's. */
+const named = ({ file, text }: Text, known: Set<string>): string[] =>
+  [...text.matchAll(/`[^`\n]*`/g)].flatMap((code) => [...code[0].matchAll(/(?<![\w.])ins(?:\.\w+)+/g)].map(([path]) => path)
+    .filter((path) => !known.has(path) && !NO_TOKENS.includes(path))
+    .map((path) => failure(file.split('/').at(-1)!.split('.')[0], where(file, text, code.index), RULE.named, `no token ${path}`)));
+
 /** Asserts no failure, printing every one: the list is the work left. */
 const none = (failures: string[]) => assert.ok(!failures.length, `${failures.length} failures:\n${failures.join('\n')}`);
 
@@ -492,4 +506,11 @@ test('7. what is copied from a page or a document works', () => {
   const everyPage = names('dev', '.html').map((name) => read(`dev/${name}.html`)!);
   const everyDocument = names('src/components', '.md').map((name) => read(`src/components/${name}.md`)!);
   none([...everyPage, read('examples/app/index.html')!, ...everyDocument, read('README.md')!, read('guide.md')!, read('manual.md')!].flatMap(copied));
+});
+
+test('8. every token a document names exists', () => {
+  const known = new Set(names('tokens', '.tokens.json').flatMap((name) => paths(JSON.parse(readFileSync(`tokens/${name}.tokens.json`, 'utf8')))));
+  const file = 'src/components/probe.md';
+  assert.deepEqual(named({ file, text: 'The accent (`ins.combobox.option`).\n\nThe accent (`ins.comboboxOption`), in `@layer ins.last`.' }, known), [failure('probe', `${file}:3`, RULE.named, 'no token ins.comboboxOption')]);
+  none([...names('src/components', '.md').map((name) => `src/components/${name}.md`), 'README.md', 'guide.md', 'manual.md', 'specs.md'].flatMap((path) => named(read(path)!, known)));
 });

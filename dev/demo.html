@@ -111,8 +111,8 @@
   <hr>
 
   <h3>Add a variety</h3>
-  <form class="stack">
-    <label>Name <input name="name" placeholder="Portugal"></label>
+  <form class="stack" id="variety">
+    <label>Name <input name="name" placeholder="Portugal" required></label>
     <label>Kilograms <input name="kilograms" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" title="Digits, and at most two decimals" value="12.5" aria-describedby="decimals"></label>
     <small id="decimals">With at most two decimals: 1.5 or 1,5.</small>
     <label>Season <select name="season"><option>Autumn</option><option>Winter</option></select></label>
@@ -149,6 +149,18 @@
     item.remove();
     (next?.querySelector('button') ?? target.previousElementSibling).focus();
   }, { capture: true });
+
+  // The app: a variety that is accepted goes into the table, and the form is ready for the next.
+  document.querySelector('#variety').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const { name, kilograms } = Object.fromEntries(new FormData(event.target));
+    const row = document.querySelector('#pantry tbody').insertRow();
+    for (const text of [name, '', kilograms]) row.insertCell().textContent = text;
+    const count = document.querySelector('[aria-controls=pantry] data');
+    count.value = count.textContent = row.parentElement.rows.length;
+    event.target.reset();
+    event.target.elements.name.focus();
+  });
 
   // A held Enter would empty the list.
   document.addEventListener('keydown', (event) => {

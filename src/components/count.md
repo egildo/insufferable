@@ -3,7 +3,7 @@
 A number after a name: `<data value="26">26</data>` inside a `button`, a tab, a `summary`, a `label`, a `legend`, a heading in a `header`, as a pane's, or a tree row's name. `data` is the platform's element for a value a machine can read.
 
 ```html
-<button>Messages <data value="3">3</data></button>
+<button type="button">Messages <data value="3">3</data></button>
 ```
 
 Its page is [`dev/count.html`](../../dev/count.html), which links back here.

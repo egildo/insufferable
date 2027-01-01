@@ -69,6 +69,12 @@
               "$value": "{ins.color.accent}"
             }
           },
+          "active": {
+            "$description": "The current page keeps the accent while it is pressed, for the same reason, also under a finger, which presses and never hovers.",
+            "backgroundColor": {
+              "$value": "{ins.color.accent}"
+            }
+          },
           "disabled": {
             "$description": "The current page of a row that cannot be used, as while the next page loads, keeps a ground in the edge's grey, so that it still reads as the current one, and its text is disabled.",
             "color": {

@@ -29,6 +29,11 @@ button:where(:not(:is(insufferable-tabs, insufferable-menu, th[aria-sort], insuf
   white-space: nowrap;
   @apply --ins-button;
 
+  /* On paper a browser takes the grounds away, and greys the light words that stood on them. These keep theirs. */
+  &:is(.solid, [aria-pressed='true']) {
+    print-color-adjust: exact;
+  }
+
   /* The display above would outrank the browser's own [hidden]. */
   &[hidden] {
     display: none;

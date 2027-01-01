@@ -4,7 +4,7 @@
 <label>Disk used, 72 of 100 GB <meter min="0" max="100" low="60" high="85" optimum="0" value="72"></meter></label>
 ```
 
-- **Meter** is a measure in a known range. The platform's own `low`, `high` and `optimum` sort the value into the best part (`ins.meterOptimum`, `ok`), the middle (`ins.meterSuboptimum`, `warn`) and the worst (`ins.meterWorst`, `danger`). The length says how much and the colour only which part, so the number is written beside it. Each engine names the parts its own way, so each has its own rule; Chrome cannot resolve a percentage height for them, so they take the track's height from its token.
+- **Meter** is a measure in a known range. The platform's own `low`, `high` and `optimum` sort the value into the best part (`ins.meter.optimum`, `ok`), the middle (`ins.meter.suboptimum`, `warn`) and the worst (`ins.meter.worst`, `danger`). The length says how much and the colour only which part, so the number is written beside it. Each engine names the parts its own way, so each has its own rule; Chrome cannot resolve a percentage height for them, so they take the track's height from its token.
 - **The words carry the figure and its unit.** The element has no unit, and draws 12 of 10 as 10 of 10.
 - **Without `low`, `high` and `optimum`** every value is in the best part, a full disk too. Write all three or none: without `optimum` the platform guesses which end is good. A value exactly on the boundary of the best part is drawn as the best by Chromium and WebKit, as the middle by Firefox.
 - **Forced colours** keep the edge and the length, in the colour of the text round it. The three parts look alike there.

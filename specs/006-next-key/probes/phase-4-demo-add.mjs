@@ -1,0 +1,23 @@
+// The demo page plays its app: a variety that is refused is corrected, added, and the page keeps what was done before.
+import { probe } from './browser.mjs'
+await probe('the demo page adds a variety', async ({ page, base, see, expect }) => {
+  await page.goto(`${base}/dev/demo.html`); await page.waitForTimeout(300)
+  const chips = page.locator('.chips button'), before = await chips.count()
+  await chips.first().click()
+  await page.locator('[role=tab]', { hasText: 'Pantry' }).click()
+  const rows = () => page.locator('#pantry tbody tr').count(), was = await rows()
+  await page.locator('#variety [name=name]').fill('Aiva')
+  await page.locator('#variety [name=kilograms]').fill('1.555')
+  await page.locator('#variety .solid').click(); await page.waitForTimeout(100)
+  expect('refused: no row is added', await rows(), was)
+  await page.locator('#variety [name=kilograms]').fill('1.5')
+  await page.locator('#variety .solid').click(); await page.waitForTimeout(200)
+  expect('accepted: one row more', await rows(), was + 1)
+  see('the new row', (await page.locator('#pantry tbody tr').last().innerText()).replace(/\s+/g, ' '))
+  see('the tab', (await page.locator('[role=tab]', { hasText: 'Pantry' }).innerText()).replace(/\s+/g, ' '))
+  expect('the address has not changed', new URL(page.url()).search, '')
+  expect('the chip taken away is still away', await chips.count(), before - 1)
+  expect('the form is ready, with the focus on the name', await page.evaluate(() => [document.activeElement.name, document.activeElement.value]), ['name', ''])
+  await page.locator('#variety .solid').click(); await page.waitForTimeout(100)
+  expect('an empty name is refused', await rows(), was + 1)
+})

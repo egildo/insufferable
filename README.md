@@ -3,7 +3,7 @@
 **A lean design system of UI elements, obsessed with the platform and the W3C.**
 
 ```html
-<button class="solid">Keep it</button>
+<button type="button" class="solid">Keep it</button>
 <details><summary>What is a quince?</summary>A hard, fragrant fruit, eaten cooked.</details>
 ```
 
@@ -55,7 +55,7 @@ Three steps up, each enough on its own.
 - **Archive:** [decisions.md](decisions.md), dated rulings, what was considered and rejected and what was checked.
 - **Everything, by what you came for:** [docs](docs/README.md), with the essays.
 
-Each element has a document beside its code, `src/components/<element>.md`, and a page that shows it, `dev/<element>.html`. From a clone, serve the folder and open `dev/index.html`.
+Each element has a document beside its code, `src/components/<element>.md`, and a page that shows it, `dev/<element>.html`; the spinner is on the progress page and the splitter on the shell page. From a clone, serve the folder and open `dev/index.html`.
 
 ## Status
 

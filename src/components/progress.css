@@ -18,6 +18,8 @@ progress:not(.spinner) {
   inline-size: 100%;
   overflow: hidden;
   border: 0;
+  /* It is all ground, and without it a sheet of paper shows nothing. */
+  print-color-adjust: exact;
   @apply --ins-progress;
 
   &::-webkit-progress-bar {
