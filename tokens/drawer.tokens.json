@@ -69,6 +69,12 @@
             "$value": "{ins.color.clear}"
           }
         }
+      },
+      "phone": {
+        "$description": "A drawer in a window as narrow as a phone's: less room at the sides, as a dialog has there. The sheet takes the smaller of this and the drawer's own padding.",
+        "paddingInline": {
+          "$value": "{ins.space.4}"
+        }
       }
     }
   }

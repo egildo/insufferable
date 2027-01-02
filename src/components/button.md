@@ -48,7 +48,7 @@ Nothing of its own. A button sends what the platform's button sends: `click`; a 
 
 Outlined: the text colour, `color.text.1`, on the surface, `color.surface`, with an edge of `color.lineStrong` at `border.1` (1 px) and corners of `radius.1` (8 px). It is `size.control` (34 px) tall at least, as a field is, so the two sit on one line; its padding along the line is `space.3` (13 px), and an icon inside sits beside the words, `space.2` (8 px) apart. Its words are in the label style, `typography.label`, centred, on one line, and it keeps no margin.
 
-**A long label** runs past a narrow box, since a button that could wrap would break short labels in every crowded table and row. The page that has the long label lets that one button wrap, and writes `&shy;` where one very long word may break.
+**A long label** runs past a narrow box, since a button that could wrap would break short labels in every crowded table and row. The page that has the long label lets that one button wrap, and writes `&shy;` where one very long word may break. In an [empty state](./empty.md), in the footer of a [dialog](./dialog.md#default) or a drawer, and directly in the dialog or its form, they wrap by themselves.
 
 ```html
 <button type="button" style="white-space: normal; max-inline-size: 100%; padding-block: var(--ins-space-1)">Save the draft and send it to the whole kitchen</button>

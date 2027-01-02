@@ -18,6 +18,11 @@ dialog {
   box-sizing: border-box;
   border-style: solid;
   overflow-y: auto;
+  /* Its column grows to what it holds and no wider than the dialog: a long word breaks in it, and what cannot break, a calendar
+     or a picture, goes past the edge alone, and does not take the title and the fields with it. Said of the columns nobody
+     declared, so that an app which puts something in a second one finds it as wide as it was. */
+  grid-auto-columns: minmax(0, auto);
+  overflow-wrap: break-word;
   @apply --ins-dialog;
 
   & > *,
@@ -56,8 +61,36 @@ dialog {
   & > form > footer {
     display: flex;
     flex-wrap: wrap;
-    justify-content: end;
+    /* Safe: what is too wide goes past the end, where it can be scrolled to, and not past the start, where it cannot. */
+    justify-content: safe end;
+    overflow-wrap: anywhere;
     @apply --ins-dialog-footer;
+  }
+
+  /* These are boxes of their own, whose words would hold them as wide as the longest. Only where they stand in the dialog's
+     column: in a table or a tight row, and in a choice beside its description, words that may break anywhere are crushed to a
+     few letters a line. */
+  & > label,
+  & > form > label,
+  & > fieldset:not([class]) > :is(label, legend),
+  & > form > fieldset:not([class]) > :is(label, legend),
+  & > details > summary,
+  & > form > details > summary {
+    &:not(:has(> input:is([type=checkbox], [type=radio]) ~ *)) {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* A button wider than the dialog takes a second line: here too, and not in an app's own row, where a short one would
+     break. Its lines are as tall as an icon, so that two have room over and under them and a button of one line is no taller. */
+  & > button,
+  & > form > button,
+  & > footer > button,
+  & > form > footer > button {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    @apply --ins-dialog-button;
   }
 
   /*
@@ -139,14 +172,23 @@ dialog > form {
   }
 }
 
-/* On a phone a title takes more than its two lines, so it scrolls and only the actions stay. */
+/* On a phone a title takes more than its two lines, so it scrolls and only the actions stay. And the words need the width
+   more than the sides do: less room there, or the dialog's own where an app has set that smaller. */
 @media (max-width: 30rem) {
-  dialog > header {
-    position: static;
+  dialog {
+    padding-inline: min(t(insufferable.ins.dialog.padding), t(insufferable.ins.dialog.phone.paddingInline));
+    scroll-padding-block-start: t(insufferable.ins.dialog.padding);
   }
 
-  dialog {
-    scroll-padding-block-start: t(insufferable.ins.dialog.padding);
+  dialog > header,
+  dialog > footer,
+  dialog > form > footer {
+    margin-inline: calc(-1 * min(t(insufferable.ins.dialog.padding), t(insufferable.ins.dialog.phone.paddingInline)));
+    padding-inline: min(t(insufferable.ins.dialog.padding), t(insufferable.ins.dialog.phone.paddingInline));
+  }
+
+  dialog > header {
+    position: static;
   }
 }
 

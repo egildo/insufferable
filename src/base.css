@@ -62,6 +62,14 @@ h3 {
   -webkit-hyphenate-limit-after: 5;
 }
 
+/* Held to six letters before the hyphen, WebKit runs a word past a line this short. With more than a word has it takes no
+   hyphen, and the word breaks where the line ends. */
+@media (max-width: 15rem) {
+  :is(h1, h2, h3, h4, h5, h6) {
+    -webkit-hyphenate-limit-before: 99;
+  }
+}
+
 :is(code, samp, kbd, a[href^='mailto:']) {
   hyphens: manual;
 }

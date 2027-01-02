@@ -49,9 +49,15 @@ All ten, as recommended, on 1 January 2027. [The rulings](../../decisions.md#ult
 
 [The stranger's second page](./notes/second-page.md) lists the requests for a village hall, under a wine red and with square corners. It needed eight rules of its own. Seven place things on the page; the eighth, for a long name in a row, is a gap in the kit. The theme took no rule at all.
 
+## Dialogs on a phone
+
+The first thing both pages asked for, mended on 2 January 2027, before the release. A dialog and a drawer have 21 px at the sides in place of 34, so on a phone of 390 the words of a dialog have 308 px where they had 282. They no longer scroll sideways at 200% text, nor under one long word or button, which happened at the ordinary size too: a long German answer at 390, an address at 320.
+
+Two Sonnet checkers then broke the first form of it: a button of one long word lost its first letters, what was too wide in a footer went past the start, where nothing can scroll to it, two columns of an app's own changed their widths on a desktop, and a long word in a label still took everything along. A third found that the repairs reached too far: a segmented control in a table was crushed to a letter a line, and so was a switch's name beside its description. [`phone-dialogs.mjs`](./probes/phone-dialogs.mjs) holds the mend and the mends of it in the three engines, and 37 of its 62 lines fail in Chromium on the kit before. What stands: in a card, a toolbar or a row of an app's own, a word or a button too long still scrolls the dialog; so does a calendar at 160 px, a phone of 320 at 200%; a dialog that an app makes `min-content` wide is narrower than it was; and in WebKit so does a title with a word of forty letters between 240 and 260 px.
+
 ## Left for later
 
-For Egildo to judge, since both pages or the second asked for them: less room round a dialog's words on a phone, where at 200% text it scrolls sideways; the file button drawn as the others are; a long name in a row that breaks anywhere without crushing a wide table; a word when an element's own name is used under a prefix.
+For Egildo to judge, since both pages or the second asked for them: the file button drawn as the others are; a long name in a row that breaks anywhere without crushing a wide table; a word when an element's own name is used under a prefix.
 
 Seen by a reader and not built. Most are the page's own.
 

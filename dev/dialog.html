@@ -168,6 +168,23 @@
     <p>It keeps for a year in a cool, dark place, wrapped in paper.</p>
     <form method="dialog"><footer><button value="done" class="solid">Done</button></footer></form>
   </dialog>
+  <p>On a phone the sides take less room, and a long answer takes a second line. Nothing scrolls sideways, also with the text twice as large.</p>
+  <p><button type="button" commandfor="answers" command="show-modal">Open the one with long answers</button></p>
+  <dialog id="answers" aria-labelledby="answers-title">
+    <header>
+      <h2 id="answers-title">Request for the village hall</h2>
+      <button type="button" class="plain" aria-label="Close" commandfor="answers" command="close"><insufferable-icon name="x"></insufferable-icon></button>
+    </header>
+    <p>From <a href="mailto:margherita.esempio@example.org">margherita.esempio@example.org</a>, as <code>REQ-2027-000000118-HALL</code>.</p>
+    <form method="dialog">
+      <label>What you will answer <textarea name="answer" rows="3"></textarea></label>
+      <footer>
+        <button type="button" class="plain" commandfor="answers" command="close">Cancel</button>
+        <button value="refuse">Refuse the request</button>
+        <button value="accept" class="solid">Accept it and send the answer to the whole committee</button>
+      </footer>
+    </form>
+  </dialog>
 </section>
 
 <section id="rtl">

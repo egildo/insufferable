@@ -3,8 +3,8 @@
 // class, a role or the mode of a group of its own: size (regular, small, large), kind (dialog, alert) and modality
 // (modal, floating). The group binds the fill, the border, the radius, the padding and the gap. An alert has no close
 // button; a floating one, not modal, has the raised shadow. Its title is an h2, in the title style; its text is in the
-// body style. Not drawn: the shade a modal dialog lays over the page, and an alert's bar at the start in the danger,
-// which a stroke of one colour all round cannot draw.
+// body style. Not drawn: the shade a modal dialog lays over the page, the narrower sides it has on a phone, and an
+// alert's bar at the start in the danger, which a stroke of one colour all round cannot draw.
 component Dialog tokens="{ins.dialog}"
 description "A native dialog: a header, a body and a footer; small or large; an alert; modal or floating."
 

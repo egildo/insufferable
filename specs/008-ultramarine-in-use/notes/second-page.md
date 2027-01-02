@@ -42,7 +42,7 @@ To see it run: `insufferable init` in an empty folder with the package installed
 
 Both pages ask for the first two.
 
-1. **Less room round a dialog's words on a phone:** 34 px at each side of 390. At 200% text it is 68, and the dialog scrolls sideways under a button of three words.
+1. **Less room round a dialog's words on a phone:** 34 px at each side of 390. At 200% text it is 68, and the dialog scrolls sideways under a button of three words. [Mended](../README.md#dialogs-on-a-phone) the same day.
 2. **The file button drawn as the others are.**
 3. **A long name in a row that breaks anywhere,** without crushing the names of a wide table, which is why that rule was refused.
 4. **A word when an element's own name is used under a prefix.** `insufferable-table` in an app whose prefix is `hall` does nothing and says nothing. The guide says to rename; the developer missed it.

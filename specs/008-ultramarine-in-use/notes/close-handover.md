@@ -17,6 +17,7 @@ Run after `pnpm build`, one engine to a process: `ENGINES=chromium SLOTS=4 node 
 | [`mends.mjs`](../probes/mends.mjs) | The eleven mends |
 | [`accepted.mjs`](../probes/accepted.mjs) | The ten refinements, by their numbers |
 | [`attacked.mjs`](../probes/attacked.mjs) | What the checkers broke in the ten, and in the mends of the ten |
+| [`phone-dialogs.mjs`](../probes/phone-dialogs.mjs) | A dialog and a drawer on a phone, at 100% and 200% text |
 | [`views.mjs`](../probes/views.mjs) | Takes the same views again, for a folder beside [`before`](../before/) and [`after`](../after/) |
 
 Each was seen to fail on the kit before its mend.
@@ -30,12 +31,11 @@ Each was seen to fail on the kit before its mend.
 
 ## Open, for Egildo
 
-1. Less room round a dialog's words on a phone. Both of the stranger's pages asked for it.
-2. The file button drawn as the others are. Both pages again.
-3. A long name in a row that breaks anywhere, without crushing a wide table.
-4. A word when an element's own name is used under a prefix.
+1. The file button drawn as the others are. Both of the stranger's pages asked for it.
+2. A long name in a row that breaks anywhere, without crushing a wide table.
+3. A word when an element's own name is used under a prefix.
 
-They are described, with what was measured, in [the second page's notes](./second-page.md#what-it-asks-of-the-kit).
+The first thing both pages asked for, less room round a dialog's words on a phone, was [mended](../README.md#dialogs-on-a-phone) after the phase was pushed. These are described, with what was measured, in [the second page's notes](./second-page.md#what-it-asks-of-the-kit).
 
 ## Not checked by anybody
 

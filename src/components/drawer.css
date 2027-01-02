@@ -54,9 +54,18 @@ dialog.drawer {
 
   scroll-padding-block: calc(4 * t(insufferable.ins.drawer.padding) + t(insufferable.ins.drawer.gap)) calc(3 * t(insufferable.ins.drawer.padding) + t(insufferable.ins.drawer.gap));
 
-  /* Where dialog.css lets the header, or both, scroll with the rest, nothing covers a field from there. */
+  /* Where dialog.css lets the header, or both, scroll with the rest, nothing covers a field from there. And on a phone the
+     sides take less room, as a dialog's do. */
   @media (max-width: 30rem) {
+    padding-inline: min(t(insufferable.ins.drawer.padding), t(insufferable.ins.drawer.phone.paddingInline));
     scroll-padding-block-start: t(insufferable.ins.drawer.padding);
+
+    & > header,
+    & > footer,
+    & > form > footer {
+      margin-inline: calc(-1 * min(t(insufferable.ins.drawer.padding), t(insufferable.ins.drawer.phone.paddingInline)));
+      padding-inline: min(t(insufferable.ins.drawer.padding), t(insufferable.ins.drawer.phone.paddingInline));
+    }
   }
 
   @media (max-height: 30rem), (max-width: 15rem) {
