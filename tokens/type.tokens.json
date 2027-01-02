@@ -6,6 +6,7 @@
         "sans": {
           "$value": [
             "Archivo",
+            "Archivo Stand-in",
             "system-ui",
             "sans-serif"
           ],
@@ -14,6 +15,7 @@
         "serif": {
           "$value": [
             "IBM Plex Serif",
+            "Plex Stand-in",
             "ui-serif",
             "serif"
           ],

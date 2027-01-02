@@ -37,6 +37,7 @@ Nothing of its own. Each sends what the platform's input sends: `input` and `cha
 
 - **A checkbox or a radio button** is drawn by the platform in the accent, `color.accent`, `size.box` (16 px) square.
 - **A label holding one** sits it beside its words, `space.2` (8 px) apart, in the body style, `typography.body`, in `color.text.1`. The box is level with the label's first line, centred on it by the line's own height, which the input reads from the label's font: at the default and at the compact density, and however far the words wrap; it is never centred on the whole label.
+- **Several under one question** go in a plain `<fieldset>` named by its `<legend>`, which the kit draws [as one more field](./field.md#default): the legend as a label, the answers on one line that wraps, and no box.
 - **The switch** is the input alone: `appearance: none`, `size.track` (29 px) wide and `size.box` (16 px) tall, fully round, `radius.round`. Its track is the background, `color.lineStrong`, with an edge of the same at `border.1` (1 px); its thumb is a circle in the surface colour, `color.surface`, drawn by a gradient, at the start.
 
 ## States

@@ -1,0 +1,8 @@
+{
+  "prefix": "hall",
+  "theme": {
+    "brand": { "hue": 15, "lock": "#7b1e34" },
+    "neutral": { "hue": 60, "chroma": 0.005 }
+  },
+  "tokens": ["shape.tokens.json"]
+}

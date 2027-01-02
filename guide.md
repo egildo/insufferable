@@ -46,11 +46,15 @@ Your own rules go in a stylesheet adopted after ours, on `:host` where a page wo
 
 ## Make it yours, in three steps up
 
-**1. Override a few values.** An app's own CSS after the stylesheet wins over every layer of ours, with no `!important`. Set a role:
+**1. Override a few values.** An app's own CSS after the stylesheet wins over every layer of ours, with no `!important`. Set a role, and with the accent its four companions, or what is chosen, hovered and pressed stays ultramarine:
 
 ```css
 :root {
   --ins-color-accent: light-dark(#9a3d12, #f0a070);
+  --ins-color-accent-strong: light-dark(#7c2f0b, #f5b88f); /* under the pointer */
+  --ins-color-accent-deep: light-dark(#5f2308, #fad0b3); /* pressed */
+  --ins-color-accent-tint: light-dark(#fbeee6, #4a2412); /* the ground of what is chosen */
+  --ins-color-on-accent: light-dark(#ffffff, #1c1a18); /* the words on the accent */
   --ins-radius-1: 0;
 }
 ```
@@ -149,7 +153,22 @@ The build then reads your W3C Resolver document as it is, composes nothing and g
 - **The prefix of the elements,** and with it the name of the icon font.
 - **Tokens of your own,** in a group of your own.
 - **The density,** by two custom properties on your root or your shadow root's host: `--ins-size-control: var(--ins-quanta-lu-29)` and `--ins-font-size-md: var(--ins-quanta-fi-13)` give a button 29px of height, a field half a pixel more, and text at 13px. The page's text style is written on `body` and the host, not on the root, so the rem stays the reader's and nothing else shrinks with the text. The default stays 34px and 16px.
-- **The ink,** `ink`, `inkStrong` and `onInk`: the ground of the main action, the solid button, and the text on it. The accent is for what is selected, focused, pressed and linked, so a brand colours the selection, not the main action.
+- **The ink,** `ink`, `inkStrong`, `inkDeep` and `onInk`: the ground of the main action, the solid button, at rest, under the pointer and pressed, and the text on it. Set all four: one you leave out stays the house's, and the button turns grey when it is pressed. The accent is for what is selected, focused, pressed and linked, so a brand colours the selection, not the main action.
+
+**A brand near red.** The focus ring is the accent, and a refused field is edged in the danger's red. Under a terracotta, a coral or a wine the two look alike, and nobody can tell the box that was refused from the one that has the focus. Put the ring in the ink, in your stylesheet or as `ins.ring.color` in a token file of yours, as [the example app](https://codeberg.org/egildo/insufferable/src/branch/main/examples/app/shape.tokens.json) does:
+
+```css
+:root, :host { --ins-ring-color: var(--ins-color-text-1); }
+```
+
+A plain note is tinted with the accent too, so beside such a red it reads as a danger. Make it grey:
+
+```css
+:root, :host {
+  --ins-callout-background-color: var(--ins-color-fill);
+  --ins-callout-border-inline-start-color: var(--ins-color-line-strong);
+}
+```
 
 What you should keep: a role with its companions (the accent with its strong, deep and tint, and the text on it), since they are named apart so that each pair can be measured, and the names of tokens, for the FigCraft files.
 

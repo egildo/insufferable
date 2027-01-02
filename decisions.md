@@ -1379,7 +1379,7 @@ Figma itself; the TTF installed and typed in FigCraft for an app's font (the sys
 - **A website comes later,** as its own piece of work.
 - **They do not ship to npm.** The element pages that do ship link to them on Codeberg.
 - **What would reopen them.** An app that reads the recipes from `node_modules`, or a page that cannot be written without the kit.
-- **What came with them, not ruled on its own.** Every element's page now says at its top when not to use the element, and a test holds it: [the standard](./specs.md#the-standard). People reach those pages by a name they know, which is often the wrong one.
+- **What came with them, not ruled on its own.** Every element's page now says at its top when not to use the element, and a test holds it: [the standard](./specs.md#the-standard-a-page-and-a-document). People reach those pages by a name they know, which is often the wrong one.
 
 ## Where the kit left its own advice, four mends
 
@@ -1392,3 +1392,22 @@ Figma itself; the TTF installed and typed in FigCraft for an app's font (the sys
 - **A menu's button says `aria-haspopup="menu"`.** The study had left it until somebody heard it in a screen reader; nobody has yet, and the W3C's pattern asks for it. The element writes it, since without script there is no menu to promise. An author's own value stays.
 - **The avatars' list has `role="list"`,** for Safari. The list of chips, which has no bullets either, leaves the role to the app, as [its page says](./src/components/chips.md).
 - **Not checked.** A screen reader on any of the four.
+
+## Ultramarine in use, ten rulings
+
+> **Ruled 1 January 2027.** All ten as recommended, from [the comparisons](./specs/008-ultramarine-in-use/comparisons/README.md), which hold the pictures, the measures and what each costs. Built the same day, and not released yet.
+
+- **In a narrow tree the code gives way before the name.** A row is found by its name. The kind keeps its capitals, since in small letters it ran into the name wherever the two are one colour. This amends the rule that the tag and the code keep their room.
+- **A count in running text brings its own room,** and keeps the colour around it. A grey count in a pane's heading alone was refused: two headings on one page would have differed.
+- **A select's arrow is the kit's chevron,** where the browser lets it be drawn.
+- **A solid button held down goes one step past the pointer's ink,** to a new role, `inkDeep`. This amends [the active state](#the-active-state), by which it went back to the ink: with a mouse that read as a step, and under a finger nothing changed. Resting on the pointer's ink was the other choice, and then a mouse would show nothing.
+- **A plain `<fieldset>` is the kit's to draw.** With only radio buttons or checkboxes in it, it is a question and has no box; with fields, a hairline. Without the hairline a group of fields looked like a stray label over its first field. One with a class is left to whoever gave it the class.
+- **A word of twelve letters or more may break** in a heading and in a row's name. Breaking anywhere was refused: it crushed the names in a wide table. So were shorter words, which would have fitted on the next line.
+- **An inspector has a least width of its own,** in place of rows that fold under it. It was shown as 304 px. It is built as the sum of what it holds, which comes to 307, since no step of the ladder is 304 and the nearest, 322, is the width at rest.
+- **A pane's head stays, with no line under it,** as a dialog's does. In a low window it scrolls, by the dialog's own rule. What the keyboard reaches is kept clear of a head of three lines. With a head of one line a list moves on two rows sooner than it must, which is the price of a rule without a script.
+- **Under a brand near red the ring may go in the ink.** It is advice in the guide, and not a default. The second page of the stranger, in a wine red, rested on it, and showed that a plain note needs the same: the guide now makes it grey.
+- **A stand-in holds the lines while the house font is on its way.** Built after a fault the trial had not shown: Arial also claimed the Arabic, and Chromium drew it empty. So it did with signs such as ₪, and with a č whose accent is written apart. The cause was a second Arial in the Mac's own fonts folder, cut down to go in some document, which has those letters without ink, and others may have one too. So the stand-in is Helvetica, Arial's twin in width, and Arial only where there is none; it has only Latin letters and signs that both house fonts hold; and plain Arial, which was to follow it in the list for Firefox, is not there.
+- **Refused again: a focused table row in the full accent,** [as pictured](./specs/008-ultramarine-in-use/comparisons/refused-table-row.png). The checkbox and the focus ring vanish on it.
+- **The ink has a fourth role to set.** An app with an ink of its own and no `inkDeep` gets the house's grey under a held button, which can be hard to read on a light ink. None of Egildo's apps sets its ink. The changelog and the guide say it.
+- **Not checked.** A real phone, a finger, a printer, Windows, and any screen reader. WebKit is the build Playwright brings, not an installed Safari.
+- **What would reopen them.** An app whose fieldsets were drawn on purpose without a class, or an inspector that must be narrower than its rows.

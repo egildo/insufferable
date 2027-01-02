@@ -40,7 +40,7 @@ None.
 
 ## Default
 
-Without a kind, a grey dot, `color.text.2`: `size.dot` (8 px) square, round, filled and edged in its colour at `border.2` (2 px). On paper and in forced colours, where a ground is not drawn, its border reaches the middle, so the mark stays filled. The word inside, if there is one, is pushed out of sight and kept on one line, and the mark sits on the middle of the text around it.
+Without a kind, a grey dot, `color.text.2`: `size.dot` (8 px) square, round whatever a theme does to `radius.round`, since the shape is what tells the kinds apart, filled and edged in its colour at `border.2` (2 px). On paper and in forced colours, where a ground is not drawn, its border reaches the middle, so the mark stays filled. The word inside, if there is one, is pushed out of sight and kept on one line, and the mark sits on the middle of the text around it.
 
 ## States
 

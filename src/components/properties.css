@@ -122,6 +122,8 @@ fieldset.properties {
     align-items: center;
     justify-content: space-between;
     grid-column: 1 / -1;
+    /* Clear of the control above, whose focus ring its ground would cover. */
+    margin-block-start: t(insufferable.ins.properties.notice.rowGap);
     @apply --ins-properties-notice;
 
     & > p {
@@ -143,8 +145,14 @@ fieldset.properties {
     }
 
     & > fieldset > legend {
+      margin: 0;
       padding: 0;
       padding-block-end: t(insufferable.ins.properties.notice.rowGap);
+      font: inherit;
+    }
+
+    & > fieldset > label {
+      margin: 0;
     }
   }
 }

@@ -24,7 +24,7 @@ None. The app writes the number, its `value` and its figures together.
 
 - **Where it sits:** a `data` that is a child of a `button`, a `summary`, a `label`, a `legend` or a tree row's name, `:is(button, summary, label, legend, insufferable-tree li > span) > data`, or of a heading that is a child of a `header`. A tab is a button. No class.
 - **Only there.** A `data` in running text is left alone.
-- **The tokens:** the group `ins.count`, in `tokens/count.tokens.json`, its one token the weight.
+- **The tokens:** the group `ins.count`, in `tokens/count.tokens.json`: the weight, and the room before a count in running text, `ins.count.inline`.
 
 ## Sends
 
@@ -32,7 +32,9 @@ None. Nothing announces a count that changes. It serves a person who comes to lo
 
 ## Default
 
-**The colour around it.** A count keeps its control's colour, so it keeps that colour's contrast on every ground, the solid button's and the selected tab's included. Its weight is regular, `font.weight.regular` (`ins.count`), which sets it apart beside a medium name: a button's, a tab's, a summary's, a segment's, a pane's. A choice's label, a legend and a tree row's name are regular already, so there nothing but its place sets it apart. Its figures are tabular, so a count that changes does not move the name while it keeps its number of digits.
+**Apart from the name.** A button, a summary, a label and a tree row set their parts apart themselves. In a tab, a legend and a heading the name is running text, so there the count adds `space.1` (5 px) to the word space before it, and stands about as far from the name as on a button; in larger type the word space is wider.
+
+**The colour around it.** A count keeps its control's colour, so it keeps that colour's contrast on every ground, the solid button's and the selected tab's included. Its weight is regular, `font.weight.regular` (`ins.count`), which sets it apart beside a medium name: a button's, a tab's, a summary's, a segment's, a pane's. A choice's label, a legend and a tree row's name are regular already, so there its room alone sets it apart. Its figures are tabular, so a count that changes does not move the name while it keeps its number of digits.
 
 ## States
 

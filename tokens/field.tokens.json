@@ -79,6 +79,75 @@
       },
       "font": {
         "$value": "{ins.typography.body}"
+      },
+      "arrow": {
+        "$description": "The chevron of a select, two edges of a small square as the disclosure's is, in the second grey, so that it is no heavier than the value beside it. A browser without the customizable select draws its own.",
+        "borderColor": {
+          "$value": "{ins.color.text.2}"
+        },
+        "borderWidth": {
+          "$value": "{ins.border.2}"
+        },
+        "inlineSize": {
+          "$value": "{ins.size.dot}"
+        },
+        "blockSize": {
+          "$value": "{ins.size.dot}"
+        }
+      }
+    },
+    "fieldset": {
+      "$description": "A native fieldset with no class: several fields under one name. A hairline, quieter than a field's own edge, holds them together.",
+      "borderColor": {
+        "$value": "{ins.color.line}"
+      },
+      "borderWidth": {
+        "$value": "{ins.border.1}"
+      },
+      "borderRadius": {
+        "$value": "{ins.radius.1}"
+      },
+      "paddingBlock": {
+        "$value": "{ins.space.2}"
+      },
+      "paddingInline": {
+        "$value": "{ins.space.3}"
+      },
+      "legend": {
+        "$description": "The name of the group, in the style of a field's label, with room on either side where the hairline stops for it.",
+        "paddingInline": {
+          "$value": "{ins.space.1}"
+        },
+        "font": {
+          "$value": "{ins.typography.label}"
+        }
+      },
+      "choice": {
+        "$description": "A radio button or a checkbox with its words, in a line with the others: room after it, so that the next one's mark is not taken for its own.",
+        "marginInlineEnd": {
+          "$value": "{ins.space.3}"
+        }
+      },
+      "question": {
+        "$description": "A fieldset that holds only radio buttons or checkboxes asks one thing, so it is drawn as one more field: no edge and no room inside, its legend where a label stands.",
+        "borderWidth": {
+          "$value": "{ins.border.0}"
+        },
+        "paddingBlock": {
+          "$value": "{ins.space.0}"
+        },
+        "paddingInline": {
+          "$value": "{ins.space.0}"
+        },
+        "legend": {
+          "$description": "The question, as far above its answers as a label is above its field.",
+          "paddingInline": {
+            "$value": "{ins.space.0}"
+          },
+          "marginBlockEnd": {
+            "$value": "{ins.space.1}"
+          }
+        }
       }
     }
   }

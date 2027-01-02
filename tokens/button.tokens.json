@@ -92,12 +92,12 @@
           }
         },
         "active": {
-          "$description": "While it is pressed the solid button goes back to the ink, so the press reads as a step away from the hover.",
+          "$description": "While it is pressed the solid button takes the deep ink, one step past the pointer's as every button does, so that a finger, which has no pointer before it, sees the press too.",
           "backgroundColor": {
-            "$value": "{ins.color.ink}"
+            "$value": "{ins.color.inkDeep}"
           },
           "borderColor": {
-            "$value": "{ins.color.ink}"
+            "$value": "{ins.color.inkDeep}"
           }
         },
         "disabled": {

@@ -75,8 +75,13 @@
   const city = document.getElementById('city');
   document.querySelector('input[name=city]').addEventListener('input', (event) => {
     const typed = event.target.value.toLowerCase();
-    // As if from a server: it answers a moment later.
-    setTimeout(() => city.replaceChildren(...cities.filter((name) => name.toLowerCase().startsWith(typed) && typed).map((name) => new Option(name))), 150);
+    // As if from a server: it answers a moment later, and until then the empty list says that it is looking.
+    const combobox = event.target.closest('insufferable-combobox');
+    combobox.setAttribute('empty', 'Looking…');
+    setTimeout(() => {
+      combobox.setAttribute('empty', 'No matches');
+      city.replaceChildren(...cities.filter((name) => name.toLowerCase().startsWith(typed) && typed).map((name) => new Option(name)));
+    }, 150);
   });
 </script>
 </html>

@@ -11,6 +11,7 @@
 // `see` records what happened; `expect` also judges it, and a miss makes the exit code 1.
 // `blank(html)` opens a page of your own, with the kit's stylesheet and no script.
 // It reads dist/ as built: run `pnpm build` first, once, never from a probe.
+// ENGINES=firefox runs that engine alone, so that three commands at once do the three sooner.
 // Playwright is not a dependency of the kit: PLAYWRIGHT names a copy, or the one npx keeps is found.
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
@@ -63,7 +64,7 @@ export async function probe(title, steps, { engines = ['chromium', 'firefox', 'w
   await new Promise((done) => server.listen(0, '127.0.0.1', done))
   const base = `http://127.0.0.1:${server.address().port}`
   try {
-    for (const engine of engines) {
+    for (const engine of engines.filter((name) => !process.env.ENGINES || process.env.ENGINES.split(',').includes(name))) {
       const free = await slot()
       let browser
       try {

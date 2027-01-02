@@ -4,7 +4,7 @@
  * body style in bold; h1 to h3 then take a style of their own. Small print and
  * a caption read the small style; code reads the house monospace at the size
  * and weight of the text around it. A key, `kbd`, is not code: its own stylesheet
- * draws it as a keycap, and sets a chord of keys in the text around it.
+ * draws it as a keycap, and sets a chord of keys in the text around it. A long word in a heading may break.
  * Everything else inherits, and keeps the browser's own margins. The page takes either colour scheme, as the theme
  * does, so the platform draws its own controls and scrollbars in the one the
  * system prefers. The page is the root of the tree the app lives in: the
@@ -49,6 +49,28 @@ h3 {
 
 :is(code, samp, pre) {
   @apply --ins-code;
+}
+
+/* A word wider than its line breaks in a heading rather than push the page wider than a phone, and from twelve letters it
+   takes a hyphen where the page says its language; a row's name in a table does the same. WebKit counts the letters on each side of the
+   hyphen and not the word's. What is written exactly, code or an address, never takes a hyphen. */
+:is(h1, h2, h3, h4, h5, h6) {
+  overflow-wrap: break-word;
+  hyphens: auto;
+  hyphenate-limit-chars: 12 5 5;
+  -webkit-hyphenate-limit-before: 6;
+  -webkit-hyphenate-limit-after: 5;
+}
+
+:is(code, samp, kbd, a[href^='mailto:']) {
+  hyphens: manual;
+}
+
+/* Whatever takes the focus and has no ring of its own, a heading sent it or a box that scrolls, wears the kit's and not
+   the browser's. */
+:focus-visible {
+  outline: var(--ins-ring-width) solid var(--ins-ring-color);
+  outline-offset: var(--ins-ring-outset);
 }
 
 /* A long line of code folds, on the screen and on paper: a narrow window then scrolls one way only, and a sheet, which

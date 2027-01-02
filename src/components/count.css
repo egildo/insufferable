@@ -5,6 +5,9 @@
  * set apart by a lighter weight, and its figures are tabular so a count that
  * changes does not move the name. It is isolated from the name's direction, so that after a name in a
  * script that runs the other way it is still drawn after it. A `data` in running text is left alone.
+ * A button, a summary, a label and a tree row set their parts apart themselves. In a tab, a legend and a heading the
+ * name is running text, where a word space alone would make the number the name's last word: there the count
+ * brings its own room, which with that space is the button's.
  */
 
 :is(button, summary, label, legend, insufferable-tree li > span) > data,
@@ -12,4 +15,8 @@ header > :is(h1, h2, h3, h4, h5, h6) > data {
   unicode-bidi: isolate;
   font-variant-numeric: tabular-nums;
   @apply --ins-count;
+}
+
+:is(insufferable-tabs button, legend, header > :is(h1, h2, h3, h4, h5, h6)) > data {
+  @apply --ins-count-inline;
 }

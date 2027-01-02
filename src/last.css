@@ -1,7 +1,7 @@
 /*
- * last: what holds for every element at once, that `hidden` hides and that forced colours keep one focus ring. The
- * layer comes after the components', so no rule here has to outrank a component's own selector. An app's unlayered
- * rule still wins.
+ * last: what holds for every element at once, that `hidden` hides, that forced colours keep one focus ring and that
+ * paper has none. The layer comes after the components', so no rule here has to outrank a component's own selector. An
+ * app's unlayered rule still wins.
  */
 
 /* The kit gives many elements a display of their own, and any author's display outranks the browser's [hidden]. What
@@ -31,5 +31,12 @@
 
   button[aria-busy='true']:focus-visible {
     color: initial;
+  }
+}
+
+/* The focus is not printed: a recipe's sheet would carry a box round the tab that was pressed last. */
+@media print {
+  :is(:focus-visible, fieldset.segmented:has(:focus-visible), [role='treeitem']:focus-visible > span) {
+    outline-style: none;
   }
 }

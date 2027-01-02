@@ -119,7 +119,7 @@ await probe('element: skeleton', async ({ page, base, engine, see, expect, ax, b
       await page.emulateMedia({ forcedColors: forced })
       await blank(card(example))
       see(`forced=${forced}: media query matches`, await page.evaluate(() => matchMedia('(forced-colors: active)').matches))
-      expect(`forced=${forced}: skeletons can be seen`, await seen(`forced-${forced}`), forced === 'none')
+      expect(`forced=${forced}: skeletons can be seen`, await seen(`forced-${forced}`), true)
       see(`forced=${forced}: [box, painted] heights`, await measure())
       await page.addStyleTag({ content: ':is(div, span).skeleton { border: 1px solid transparent }' })
       expect(`forced=${forced}, trial transparent border: seen`, await seen(`cure-${forced}`), true)

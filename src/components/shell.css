@@ -8,7 +8,7 @@
  * `main.pane` in the centre, each a rounded surface that scrolls inside.
  *
  * A pane's `<header>` is its head: tabs or a title, then its buttons, pushed to
- * the end. Its heading, at whatever level, is in the label style. The head is
+ * the end. It stays at the top while the pane scrolls under it, as a dialog's does. Its heading, at whatever level, is in the label style. The head is
  * a line of items in which the path (`<code>`) takes the room that is left and
  * ellipsises when it is not enough, so the notes (`<small>`) and the buttons
  * never shrink and never wrap down: a close or a theme control is always
@@ -36,6 +36,12 @@ insufferable-shell {
     flex: none;
     @apply --ins-pane-side;
   }
+
+  /* An inspector's row is a name and a value, which fit the narrowest pane, and round them a mark, a unit and a reset:
+     the pane is never narrower than that with the mark, the button and the three gaps they bring. */
+  & > aside.pane:has(fieldset.properties) {
+    min-inline-size: calc(t(insufferable.ins.pane.side.minInlineSize) + t(insufferable.ins.properties.mark.inlineSize) + t(insufferable.ins.button.icon.inlineSize) + 3 * t(insufferable.ins.properties.columnGap));
+  }
 }
 
 :is(aside, main, section).pane {
@@ -52,13 +58,46 @@ insufferable-shell {
   }
 
   /* The pane is a column that scrolls: a header left to shrink would fall
-   * below what wraps in it and lie over the content, so it keeps its height. */
+   * below what wraps in it and lie over the content, so it keeps its height.
+   * It sticks to the pane's top edge. A sticky box keeps inside the padding, so
+   * it takes the padding and the gap after it into its own box, pulled out by
+   * as much, and covers what scrolls behind it. The ground is the pane's own. */
   & > header {
     flex: none;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    position: sticky;
+    inset-block-start: calc(-1 * t(insufferable.ins.pane.padding));
+    z-index: 2;
+    margin: calc(-1 * t(insufferable.ins.pane.padding)) calc(-1 * t(insufferable.ins.pane.padding)) calc(-1 * t(insufferable.ins.pane.gap));
+    padding: t(insufferable.ins.pane.padding) t(insufferable.ins.pane.padding) t(insufferable.ins.pane.gap);
+    background-color: inherit;
     @apply --ins-pane-head;
+  }
+
+  /* Only the first thing in a pane has the pane's padding above it to take. */
+  & > header:not(:first-child) {
+    margin-block-start: 0;
+  }
+
+  /* What the keyboard reaches, or a link, is scrolled clear of the head, ring included, by the room a head of two lines
+   * takes and a field more, since Firefox leaves where it is a field that is partly out of that room. No style can ask
+   * how tall the head is, so one of four lines still covers a field. In a low pane the room is half of it at most. */
+  &:has(> header) {
+    scroll-padding-block-start: min(50%, t(insufferable.ins.pane.padding) + 3 * t(insufferable.ins.pane.head.minBlockSize) + 2 * t(insufferable.ins.pane.head.gap) + t(insufferable.ins.pane.gap));
+  }
+
+  /* In a window this low, a phone on its side or a page at 400%, or this narrow, a phone whose text is twice as large,
+   * the head would take too much of the pane: it scrolls with the rest, as a dialog's does. */
+  @media (max-height: 30rem), (max-width: 15rem) {
+    & > header {
+      position: static;
+    }
+
+    &:has(> header) {
+      scroll-padding-block-start: 0;
+    }
   }
 
   /* The path's width in the line is nothing before it grows, so that however
@@ -103,6 +142,13 @@ insufferable-shell {
     margin: 0;
     @apply --ins-pane-group-note;
   }
+}
+
+/* One inside another: its head goes under the outer one's. No pane is a layer of its own, since a toast in it stands over
+   the whole page, the panes beside it too. */
+:is(.pane, dialog) :is(.pane, dialog) > :is(header, footer),
+:is(.pane, dialog) :is(.pane, dialog) > form > footer {
+  z-index: 1;
 }
 
 insufferable-toolbar.dock {
@@ -214,6 +260,7 @@ insufferable-shell > :where(main.pane) ~ aside.pane:popover-open {
 insufferable-shell:state(phone) > aside.pane:popover-open {
   inset: auto 0 0;
   inline-size: auto;
+  min-inline-size: 0;
   max-block-size: 85dvh;
   @apply --ins-pane-sheet;
 }

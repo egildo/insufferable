@@ -234,7 +234,7 @@ The colours are in two tiers. **The palette**, `palette` in `tokens/palette.toke
 | `ins.color.accent` · `accentStrong` · `accentDeep` | `blue.600` · `700` · `800` | `blue.200` · `100` · `50` | The accent, under the pointer, and pressed: what is selected, a toggle that is on, a link, the focus ring |
 | `ins.color.accentTint` | `blue.25` | `blue.900` | A ground tinted with the accent: a callout |
 | `ins.color.onAccent` | white | `gray.950` | Text on the accent |
-| `ins.color.ink` · `inkStrong` | `gray.950` · `800` | `gray.50` · `200` | The main action's ground, and under the pointer: the solid button |
+| `ins.color.ink` · `inkStrong` · `inkDeep` | `gray.950` · `800` · `700` | `gray.50` · `200` · `300` | The main action's ground, under the pointer, and pressed: the solid button |
 | `ins.color.onInk` | the paper | `gray.950` | Text on the ink |
 | `ins.color.danger` | `red.600` | `red.300` | An invalid field |
 | `ins.color.dangerTint` | `red.25` | `red.900` | A ground tinted with the danger: a callout that warns |
@@ -251,7 +251,7 @@ The colours are in two tiers. **The palette**, `palette` in `tokens/palette.toke
 
 Paper, white, the dark desk and nothing are written as values: none is a step of a family, and a reference cannot change a colour's opacity. In dark the accent is lighter and the text on it dark, so the accent also reads as text on the dark page. The accent does not fill the main action: that is the ink, the text colour turned into a ground, so a brand colours what is selected and not the solid button.
 
-**The focus ring** is a role of its own, `ins.ring`: its colour, the accent; its width, `ins.border.2`; and three offsets, `inset` (−2px) for an element that fills its row, `edge` (0px) for a cell of a grid whose cells touch, the calendar's day, and `outset` (2px) for one that stands free. Every outline reads it, so an app changes the ring in one place. The selected option's ring alone stays on a colour role.
+**The focus ring** is a role of its own, `ins.ring`: its colour, the accent; its width, `ins.border.2`; and three offsets, `inset` (−2px) for an element that fills its row, `edge` (0px) for a cell of a grid whose cells touch, the calendar's day, and `outset` (2px) for one that stands free. Every outline reads it, so an app changes the ring in one place. The selected option's ring and the chosen day's alone stay on a colour role, since each lies on the accent. The base layer gives the ring to whatever else takes the focus, a heading or a region sent there by a script, and paper leaves it out.
 
 ### Themes
 
@@ -349,16 +349,18 @@ Three fonts, installed from npm as Fontsource packages (OFL). Archivo and Geist 
 
 | Family | Token | Ships | Falls back to |
 |---|---|---|---|
-| Archivo | `ins.font.family.sans` | weight 100–900, width 62–125% | `system-ui`, `sans-serif` |
-| IBM Plex Serif | `ins.font.family.serif` | weight 500, for the display and the title | `ui-serif`, `serif` |
+| Archivo | `ins.font.family.sans` | weight 100–900, width 62–125% | its stand-in, `system-ui`, `sans-serif` |
+| IBM Plex Serif | `ins.font.family.serif` | weight 500, for the display and the title | its stand-in, `ui-serif`, `serif` |
 | Geist Mono | `ins.font.family.mono` | weight 100–900, for code | `ui-monospace`, `monospace` |
 
 Each ships in normal and italic, split by character set, each its own file under a `unicode-range`: a page downloads only the sets its text uses. Archivo has three (Latin, Latin Extended, Vietnamese); the serif and the monospace add Cyrillic and Cyrillic Extended, and the monospace a set of symbols. The build copies Fontsource's own face rules into the stylesheet, renamed to the families' own names and without the woff fallback no browser the kit serves needs, and the woff2 files into `dist/fonts/`. A text style that sets the serif at another weight gets a face the browser synthesises until the build ships that weight.
 
+**A stand-in while the font is on its way.** A page is written at once in another font, and its lines move when the house font lands. So the build writes two more faces, with no file: Helvetica, or Arial where there is none, at 98 per cent for Archivo, and Georgia at 107 for the serif, whose lines come out about as long. They hold only Latin letters and common signs that both house fonts have; whatever else goes to the system's font, as ever. Firefox passes over them while it waits. An app with fonts of its own names its own list, and the stand-ins are not in it.
+
 The base layer sets, by element name:
 
 - **The page** in the body style, the text colour and the surface (`ins.page`), in either colour scheme.
-- **Every heading** with 24px above it and 8px below, in the body style in bold (`ins.heading`); `h1`, `h2` and `h3` then take the display, title and heading styles (`ins.heading.h1` to `h3`).
+- **Every heading** with 24px above it and 8px below, in the body style in bold (`ins.heading`); `h1`, `h2` and `h3` then take the display, title and heading styles (`ins.heading.h1` to `h3`). In a heading a word wider than its line breaks rather than push the page wider than a phone. From twelve letters it takes a hyphen, where the page says its `lang` and the browser knows that language; Chromium and Firefox give none to an English word with a capital. In a table row's name only the hyphen breaks it, since a column is never narrower than its longest whole word. Code, a key and an address in a `mailto:` link take no hyphen; an address written as plain words may.
 - **Small print and a caption** in the small style (`ins.small`), and **code, `samp` and `pre`** in the monospace (`ins.code`); a long line in a `pre` folds, and on paper a `mark` keeps its ground, as does every control whose state only a ground tells: a solid button, a pressed toggle, what is chosen in light words, a switch, a slider, a meter and a progress bar. A key, `kbd`, is not code: it is a keycap, drawn by its own stylesheet, [`src/components/kbd.css`](./src/components/kbd.css), and told in [its document](./src/components/kbd.md).
 
 Everything else inherits, and keeps the browser's own margins: paragraphs, lists, quotes. The base sets no line length; that is the page's. The type page in `dev/` shows the styles, both families across their axes, and an article that uses them all.
@@ -535,7 +537,7 @@ The system's first motion, kept to what a spinner and a busy bar cannot do witho
 
 ## Commands
 
-A command is named after the ARIA state it sets, as a verb: `aria-selected` gives `--select`, `aria-expanded` gives `--expand` (a tree node's; not the menu's, since a popover's open state is the platform's), `aria-pressed` `--press`, `aria-checked` `--check`. A command that sets no state is named after what it asks for, and has no default: `--remove`. One that changes what an element shows, with no ARIA state to name it, is named after that and has a default all the same: `--show` writes the calendar's `month`. No prefix: a command reaches one target, and the app tells the elements apart by `event.target`. Ruled 27 October 2026; see [decisions.md](./decisions.md#the-first-command-select).
+A command is named after the ARIA state it sets, as a verb: `aria-selected` gives `--select`, `aria-expanded` gives `--expand` (a tree node's; not the menu's, since a popover's open state is the platform's), `aria-pressed` `--press`, `aria-checked` `--check`. A command that sets no state is named after what it asks for, and has no default: `--remove`. One that changes what an element shows, with no ARIA state to name it, is named after that and has a default all the same: `--show` writes the calendar's `month`. No prefix: a command reaches one target, and the app tells the elements apart by `event.target`. Ruled 27 October 2026; see [decisions.md](./decisions.md#the-first-command---select).
 
 | Command | Sent by | Sets |
 |---|---|---|

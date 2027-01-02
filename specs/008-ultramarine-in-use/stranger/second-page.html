@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Village hall requests</title>
+<link rel="stylesheet" href="insufferable.css">
+<script type="module" src="components/table.js"></script>
+<script type="module" src="components/icon.js"></script>
+<style>
+  body { max-inline-size: 48rem; margin: 0 auto; padding: var(--ins-space-3) }
+  .bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--ins-space-3); margin-block-end: var(--ins-space-3) }
+  .bar > :is(h1, p) { margin: 0 }
+  #double { margin-block-end: var(--ins-space-3) }
+  th[scope=row], #said { overflow-wrap: anywhere }
+  dialog :is(textarea, input[name=name], input[name=reach]) { inline-size: 100% }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: var(--ins-space-1) var(--ins-space-3) }
+  dd { margin: 0; overflow-wrap: anywhere }
+</style>
+
+<header class="bar">
+  <h1 id="title" tabindex="-1">Village hall requests</h1>
+  <p class="bar">
+    <label>I am <select id="me"><option>Marta</option><option>Joe</option></select></label>
+    <button type="button" class="solid" id="new">Write down a request</button>
+  </p>
+</header>
+
+<main>
+  <div role="note" class="danger" id="double" hidden></div>
+
+  <div class="bar">
+    <fieldset class="segmented" id="filter">
+      <legend>Which requests</legend>
+      <label><input type="radio" name="show" value="open" checked> To answer <data id="n-open"></data></label>
+      <label><input type="radio" name="show" value="yes"> Yes <data id="n-yes"></data></label>
+      <label><input type="radio" name="show" value="no"> No <data id="n-no"></data></label>
+      <label><input type="radio" name="show" value="all"> All <data id="n-all"></data></label>
+    </fieldset>
+    <label>Find a name or a word <input type="search" id="find" autocomplete="off"></label>
+  </div>
+  <p id="found" role="status"></p>
+
+  <hall-table>
+    <table aria-label="Requests">
+      <thead><tr>
+        <th scope="col" aria-sort="ascending" data-key="day"><button type="button">Day</button></th>
+        <th scope="col" aria-sort="none" data-key="name"><button type="button">Who</button></th>
+        <th scope="col" aria-sort="none" data-key="state"><button type="button">Answer</button></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </hall-table>
+
+  <section class="empty" id="none" hidden>
+    <h2>Nothing here</h2>
+    <p>No request matches. Nothing has been removed.</p>
+    <p><button type="button" id="all">Show all requests</button></p>
+  </section>
+
+  <p id="said" role="status"></p>
+
+  <details>
+    <summary>Share with the other person, and keep a copy</summary>
+    <p><strong>This list is kept in this browser only.</strong> The other phone does not see it. Send them the file; they take it in, and both lists are joined. Every answer from both is kept.</p>
+    <p><button type="button" id="export">Save the list as a file</button></p>
+    <p><label>Take in the other person's file <input type="file" id="import" accept=".json,application/json"></label></p>
+    <p>This page never sends anything to the people who ask. You ring or write, and note it here.</p>
+  </details>
+</main>
+
+<dialog id="one" class="large" aria-labelledby="one-title">
+  <header>
+    <h2 id="one-title" tabindex="-1" autofocus></h2>
+    <button type="button" class="plain" aria-label="Close" commandfor="one" command="close"><hall-icon name="x"></hall-icon></button>
+  </header>
+  <div role="note" class="danger" id="clash" hidden></div>
+  <dl id="facts"></dl>
+  <p><button type="button" id="edit">Change these details</button></p>
+  <h3>What has been said</h3>
+  <p id="nothing">Nothing yet.</p>
+  <ol class="log" id="log"></ol>
+  <div id="recorded" tabindex="-1" hidden></div>
+  <form id="answer" autocomplete="off">
+    <fieldset role="radiogroup" id="verdicts">
+      <legend>Your answer</legend>
+      <label><input type="radio" name="a" value="yes" required> Yes</label>
+      <label><input type="radio" name="a" value="no"> No</label>
+      <label><input type="radio" name="a" value="q"> A question back</label>
+      <label><input type="radio" name="a" value="note"> Only a note</label>
+    </fieldset>
+    <div><label>What you told them, or what they said <textarea name="text" rows="3" aria-describedby="text-hint"></textarea></label></div>
+    <small id="text-hint">Needed for a question and for a note.</small>
+    <footer>
+      <button type="button" class="plain" commandfor="one" command="close">Close</button>
+      <button class="solid">Record the answer</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="write" class="large" aria-labelledby="write-title">
+  <header>
+    <h2 id="write-title">A new request</h2>
+    <button type="button" class="plain" aria-label="Close, keep what is typed" commandfor="write" command="close"><hall-icon name="x"></hall-icon></button>
+  </header>
+  <form id="request" autocomplete="off">
+    <div><label>Their name <input name="name" required autofocus></label></div>
+    <div><label>Day wanted <input type="date" name="day" required aria-describedby="day-taken"></label></div>
+    <div id="day-taken" role="status"></div>
+    <div><label>How many people <input type="number" name="people" min="1" max="500" required></label></div>
+    <fieldset>
+      <legend>They want</legend>
+      <label><input type="checkbox" name="kitchen"> The kitchen</label>
+      <label><input type="checkbox" name="chairs"> The chairs</label>
+    </fieldset>
+    <div><label>Telephone or e-mail <input name="reach" required></label></div>
+    <label>What for, and anything else <textarea name="what" rows="3"></textarea></label>
+    <fieldset>
+      <legend>They asked by</legend>
+      <label><input type="radio" name="by" value="telephone" checked> Telephone</label>
+      <label><input type="radio" name="by" value="e-mail"> E-mail</label>
+      <label><input type="radio" name="by" value="in person"> In person</label>
+    </fieldset>
+    <footer>
+      <button type="button" class="plain" id="scrap">Throw away</button>
+      <button class="solid" id="keep">Keep the request</button>
+    </footer>
+  </form>
+</dialog>
+
+<script>
+// ---- the invented requests
+const seed = [
+  ['Brigid O’Shaughnessy-Fairweather', '2027-01-09', 35, 1, 1, '07700 900214', 'Her mother’s eightieth. Lunch, then cake at three. Some guests in wheelchairs.', 'telephone', [['yes', 'Marta', '2026-12-14T19:20', 'Yes, from 12 to 5. Deposit to follow.']]],
+  ['Tom Reed', '2027-01-16', 12, 0, 1, 'tom.reed@example.org', 'Chess club.', 'e-mail', [['yes', 'Joe', '2026-12-18T10:05', 'Yes.']]],
+  ['Wiesława Brzęczyszczykiewicz', '2027-01-23', 60, 1, 1, '07700 900388', 'Chrzciny wnuczki: obiad dla rodziny i sąsiadów.', 'telephone', [['q', 'Marta', '2026-12-28T20:10', 'Asked whether they bring their own cook, and until what time.']], 'pl'],
+  ['Giuseppina Mastrantonio', '2027-02-13', 45, 1, 1, 'giusi.mastrantonio@example.it', 'Festa di Carnevale per i bambini del doposcuola, con musica fino alle sette di sera.', 'e-mail', [['yes', 'Marta', '2026-12-20T21:00', 'Yes. Kitchen and 45 chairs.']], 'it'],
+  ['Gareth and Siân Llewellyn-Pritchard', '2027-02-13', 90, 1, 1, '07700 900512', 'Parti pen-blwydd priodas aur. Golden wedding, with a small band. They would like to decorate the evening before.', 'telephone', []],
+  ['Annelie Vogelsang', '2027-02-20', 25, 0, 1, 'a.vogelsang@example.de', 'Nachbarschaftstreffen zum Saatgut-Tausch.', 'e-mail', [], 'de'],
+  ['Kwame Asante-Boateng', '2027-02-27', 70, 1, 1, '07700 900731', 'Memorial gathering for his father, who was caretaker here for nineteen years.', 'telephone', [['yes', 'Joe', '2026-12-30T17:40', 'Yes, and no charge. The committee agreed.']]],
+  ['Priya Venkataraghavan', '2027-03-06', 40, 1, 0, 'priya.v@example.org', 'Cookery morning for the gardening society.', 'e-mail', []],
+  ['Les Amis du Jumelage', '2027-03-13', 55, 1, 1, 'jumelage@example.fr', 'Repas de bienvenue pour nos visiteurs de Saint-Hilaire-de-Riez.', 'e-mail', [['q', 'Joe', '2026-12-29T09:15', 'Will you need the urn and the long tables?']], 'fr'],
+  ['Dorothy Pike', '2027-03-20', 18, 0, 0, '01632 960417', 'Bridge afternoon.', 'telephone', [['no', 'Marta', '2026-12-22T18:30', 'No, the floor is being sanded that week.']]],
+  ['Mohammed Al-Farouq', '2027-03-27', 120, 1, 1, '07700 900846', 'Eid gathering with food. Asks if 120 is too many.', 'telephone', []],
+  ['Natalia Ruiz de la Fuente', '2027-04-03', 30, 0, 1, 'natalia.ruiz@example.es', 'Ensayo general del grupo de baile, toda la tarde.', 'e-mail', [], 'es'],
+  ['St Aldhelm’s Youth Fellowship', '2027-04-10', 50, 1, 1, 'youth@example.org', 'Sleepover to raise money for the roof. Two adults for every ten children.', 'e-mail', [['q', 'Marta', '2026-12-31T20:45', 'Our insurance does not cover overnight. Would an evening until ten do?'], ['note', 'Joe', '2027-01-01T11:00', 'Their leader rang: she will ask the parents and ring back.']]],
+  ['Henry Blackwood', '2027-04-17', 80, 1, 1, '07700 900129', 'Wedding reception.', 'in person', [['yes', 'Marta', '2026-12-05T18:00', 'Yes.']]],
+  ['Fatima Nowak', '2027-04-17', 20, 0, 1, '07700 900977', 'First aid course, all day.', 'telephone', []],
+  ['Oluwaseun Adebayo', '2027-04-24', 65, 1, 1, 'seun.adebayo@example.org', 'Naming ceremony for their daughter.', 'e-mail', []],
+  ['The Wednesday Knitters', '2027-05-01', 14, 0, 0, '01632 960882', 'May Day stall.', 'telephone', [['no', 'Joe', '2026-12-27T12:10', 'No, the May fair has the hall. Offered the porch.']]],
+  ['Jürgen Schwarzenberger-Höflinger', '2027-05-08', 40, 1, 1, 'j.schwarzenberger@example.de', 'Frühschoppen des Partnerschaftsvereins.', 'e-mail', [], 'de'],
+  ['Caroline Ashworth', '2027-05-15', 28, 1, 1, '07700 900303', 'Children’s party, with a magician.', 'telephone', []],
+  ['Rosalind Achterberg', '2027-05-22', 100, 1, 1, 'r.achterberg@example.org', 'Charity supper and auction for the hospice.', 'e-mail', [['q', 'Joe', '2026-12-21T16:00', 'Will you sell alcohol? If so you need a notice from the council.']]],
+  ['Bartholomew Quince', '2027-05-29', 8, 0, 0, '07700 900660', 'Stamp collectors.', 'telephone', [['yes', 'Joe', '2026-12-12T09:00', 'Yes, the small room.']]],
+  ['Đặng Thị Minh Khai', '2027-06-05', 35, 1, 1, 'minhkhai@example.vn', 'Lớp nấu ăn cuối tuần cho gia đình.', 'e-mail', [], 'vi'],
+  ['Parish Council, Planning Committee', '2027-06-12', 45, 0, 1, 'clerk@example.gov.uk', 'Public meeting on the bypass. Expect argument.', 'e-mail', []],
+  ['Eileen Marsh', '2027-06-19', 22, 1, 0, '01632 960145', 'Cream teas for the walking group.', 'telephone', [['yes', 'Marta', '2026-12-16T17:25', 'Yes.']]],
+  ['Yiannis Papadopoulos', '2027-06-26', 75, 1, 1, '07700 900418', 'Γιορτή για τα βαφτίσια. Christening lunch.', 'telephone', []]
+].map(([name, day, people, kitchen, chairs, reach, what, by, said, lang], i) => ({
+  id: 'r' + i, name, day, people, kitchen: !!kitchen, chairs: !!chairs, reach, what, by, lang, changed: '2026-12-01T00:00:00Z',
+  said: said.map(([a, who, at, text]) => ({ a, who, at: new Date(at).toISOString(), text }))
+}))
+
+const KEY = 'village-hall', DRAFT = 'village-hall-draft'
+const $ = (id) => document.getElementById(id)
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e }
+let list = seed
+try { list = JSON.parse(localStorage.getItem(KEY)) ?? seed; $('me').value = localStorage.getItem(KEY + '-me') ?? 'Marta' } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(list)); return true } catch { $('said').textContent = 'Not kept: this browser refused. Save the list as a file now.'; return false } }
+
+const dayOf = (iso, opts = { weekday: 'long', day: 'numeric', month: 'long' }) => new Date(iso + 'T12:00').toLocaleDateString('en-GB', opts)
+const when = (at) => new Date(at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+const answerOf = (r) => r.said.filter((s) => s.a !== 'note').at(-1)
+const stateOf = (r) => answerOf(r)?.a ?? 'new'
+const WORDS = { new: 'Not answered', q: 'Asked back', yes: 'Yes', no: 'No', note: 'Note' }
+const MARK = { new: '', q: 'warn', yes: 'ok', no: 'off', note: '' }
+const mark = (a) => el('small', { className: `status ${MARK[a]}` })
+const sameDay = (day, but) => list.filter((r) => r.day === day && r.id !== but)
+const wants = (r) => [`${r.people} people`, r.kitchen && 'kitchen', r.chairs && 'chairs'].filter(Boolean).join(', ')
+const own = (r, text) => { const s = el('span', {}, text); if (r.lang) s.lang = r.lang; return s }
+const link = (r, text = r.name) => el('a', { href: '#' + r.id }, text)
+
+// ---- the list
+let sort = { key: 'day', way: 1 }
+const order = { new: 0, q: 1, yes: 2, no: 3 }
+const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+function draw() {
+  const show = document.querySelector('[name=show]:checked').value, q = plain($('find').value.trim())
+  const inShow = (r, s) => s === 'all' || (s === 'open' ? ['new', 'q'].includes(stateOf(r)) : stateOf(r) === s)
+  for (const s of ['open', 'yes', 'no', 'all']) { const n = list.filter((r) => inShow(r, s)).length; $('n-' + s).value = n; $('n-' + s).textContent = n }
+  const value = (r) => sort.key === 'state' ? order[stateOf(r)] : r[sort.key]
+  const rows = list.filter((r) => inShow(r, show) && plain([r.name, r.what, r.reach, dayOf(r.day)].join(' ')).includes(q))
+    .sort((a, b) => sort.way * (typeof value(a) === 'number' ? value(a) - value(b) : value(a).localeCompare(value(b))) || a.day.localeCompare(b.day))
+  $('rows').replaceChildren(...rows.map((r) => {
+    const others = sameDay(r.day, r.id), state = stateOf(r), last = answerOf(r)
+    const day = el('td', {}, el('time', { dateTime: r.day }, dayOf(r.day, { weekday: 'short' }), el('br'), dayOf(r.day, { day: 'numeric', month: 'short' }).replace(' ', '\u00a0')))
+    if (others.length) {
+      const taken = others.some((o) => stateOf(o) === 'yes')
+      day.append(el('br'), el('small', { className: `status ${taken ? 'danger' : 'warn'}` }), ' ', el('small', {}, taken && state !== 'yes' ? 'Day given' : `${others.length + 1} ask`))
+    }
+    return el('tr', {}, day,
+      el('th', { scope: 'row' }, link(r), el('br'), el('small', {}, wants(r))),
+      el('td', {}, mark(state), ' ', WORDS[state], ...last ? [el('br'), el('small', {}, `${last.who}, ${dayOf(new Date(last.at).toLocaleDateString('en-CA'), { day: 'numeric', month: 'short' })}`)] : []))
+  }))
+  $('none').hidden = !!rows.length
+  document.querySelector('hall-table').hidden = !rows.length
+  $('found').textContent = `${rows.length} of ${list.length} requests shown`
+  const twice = [...new Set(list.filter((r) => stateOf(r) === 'yes' && sameDay(r.day, r.id).some((o) => stateOf(o) === 'yes')).map((r) => r.day))]
+  $('double').hidden = !twice.length
+  $('double').replaceChildren(...twice.map((d) => el('p', {}, el('strong', {}, `Two have been told yes for ${dayOf(d)}: `), ...list.filter((r) => r.day === d && stateOf(r) === 'yes').flatMap((r, i) => [i ? ' and ' : '', link(r)]), '. Ring one of them.')))
+}
+document.addEventListener('command', (event) => {
+  if (event.command !== '--sort') return
+  event.preventDefault()
+  const header = event.source.closest('th'), key = header.dataset.key
+  sort = { key, way: sort.key === key ? -sort.way : 1 }
+  for (const th of header.parentElement.cells) th.setAttribute('aria-sort', th === header ? (sort.way > 0 ? 'ascending' : 'descending') : 'none')
+  draw()
+}, true)
+$('filter').addEventListener('change', draw)
+$('find').addEventListener('input', draw)
+$('all').addEventListener('click', () => { $('find').value = ''; document.querySelector('[name=show][value=all]').checked = true; draw(); $('find').focus() })
+$('me').addEventListener('change', () => { try { localStorage.setItem(KEY + '-me', $('me').value) } catch {} })
+
+// ---- one request
+const drafts = new Map()
+const form = $('answer'), yes = form.elements.a[0]
+let open = null, cameFrom = null, cameAt = 0
+let whys = 0
+function why(box, words) {
+  let line = box.querySelector(':scope > .why')
+  if (!line) {
+    if (!words) return
+    line = el('div', { className: 'why', id: `why-${++whys}` })
+    box.append(line)
+    const marked = box.matches('fieldset') ? box : box.querySelector('input, textarea')
+    marked.setAttribute('aria-describedby', `${marked.getAttribute('aria-describedby') ?? ''} ${line.id}`.trim())
+  }
+  line.replaceChildren(...words ? [el('small', { className: 'status danger' }), ' ', el('strong', {}, words)] : [])
+}
+function refuse(field, words) {
+  const box = field.type === 'radio' ? $('verdicts') : field.closest('label').parentElement
+  const marked = field.type === 'radio' ? box : field
+  if (words) marked.setAttribute('aria-invalid', 'true'); else marked.removeAttribute('aria-invalid')
+  why(box, words)
+}
+function fill() {
+  const r = list.find((x) => x.id === open)
+  $('one-title').replaceChildren(own(r, r.name))
+  const others = sameDay(r.day, r.id)
+  $('clash').hidden = !others.length
+  $('clash').replaceChildren(el('p', {}, el('strong', {}, `Also asked for ${dayOf(r.day)}:`)), ...others.map((o) => el('p', {}, link(o), `, ${wants(o)}: `, mark(stateOf(o)), ' ', WORDS[stateOf(o)])))
+  const reach = el('a', { href: r.reach.includes('@') ? `mailto:${r.reach}` : `tel:${r.reach.replaceAll(' ', '')}` }, r.reach)
+  $('facts').replaceChildren(...[['Day', dayOf(r.day, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })], ['People', String(r.people)], ['Kitchen', r.kitchen ? 'Wanted' : 'Not wanted'], ['Chairs', r.chairs ? 'Wanted' : 'Not wanted'], ['Reach them', reach], ['Asked by', r.by], ['What for', own(r, r.what || 'Not said')]]
+    .flatMap(([t, d]) => [el('dt', {}, t), el('dd', {}, d)]))
+  $('nothing').hidden = !!r.said.length
+  $('log').replaceChildren(...r.said.map((s) => el('li', {}, el('time', { dateTime: s.at }, when(s.at)), mark(s.a), el('span', {}, el('strong', {}, `${WORDS[s.a]}. `), `${s.who}: ${s.text}`))))
+}
+function show(id) {
+  if (open) drafts.set(open, [form.elements.a.value, form.elements.text.value])
+  if (!list.some((r) => r.id === id)) return
+  open = id
+  fill()
+  const [a, text] = drafts.get(id) ?? ['', '']
+  form.reset()
+  if (a) form.elements.a.value = a
+  form.elements.text.value = text
+  refuse(yes, ''); refuse(form.elements.text, ''); yes.setCustomValidity('')
+  $('recorded').hidden = true
+  if (!$('one').open) { cameFrom = id; cameAt = [...$('rows').rows].findIndex((tr) => tr.querySelector(`a[href="#${id}"]`)); $('one').showModal() }
+  $('one').scrollTop = 0
+  $('one-title').focus()
+}
+const fromAddress = () => { const id = location.hash.slice(1); if (list.some((r) => r.id === id)) show(id); else $('one').close() }
+addEventListener('hashchange', fromAddress)
+$('one').addEventListener('close', () => {
+  drafts.set(open, [form.elements.a.value, form.elements.text.value])
+  if (location.hash) history.replaceState(null, '', location.pathname)
+  open = null
+  if ($('write').open) return
+  // the row's own link; if the answer took the row out of sight, the one now in its place
+  const back = document.querySelector(`#rows a[href="#${cameFrom}"]`) ?? $('rows').rows[Math.min(Math.max(cameAt, 0), $('rows').rows.length - 1)]?.querySelector('a') ?? document.querySelector('[name=show]:checked')
+  back.focus()
+})
+function check() {
+  const taken = sameDay(list.find((r) => r.id === open).day, open).find((o) => stateOf(o) === 'yes')
+  yes.setCustomValidity(yes.checked && taken ? `${taken.name} already has a yes for this day. Answer no or ask back, or take their yes back first.` : '')
+  const a = form.elements.a.value, text = form.elements.text
+  text.setCustomValidity((a === 'q' || a === 'note') && !text.value.trim() ? (a === 'q' ? 'Write the question you asked.' : 'Write the note.') : '')
+}
+form.addEventListener('invalid', (event) => {
+  event.preventDefault()
+  const field = event.target
+  refuse(field, field.validity.valueMissing && field.type === 'radio' ? 'Choose an answer.' : field.validationMessage)
+  if (form.querySelector(':invalid:not(fieldset)') === field) field.focus()
+}, true)
+form.addEventListener('input', () => { check(); for (const field of [yes, form.elements.text]) if (field.validity.valid) refuse(field, '') })
+form.querySelector('.solid').addEventListener('click', check)
+form.addEventListener('submit', (event) => {
+  event.preventDefault()
+  const r = list.find((x) => x.id === open), a = form.elements.a.value
+  const text = form.elements.text.value.trim() || (a === 'yes' ? 'Yes.' : 'No.')
+  r.said.push({ a, who: $('me').value, at: new Date().toISOString(), text })
+  const kept = save()
+  form.reset(); drafts.delete(open); fill(); draw()
+  const send = r.reach.includes('@')
+    ? el('a', { href: `mailto:${r.reach}?subject=${encodeURIComponent('The village hall, ' + dayOf(r.day))}&body=${encodeURIComponent(text)}` }, 'Write the e-mail to them')
+    : el('a', { href: `tel:${r.reach.replaceAll(' ', '')}` }, `Ring ${r.reach}`)
+  $('recorded').replaceChildren(el('p', {}, el('strong', {}, kept ? 'Recorded.' : 'Not kept.'), ' This page has sent nothing. If they do not know yet: ', send, '.'))
+  $('recorded').hidden = false
+  $('recorded').focus()
+})
+
+// ---- writing one down, while they talk
+const req = $('request'), f = req.elements
+let editing = null
+const typed = () => ({ name: f.name.value, day: f.day.value, people: f.people.value, kitchen: f.kitchen.checked, chairs: f.chairs.checked, reach: f.reach.value, what: f.what.value, by: f.by.value })
+function put(v) {
+  req.reset()
+  for (const [k, x] of Object.entries(v)) if (f[k]) { if (typeof x === 'boolean') f[k].checked = x; else f[k].value = x }
+  for (const field of req.querySelectorAll('[aria-invalid]')) { field.removeAttribute('aria-invalid'); why(field.closest('label').parentElement, '') }
+  dayTaken()
+}
+function dayTaken() {
+  const others = f.day.value ? sameDay(f.day.value, editing) : []
+  const taken = others.find((o) => stateOf(o) === 'yes')
+  $('day-taken').replaceChildren(...!f.day.value ? [] : [el('small', { className: `status ${taken ? 'danger' : others.length ? 'warn' : 'ok'}` }), ' ',
+    el('strong', {}, taken ? `${dayOf(f.day.value)} is given to ${taken.name}. Tell them now.` : others.length ? `${dayOf(f.day.value)}: ${others.map((o) => `${o.name} has also asked (${WORDS[stateOf(o)].toLowerCase()})`).join('; ')}.` : `${dayOf(f.day.value)}: nobody else has asked.`)])
+}
+function draft() { try { return JSON.parse(localStorage.getItem(DRAFT)) } catch { return null } }
+const forget = () => { try { localStorage.removeItem(DRAFT) } catch {} }
+$('new').addEventListener('click', () => {
+  editing = null
+  const now = new Date()
+  f.day.min = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-')
+  put(draft() ?? {})
+  $('write-title').textContent = 'A new request'
+  $('write').showModal()
+})
+$('edit').addEventListener('click', () => {
+  const r = list.find((x) => x.id === open)
+  editing = r.id
+  f.day.removeAttribute('min')
+  put(r)
+  $('write-title').textContent = `Change: ${r.name}`
+  $('write').showModal()
+})
+req.addEventListener('input', (event) => {
+  dayTaken()
+  if (!editing) try { localStorage.setItem(DRAFT, JSON.stringify(typed())) } catch {}
+  const field = event.target
+  if (field.hasAttribute('aria-invalid') && field.validity.valid) { field.removeAttribute('aria-invalid'); why(field.closest('label').parentElement, '') }
+})
+req.addEventListener('invalid', (event) => {
+  event.preventDefault()
+  const field = event.target
+  field.setAttribute('aria-invalid', 'true')
+  why(field.closest('label').parentElement, { name: 'Write their name.', day: 'Choose the day they want.', people: 'Say how many, from 1 to 500.', reach: 'Take a number or an address, or you cannot answer.' }[field.name])
+  if (req.querySelector('input:invalid') === field) field.focus()
+}, true)
+$('scrap').addEventListener('click', () => { if (!editing) forget(); put({}); $('write').close() })
+req.addEventListener('submit', (event) => {
+  event.preventDefault()
+  const v = typed()
+  const fields = { ...v, name: v.name.trim(), people: Number(v.people), changed: new Date().toISOString() }
+  if (editing) Object.assign(list.find((r) => r.id === editing), fields)
+  else { list.push({ id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), said: [], ...fields }); forget() }
+  const kept = save(), id = editing
+  draw()
+  $('write').close()
+  if (id) { fill(); $('edit').focus() }
+  $('said').textContent = kept ? `Kept: ${fields.name}, ${dayOf(fields.day)}.` : 'Not kept. Write it on paper.'
+})
+
+// ---- the file
+$('export').addEventListener('click', () => {
+  const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(list)], { type: 'application/json' })), download: `hall-${new Date().toLocaleDateString('en-CA')}-${$('me').value}.json` })
+  a.click()
+  URL.revokeObjectURL(a.href)
+})
+$('import').addEventListener('change', async (event) => {
+  const file = event.target.files[0]
+  if (!file) return
+  try {
+    const theirs = JSON.parse(await file.text())
+    if (!theirs.every((r) => r.id && r.name && r.day && Array.isArray(r.said))) throw 0
+    let added = 0, said = 0
+    for (const t of theirs) {
+      const mine = list.find((r) => r.id === t.id)
+      if (!mine) { list.push(t); added++; continue }
+      const have = new Set(mine.said.map((s) => s.at + s.who))
+      const news = t.said.filter((s) => !have.has(s.at + s.who))
+      said += news.length
+      const all = [...mine.said, ...news].sort((a, b) => a.at.localeCompare(b.at))
+      if (t.changed > mine.changed) Object.assign(mine, t)
+      mine.said = all
+    }
+    save(); draw()
+    $('said').textContent = `Joined. New requests: ${added}. New answers and notes: ${said}.`
+  } catch { $('said').textContent = 'That file could not be read. Nothing has changed.' }
+  event.target.value = ''
+})
+draw()
+fromAddress()
+</script>
+</html>

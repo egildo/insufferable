@@ -175,6 +175,8 @@ export class InsCombobox extends HTMLElement {
       this.#datalistObserver.disconnect();
       this.#datalist = source;
       if (source) this.#datalistObserver.observe(source, { childList: true, subtree: true, characterData: true, attributes: true });
+      // The app's words too: from "Looking…" to "No matches", over a list that was empty and still is.
+      this.#datalistObserver.observe(this, { attributeFilter: ['empty', 'results', 'filter'] });
       this.#follow();
     }
     set(input, 'role', 'combobox');

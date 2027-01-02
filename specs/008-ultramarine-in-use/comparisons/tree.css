@@ -1,0 +1,5 @@
+/* A tree row: what gives way when the pane is narrow. Tried over the kit's sheet, as an app's own rules. */
+
+/* A. The code gives way first, and the name keeps room for two letters */
+insufferable-tree li > span > code { flex: 0 100 auto; min-inline-size: 4ch; overflow: hidden; text-overflow: ellipsis; text-align: end; }
+insufferable-tree li > span > span { min-inline-size: 3ch; }

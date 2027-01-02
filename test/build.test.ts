@@ -3,6 +3,8 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFil
 import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { before, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { brotliDecompressSync } from 'node:zlib';
 import postcss from 'postcss';
 import { elements } from '../src/elements.ts';
 // @ts-expect-error the build script is plain JavaScript
@@ -71,6 +73,67 @@ test('an app gets every path of the layout', () => {
   ];
   for (const path of expected) assert.ok(existsSync(join(quince, path)), `${path} was not written`);
   assert.deepEqual(files(quince).filter((file) => file.endsWith('.woff')), [], 'a static face\'s woff fallback is shipped');
+});
+
+/** The characters a woff2 file has a glyph for, from its `cmap`. */
+function letters(file: string) {
+  const bytes = readFileSync(file);
+  let at = 48;
+  const number = () => { for (let n = 0; ;) { const byte = bytes[at++]; n = n * 128 + (byte & 127); if (byte < 128) return n; } };
+  let offset = 0;
+  let cmap = 0;
+  for (let n = bytes.readUInt16BE(12); n > 0; n--) {
+    const flags = bytes[at++];
+    const tag = flags & 63;
+    if (tag === 63) at += 4;
+    const length = number();
+    // Only glyf and loca are transformed by default, and their length is then another.
+    const size = (tag === 10 || tag === 11 ? flags >> 6 !== 3 : flags >> 6 !== 0) ? number() : length;
+    if (tag === 0) cmap = offset;
+    offset += size;
+  }
+  const data = brotliDecompressSync(bytes.subarray(at, at + bytes.readUInt32BE(20))).subarray(cmap);
+  const found = new Set<number>();
+  for (let n = 0; n < data.readUInt16BE(2); n++) {
+    const table = data.readUInt32BE(8 + 8 * n);
+    if (data.readUInt16BE(table) !== 4) continue;
+    const segments = data.readUInt16BE(table + 6) / 2;
+    for (let s = 0; s < segments; s++) {
+      const word = (row: number) => data.readUInt16BE(table + 14 + 2 * (row * segments + s) + (row ? 2 : 0));
+      const [end, start, delta, range] = [word(0), word(1), word(2), word(3)];
+      for (let code = start; code <= end && code < 0xffff; code++) {
+        const glyph = range ? data.readUInt16BE(table + 16 + 2 * (3 * segments + s) + range + 2 * (code - start)) : code + delta;
+        if (glyph & 0xffff) found.add(code);
+      }
+    }
+  }
+  return found;
+}
+
+test('a house font has a stand-in, without a file, and only for letters that font holds', () => {
+  const modules = fileURLToPath(new URL('../node_modules/', import.meta.url));
+  for (const [name, text] of [['insufferable.css', css], ['fonts.css', readFileSync(join(quince, 'fonts.css'), 'utf8')]]) {
+    const faces = text.match(/@font-face \{[^}]+\}/g) ?? [];
+    for (const [family, folder, files] of [['Archivo Stand-in', '@fontsource-variable/archivo/files', /-standard-(normal|italic)\.woff2$/], ['Plex Stand-in', '@fontsource/ibm-plex-serif/files', /-500-(normal|italic)\.woff2$/]] as const) {
+      const face = faces.find((rule) => rule.includes(`'${family}'`)) ?? '';
+      assert.match(face, /local\(/, `${name}: ${family}`);
+      assert.doesNotMatch(face, /url\(/, `${name}: ${family}`);
+      const ranges = (/unicode-range: ([^;}]+)/.exec(face)?.[1] ?? '').split(/,\s*/).map((range) => range.trim().slice(2).split('-').map((code) => Number.parseInt(code, 16)));
+      assert.ok(ranges.length > 5, `${name}: ${family}`);
+      for (const style of ['normal', 'italic']) {
+        const has = new Set(readdirSync(join(modules, folder)).filter((file) => files.test(file) && file.includes(style)).flatMap((file) => [...letters(join(modules, folder, file))]));
+        assert.ok(has.size > 300, `${folder} ${style} could not be read`);
+        for (const [from, to = from] of ranges) for (let code = from; code <= to; code++) assert.ok(has.has(code), `${name}: ${family} claims U+${code.toString(16)}, which the house font's ${style} has not got`);
+      }
+    }
+  }
+  assert.match(css, /--ins-font-family-sans: Archivo, "Archivo Stand-in"/);
+});
+
+test('each house font claims the accents written apart, in the file that holds the letters they make', () => {
+  const faces = (css.match(/@font-face \{[^}]+\}/g) ?? []).filter((rule) => /-latin-ext-/.test(rule));
+  assert.equal(faces.length, 6, 'three families, normal and italic');
+  for (const face of faces) assert.match(face, /U\+0300-036F/, face);
 });
 
 test('each script has its types, and both carry the app\'s prefix', () => {

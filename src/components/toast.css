@@ -16,6 +16,8 @@
 
 .toasts {
   position: fixed;
+  /* Over the heads of the panes and dialogs, which stay in place at 1 and 2. */
+  z-index: 3;
   display: grid;
   box-sizing: border-box;
   max-inline-size: calc(100vw - 2 * t(insufferable.ins.toast.region.insetInlineEnd));

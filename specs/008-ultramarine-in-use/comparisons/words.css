@@ -1,0 +1,5 @@
+/* A long word on a phone: what a window of 390 px shows. Tried over the kit's sheet, as an app's own rules. */
+
+/* A. In a heading and a row’s name, a word of twelve letters or more may break */
+:is(h1, h2, h3, h4, h5, h6, th[scope=row]) { overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 12 5 5; -webkit-hyphenate-limit-before: 6; -webkit-hyphenate-limit-after: 5; }
+:is(code, samp, kbd, a[href^="mailto:"]) { hyphens: manual; }

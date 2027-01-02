@@ -28,6 +28,16 @@
     padding-block: 0;
     background-clip: border-box;
   }
+
+  /* Forced colours paint no ground: an edge where the bar would be. */
+  @media (forced-colors: active) {
+    outline: thin solid;
+    outline-offset: calc((t(insufferable.ins.skeleton.blockSize) - 1lh) / 2);
+
+    &.circle {
+      outline-offset: -1px;
+    }
+  }
 }
 
 /*

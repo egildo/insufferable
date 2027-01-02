@@ -4,6 +4,12 @@
       "$description": "A count after a name: data inside a button, a tab, a summary, a label, a legend or a heading in a header. In the colour around it, so it keeps that colour's contrast; set apart by its lighter weight and tabular figures.",
       "fontWeight": {
         "$value": "{ins.font.weight.regular}"
+      },
+      "inline": {
+        "$description": "A count in a tab, a legend or a heading in a header, where the name is running text and nothing else sets the two apart: with the word space before it, it stands as far from the name as on a button.",
+        "marginInlineStart": {
+          "$value": "{ins.space.1}"
+        }
       }
     }
   }

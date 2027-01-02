@@ -144,15 +144,17 @@ export class InsTabs extends HTMLElement {
   /**
    * A strip that scrolls keeps a tab that is only partly in view where it is, since the browser brings a focused
    * element in only when none of it shows, and the ring would be cut: so the tab in focus is brought wholly in.
-   * Only the strip scrolls, and only sideways: `scrollIntoView` would move the page as well.
+   * One wider than the strip shows its start. Only the strip scrolls, and only sideways: `scrollIntoView` would move the page as well.
    */
   #onFocusin = (event: FocusEvent) => {
     const tab = event.target as HTMLButtonElement;
     if (!this.#tabs.includes(tab)) return;
     const strip = this.getBoundingClientRect();
     const box = tab.getBoundingClientRect();
-    if (box.left < strip.left) this.scrollLeft -= strip.left - box.left;
-    else if (box.right > strip.right) this.scrollLeft += box.right - strip.right;
+    const left = box.left - strip.left;
+    const right = box.right - strip.right;
+    if (this.matches(':dir(rtl)')) this.scrollLeft += right > 0 ? right : Math.min(0, Math.max(left, right));
+    else this.scrollLeft += left < 0 ? left : Math.max(0, Math.min(left, right));
   };
 
   #onKeydown = (event: KeyboardEvent) => {

@@ -1,0 +1,16 @@
+/* The inspector at its narrowest. Tried over the kit's sheet, as an app's own rules. */
+
+/* A. No narrower than its rows need: 304 px */
+aside.pane:has(fieldset.properties) { min-inline-size: 19rem; }
+insufferable-shell:state(phone) > aside.pane:popover-open { min-inline-size: 0; }
+
+/* B. Still 233 px: under 304 px the value goes below its name */
+insufferable-shell > aside.pane { container-type: inline-size; }
+@container (inline-size < 19rem) {
+  fieldset.properties > div.property { row-gap: var(--ins-space-1); }
+  fieldset.properties > div.property > label { grid-column: 2 / -2; }
+  fieldset.properties > div.property > label + :is(input, select, textarea, output, meter, progress, insufferable-combobox):not([type=checkbox]) { grid-column: 2 / -2; grid-row: 2; }
+  fieldset.properties > div.property > label + input:not([type=checkbox]):has(+ :is(select, small)) { grid-column: 2 / 4; }
+  fieldset.properties > div.property > input + :is(select, small) { grid-column: 4; grid-row: 2; }
+  fieldset.properties > div.property > button { grid-column: -2; grid-row: 2; }
+}

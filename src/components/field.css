@@ -18,6 +18,11 @@
  * draws, keeps the same rule.
  *
  * A disabled field's placeholder greys with its value, which it inherits.
+ *
+ * A `<fieldset>` with no class puts several under one name, its `<legend>`. Holding only radio buttons or checkboxes
+ * it is a question, and is drawn as one more field: its legend as a label, and no box. Holding anything else that is
+ * filled in, it is a group of fields, and has a hairline round it. A class of the kit's draws its own, and an app's is
+ * left to the app. The rules weigh nothing, so that whatever holds a fieldset may lay it out.
  */
 
 :where(input:not([type=checkbox], [type=radio], [type=range], [type=color], [type=file], [type=hidden], [type=button], [type=submit], [type=reset], [type=image])),
@@ -57,6 +62,30 @@ input[type=file] {
   ::picker(select) {
     appearance: base-select;
   }
+
+  /* The kit's chevron, as the disclosure draws it, where the browser lets it be drawn. Turned, the square's corner lies
+     under its middle, so it is lifted by as much; beside a long option it keeps its size. */
+  select::picker-icon {
+    content: '';
+    flex: none;
+    align-self: center;
+    box-sizing: border-box;
+    border: 0 solid t(insufferable.ins.field.arrow.borderColor);
+    border-inline-end-width: t(insufferable.ins.field.arrow.borderWidth);
+    border-block-end-width: t(insufferable.ins.field.arrow.borderWidth);
+    inline-size: t(insufferable.ins.field.arrow.inlineSize);
+    block-size: t(insufferable.ins.field.arrow.blockSize);
+    margin-block-end: calc(0.4 * t(insufferable.ins.field.arrow.blockSize));
+    rotate: 45deg;
+  }
+
+  select:dir(rtl)::picker-icon {
+    rotate: -45deg;
+  }
+
+  select:is(:disabled, [aria-disabled=true])::picker-icon {
+    border-color: currentColor;
+  }
 }
 
 label {
@@ -66,4 +95,34 @@ label {
 label:has(> :is(textarea, select, input:not([type=checkbox], [type=radio]))) {
   display: grid;
   justify-items: start;
+}
+
+/* As wide as its place, like any block, where the browser would make it as wide as what it holds. */
+:where(fieldset:not([class])) {
+  min-inline-size: auto;
+  margin: 0;
+  border-style: solid;
+  @apply --ins-fieldset;
+}
+
+:where(fieldset:not([class]) > legend) {
+  @apply --ins-fieldset-legend;
+}
+
+/* A paragraph or a list round the answers brings its own margin, which would part the name from them. */
+:where(fieldset:not([class]) > legend + *) {
+  margin-block-start: 0;
+}
+
+/* The choices stand in a line that wraps, as the browser sets them. */
+:where(fieldset:not([class]) > label:has(> input:is([type=checkbox], [type=radio]))) {
+  @apply --ins-fieldset-choice;
+}
+
+:where(fieldset:not([class], :has(fieldset, select, textarea, input:not([type=radio], [type=checkbox], [type=hidden], [type=button], [type=submit], [type=reset], [type=image])))) {
+  @apply --ins-fieldset-question;
+}
+
+:where(fieldset:not([class], :has(fieldset, select, textarea, input:not([type=radio], [type=checkbox], [type=hidden], [type=button], [type=submit], [type=reset], [type=image]))) > legend) {
+  @apply --ins-fieldset-question-legend;
 }

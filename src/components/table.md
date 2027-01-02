@@ -87,7 +87,7 @@ With `grid`, also:
 
 ## Reads
 
-- **The native table, by element name:** `table`, `th`, `td` and `caption`. A row's own header, `<th scope="row">`, is drawn as the cells beside it. Write the `scope`: a `th` in the body without it is drawn as a column's header.
+- **The native table, by element name:** `table`, `th`, `td` and `caption`. A row's own header, `<th scope="row">`, is drawn as the cells beside it. Write the `scope`: a `th` in the body without it is drawn as a column's header. Say the page's `lang`: then a word of twelve letters or more may break at a hyphen there, [as in a heading](../../specs.md#the-house-fonts), and a long word does not push the last columns away. Chromium and Firefox give no hyphen to an English word with a capital, as most names have: where one may be very long, give those cells `overflow-wrap: anywhere` in your own sheet.
 - **One class, `numeric`,** on the header cell of a column of figures. `<insufferable-table>` is not a variant but the element that wraps the table.
 - **On itself, `grid`:** whether the table is worked with the arrows. It may come and go.
 - **In a grid,** which rows and cells show, passing over the others; and the controls in a cell, those that are enabled and not in a menu, a popover or a dialog of the cell.

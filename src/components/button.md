@@ -22,7 +22,7 @@ None. The stylesheet draws the button, and nothing sets an attribute or a proper
 
 ## Reads
 
-- **The variant, as its class:** outlined by default, `solid` for the main action, drawn in the ink, `color.ink`, with `color.onInk` on it: near-black with a light label in light, the reverse in dark. The accent marks what is selected, and a pressed toggle, not the main action. `plain` is for a quiet one.
+- **The variant, as its class:** outlined by default, `solid` for the main action, drawn in the ink, `color.ink`, with `color.onInk` on it: near-black with a light label in light, the reverse in dark. The accent marks what is selected, and a pressed toggle, not the main action. `plain` is for a quiet one beside another button, in a bar or a row, or for an icon. Alone in a column of text it has nothing to be told apart from and reads as a caption, so a button that stands alone stays outlined.
 
   ```html
   <button type="button" class="solid">Discard</button>
@@ -57,7 +57,7 @@ Outlined: the text colour, `color.text.1`, on the surface, `color.surface`, with
 ## States
 
 - **Under the pointer** (`:hover`), the outlined and the plain button take the fill, `color.fill`; the solid one takes the strong ink, `color.inkStrong`, a step toward the page, and a pressed one the strong accent, `color.accentStrong`. The outlined button keeps its edge; the plain one shows none.
-- **Held down** (`:active`), a button goes one step on from under the pointer: the outlined and the plain one to the deep fill, `color.fillDeep`, where hover is the fill; the solid one back to the ink, `color.ink`, where hover is the strong ink; a pressed one to the deep accent, `color.accentDeep`, where hover is the strong one. A menu item and a segment do the same; links, tabs, the disclosure and the listbox's options do not.
+- **Held down** (`:active`), a button goes one step on from under the pointer: the outlined and the plain one to the deep fill, `color.fillDeep`, where hover is the fill; the solid one to the deep ink, `color.inkDeep`, where hover is the strong ink; a pressed one to the deep accent, `color.accentDeep`, where hover is the strong one. A menu item and a segment do the same; links, tabs, the disclosure and the listbox's options do not.
 - **A toggle button** has `aria-pressed`; pressed (`"true"`) it takes the accent's ground and the text on it, `color.accent` and `color.onAccent`, in any variant, the strong accent under the pointer and the deep one held down. In forced colours, where every ground is the system's, a second edge inside the first says it. The fill would be 1.06:1 against the page in light and 1.26:1 in dark, under the 3:1 a state's mark wants.
 - **Disabled,** by `disabled` or `aria-disabled="true"`, it keeps its shape and loses its contrast: the disabled text, `color.text.disabled`, and nothing changes under the pointer. The outlined button stays on the surface with a light edge, `color.line`; the solid one gives up the ink for the fill, edge and ground, so it no longer reads as the way forward; the plain one stays clear.
 - **Hidden,** by `hidden`, it is not drawn: the stylesheet says so itself, since the display it gives a button would outrank the platform's.
@@ -91,6 +91,7 @@ The pairs it forms, in light and in dark, as measured on the hex values of the b
 | `lineStrong` on `surface`, the outlined edge | 3 | 3.49 | 4.84 | gated |
 | `onInk` on `ink`, the solid button | 4.5 | 16.92 | 14.88 | gated |
 | `onInk` on `inkStrong`, the solid button under the pointer | 4.5 | 10.07 | 11.05 | gated |
+| `onInk` on `inkDeep`, the solid button held down | 4.5 | 7.13 | 8.86 | gated |
 | `ink` on `surface`, the solid button's boundary | 3 | 16.92 | 14.88 | gated |
 | `onAccent` on `accent`, pressed | 4.5 | 7.89 | 8.37 | gated |
 | `onAccent` on `accentStrong`, pressed, under the pointer | 4.5 | 10.71 | 10.80 | gated |

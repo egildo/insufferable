@@ -3,13 +3,15 @@
  * month's name between the buttons that change the month, and a table of weeks under the
  * weekdays, a day to a cell. The chosen day takes the accent, today has a fine ring in the accent, a
  * day out of range is quiet, and the day under the pointer has the fill. When today is also the chosen
- * day, a second ring is drawn inside the fill, and a focus ring lies on the day's edge, over both. A day is a button the
+ * day, a second ring is drawn inside the fill. A focus ring lies on the day's edge, and inside the chosen day's fill. A day is a button the
  * size of a control; the table's own cell rules, the line under a row and the padding, are taken
  * off inside it.
  */
 
 insufferable-calendar {
   display: inline-grid;
+  /* The day in focus is drawn above its neighbours, and not above a pane's or a dialog's head that it scrolls under. */
+  isolation: isolate;
   @apply --ins-calendar;
 
   & > header {
@@ -67,6 +69,11 @@ insufferable-calendar {
       z-index: 1;
     }
 
+    /* The chosen day's ring lies inside its fill, as far from the edge as it is thick. */
+    &:focus-visible:is([aria-selected=true] > *) {
+      outline-offset: calc(2 * t(insufferable.ins.calendar.day.selected.focus.outlineOffset));
+    }
+
     /* Only a marked day has a border: today a fine one, the chosen day a clear one twice as thick, which shows where
        colours are forced and the fill is not drawn. The focus ring has no clear stroke at rest, which would box every day there. */
     &:is([aria-current=date], [aria-selected=true] > *) {
@@ -88,6 +95,11 @@ insufferable-calendar {
       border: t(insufferable.ins.calendar.day.selected.today.borderWidth) solid currentColor;
       border-radius: inherit;
       pointer-events: none;
+    }
+
+    /* With the focus the ring takes that place, and today's stands clear inside it. */
+    &[aria-current=date]:focus-visible:where([aria-selected=true] > *)::after {
+      inset: calc(4 * t(insufferable.ins.calendar.day.selected.today.borderWidth));
     }
   }
 }

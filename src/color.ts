@@ -67,10 +67,11 @@ export const pairs: { role: string; on: string; owes: number }[] = [
   { role: 'onAccent', on: 'accent', owes: 4.5 },
   { role: 'onAccent', on: 'accentStrong', owes: 4.5 },
   { role: 'onAccent', on: 'accentDeep', owes: 4.5 },
-  // The main action: the ink is its ground, the text on it, and the ink under the pointer; the ink is also a control's
-  // boundary against the page.
+  // The main action: the ink is its ground, the text on it, the ink under the pointer and pressed; the ink is also a
+  // control's boundary against the page.
   { role: 'onInk', on: 'ink', owes: 4.5 },
   { role: 'onInk', on: 'inkStrong', owes: 4.5 },
+  { role: 'onInk', on: 'inkDeep', owes: 4.5 },
   { role: 'ink', on: 'surface', owes: 3 },
   // A link on a card, at rest and under the pointer. The first is also the focus ring inside a menu item.
   { role: 'accent', on: 'raised', owes: 4.5 },

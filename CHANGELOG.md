@@ -9,6 +9,7 @@ An app built on 0.5.5 looks at these. The entries after them say more.
 **The build may stop**
 
 - A colour of yours breaks a contrast pair, or is see-through: give that role a solid colour that holds.
+- You set `ink` or `onInk`: `onInk` must now hold 4.5 to 1 on `inkDeep` too. Whoever calls `failures` in `color.js` gives it that role.
 - A token file of yours names `ins.divider.adjoined`: take it out.
 - An icon you drew is not on `viewBox="0 0 24 24"`, with or without `out`: redraw it on that grid.
 
@@ -27,6 +28,11 @@ An app built on 0.5.5 looks at these. The entries after them say more.
 - A menu or a popover is no taller than the room above or below its button: a popover you gave a `height` needs a `max-block-size` too.
 - With `out` set, your own drawing of an icon is used, where 0.5.5 took Tabler's icon of the same name.
 - A very pale brand gets a slightly darker accent tint in the dark scheme.
+- A `<fieldset>` without a class loses the browser's grooved frame: a hairline if it holds fields, nothing if it holds only radio buttons or checkboxes. Its legend is in the label style. One with a class of yours is as it was.
+- A pane's head stays in view while the pane scrolls. If you gave a pane a `padding` of your own, set `--ins-pane-padding` in its place. The head lies at a `z-index` of 2, as a dialog's title and actions now do, or of 1 in a pane or a dialog inside another, and a toast at 3: something of your own that must lie over them needs more.
+- A side pane that holds property rows is at least 307 px wide, 302 with 29 px controls, where the splitter could draw it in to 233.
+- A solid button held down is lighter than under the pointer in the light scheme, and darker in the dark: it used to go back to its colour at rest. **If you set the ink, by a token or by `--ins-color-ink`, set `inkDeep`, `--ins-color-ink-deep`, as well,** or your button turns the house grey while it is held. Your `--ins-button-solid-active-*` is read as before.
+- In Chromium and WebKit a `<select>` has the kit's chevron. If you draw `select::picker-icon` with a sign of your own, add `border: 0; rotate: none; inline-size: auto; block-size: auto; margin: 0`, or the chevron is drawn with it.
 
 **It behaves differently**
 
@@ -123,6 +129,22 @@ An app built on 0.5.5 looks at these. The entries after them say more.
 - **What is unavailable can be found.** In tabs, a menu and a toolbar the arrows pass over a button with `disabled` or `hidden` and stop at one with `aria-disabled="true"`, which can be read and refuses. The press is still heard, so the app can say why. On upgrading, look at what answers such a press. A command that starts with `--` still goes out, and its click is not cancelled: the app reads `event.source` and refuses it, and a listener for clicks asks for the attribute. Any other press on such a button is cancelled: one that opens a dialog, a menu or a popover, one that sends a form, one with only a click listener. The app hears the click and asks `event.defaultPrevented`; a listener on the document in the capture phase runs too early for that, and asks for the attribute. A menu's opening button with the attribute opens nothing, wherever it stands; outside the three its click is not cancelled, so a listener for it asks for the attribute. In a table a column's button with the attribute no longer sorts. The reason in a menu item's `<small>` takes the second grey, `--ins-menu-item-reason-color`.
 - **A generated name passes over one the page already has.** An element with no `id`, and its tabs, rows, opening button, list and options, take the next free number. So tabs, a toolbar, a menu, a tree, a table or a calendar that an app saved awake, and writes into the markup of a new page, works beside a new one there. Put back by script beside one that is already awake, or woken outside the page, it may still share a name, and then one of the two answers no press, or a row of a tree is read out with the other's words: give such an element an `id` of your own in its markup, since one written after it has woken can leave its buttons pointing at the old name. Write one on an element, a tab, a row or an opening button that you look up, too, since the made-up ones change: a tab's no longer tells its place. A calendar's heading is no longer the calendar's `id` and `-title`, and an option's is new each time the list is drawn: find those inside their element. The scripts that make names import `elements.js`, which the build writes beside `keys.js`. New there: `freeId(element, stem)`, which gives a free `id` for an element of your own.
 - **What is the same is not written again.** An icon that is given its name again, and a calendar that is given a date it already shows, draw nothing. An app that watched what they draw, and wrote the same value back, used to wake itself for ever. A calendar whose days an app has altered still draws them again.
+- **Whatever takes the focus wears the kit's ring,** a heading or a region sent the focus by a script among them, where the browser's own showed. A rule of an app's own for `:focus-visible` wins as before. Paper leaves the ring out.
+- **The ring of a chosen thing can be seen.** On a calendar's chosen day it is light and lies inside the fill, where it was the fill's own colour. In a tree the chosen row's bar gives way to it.
+- **A tab wider than its strip shows its start,** where its name begins, when the focus reaches it.
+- **A combobox follows the app's words while its list is open,** so `empty` can say “Looking…” while the app asks, and “No matches” when nothing came. The same holds for `results` and `filter`.
+- **Small things in their place.** A closing drawer keeps its arrangement as it slides away. The notice in a property row stands clear of the field's ring. A log's mark stands by the first row of a long line. A status that is round stays round in a theme with square corners. A skeleton has an outline in forced colours.
+- **A question looks like a field, and a group of fields has a hairline.** A `<fieldset>` without a class had the browser's grooved frame and a legend larger than every label. Holding only radio buttons or checkboxes it is now drawn as one more field; holding fields, or another `fieldset`, it has the house's line. New: `--ins-fieldset-*`.
+- **A pane's head stays in view while the pane scrolls,** with the name, the tabs and the button that closes, as a dialog's does. What the keyboard reaches is brought clear of it, also where it takes three lines in a pane of 300 px or more, and in a low window it scrolls with the rest.
+- **An inspector keeps room for its values.** A side pane that holds property rows is never narrower than a name, a short value, a unit and a reset need, so a splitter drawn all the way in no longer leaves a field with no room for its number.
+- **In a narrow tree the name comes before the code.** The code is cut short first, where a name could be left one pixel wide.
+- **A long word breaks in a heading,** so that one German title no longer makes a phone's page scroll sideways. From twelve letters it takes a hyphen where the page says its language and the browser knows it, and there it breaks in a table row's name too.
+- **A solid button shows that it is pressed,** also under a finger. Held down it takes a new role, `inkDeep`, one step past the pointer's ink, as every other button does. The build measures `onInk` on it.
+- **A select's arrow is the chevron of the other marks,** in the second grey, in Chromium and WebKit. Firefox keeps its own. New: `--ins-field-arrow-*`.
+- **A count stands apart from its name in a tab, a legend and a heading** as it does on a button. New: `--ins-count-inline-margin-inline-start`.
+- **An accent written apart,** as a name copied from a Mac's files has it, is drawn in the house font in Chromium too, where the whole letter went to another font.
+- **The lines hardly move when the house font lands.** Until then the page is written in Helvetica, Arial or Georgia, drawn to the same width, where the computer has them. Firefox does not use them. An app with fonts of its own is as it was.
+- **Advice for a brand near red:** the guide says how to put the focus ring in the ink, so that it is not taken for a refusal, as the example app does, and how to make a plain note grey, so that it is not taken for a danger.
 
 ## 0.5.5 — 2026-12-21
 

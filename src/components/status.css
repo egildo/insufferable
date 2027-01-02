@@ -18,6 +18,11 @@ small.status {
   border-style: solid;
   @apply --ins-status;
 
+  /* Round is what tells it from the danger's square, so it stays round in an app that squares every corner. */
+  &:not(.warn, .danger) {
+    border-radius: 50%;
+  }
+
   /* On paper and in forced colours a ground is not drawn: there the border reaches the middle and keeps the mark filled. Not on screen, where WebKit then drops the word inside from copied text. */
   @media print, (forced-colors: active) {
     &:not(.off) {

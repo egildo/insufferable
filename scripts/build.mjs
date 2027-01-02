@@ -30,7 +30,9 @@ const at = (...parts) => resolve(fileURLToPath(new URL('../', import.meta.url)),
 /**
  * The house fonts, in normal and italic, from Fontsource's own face rules. Each character set is its own file under
  * a `unicode-range`, so a page downloads only what its text uses. The faces are renamed to the families' own names,
- * and their files are named as they will sit beside the stylesheet. Archivo and Geist Mono are variable and ship
+ * and their files are named as they will sit beside the stylesheet. The file of the further Latin letters claims the
+ * accents written apart too, as a name copied from a Mac's files has them: it holds the letters they make, and Chromium
+ * asks no file that does not claim every part, so a č of two parts was drawn in the next font of the list. Archivo and Geist Mono are variable and ship
  * whole, every weight in one file per style, so code takes the weight of the text around it. IBM Plex Serif is
  * static, a file per weight, so it ships only the weight its text styles ask for: the display and the title, 500.
  * ponytail: the serif's weight is named here by hand; a text style that sets it at another weight draws a face the
@@ -43,24 +45,43 @@ const HOUSE_FONTS = [
 ];
 
 /**
+ * What a page is written in while Archivo or the serif is on its way: a font the reader's computer is likely to have,
+ * drawn so that its lines are as long, so that little moves when the house font lands. Second in the family's list, and
+ * only for letters and signs both house fonts hold: what a house font lacks goes to the system's own font, as it would
+ * without the stand-in. Their sheets' ranges are no guide, since they name many signs the files have not got. Helvetica
+ * comes first, Arial's twin in width, and Arial where there is none, as on Windows: a Mac may hold a second Arial, cut
+ * down to go in some document, whose accented letters are there and have no ink, and Chromium takes that one. No file
+ * is shipped; a computer without the font goes on to the next name. Geist Mono has none, since no monospace is sure to
+ * be there.
+ */
+const STAND_INS = [
+  { family: 'Archivo Stand-in', src: "local('Helvetica'), local('Arial')", size: '98%' },
+  { family: 'Plex Stand-in', src: "local('Georgia')", size: '107%' },
+];
+const STAND_IN_LETTERS = 'U+20-7E, U+A0-17E, U+1EA0-1EF9, U+2013-2014, U+2018-201A, U+201C-201E, U+2020, U+2022, U+2026, U+2039-203A, U+20AC, U+2122';
+
+/**
  * The house fonts' face rules, and the files they name. The serif's static sheets offer a woff file after each woff2
  * for browsers that read no woff2; every browser the kit serves reads woff2, so the fallback is dropped and not
  * shipped.
  */
 function houseFonts() {
   const files = [];
-  const css = HOUSE_FONTS.flatMap(({ family, dir, sheets }) =>
+  const faces = HOUSE_FONTS.flatMap(({ family, dir, sheets }) =>
     sheets.map((sheet) =>
       readFileSync(at(dir, sheet), 'utf8')
         .replace(/, url\([^)]+\.woff\) format\('woff'\)/g, '')
         .replace(/font-family: '[^']+'/g, `font-family: '${family}'`)
+        .replace('U+0100-02BA,', 'U+0100-02BA,U+0300-036F,')
         .replace(/url\(\.\/files\/([^)]+)\)/g, (_, file) => {
           files.push(at(dir, 'files', file));
           return `url(./fonts/${file})`;
         }),
     ),
-  ).join('\n');
-  return { css, files };
+  );
+  const standIns = STAND_INS.map(({ family, src, size }) =>
+    `@font-face {\n  font-family: '${family}';\n  src: ${src};\n  size-adjust: ${size};\n  unicode-range: ${STAND_IN_LETTERS};\n}`);
+  return { css: [...faces, ...standIns].join('\n'), files };
 }
 
 /**

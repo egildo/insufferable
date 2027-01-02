@@ -1,0 +1,10 @@
+/* A pane’s head when the pane has been scrolled. Tried over the kit's sheet, as an app's own rules. */
+
+/* A. It stays, over the pane’s ground */
+:is(aside, main, section).pane > header { position: sticky; inset-block-start: calc(-1 * var(--ins-pane-padding)); z-index: 1; margin: calc(-1 * var(--ins-pane-padding)) calc(-1 * var(--ins-pane-padding)) 0; padding: var(--ins-pane-padding); background-color: var(--ins-pane-background-color); }
+:is(aside, main, section).pane { scroll-padding-block-start: calc(2 * var(--ins-pane-padding) + var(--ins-pane-head-min-block-size) + var(--ins-ring-width) + var(--ins-ring-outset)); }
+
+/* B. A, with a line under it */
+:is(aside, main, section).pane > header { position: sticky; inset-block-start: calc(-1 * var(--ins-pane-padding)); z-index: 1; margin: calc(-1 * var(--ins-pane-padding)) calc(-1 * var(--ins-pane-padding)) 0; padding: var(--ins-pane-padding); background-color: var(--ins-pane-background-color); }
+:is(aside, main, section).pane { scroll-padding-block-start: calc(2 * var(--ins-pane-padding) + var(--ins-pane-head-min-block-size) + var(--ins-ring-width) + var(--ins-ring-outset)); }
+:is(aside, main, section).pane > header { border-block-end: 1px solid var(--ins-color-line); }

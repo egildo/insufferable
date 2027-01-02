@@ -1,0 +1,23 @@
+{
+  "ins": {
+    "radius": {
+      "1": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "2": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "ring": {
+      "color": {
+        "$value": "{ins.color.text.1}"
+      }
+    }
+  }
+}

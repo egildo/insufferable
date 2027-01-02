@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neighbourhood tools</title>
+<link rel="stylesheet" href="../../../dist/insufferable.css">
+<style>
+  body { max-inline-size: 40rem; margin-inline: auto; padding-inline: var(--ins-space-3) }
+  #list table { inline-size: 100% }
+  th[scope=row] { hyphens: auto; overflow-wrap: anywhere }
+  #bar { position: sticky; inset-block-end: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ins-space-2); padding-block: var(--ins-space-2); background: var(--ins-color-surface); border-block-start: var(--ins-border-1) solid var(--ins-color-line) }
+  #bar p { margin: 0 }
+</style>
+
+<h1>Neighbourhood tools</h1>
+<p><label>Find a tool <input type="search" id="find" autocomplete="off" aria-describedby="find-hint"></label></p>
+<p><small id="find-hint">Enter goes to the first number. Escape in a number comes back here.</small></p>
+<p id="found" role="status"></p>
+
+<form id="list" autocomplete="off" novalidate>
+  <table aria-label="Tools">
+    <thead><tr><th scope="col">Tool</th><th scope="col" id="h-have">We have</th><th scope="col" class="numeric">Out</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <section class="empty" id="none" hidden>
+    <h2>No tool matches</h2>
+    <p>Try fewer letters. Nothing has been removed.</p>
+    <p><button type="button" id="all">Show all tools</button></p>
+  </section>
+  <div id="bar">
+    <button class="solid">Review changes <data id="count" value="0">0</data></button>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+
+<details>
+  <summary>Move the list in or out</summary>
+  <p>The list is kept in this browser only. The phone and the desk do not share it.</p>
+  <p><button type="button" id="export">Download as CSV</button></p>
+  <p><label>Replace the list from a CSV (name, have, out) <input type="file" id="import" accept=".csv,text/csv"></label></p>
+</details>
+
+<dialog id="review" class="large" aria-labelledby="review-title">
+  <header><h2 id="review-title" tabindex="-1" autofocus>Check before saving</h2></header>
+  <p><button type="button" id="skip">Skip to the Save button</button></p>
+  <table>
+    <thead><tr><th scope="col">Tool</th><th scope="col" class="numeric">Was</th><th scope="col" class="numeric">Will be</th></tr></thead>
+    <tbody id="changes"></tbody>
+  </table>
+  <form method="dialog">
+    <footer>
+      <button value="back" class="plain">Back to the list</button>
+      <button value="save" class="solid" id="save">Save</button>
+    </footer>
+  </form>
+</dialog>
+
+<script>
+const KEY = 'neighbourhood-tools'
+const seed = [
+  ['Cordless drill, 18 V', 7, 3], ['Hammer drill with SDS chuck and depth stop', 2, 1], ['Step ladder, 1.5 m', 4, 2],
+  ['Extension ladder, aluminium, three sections, up to 7.2 m', 1, 0], ['Tent, 2 people', 5, 1], ['Family tent with porch, 6 people (blue bag, one pole mended)', 2, 2],
+  ['Scala telescopica in alluminio', 2, 0, 'it'], ['Trapano avvitatore a batteria', 3, 1, 'it'], ['Decespugliatore a scoppio', 1, 1, 'it'],
+  ['Bohrhammer', 2, 0, 'de'], ['Rasenvertikutierer (elektrisch)', 1, 0, 'de'], ['Dampfdruckreiniger für Tapeten', 1, 1, 'de'],
+  ['Taille-haie électrique', 2, 1, 'fr'], ['Échafaudage roulant', 1, 0, 'fr'], ['Brouette', 3, 2, 'fr'],
+  ['Carretilla de mano plegable', 2, 0, 'es'], ['Hormigonera', 1, 1, 'es'], ['Siekiera do drewna', 2, 0, 'pl'],
+  ['Donaudampfschifffahrtsgesellschaftswerkzeugkoffer', 1, 0, 'de'], ['Circular saw', 2, 1], ['Jigsaw', 3, 0],
+  ['Orbital sander', 4, 1], ['Belt sander', 1, 0], ['Angle grinder, 125 mm', 2, 1],
+  ['Pressure washer', 2, 2], ['Wet and dry vacuum cleaner', 1, 0], ['Lawn mower, push, no motor', 2, 0],
+  ['Hedge shears', 6, 1], ['Loppers, long handled', 5, 0], ['Spade', 8, 2],
+  ['Garden fork', 6, 1], ['Rake', 7, 0], ['Wheelbarrow', 3, 1],
+  ['Sleeping bag, winter', 9, 4], ['Camping stove, two burners', 3, 0], ['Gazebo, 3 × 3 m', 2, 1],
+  ['Folding table', 10, 6], ['Folding chair', 30, 12], ['Sewing machine', 1, 0], ['Post hole digger', 1, 0]
+].map(([name, have, out, lang]) => ({ name, have, out, lang }))
+
+let tools = seed
+try { tools = JSON.parse(localStorage.getItem(KEY)) ?? seed } catch {}
+const $ = (id) => document.getElementById(id)
+const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); Object.assign(e, props); e.append(...kids); return e }
+const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+const inputs = () => [...$('rows').querySelectorAll('input')]
+const valid = (i) => /^\d{1,3}$/.test(i.value.trim())
+const changed = (i) => !valid(i) || Number(i.value) !== tools[i.dataset.at].have
+const odd = (was, now) => Math.abs(now - was) > 2
+
+function mark(input) {
+  const t = tools[input.dataset.at], note = $(input.id + '-note')
+  const bad = !valid(input)
+  input.toggleAttribute('aria-invalid', false)
+  if (bad) input.setAttribute('aria-invalid', 'true')
+  const words = bad ? `Digits only, 0 to 999. Was ${t.have}.`
+    : !changed(input) ? ''
+    : Number(input.value) < t.out ? `Was ${t.have}. ${t.out} are out.` : `Was ${t.have}`
+  note.replaceChildren(...words ? [el('small', { className: `status ${bad ? 'danger' : 'warn'}` }), ' ', el('small', {}, words)] : [])
+}
+function tally() {
+  const n = inputs().filter(changed).length
+  $('count').value = n; $('count').textContent = n
+}
+function draw() {
+  $('rows').replaceChildren(...tools.map((t, at) => {
+    const name = el('th', { scope: 'row', id: `n${at}` }, t.name)
+    if (t.lang) name.lang = t.lang
+    const input = el('input', { id: `f${at}`, value: t.have, size: 3, maxLength: 4, inputMode: 'numeric', enterKeyHint: 'done' })
+    input.dataset.at = at
+    input.setAttribute('aria-labelledby', `n${at} h-have`)
+    input.setAttribute('aria-describedby', `f${at}-note`)
+    return el('tr', {}, name, el('td', {}, input, el('div', { id: `f${at}-note` })), el('td', {}, el('data', { value: t.out }, String(t.out))))
+  }))
+  filter(); tally()
+}
+function filter() {
+  const q = plain($('find').value.trim())
+  let shown = 0
+  for (const row of $('rows').rows) {
+    row.hidden = !plain(row.cells[0].textContent).includes(q)
+    if (!row.hidden) shown++
+  }
+  $('list').querySelector('table').hidden = !shown
+  $('none').hidden = !!shown
+  $('found').textContent = q ? `${shown} of ${tools.length} tools` : `${tools.length} tools`
+}
+function fillReview() {
+  const list = inputs().filter(changed)
+  $('changes').replaceChildren(...list.map((i) => {
+    const t = tools[i.dataset.at], now = Number(i.value)
+    const name = el('th', { scope: 'row' }, t.name)
+    if (t.lang) name.lang = t.lang
+    if (odd(t.have, now)) name.append(el('br'), el('small', { className: 'status warn' }), ' ', el('small', {}, `Big change: ${now > t.have ? '+' : '−'}${Math.abs(now - t.have)}. Is it right?`))
+    if (now < t.out) name.append(el('br'), el('small', { className: 'status danger' }), ' ', el('small', {}, `Fewer than the ${t.out} that are out.`))
+    const undo = el('button', { type: 'button', textContent: `Keep ${t.have}` })
+    undo.setAttribute('aria-label', `Keep ${t.have}: ${t.name}`)
+    name.append(el('br'), undo)
+    undo.addEventListener('click', () => {
+      const row = undo.closest('tr'), next = row.nextElementSibling ?? row.previousElementSibling
+      i.value = t.have; mark(i); tally(); fillReview()
+      const at = next && [...$('changes').rows].find((r) => r.dataset.at === next.dataset.at)
+      ;(at?.querySelector('button') ?? $('review').querySelector('[value=back]')).focus()
+    })
+    const row = el('tr', {}, name, el('td', {}, el('data', { value: t.have }, String(t.have))), el('td', {}, el('data', { value: now }, el('strong', {}, String(now)))))
+    row.dataset.at = i.dataset.at
+    return row
+  }))
+  $('save').textContent = list.length === 1 ? 'Save 1 change' : `Save ${list.length} changes`
+  $('save').disabled = !list.length
+  $('skip').parentElement.hidden = list.length < 5
+}
+$('skip').addEventListener('click', () => $('save').focus())
+
+$('find').addEventListener('input', filter)
+$('find').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return
+  e.preventDefault()
+  inputs().find((i) => !i.closest('tr').hidden)?.focus()
+})
+$('all').addEventListener('click', () => { $('find').value = ''; filter(); $('find').focus() })
+$('rows').addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return
+  $('find').focus()
+  $('find').select()
+})
+$('rows').addEventListener('focusin', (e) => {
+  e.target.select()
+  // WebKit does not keep a tabbed field clear of the sticky bar by itself.
+  requestAnimationFrame(() => {
+    const under = e.target.getBoundingClientRect().bottom - $('bar').getBoundingClientRect().top
+    if (under > 0) scrollBy(0, under + 40)
+  })
+})
+$('rows').addEventListener('input', (e) => { mark(e.target); tally(); $('said').textContent = '' })
+$('list').addEventListener('submit', (e) => {
+  e.preventDefault()
+  const bad = inputs().find((i) => !valid(i))
+  if (bad) {
+    $('find').value = ''; filter(); bad.focus()
+    $('said').textContent = 'One number cannot be read. Correct it first.'
+  } else if (!inputs().some(changed)) {
+    $('said').textContent = 'Nothing has been changed yet.'
+  } else {
+    fillReview()
+    $('review').returnValue = ''
+    $('review').showModal()
+  }
+})
+$('review').addEventListener('close', () => {
+  if ($('review').returnValue !== 'save') return
+  const list = inputs().filter(changed)
+  for (const i of list) tools[i.dataset.at].have = Number(i.value)
+  let kept = true
+  try { localStorage.setItem(KEY, JSON.stringify(tools)) } catch { kept = false }
+  const from = document.activeElement.id
+  draw()
+  if (from) $(from).focus()
+  $('said').textContent = kept ? `Saved ${list.length === 1 ? '1 change' : `${list.length} changes`}.` : 'Not saved: this browser would not keep it. Download the CSV now.'
+})
+addEventListener('beforeunload', (e) => { if (inputs().some(changed)) e.preventDefault() })
+
+$('export').addEventListener('click', () => {
+  const csv = ['name,have,out', ...tools.map((t) => `"${t.name.replaceAll('"', '""')}",${t.have},${t.out}`)].join('\n')
+  const a = el('a', { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: 'tools.csv' })
+  a.click()
+  URL.revokeObjectURL(a.href)
+})
+$('import').addEventListener('change', async (e) => {
+  const file = e.target.files[0]
+  if (!file) return
+  const rows = (await file.text()).split(/\r?\n/).map((line) => line.match(/^(?:"((?:[^"]|"")*)"|([^,;]*))[,;](\d{1,3})[,;](\d{1,3})\s*$/)).filter(Boolean)
+  e.target.value = ''
+  if (!rows.length || !confirm(`Replace the ${tools.length} tools here with ${rows.length} from ${file.name}?`)) { $('said').textContent = rows.length ? 'The list was not replaced.' : 'No tool could be read from that file.'; return }
+  tools = rows.map((m) => ({ name: m[1]?.replaceAll('""', '"') ?? m[2], have: Number(m[3]), out: Number(m[4]) }))
+  try { localStorage.setItem(KEY, JSON.stringify(tools)) } catch {}
+  draw()
+  $('said').textContent = `Loaded ${tools.length} tools.`
+})
+draw()
+</script>

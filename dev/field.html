@@ -141,6 +141,19 @@
       <button class="solid">Order</button>
     </p>
   </form>
+  <p>Under one name: a <code>fieldset</code> that holds fields has a hairline, and one that holds only radio buttons or checkboxes is drawn as one more field. The space round them is the page's.</p>
+  <form class="stack" id="delivery" data-sample>
+    <fieldset>
+      <legend>Where it is delivered</legend>
+      <label>Street <input name="street"></label>
+      <label>Town <input name="town"></label>
+    </fieldset>
+    <fieldset>
+      <legend>How will you cook it?</legend>
+      <label><input type="radio" name="cook" value="baked" checked> Baked</label>
+      <label><input type="radio" name="cook" value="stewed"> Stewed</label>
+    </fieldset>
+  </form>
 </section>
 
 <section id="events">

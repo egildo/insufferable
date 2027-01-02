@@ -11,6 +11,7 @@
 | A measure: 1.5 kg | Text, with `inputmode="decimal"` and a `pattern` |
 | A whole number that may pass a thousand: 2000 mm | Text, with `inputmode="numeric"` and digits only |
 | A small count: ten jars | `type="number"`, with a `max` below a thousand |
+| A count in every row of a table | Text, with `inputmode="numeric"`: in a number field Down changes the figure, where the person meant the next row |
 | A rough position, where one step more or less does not matter | `type="range"`, with its figure written beside it |
 
 ## The HTML

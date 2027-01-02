@@ -97,7 +97,7 @@
           }
         },
         "focus": {
-          "$description": "The focused day draws the ring outside its own box, with a gap, so that it reads apart from the fill and from today's ring, which both sit on the edge. The days of a row are wider apart than the ring is thick, so the ring covers no neighbour.",
+          "$description": "The focused day draws the ring on its own edge, over today's, since the rows touch and a ring outside would reach into the next one.",
           "outlineColor": {
             "$value": "{ins.ring.color}"
           }
@@ -129,6 +129,15 @@
             "$description": "The chosen day sinks deeper while it is pressed, as a pressed toggle does, and keeps the accent also under a finger, which presses and never hovers.",
             "backgroundColor": {
               "$value": "{ins.color.accentDeep}"
+            }
+          },
+          "focus": {
+            "$description": "On the chosen day the ring is in the text on the accent, since one in the accent would vanish into its ground, and the stylesheet draws it a little inside the fill, so that the fill keeps the size of the others.",
+            "outlineColor": {
+              "$value": "{ins.color.onAccent}"
+            },
+            "outlineOffset": {
+              "$value": "{ins.ring.inset}"
             }
           },
           "today": {

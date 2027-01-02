@@ -18,7 +18,7 @@ test('an OKLCH colour becomes its hex, and a colour outside the gamut loses chro
 });
 
 test('the gate names a pair that falls short, and none that holds', () => {
-  const theme = { 'text.1': '#000000', 'text.2': '#777777', surface: '#ffffff', raised: '#ffffff', fill: '#ffffff', fillDeep: '#ffffff', sunk: '#ffffff', pasteboard: '#ffffff', okTint: '#ffffff', lineStrong: '#777777', accent: '#000000', accentStrong: '#000000', accentDeep: '#000000', onAccent: '#ffffff', ink: '#000000', inkStrong: '#000000', onInk: '#ffffff', accentTint: '#ffffff', danger: '#000000', dangerTint: '#ffffff', ok: '#000000', warn: '#000000', warnTint: '#ffffff' };
+  const theme = { 'text.1': '#000000', 'text.2': '#777777', surface: '#ffffff', raised: '#ffffff', fill: '#ffffff', fillDeep: '#ffffff', sunk: '#ffffff', pasteboard: '#ffffff', okTint: '#ffffff', lineStrong: '#777777', accent: '#000000', accentStrong: '#000000', accentDeep: '#000000', onAccent: '#ffffff', ink: '#000000', inkStrong: '#000000', inkDeep: '#000000', onInk: '#ffffff', accentTint: '#ffffff', danger: '#000000', dangerTint: '#ffffff', ok: '#000000', warn: '#000000', warnTint: '#ffffff' };
   const short = failures(theme);
   assert.ok(short.length > 0 && short.every((line) => line.startsWith('text.2')), short.join('\n'));
   assert.deepEqual(failures({ ...theme, 'text.2': '#000000' }), []);

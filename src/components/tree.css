@@ -9,8 +9,8 @@
  * right to left; an end node keeps its room, so the names line up. The
  * focus ring is drawn on the row, since the node holds its children too. A
  * row's last `<code>` sits at its end, and a `<data>` count after it only while the
- * node is closed. A group has a hairline down its parent's chevron. A row is one line; a label held in an
- * element of its own is cut short with an ellipsis, where bare text is clipped.
+ * node is closed. A group has a hairline down its parent's chevron. A row is one line: where it is too narrow
+ * the code is cut short first, and then the name, when it is held in an element of its own; bare text is clipped.
  */
 
 insufferable-tree {
@@ -63,6 +63,18 @@ insufferable-tree li[role=treeitem] {
     @apply --ins-tree-marker;
   }
 
+  /* With the focus the whole row is in the accent, and the bar would cut the ring at its start. Forced colours paint no
+     ground, so there the bar stays, clear of the ring. */
+  &[aria-selected=true]:focus-visible > span::after {
+    content: none;
+
+    @media (forced-colors: active) {
+      content: '';
+      inset-block: calc(-3 * t(insufferable.ins.tree.row.outlineOffset));
+      inset-inline-start: calc(-3 * t(insufferable.ins.tree.row.outlineOffset));
+    }
+  }
+
   & > span::before {
     content: '';
     flex: none;
@@ -89,9 +101,10 @@ insufferable-tree li[role=treeitem] {
     scale: -1 1;
   }
 
-  /* A label in an element of its own is cut short with an ellipsis, the tag and the code keep their room. */
+  /* A label in an element of its own is cut short with an ellipsis, once the code has given what it can, and keeps the
+     room of two letters. The tag keeps all of its own. */
   & > span > span {
-    min-inline-size: 0;
+    min-inline-size: 3ch;
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -101,12 +114,30 @@ insufferable-tree li[role=treeitem] {
     @apply --ins-tree-tag;
   }
 
+  /* The code gives way before the name, which is what a row is found by, down to two characters and the dots. Its share is
+     so large that the name gives up no part of a pixel until then: a hair less than it needs would cost it two letters. */
   & > span > code {
+    flex: 0 99999 auto;
+    min-inline-size: 4ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: end;
     @apply --ins-tree-code;
   }
 
   & > span > code:last-of-type {
     margin-inline-start: auto;
+  }
+
+  /* A code reads from the left in every page, so that it is cut at its end and not at its start. Its own margins turn
+     with it, and are turned back. */
+  & > span > code:dir(rtl) {
+    direction: ltr;
+    text-align: start;
+  }
+
+  & > span > code:last-of-type:dir(rtl) {
+    margin-inline: 0 auto;
   }
 
   /* A count of the node's children, shown while it is closed; it takes the end when there is no code before it. */

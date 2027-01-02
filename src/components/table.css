@@ -20,6 +20,16 @@ th:not(:where([scope=row])) {
   @apply --ins-table-header;
 }
 
+/* A long word in a row's name breaks as a heading's does, so that the name does not push the last columns away. Only the
+   hyphen narrows a column, so the page has to say its language. */
+th[scope=row] {
+  overflow-wrap: break-word;
+  hyphens: auto;
+  hyphenate-limit-chars: 12 5 5;
+  -webkit-hyphenate-limit-before: 6;
+  -webkit-hyphenate-limit-after: 5;
+}
+
 /*
  * A column of numbers ends where its figures end. A cell that holds one `<data>` says it is a value, so it is
  * drawn at the end, in tabular figures, and needs no class; a header cell has no such mark in its markup, so

@@ -73,7 +73,7 @@ dialog {
   & > footer,
   & > form > footer {
     position: sticky;
-    z-index: 1;
+    z-index: 2;
     margin-inline: calc(-1 * t(insufferable.ins.dialog.padding));
     padding-inline: t(insufferable.ins.dialog.padding);
     background-color: inherit;

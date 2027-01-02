@@ -26,8 +26,10 @@ ol.log {
     font-variant-numeric: tabular-nums;
   }
 
+  /* In the middle of the line's first row, however many it takes. */
   & > li > small.status {
-    align-self: center;
+    align-self: start;
+    margin-block-start: calc((1lh - t(insufferable.ins.status.blockSize)) / 2);
   }
 
   /* What happened stands in its own column, with a mark before it or without, and a long path breaks. */

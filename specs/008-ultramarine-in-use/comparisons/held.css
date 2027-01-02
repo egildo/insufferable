@@ -1,0 +1,7 @@
+/* The solid button held down. Tried over the kit's sheet, as an app's own rules. */
+
+/* A. It keeps the pointer’s ink */
+:root, :host { --ins-button-solid-active-background-color: var(--ins-color-ink-strong); --ins-button-solid-active-border-color: var(--ins-color-ink-strong); }
+
+/* B. One step further, as every other button */
+:root, :host { --ink-deep: light-dark(#585654, #bbb9b6); --ins-button-solid-active-background-color: var(--ink-deep); --ins-button-solid-active-border-color: var(--ink-deep); }

@@ -247,10 +247,10 @@
 
   const host = document.getElementById('studio');
   const root = host.shadowRoot;
-  // What the parts could not do, the layout alone: the host is the window, and the shell its whole height, so each pane scrolls on its own.
+  // What the parts could not do, the layout alone: the host is the window, and the shell its whole height, so each pane scrolls on its own; and the inspector's rows stand apart from the field above them, since the space between two blocks is the page's.
   const layout = new CSSStyleSheet();
   // The studio is a dense application: it opts into the compact density as an app would, a control 29px high and the text 13px, by the two overrides on its host. The rem stays the reader's, since the base sets the text style on the host and not above it.
-  layout.replaceSync(':host { position: fixed; inset: 0; overflow: auto; --ins-size-control: var(--ins-quanta-lu-29); --ins-font-size-md: var(--ins-quanta-fi-13); } insufferable-shell { block-size: 100%; }');
+  layout.replaceSync(':host { position: fixed; inset: 0; overflow: auto; --ins-size-control: var(--ins-quanta-lu-29); --ins-font-size-md: var(--ins-quanta-fi-13); } insufferable-shell { block-size: 100%; } fieldset.properties { margin-block-start: var(--ins-space-3); }');
   root.adoptedStyleSheets = [kit, frame, layout];
   // The parts are defined only now, with the sheets in place, so that each splitter measures its pane as the kit draws it.
   await Promise.all(['icon', 'tabs', 'toolbar', 'tree', 'splitter', 'shell'].map((name) => import(`../dist/components/${name}.js`)));

@@ -5,7 +5,7 @@
 ## What is there
 
 - **The recipes,** 33 files in `docs/recipes/`, 31 of them with a check that runs their code as printed.
-- **The 42 element pages** all open in the same way: what the element is, when not to use it and what to write then, its recipes, the sample. [The standard](../../../specs.md#the-standard) says so, and a ninth test holds it. 15 pages had no “when not” before.
+- **The 42 element pages** all open in the same way: what the element is, when not to use it and what to write then, its recipes, the sample. [The standard](../../../specs.md#the-standard-a-page-and-a-document) says so, and a ninth test holds it. 15 pages had no “when not” before.
 - **The front door.** The README offers the recipes to somebody who wants none of the kit, [the index of the documents](../../../docs/README.md) lists the elements by what they are for, and the guide and the manual lead to the recipes.
 - **What was false in the guide and the manual** is mended: a clone must be built before its pages are opened, a page with scripts must be served, the solid button's hover is `inkStrong`, and the manual's own element follows the manual's own order of states and reads the kit's ring.
 

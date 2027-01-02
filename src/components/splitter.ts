@@ -36,6 +36,8 @@ export class InsSplitter extends HTMLElement {
   #observer = new MutationObserver(() => this.#sync());
   /** The value Enter restores after a collapse. */
   #restore = 50;
+  /** The pane's two widths when the element last sized it. */
+  #sized = { min: 0, max: 0 };
   #drag: { from: number; x: number; width: number; onLeft: boolean } | null = null;
 
   connectedCallback() {
@@ -129,26 +131,33 @@ export class InsSplitter extends HTMLElement {
       return;
     }
     const { min, max } = this.#range(pane);
+    this.#sized = { min, max };
     // With no two widths to move between, as outside the shell, the pane keeps the one it has, and so it does with no value.
     if (max > min && this.hasAttribute('aria-valuenow')) pane.style.inlineSize = `${min + (this.value / 100) * (max - min)}px`;
   }
 
   /** Moves the value, says so as an input does, and sizes the pane. */
-  #move(value: number, settled: boolean) {
+  /** `from` is the value of the width the pane has, where that is not the element's own. */
+  #move(value: number, settled: boolean, from = this.value) {
     const before = this.value;
     this.value = value;
-    if (this.value !== before) this.dispatchEvent(new Event('input', { bubbles: true }));
+    if (this.value !== before || this.value !== from) this.dispatchEvent(new Event('input', { bubbles: true }));
     if (settled) this.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
   #onKeydown = (event: KeyboardEvent) => {
-    if (notOurs(event) || !this.#ready()) return;
-    const value = this.value;
+    const pane = this.#pane;
+    if (notOurs(event) || !pane || !this.#ready()) return;
+    // The pane's smallest may have changed since it was sized, as an inspector's does with its rows: then the value is the
+    // one of the width it has, and the next step starts from there.
+    const { min, max } = this.#range(pane);
+    const same = min === this.#sized.min && max === this.#sized.max;
+    const value = same ? this.value : Math.round(Math.min(100, Math.max(0, this.#valueOf(Number.parseFloat(getComputedStyle(pane).inlineSize) || 0))));
     const next = splitterValue(event.key, value, this.#paneOnLeft, this.#restore);
     if (next === null) return;
     event.preventDefault();
     if (next === 0 && value > 0) this.#restore = value;
-    if (next !== value) this.#move(next, true);
+    if (next !== value || next !== this.value) this.#move(next, true, value);
   };
 
   #onPointerdown = (event: PointerEvent) => {

@@ -7,7 +7,8 @@
 // stylesheet turns it; an end node keeps its room empty. The kind is a Tag instance, exposed so an instance of the row
 // sets its label; the class at the end is in the code style, 13, as the web draws it.
 // The count of the node's children shows while it is closed. Not drawn: the tag's quiet dress in the row (no pill, the
-// second text colour, ins.tree.tag), since the instance keeps the Tag's own; the bar at the start of a selected row,
+// second text colour, ins.tree.tag), since the instance keeps the Tag's own; the code, which the stylesheet cuts short
+// before the name when the row is narrow; the bar at the start of a selected row,
 // ins.tree.marker, a border of the stylesheet's; the indent and its guide, which are the group's and not the row's;
 // right to left.
 component TreeRow tokens="{ins.tree.row}"

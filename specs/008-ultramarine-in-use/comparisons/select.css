@@ -1,0 +1,6 @@
+/* The arrow of a select. Tried over the kit's sheet, as an app's own rules. */
+
+/* A. The chevron of the other marks */
+select::picker-icon { content: ''; box-sizing: border-box; inline-size: 0.5em; block-size: 0.5em; border: 0 solid var(--ins-color-text-2); border-inline-end-width: 2px; border-block-end-width: 2px; rotate: 45deg; align-self: center; margin-block-end: 0.2em; flex: none; }
+select:dir(rtl)::picker-icon { rotate: -45deg; }
+select:disabled::picker-icon { border-color: currentColor; }

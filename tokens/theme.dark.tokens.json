@@ -88,6 +88,10 @@
         "$value": "{palette.gray.200}",
         "$description": "The ink under the pointer"
       },
+      "inkDeep": {
+        "$value": "{palette.gray.300}",
+        "$description": "The ink while it is pressed, a step further on than under the pointer, as the accent's deep step is"
+      },
       "onInk": {
         "$value": "{palette.gray.950}",
         "$description": "Text on the ink"

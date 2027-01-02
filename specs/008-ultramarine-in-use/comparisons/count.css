@@ -1,0 +1,8 @@
+/* A count after a name. Tried over the kit's sheet, as an app's own rules. */
+
+/* A. As far from the name as on a button */
+:is(header > :is(h1, h2, h3, h4, h5, h6), insufferable-tabs button, legend) > data { margin-inline-start: var(--ins-space-1); }
+
+/* B. A, and grey in a pane’s heading */
+:is(header > :is(h1, h2, h3, h4, h5, h6), insufferable-tabs button, legend) > data { margin-inline-start: var(--ins-space-1); }
+header > :is(h1, h2, h3, h4, h5, h6) > data { color: var(--ins-color-text-2); }

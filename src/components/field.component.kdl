@@ -6,8 +6,8 @@
 // drawn outside the face as the button's is. The input's and the textarea's width is the design's, as the browser's
 // defaults give each one; no token names it. The select hugs its value, as the browser's does.
 // The select is drawn as the browser's customizable select (appearance: base-select) draws it: the value, then the
-// picker icon after a gap the browser sets. The icon is the platform's triangle; this is its likeness, Tabler's
-// chevron-down in the icon style, as the checkbox's tick is the platform's likeness.
+// picker icon after a gap the browser sets. The stylesheet draws the icon as two edges of a square, ins.field.arrow;
+// this is its likeness, Tabler's chevron-down in the icon style, in the same grey, and the value's when disabled.
 // The textarea is two rows high, the browser's default, and its value starts at the top.
 // Not drawn: the placeholder; the textarea's resize grip, which the platform draws; the select's open picker.
 component Field tokens="{ins.field}"
@@ -21,6 +21,7 @@ properties {
 
 guard select { is (input)control select }
 guard textarea { is (input)control textarea }
+guard disabled
 
 FRAME Field tokens="{ins.label}" layoutMode=VERTICAL layoutSizingHorizontal=HUG layoutSizingVertical=HUG {
     TEXT Label characters=(property)Label textStyle="{ins.label.font}" textAutoResize=WIDTH_AND_HEIGHT {
@@ -41,7 +42,8 @@ FRAME Field tokens="{ins.label}" layoutMode=VERTICAL layoutSizingHorizontal=HUG 
             }
             when select {
                 TEXT PickerIcon characters="\u{ea5f}" textStyle="{ins.icon.font}" textAutoResize=WIDTH_AND_HEIGHT {
-                    fills "{ins.field.color}"
+                    fills "{ins.field.arrow.borderColor}"
+                    when disabled { fills "{ins.field.color}"; }
                 }
             }
         }
